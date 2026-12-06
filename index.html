@@ -211,7 +211,22 @@
       padding: 2px 8px; border-radius: 999px; white-space: nowrap;
     }
     .poll-desc {
-      font-size: 13px; color: #475569; line-height: 1.5; margin-bottom: 10px; white-space: pre-line;
+      font-size: 13px; color: #475569; line-height: 1.5; margin-bottom: 8px; white-space: pre-line;
+    }
+    .voter-name-box {
+      display: flex; align-items: center; gap: 8px;
+      background: #f0f9ff; border: 1.5px solid #bae6fd; border-radius: 10px;
+      padding: 7px 10px; margin-bottom: 10px;
+    }
+    .voter-name-label {
+      font-size: 12.5px; font-weight: 800; color: #0369a1; white-space: nowrap;
+    }
+    .voter-name-input {
+      flex: 1; min-width: 0; border: 1px solid #93c5fd; border-radius: 7px;
+      padding: 6px 9px; font-size: 14px; font-weight: 700; color: #0f172a; background: #fff;
+    }
+    .poll-status-hint {
+      font-size: 12px; font-weight: 700; color: #475569; margin-bottom: 8px;
     }
     .poll-opt-list { display: flex; flex-direction: column; gap: 7px; }
     .poll-opt-btn {
@@ -219,7 +234,9 @@
       border-radius: 10px; padding: 9px 11px; cursor: pointer; transition: border-color 0.15s, background 0.15s;
     }
     .poll-opt-btn:hover { border-color: #0284c7; background: #f0f9ff; }
+    .poll-opt-btn.my-vote { border-color: #0284c7; background: #e0f2fe; box-shadow: 0 0 0 1px #0284c7; }
     .poll-opt-btn.leading { border-color: #f97316; background: #fff7ed; }
+    .poll-opt-btn.leading.my-vote { border-color: #ea580c; background: #ffedd5; box-shadow: 0 0 0 1px #ea580c; }
     .poll-opt-top {
       display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 5px;
     }
@@ -227,12 +244,18 @@
     .poll-opt-stat { font-size: 12.5px; font-weight: 800; color: #0369a1; white-space: nowrap; }
     .poll-opt-btn.leading .poll-opt-stat { color: #c2410c; }
     .poll-bar-track {
-      width: 100%; height: 7px; border-radius: 999px; background: #e2e8f0; overflow: hidden;
+      width: 100%; height: 7px; border-radius: 999px; background: #e2e8f0; overflow: hidden; margin-bottom: 6px;
     }
     .poll-bar-fill {
       height: 100%; background: #0284c7; border-radius: 999px; transition: width 0.25s ease;
     }
     .poll-opt-btn.leading .poll-bar-fill { background: #f97316; }
+    .poll-voters-line {
+      font-size: 12px; color: #334155; line-height: 1.45; word-break: break-word;
+    }
+    .poll-voters-empty {
+      color: #94a3b8; font-style: italic;
+    }
     .poll-opt-edit-row {
       display: flex; align-items: center; gap: 6px; margin-top: 6px;
     }
@@ -489,6 +512,8 @@
   <script>
     const EDIT_PIN = "3701";
     const STORAGE_KEY = "xlq_15_trip_v19";
+    const VOTER_NAME_KEY = "xlq_15_voter_name";
+    const VOTER_DEVICE_KEY = "xlq_15_voter_device_id";
 
     /* ===== 2 頭身 Q 版可愛風男女雙載外觀設定（清晰立體髮型＋無眼鏡） ===== */
     const RIDER_PROFILE = {
@@ -561,108 +586,82 @@
             </linearGradient>
           </defs>
 
-          <!-- 場景光影底暈與地面陰影 -->
           <ellipse cx="48" cy="56" rx="37" ry="18" fill="url(#${uid}_aura)"/>
           <ellipse class="chibi-ground-shadow" cx="48" cy="70" rx="32" ry="4.5" fill="#0f172a" opacity="0.22"/>
 
-          <!-- 後座可愛女生：右側（遠側）蓬鬆高馬尾 -->
           <g class="chibi-pigtail-right">
             <path d="M35,19.5 C40,15 44.5,19.5 41.5,26.5 C39.5,25 37.5,23 35,22 Z" fill="${profile.girlHairColor}" stroke="#334155" stroke-width="1.35" stroke-linejoin="round"/>
             <circle cx="35.8" cy="20.2" r="1.7" fill="${profile.girlTieColor}" stroke="#334155" stroke-width="1"/>
           </g>
 
-          <!-- 後座可愛女生：左側（近側）蓬鬆雙馬尾 -->
           <g class="chibi-pigtail-left">
             <path d="M20.2,21 C11.5,17.2 8.2,26.2 13.8,34.5 C16.5,32.5 17.8,28.5 21,26.5 Z" fill="${profile.girlHairColor}" stroke="#334155" stroke-width="1.4" stroke-linejoin="round"/>
             <path d="M18.2,22.8 C13.5,22 12.2,26.5 14.5,30.5" fill="none" stroke="${profile.girlHairHighlight}" stroke-width="1.3" stroke-linecap="round"/>
             <circle cx="20.4" cy="22.4" r="2.1" fill="${profile.girlTieColor}" stroke="#334155" stroke-width="1.1"/>
           </g>
 
-          <!-- 後座可愛女生：2頭身軟萌身體與微風吹動衣角 -->
           <g class="chibi-hem">
             <path d="M23.5,41.5 C23.5,38 35.5,38 35.5,41.5 L37.5,53 L20.5,53 Z" fill="${profile.girlShirtColor}" stroke="#334155" stroke-width="1.5" stroke-linejoin="round"/>
             <path d="M27,53 L26,59 L32,59" fill="none" stroke="#fed7aa" stroke-width="3.8" stroke-linecap="round" stroke-linejoin="round"/>
             <path d="M27,53 L26,59 L32,59" fill="none" stroke="#334155" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/>
           </g>
 
-          <!-- 後座可愛女生：Q版圓潤大頭＋清晰髮型＋小巧半罩安全帽 -->
           <g>
-            <!-- 後腦與耳側蓬鬆頭髮底層 -->
             <path d="M18.2,26.5 C17.5,16.5 40.5,16.5 40.2,26.5 C40.2,31.5 37.8,34.2 35.5,34.8 L22.5,34.8 C19.8,34.2 18.2,31.2 18.2,26.5 Z" fill="${profile.girlHairColor}" stroke="#334155" stroke-width="1.4"/>
-            <!-- 圓潤臉龐 -->
             <circle cx="29.5" cy="28.2" r="10.4" fill="#ffe4c4" stroke="#334155" stroke-width="1.45"/>
-            <!-- 可愛腮紅 -->
             <ellipse cx="23.8" cy="31.8" rx="2.2" ry="1.25" fill="#fb7185" opacity="0.65"/>
             <ellipse cx="35.4" cy="31.8" rx="2.2" ry="1.25" fill="#fb7185" opacity="0.65"/>
-            <!-- 放大水汪汪圓眼（無眼鏡） -->
             <circle cx="26.7" cy="29.0" r="2.3" fill="#1e293b"/>
             <circle cx="26.0" cy="28.0" r="0.9" fill="#ffffff"/>
             <circle cx="27.3" cy="29.7" r="0.45" fill="#ffffff"/>
             <circle cx="34.2" cy="29.0" r="2.3" fill="#1e293b"/>
             <circle cx="33.5" cy="28.0" r="0.9" fill="#ffffff"/>
             <circle cx="34.8" cy="29.7" r="0.45" fill="#ffffff"/>
-            <!-- 可愛微笑 -->
             <path d="M29.0,32.6 Q30.5,34.6 32.0,32.6" fill="none" stroke="#e11d48" stroke-width="1.5" stroke-linecap="round"/>
-            <!-- 女生耳側鬢髮與分層空氣齊瀏海 -->
             <path d="M19.0,25.2 C18.8,29.5 20.4,32.5 22.0,33.5 C21.5,30.2 21.6,27.5 22.4,25.2 Z" fill="${profile.girlHairColor}" stroke="#334155" stroke-width="1.2" stroke-linejoin="round"/>
             <path d="M39.8,25.2 C40.0,29.2 38.6,32.2 37.2,33.2 C37.6,30.2 37.5,27.5 36.8,25.2 Z" fill="${profile.girlHairColor}" stroke="#334155" stroke-width="1.2" stroke-linejoin="round"/>
             <path d="M19.6,24.8 C21.8,19.2 37.2,19.2 39.4,24.8 C36.8,23.2 34.6,24.8 32.6,22.4 C30.8,25.0 28.4,25.0 26.8,22.4 C24.8,24.8 22.2,23.2 19.6,24.8 Z" fill="${profile.girlHairColor}" stroke="#334155" stroke-width="1.3" stroke-linejoin="round"/>
-            <!-- 女生頭頂小巧安全帽（保留大面積露髮造型） -->
             <path d="M20.8,20.2 C21.8,12.5 37.2,12.5 38.2,20.2 C33.5,18.4 25.5,18.4 20.8,20.2 Z" fill="url(#${uid}_girlHelmet)" stroke="#334155" stroke-width="1.45" stroke-linejoin="round"/>
             <path d="M21.8,18.4 Q29.5,16.4 37.2,18.4" fill="none" stroke="${profile.girlHelmetStripe}" stroke-width="2" stroke-linecap="round"/>
             <ellipse cx="27.2" cy="15.2" rx="3.2" ry="1.2" transform="rotate(-12 27.2 15.2)" fill="#ffffff" opacity="0.65"/>
           </g>
 
-          <!-- 前座Q版可愛男生：2頭身身體 -->
           <g>
             <path d="M44.5,41.5 C44.5,38 57.5,38 57.5,41.5 L59.5,53 L42.5,53 Z" fill="${profile.boyShirtColor}" stroke="#334155" stroke-width="1.5" stroke-linejoin="round"/>
             <path d="M47,43 L49,51" stroke="${sc.rimLight}" stroke-width="1.6" stroke-linecap="round" opacity="0.6"/>
           </g>
 
-          <!-- 女生雙手輕扶男生腰間 -->
           <path d="M33,43.5 L45,44.5" fill="none" stroke="#ffe4c4" stroke-width="3.4" stroke-linecap="round"/>
           <path d="M33,43.5 L45,44.5" fill="none" stroke="#334155" stroke-width="1.2" stroke-linecap="round"/>
 
-          <!-- 男生小短腿踩踏板 -->
           <path d="M48,53 L46,59.5 L53,59.5" fill="none" stroke="#fde68a" stroke-width="4.2" stroke-linecap="round" stroke-linejoin="round"/>
           <path d="M48,53 L46,59.5 L53,59.5" fill="none" stroke="#334155" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
           <ellipse cx="53.5" cy="60" rx="3.3" ry="1.8" fill="#475569" stroke="#334155" stroke-width="1.2"/>
 
-          <!-- 前座Q版可愛男生：圓潤大頭＋蓬鬆短髮髮型＋小安全帽（無眼鏡） -->
           <g>
-            <!-- 男生蓬鬆立體短髮後腦輪廓 -->
             <path d="M40.6,26.8 C39.5,16.5 64.5,16.5 63.8,26.8 C63.5,30.2 61.5,32.5 59.5,33.5 L44.5,33.5 C42.2,32.5 40.8,30.0 40.6,26.8 Z" fill="${profile.boyHairColor}" stroke="#334155" stroke-width="1.45"/>
-            <!-- 圓潤臉龐 -->
             <circle cx="52.5" cy="28.0" r="10.9" fill="#ffe4c4" stroke="#334155" stroke-width="1.45"/>
-            <!-- 可愛小腮紅 -->
             <ellipse cx="46.5" cy="31.8" rx="2.0" ry="1.15" fill="#fb7185" opacity="0.52"/>
             <ellipse cx="58.7" cy="31.8" rx="2.0" ry="1.15" fill="#fb7185" opacity="0.52"/>
-            <!-- 放大水汪汪圓眼（無眼鏡） -->
             <circle cx="49.6" cy="28.8" r="2.35" fill="#1e293b"/>
             <circle cx="48.9" cy="27.8" r="0.9" fill="#ffffff"/>
             <circle cx="50.2" cy="29.5" r="0.45" fill="#ffffff"/>
             <circle cx="57.2" cy="28.8" r="2.35" fill="#1e293b"/>
             <circle cx="56.5" cy="27.8" r="0.9" fill="#ffffff"/>
             <circle cx="57.8" cy="29.5" r="0.45" fill="#ffffff"/>
-            <!-- 開心微笑 -->
             <path d="M51.6,32.6 Q53.4,34.8 55.2,32.6" fill="none" stroke="#e11d48" stroke-width="1.5" stroke-linecap="round"/>
-            <!-- 男生耳側鬢角與蓬鬆分層碎瀏海 -->
             <path d="M41.4,24.8 C41.0,28.5 42.4,31.2 44.0,32.2 C43.6,29.5 43.8,27.0 44.6,24.8 Z" fill="${profile.boyHairColor}" stroke="#334155" stroke-width="1.25" stroke-linejoin="round"/>
             <path d="M42.0,24.6 C44.5,18.8 60.5,18.8 63.0,24.6 C60.2,22.4 57.6,24.6 55.2,21.8 C53.2,24.8 50.6,24.6 48.6,21.8 C46.4,24.5 44.2,22.6 42.0,24.6 Z" fill="${profile.boyHairColor}" stroke="#334155" stroke-width="1.35" stroke-linejoin="round"/>
-            <!-- 頭髮高光筆觸 -->
             <path d="M46.5,20.6 Q49.5,19.4 52.5,20.5" fill="none" stroke="${profile.boyHairHighlight}" stroke-width="1.4" stroke-linecap="round"/>
-            <!-- 男生頭頂小巧半罩安全帽（清楚露出蓬鬆短髮與鬢角） -->
             <path d="M43.2,19.8 C44.4,11.8 60.6,11.8 61.8,19.8 C56.8,18.0 48.2,18.0 43.2,19.8 Z" fill="url(#${uid}_boyHelmet)" stroke="#334155" stroke-width="1.45" stroke-linejoin="round"/>
             <path d="M44.2,18.0 Q52.5,16.0 60.8,18.0" fill="none" stroke="${profile.boyHelmetStripe}" stroke-width="2.1" stroke-linecap="round"/>
             <ellipse cx="49.8" cy="14.8" rx="3.4" ry="1.25" transform="rotate(-12 49.8 14.8)" fill="#ffffff" opacity="0.65"/>
           </g>
 
-          <!-- 微風吹動的可愛圍巾 -->
           <g class="chibi-scarf">
             <path d="M48,40.5 Q38,38.5 29,42.5 Q35,44.5 31,47.5 Q39,46.5 48,43.5 Z" fill="${profile.boyScarfColor}" stroke="#334155" stroke-width="1.4" stroke-linejoin="round"/>
           </g>
 
-          <!-- 迷你圓潤雙載電動機車車身 -->
           <g>
             <path d="M18,56.5 C17,50.5 24,47.5 34,48.5 L64,49.5 C69,50 72,53.5 71,58.5 L20,58.5 Z" fill="url(#${uid}_bodyGrad)" stroke="#334155" stroke-width="1.5" stroke-linejoin="round"/>
             <path d="M62,45.5 C67,45.5 71,49.5 71,58.5 L63,58.5 L62,45.5 Z" fill="${profile.scooterAccent}" stroke="#334155" stroke-width="1.5" stroke-linejoin="round"/>
@@ -670,12 +669,10 @@
             <path d="M62,45.5 L60,40.8 L64.5,40.3" fill="none" stroke="#334155" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
           </g>
 
-          <!-- 男生雙手握把 -->
           <path d="M52,43.5 L61.5,41.4" fill="none" stroke="#ffe4c4" stroke-width="3.8" stroke-linecap="round"/>
           <path d="M52,43.5 L61.5,41.4" fill="none" stroke="#334155" stroke-width="1.3" stroke-linecap="round"/>
           <circle cx="62.2" cy="41.2" r="2.3" fill="#ffe4c4" stroke="#334155" stroke-width="1.3"/>
 
-          <!-- 迷你圓潤車輪（動態旋轉） -->
           <g class="chibi-wheel-spin">
             <circle cx="25.5" cy="62" r="7.2" fill="#334155" stroke="#1e293b" stroke-width="1.5"/>
             <circle cx="25.5" cy="62" r="3.4" fill="#f1f5f9" stroke="#334155" stroke-width="1.2"/>
@@ -690,6 +687,38 @@
           </g>
         </svg>
       `;
+    }
+
+    function getSavedVoterName() {
+      try {
+        return (localStorage.getItem(VOTER_NAME_KEY) || "").trim();
+      } catch (e) {
+        return "";
+      }
+    }
+
+    function setSavedVoterName(name) {
+      try {
+        localStorage.setItem(VOTER_NAME_KEY, (name || "").trim());
+      } catch (e) {}
+    }
+
+    function getVoterDeviceId() {
+      try {
+        let id = localStorage.getItem(VOTER_DEVICE_KEY);
+        if (!id) {
+          id = "dev_" + Math.random().toString(36).slice(2, 10) + "_" + Date.now().toString(36);
+          localStorage.setItem(VOTER_DEVICE_KEY, id);
+        }
+        return id;
+      } catch (e) {
+        return "dev_fallback";
+      }
+    }
+
+    function buildVoterKey(name) {
+      const cleanName = (name || "").trim().toLowerCase();
+      return `${getVoterDeviceId()}::${cleanName}`;
     }
 
     const DEFAULT_DATA = {
@@ -765,20 +794,20 @@
         {
           time: "DAY1 夜間",
           title: "第一晚夜間活動想怎麼安排？",
-          description: "點選下方選項即可直接投票；管理者在「✏️ 編輯」模式下可即時新增／修改／排序項目。",
+          description: "請先輸入名字再投票；每人限投 1 票，點選其他選項可改投，點選同一選項可收回。",
           options: [
-            { label: "包棟民宿聚會＋小酌聊天", votes: 0 },
-            { label: "夜間生態導覽看海龜與寄居蟹", votes: 0 },
-            { label: "市區逛街買宵夜與伴手禮", votes: 0 }
+            { label: "包棟民宿聚會＋小酌聊天", votes: 0, voters: [] },
+            { label: "夜間生態導覽看海龜與寄居蟹", votes: 0, voters: [] },
+            { label: "市區逛街買宵夜與伴手禮", votes: 0, voters: [] }
           ]
         },
         {
           time: "DAY2 午餐",
           title: "第二天中午午餐餐廳投票",
-          description: "11:15 兩組會合後前往用餐，請選擇偏好的午餐選項。",
+          description: "11:15 兩組會合後前往用餐，請先輸入名字再投票。",
           options: [
-            { label: "梨小龍（熱炒／合菜）", votes: 0 },
-            { label: "相思麵（在地麵食小吃）", votes: 0 }
+            { label: "梨小龍（熱炒／合菜）", votes: 0, voters: [] },
+            { label: "相思麵（在地麵食小吃）", votes: 0, voters: [] }
           ]
         },
         {
@@ -786,8 +815,8 @@
           title: "第三天午餐與回程船班偏好",
           description: "投票決定回程節奏，方便統一抓免稅店結帳與還車時間。",
           options: [
-            { label: "方案A：回東港吃海鮮午餐（12:00 / 12:30 船班）", votes: 0 },
-            { label: "方案B：在小琉球吃午餐（14:00 / 14:30 船班）", votes: 0 }
+            { label: "方案A：回東港吃海鮮午餐（12:00 / 12:30 船班）", votes: 0, voters: [] },
+            { label: "方案B：在小琉球吃午餐（14:00 / 14:30 船班）", votes: 0, voters: [] }
           ]
         }
       ],
@@ -1172,7 +1201,20 @@
           title: (p && p.title) || "投票議題",
           description: (p && p.description) || "",
           options: Array.isArray(p && p.options)
-            ? p.options.map(o => ({ label: (o && o.label) || "選項", votes: Number(o && o.votes) || 0 }))
+            ? p.options.map(o => {
+                const voters = Array.isArray(o && o.voters)
+                  ? o.voters.map(v => ({
+                      key: (v && v.key) || "",
+                      name: ((v && v.name) || "").trim() || "匿名"
+                    }))
+                  : [];
+                const rawVotes = Number(o && o.votes) || 0;
+                return {
+                  label: (o && o.label) || "選項",
+                  votes: voters.length > 0 ? voters.length : rawVotes,
+                  voters
+                };
+              })
             : []
         }));
       }
@@ -1578,15 +1620,75 @@
       }
     }
 
+    function handleCastVote(pollIdx, optIdx, voterNameInputEl) {
+      const nameVal = ((voterNameInputEl && voterNameInputEl.value) || getSavedVoterName() || "").trim();
+      if (!nameVal) {
+        showToast("請先輸入你的名字再投票！");
+        if (voterNameInputEl) voterNameInputEl.focus();
+        return;
+      }
+      setSavedVoterName(nameVal);
+
+      const poll = state.polls[pollIdx];
+      if (!poll || !Array.isArray(poll.options) || !poll.options[optIdx]) return;
+
+      const devId = getVoterDeviceId();
+      const lowerName = nameVal.toLowerCase();
+      const targetKey = buildVoterKey(nameVal);
+
+      const matchesCurrentVoter = (v) => {
+        if (!v) return false;
+        if (v.key && (v.key === targetKey || v.key.startsWith(`${devId}::`))) return true;
+        return ((v.name || "").trim().toLowerCase() === lowerName);
+      };
+
+      let alreadyVotedSameOption = false;
+
+      poll.options.forEach((opt, idx) => {
+        if (!Array.isArray(opt.voters)) opt.voters = [];
+        const hadOnThis = opt.voters.some(matchesCurrentVoter);
+        if (idx === optIdx && hadOnThis) {
+          alreadyVotedSameOption = true;
+        }
+        opt.voters = opt.voters.filter(v => !matchesCurrentVoter(v));
+      });
+
+      if (alreadyVotedSameOption) {
+        poll.options.forEach(opt => {
+          opt.votes = opt.voters.length;
+        });
+        saveState(true);
+        renderInfoPage();
+        showToast(`已收回「${nameVal}」的投票`);
+        return;
+      }
+
+      poll.options[optIdx].voters.push({ key: targetKey, name: nameVal });
+      poll.options.forEach(opt => {
+        opt.votes = opt.voters.length;
+      });
+      saveState(true);
+      renderInfoPage();
+      showToast(`「${nameVal}」已投給「${poll.options[optIdx].label}」`);
+    }
+
     function renderPollPage(container) {
       const polls = state.polls || [];
+      const savedName = getSavedVoterName();
+      const devId = getVoterDeviceId();
 
       polls.forEach((poll, pIdx) => {
         const card = document.createElement("div");
         card.className = "info-card";
         const opts = poll.options || [];
-        const totalVotes = opts.reduce((sum, o) => sum + (Number(o.votes) || 0), 0);
-        const maxVotes = opts.reduce((max, o) => Math.max(max, Number(o.votes) || 0), 0);
+        const totalVotes = opts.reduce((sum, o) => {
+          const cnt = Array.isArray(o.voters) && o.voters.length > 0 ? o.voters.length : (Number(o.votes) || 0);
+          return sum + cnt;
+        }, 0);
+        const maxVotes = opts.reduce((max, o) => {
+          const cnt = Array.isArray(o.voters) && o.voters.length > 0 ? o.voters.length : (Number(o.votes) || 0);
+          return Math.max(max, cnt);
+        }, 0);
 
         if (!isEditing) {
           const topRow = document.createElement("div");
@@ -1618,21 +1720,62 @@
             card.appendChild(desc);
           }
 
+          const nameBox = document.createElement("div");
+          nameBox.className = "voter-name-box";
+
+          const nameLbl = document.createElement("label");
+          nameLbl.className = "voter-name-label";
+          nameLbl.textContent = "👤 你的名字：";
+
+          const nameInput = document.createElement("input");
+          nameInput.type = "text";
+          nameInput.className = "voter-name-input";
+          nameInput.placeholder = "請輸入姓名或暱稱";
+          nameInput.value = getSavedVoterName();
+          nameInput.addEventListener("input", () => {
+            setSavedVoterName(nameInput.value);
+          });
+
+          nameBox.appendChild(nameLbl);
+          nameBox.appendChild(nameInput);
+          card.appendChild(nameBox);
+
+          const activeNameLower = (getSavedVoterName() || savedName || "").trim().toLowerCase();
+          let myVotedLabel = "";
+          opts.forEach(opt => {
+            const voters = Array.isArray(opt.voters) ? opt.voters : [];
+            const isMine = voters.some(v =>
+              (v && v.key && v.key.startsWith(`${devId}::`)) ||
+              (activeNameLower && (v && (v.name || "").trim().toLowerCase() === activeNameLower))
+            );
+            if (isMine) myVotedLabel = opt.label || "選項";
+          });
+
+          const statusHint = document.createElement("div");
+          statusHint.className = "poll-status-hint";
+          statusHint.textContent = myVotedLabel
+            ? `✅ 每人限投 1 票｜目前已投「${myVotedLabel}」（點其他選項可改投，點同一項可收回）`
+            : "💡 每人限投 1 票（可改投或收回），投票人名單會即時顯示於選項下方";
+          card.appendChild(statusHint);
+
           const optList = document.createElement("div");
           optList.className = "poll-opt-list";
 
           opts.forEach((opt, oIdx) => {
-            const votes = Number(opt.votes) || 0;
+            const voters = Array.isArray(opt.voters) ? opt.voters : [];
+            const votes = voters.length > 0 ? voters.length : (Number(opt.votes) || 0);
             const pct = totalVotes > 0 ? Math.round((votes / totalVotes) * 100) : 0;
             const isLeading = maxVotes > 0 && votes === maxVotes;
+            const isMyVote = voters.some(v =>
+              (v && v.key && v.key.startsWith(`${devId}::`)) ||
+              (activeNameLower && (v && (v.name || "").trim().toLowerCase() === activeNameLower))
+            );
 
             const btn = document.createElement("button");
             btn.type = "button";
-            btn.className = "poll-opt-btn" + (isLeading ? " leading" : "");
+            btn.className = "poll-opt-btn" + (isLeading ? " leading" : "") + (isMyVote ? " my-vote" : "");
             btn.addEventListener("click", () => {
-              state.polls[pIdx].options[oIdx].votes = votes + 1;
-              saveState(true);
-              renderInfoPage();
+              handleCastVote(pIdx, oIdx, nameInput);
             });
 
             const optTop = document.createElement("div");
@@ -1640,7 +1783,7 @@
 
             const lbl = document.createElement("span");
             lbl.className = "poll-opt-label";
-            lbl.textContent = (isLeading ? "🏆 " : "🗳️ ") + (opt.label || "選項");
+            lbl.textContent = (isMyVote ? "✓ " : (isLeading ? "🏆 " : "🗳️ ")) + (opt.label || "選項");
 
             const stat = document.createElement("span");
             stat.className = "poll-opt-stat";
@@ -1656,8 +1799,20 @@
             fill.style.width = `${pct}%`;
             track.appendChild(fill);
 
+            const votersLine = document.createElement("div");
+            votersLine.className = "poll-voters-line";
+            if (voters.length > 0) {
+              const namesText = voters.map(v => v.name || "匿名").join("、");
+              votersLine.textContent = `已投：${namesText}`;
+            } else if (votes > 0) {
+              votersLine.textContent = `已投：${votes} 票（舊紀錄未記名）`;
+            } else {
+              votersLine.innerHTML = `<span class="poll-voters-empty">尚無人投票</span>`;
+            }
+
             btn.appendChild(optTop);
             btn.appendChild(track);
+            btn.appendChild(votersLine);
             optList.appendChild(btn);
           });
 
@@ -1689,6 +1844,7 @@
           row.appendChild(descIn);
 
           opts.forEach((opt, oIdx) => {
+            if (!Array.isArray(opt.voters)) opt.voters = [];
             const optRow = document.createElement("div");
             optRow.className = "poll-opt-edit-row";
 
@@ -1701,9 +1857,10 @@
             const resetVoteBtn = document.createElement("button");
             resetVoteBtn.type = "button";
             resetVoteBtn.className = "mini-btn";
-            resetVoteBtn.textContent = `${Number(opt.votes) || 0}票 ↺`;
-            resetVoteBtn.title = "歸零此選項票數";
+            resetVoteBtn.textContent = `${opt.voters.length}票 ↺`;
+            resetVoteBtn.title = "歸零此選項票數與名單";
             resetVoteBtn.addEventListener("click", () => {
+              opt.voters = [];
               opt.votes = 0;
               renderInfoPage();
             });
@@ -1755,7 +1912,7 @@
           addOptBtn.className = "mini-btn pin";
           addOptBtn.textContent = "＋ 新增選項";
           addOptBtn.addEventListener("click", () => {
-            poll.options.push({ label: `新選項 ${poll.options.length + 1}`, votes: 0 });
+            poll.options.push({ label: `新選項 ${poll.options.length + 1}`, votes: 0, voters: [] });
             renderInfoPage();
           });
 
@@ -1764,7 +1921,10 @@
           resetAllBtn.className = "mini-btn";
           resetAllBtn.textContent = "↺ 全部歸零";
           resetAllBtn.addEventListener("click", () => {
-            poll.options.forEach(o => { o.votes = 0; });
+            poll.options.forEach(o => {
+              o.voters = [];
+              o.votes = 0;
+            });
             renderInfoPage();
           });
 
@@ -1796,10 +1956,10 @@
           polls.push({
             time: "新增投票",
             title: "新活動投票議題",
-            description: "",
+            description: "請先輸入名字再投票；每人限投 1 票，可改投或收回。",
             options: [
-              { label: "選項 A", votes: 0 },
-              { label: "選項 B", votes: 0 }
+              { label: "選項 A", votes: 0, voters: [] },
+              { label: "選項 B", votes: 0, voters: [] }
             ]
           });
           renderInfoPage();
