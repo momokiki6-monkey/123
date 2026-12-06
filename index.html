@@ -98,17 +98,24 @@
     }
     .map-schedule-wrap { flex: 1; display: flex; flex-direction: column; min-height: 0; overflow: hidden; }
     .map-box {
-      height: 18%; min-height: 108px; flex-shrink: 0; position: relative; border-bottom: 1px solid #cbd5e1;
-      background: #bae6fd; transition: height 0.22s ease;
+      height: 22%; min-height: 128px; flex-shrink: 0; position: relative; border-bottom: 1px solid #cbd5e1;
+      background: #bae6fd; transition: height 0.22s ease, filter 0.25s ease;
     }
     .map-box.expanded {
-      height: 42%;
+      height: 44%;
+    }
+    .map-box.scene-sunset #map {
+      filter: saturate(1.18) hue-rotate(-8deg) brightness(0.98);
+    }
+    .map-box.scene-road #map {
+      filter: contrast(1.04) saturate(1.12);
     }
     #map { width: 100%; height: 100%; }
     .map-float-btn {
-      position: absolute; top: 8px; right: 8px; z-index: 800;
+      position: relative;
       background: rgba(255,255,255,0.94); border: 1px solid #cbd5e1; border-radius: 14px;
       padding: 4px 10px; font-size: 12px; font-weight: 700; color: #0f172a; cursor: pointer;
+      box-shadow: 0 2px 6px rgba(15,23,42,0.12);
     }
     .pick-banner {
       position: absolute; bottom: 8px; left: 50%; transform: translateX(-50%); z-index: 800;
@@ -117,7 +124,7 @@
     }
     .pick-banner.show { display: block; }
     .list-box {
-      height: 82%; flex: 1; overflow-y: auto; padding: 8px 10px 20px;
+      height: 78%; flex: 1; overflow-y: auto; padding: 8px 10px 20px;
       background: #f8fafc; -webkit-overflow-scrolling: touch;
     }
     .plan-switch-bar {
@@ -298,18 +305,99 @@
       box-shadow: 0 2px 5px rgba(0,0,0,0.25);
     }
     .num-pin.done { background: #cbd5e1; border-color: #64748b; color: #475569; }
-    .turtle-wrap { position: relative; display: flex; align-items: center; }
-    .turtle-badge {
-      width: 59px; height: 58px; background: transparent; border: none; border-radius: 0;
-      display: flex; align-items: center; justify-content: center; flex-shrink: 0;
-      filter: drop-shadow(0 3px 5px rgba(0,0,0,0.35)); animation: bob 1.6s ease-in-out infinite;
+
+    /* ===== 2頭身 Q 版可愛風男女雙載動態標記（清晰髮型＋無眼鏡） ===== */
+    .chibi-rider-wrap {
+      position: relative;
+      display: flex;
+      align-items: center;
+      pointer-events: auto;
     }
-    .turtle-badge img { width: 100%; height: 100%; object-fit: contain; display: block; }
-    .turtle-label {
-      margin-left: 5px; background: #0f172a; color: #fff; font-size: 12px; font-weight: 800;
-      padding: 3px 8px; border-radius: 12px; white-space: nowrap; box-shadow: 0 2px 6px rgba(0,0,0,0.3);
+    .chibi-stage {
+      position: relative;
+      width: 98px;
+      height: 80px;
+      flex-shrink: 0;
+      filter: drop-shadow(0 6px 8px rgba(15, 23, 42, 0.28));
+      animation: chibi-scooter-bob 1.15s ease-in-out infinite;
     }
-    @keyframes bob { 0%,100% { transform: translateY(0); } 50% { transform: translateY(-3px); } }
+    .chibi-stage svg {
+      width: 100%;
+      height: 100%;
+      overflow: visible;
+      display: block;
+    }
+    .chibi-ground-shadow {
+      transform-origin: 48px 70px;
+      animation: chibi-shadow-pulse 1.15s ease-in-out infinite;
+    }
+    .chibi-scarf {
+      transform-origin: 47px 43px;
+      animation: chibi-breeze-scarf 0.85s ease-in-out infinite;
+    }
+    .chibi-hem {
+      transform-origin: 27px 49px;
+      animation: chibi-breeze-hem 0.9s ease-in-out infinite;
+    }
+    .chibi-pigtail-left {
+      transform-origin: 19px 23px;
+      animation: chibi-breeze-pigtail 0.92s ease-in-out infinite;
+    }
+    .chibi-pigtail-right {
+      transform-origin: 35px 22px;
+      animation: chibi-breeze-pigtail 0.92s ease-in-out infinite 0.15s;
+    }
+    .chibi-wheel-spin {
+      transform-box: fill-box;
+      transform-origin: center;
+      animation: chibi-spin 0.75s linear infinite;
+    }
+    @keyframes chibi-scooter-bob {
+      0%, 100% { transform: translateY(0px) rotate(-1deg); }
+      50% { transform: translateY(-3.5px) rotate(1deg); }
+    }
+    @keyframes chibi-shadow-pulse {
+      0%, 100% { transform: scaleX(1); opacity: 0.26; }
+      50% { transform: scaleX(0.88); opacity: 0.16; }
+    }
+    @keyframes chibi-breeze-scarf {
+      0%, 100% { transform: rotate(-5deg) scaleX(1); }
+      50% { transform: rotate(9deg) scaleX(1.12); }
+    }
+    @keyframes chibi-breeze-hem {
+      0%, 100% { transform: rotate(0deg); }
+      50% { transform: rotate(-9deg); }
+    }
+    @keyframes chibi-breeze-pigtail {
+      0%, 100% { transform: rotate(-4deg); }
+      50% { transform: rotate(8deg); }
+    }
+    @keyframes chibi-spin {
+      from { transform: rotate(0deg); }
+      to { transform: rotate(360deg); }
+    }
+
+    .chibi-label {
+      margin-left: 4px;
+      background: linear-gradient(135deg, #0f172a 0%, #1e293b 100%);
+      color: #fff;
+      font-size: 12px;
+      font-weight: 800;
+      padding: 4px 9px;
+      border-radius: 12px;
+      white-space: nowrap;
+      box-shadow: 0 3px 8px rgba(15, 23, 42, 0.32);
+      border: 1.5px solid rgba(255, 255, 255, 0.22);
+    }
+    .chibi-rider-wrap.scene-sunset .chibi-label {
+      background: linear-gradient(135deg, #9a3412 0%, #c2410c 100%);
+      border-color: #fde68a;
+    }
+    .chibi-rider-wrap.scene-road .chibi-label {
+      background: linear-gradient(135deg, #0369a1 0%, #0284c7 100%);
+      border-color: #bae6fd;
+    }
+
     .island-text-label {
       background: transparent; border: none; color: #0369a1; font-size: 11px; font-weight: 800;
       text-shadow: 0 0 3px #fff, 0 0 3px #fff; white-space: nowrap;
@@ -354,9 +442,10 @@
     <div class="map-schedule-wrap" id="mapScheduleWrap">
       <div class="map-box" id="mapBox">
         <div id="map"></div>
-        <div style="position:absolute; top:8px; right:8px; z-index:800; display:flex; gap:5px;">
-          <button class="map-float-btn" style="position:static;" id="toggleMapSizeBtn">↕️ 放大地圖</button>
-          <button class="map-float-btn" style="position:static;" id="fitIslandBtn">🏝️ 全島視角</button>
+        <div style="position:absolute; top:8px; right:8px; z-index:800; display:flex; gap:5px; flex-wrap:wrap; justify-content:flex-end;">
+          <button class="map-float-btn" id="cycleSceneBtn" title="切換角色場景與光影">🌊 海島晴空</button>
+          <button class="map-float-btn" id="toggleMapSizeBtn">↕️ 放大地圖</button>
+          <button class="map-float-btn" id="fitIslandBtn">🏝️ 全島視角</button>
         </div>
         <div class="pick-banner" id="pickBanner">📍 請點擊地圖設定此站位置</div>
       </div>
@@ -401,9 +490,212 @@
     const EDIT_PIN = "3701";
     const STORAGE_KEY = "xlq_15_trip_v19";
 
+    /* ===== 2 頭身 Q 版可愛風男女雙載外觀設定（清晰立體髮型＋無眼鏡） ===== */
+    const RIDER_PROFILE = {
+      boyHairColor: "#4a2c18",
+      boyHairHighlight: "#7c4a2d",
+      boyHelmetColor: "#fde047",
+      boyHelmetStripe: "#38bdf8",
+      boyShirtColor: "#38bdf8",
+      boyScarfColor: "#fb7185",
+      girlHairColor: "#6d3820",
+      girlHairHighlight: "#9c5636",
+      girlTieColor: "#f43f5e",
+      girlHelmetColor: "#fda4af",
+      girlHelmetStripe: "#fb7185",
+      girlShirtColor: "#fef08a",
+      scooterColor: "#fb923c",
+      scooterAccent: "#fffbeb"
+    };
+
+    const SCENE_PRESETS = {
+      coastal: {
+        label: "🌊 海島晴空",
+        mapClass: "",
+        riderClass: "scene-coastal",
+        glowColor: "#7dd3fc",
+        rimLight: "#ffffff"
+      },
+      sunset: {
+        label: "🌇 夕陽暖光",
+        mapClass: "scene-sunset",
+        riderClass: "scene-sunset",
+        glowColor: "#fdba74",
+        rimLight: "#fde68a"
+      },
+      road: {
+        label: "🛣️ 環島山路",
+        mapClass: "scene-road",
+        riderClass: "scene-road",
+        glowColor: "#86efac",
+        rimLight: "#fef08a"
+      }
+    };
+    const SCENE_ORDER = ["coastal", "sunset", "road"];
+
+    function buildChibiRiderSvg(profile = RIDER_PROFILE, sceneKey = "coastal") {
+      const sc = SCENE_PRESETS[sceneKey] || SCENE_PRESETS.coastal;
+      const uid = `chibi_hair_duo_${sceneKey}`;
+
+      return `
+        <svg viewBox="0 0 98 80" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+          <defs>
+            <radialGradient id="${uid}_aura" cx="50%" cy="54%" r="50%">
+              <stop offset="0%" stop-color="${sc.glowColor}" stop-opacity="0.58"/>
+              <stop offset="100%" stop-color="${sc.glowColor}" stop-opacity="0"/>
+            </radialGradient>
+            <linearGradient id="${uid}_bodyGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+              <stop offset="0%" stop-color="${sc.rimLight}" stop-opacity="0.55"/>
+              <stop offset="50%" stop-color="${profile.scooterColor}" stop-opacity="1"/>
+              <stop offset="100%" stop-color="${profile.scooterColor}" stop-opacity="0.88"/>
+            </linearGradient>
+            <linearGradient id="${uid}_boyHelmet" x1="15%" y1="0%" x2="85%" y2="100%">
+              <stop offset="0%" stop-color="${sc.rimLight}" stop-opacity="0.68"/>
+              <stop offset="45%" stop-color="${profile.boyHelmetColor}" stop-opacity="1"/>
+              <stop offset="100%" stop-color="${profile.boyHelmetColor}" stop-opacity="0.88"/>
+            </linearGradient>
+            <linearGradient id="${uid}_girlHelmet" x1="15%" y1="0%" x2="85%" y2="100%">
+              <stop offset="0%" stop-color="${sc.rimLight}" stop-opacity="0.68"/>
+              <stop offset="45%" stop-color="${profile.girlHelmetColor}" stop-opacity="1"/>
+              <stop offset="100%" stop-color="${profile.girlHelmetColor}" stop-opacity="0.88"/>
+            </linearGradient>
+          </defs>
+
+          <!-- 場景光影底暈與地面陰影 -->
+          <ellipse cx="48" cy="56" rx="37" ry="18" fill="url(#${uid}_aura)"/>
+          <ellipse class="chibi-ground-shadow" cx="48" cy="70" rx="32" ry="4.5" fill="#0f172a" opacity="0.22"/>
+
+          <!-- 後座可愛女生：右側（遠側）蓬鬆高馬尾 -->
+          <g class="chibi-pigtail-right">
+            <path d="M35,19.5 C40,15 44.5,19.5 41.5,26.5 C39.5,25 37.5,23 35,22 Z" fill="${profile.girlHairColor}" stroke="#334155" stroke-width="1.35" stroke-linejoin="round"/>
+            <circle cx="35.8" cy="20.2" r="1.7" fill="${profile.girlTieColor}" stroke="#334155" stroke-width="1"/>
+          </g>
+
+          <!-- 後座可愛女生：左側（近側）蓬鬆雙馬尾 -->
+          <g class="chibi-pigtail-left">
+            <path d="M20.2,21 C11.5,17.2 8.2,26.2 13.8,34.5 C16.5,32.5 17.8,28.5 21,26.5 Z" fill="${profile.girlHairColor}" stroke="#334155" stroke-width="1.4" stroke-linejoin="round"/>
+            <path d="M18.2,22.8 C13.5,22 12.2,26.5 14.5,30.5" fill="none" stroke="${profile.girlHairHighlight}" stroke-width="1.3" stroke-linecap="round"/>
+            <circle cx="20.4" cy="22.4" r="2.1" fill="${profile.girlTieColor}" stroke="#334155" stroke-width="1.1"/>
+          </g>
+
+          <!-- 後座可愛女生：2頭身軟萌身體與微風吹動衣角 -->
+          <g class="chibi-hem">
+            <path d="M23.5,41.5 C23.5,38 35.5,38 35.5,41.5 L37.5,53 L20.5,53 Z" fill="${profile.girlShirtColor}" stroke="#334155" stroke-width="1.5" stroke-linejoin="round"/>
+            <path d="M27,53 L26,59 L32,59" fill="none" stroke="#fed7aa" stroke-width="3.8" stroke-linecap="round" stroke-linejoin="round"/>
+            <path d="M27,53 L26,59 L32,59" fill="none" stroke="#334155" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/>
+          </g>
+
+          <!-- 後座可愛女生：Q版圓潤大頭＋清晰髮型＋小巧半罩安全帽 -->
+          <g>
+            <!-- 後腦與耳側蓬鬆頭髮底層 -->
+            <path d="M18.2,26.5 C17.5,16.5 40.5,16.5 40.2,26.5 C40.2,31.5 37.8,34.2 35.5,34.8 L22.5,34.8 C19.8,34.2 18.2,31.2 18.2,26.5 Z" fill="${profile.girlHairColor}" stroke="#334155" stroke-width="1.4"/>
+            <!-- 圓潤臉龐 -->
+            <circle cx="29.5" cy="28.2" r="10.4" fill="#ffe4c4" stroke="#334155" stroke-width="1.45"/>
+            <!-- 可愛腮紅 -->
+            <ellipse cx="23.8" cy="31.8" rx="2.2" ry="1.25" fill="#fb7185" opacity="0.65"/>
+            <ellipse cx="35.4" cy="31.8" rx="2.2" ry="1.25" fill="#fb7185" opacity="0.65"/>
+            <!-- 放大水汪汪圓眼（無眼鏡） -->
+            <circle cx="26.7" cy="29.0" r="2.3" fill="#1e293b"/>
+            <circle cx="26.0" cy="28.0" r="0.9" fill="#ffffff"/>
+            <circle cx="27.3" cy="29.7" r="0.45" fill="#ffffff"/>
+            <circle cx="34.2" cy="29.0" r="2.3" fill="#1e293b"/>
+            <circle cx="33.5" cy="28.0" r="0.9" fill="#ffffff"/>
+            <circle cx="34.8" cy="29.7" r="0.45" fill="#ffffff"/>
+            <!-- 可愛微笑 -->
+            <path d="M29.0,32.6 Q30.5,34.6 32.0,32.6" fill="none" stroke="#e11d48" stroke-width="1.5" stroke-linecap="round"/>
+            <!-- 女生耳側鬢髮與分層空氣齊瀏海 -->
+            <path d="M19.0,25.2 C18.8,29.5 20.4,32.5 22.0,33.5 C21.5,30.2 21.6,27.5 22.4,25.2 Z" fill="${profile.girlHairColor}" stroke="#334155" stroke-width="1.2" stroke-linejoin="round"/>
+            <path d="M39.8,25.2 C40.0,29.2 38.6,32.2 37.2,33.2 C37.6,30.2 37.5,27.5 36.8,25.2 Z" fill="${profile.girlHairColor}" stroke="#334155" stroke-width="1.2" stroke-linejoin="round"/>
+            <path d="M19.6,24.8 C21.8,19.2 37.2,19.2 39.4,24.8 C36.8,23.2 34.6,24.8 32.6,22.4 C30.8,25.0 28.4,25.0 26.8,22.4 C24.8,24.8 22.2,23.2 19.6,24.8 Z" fill="${profile.girlHairColor}" stroke="#334155" stroke-width="1.3" stroke-linejoin="round"/>
+            <!-- 女生頭頂小巧安全帽（保留大面積露髮造型） -->
+            <path d="M20.8,20.2 C21.8,12.5 37.2,12.5 38.2,20.2 C33.5,18.4 25.5,18.4 20.8,20.2 Z" fill="url(#${uid}_girlHelmet)" stroke="#334155" stroke-width="1.45" stroke-linejoin="round"/>
+            <path d="M21.8,18.4 Q29.5,16.4 37.2,18.4" fill="none" stroke="${profile.girlHelmetStripe}" stroke-width="2" stroke-linecap="round"/>
+            <ellipse cx="27.2" cy="15.2" rx="3.2" ry="1.2" transform="rotate(-12 27.2 15.2)" fill="#ffffff" opacity="0.65"/>
+          </g>
+
+          <!-- 前座Q版可愛男生：2頭身身體 -->
+          <g>
+            <path d="M44.5,41.5 C44.5,38 57.5,38 57.5,41.5 L59.5,53 L42.5,53 Z" fill="${profile.boyShirtColor}" stroke="#334155" stroke-width="1.5" stroke-linejoin="round"/>
+            <path d="M47,43 L49,51" stroke="${sc.rimLight}" stroke-width="1.6" stroke-linecap="round" opacity="0.6"/>
+          </g>
+
+          <!-- 女生雙手輕扶男生腰間 -->
+          <path d="M33,43.5 L45,44.5" fill="none" stroke="#ffe4c4" stroke-width="3.4" stroke-linecap="round"/>
+          <path d="M33,43.5 L45,44.5" fill="none" stroke="#334155" stroke-width="1.2" stroke-linecap="round"/>
+
+          <!-- 男生小短腿踩踏板 -->
+          <path d="M48,53 L46,59.5 L53,59.5" fill="none" stroke="#fde68a" stroke-width="4.2" stroke-linecap="round" stroke-linejoin="round"/>
+          <path d="M48,53 L46,59.5 L53,59.5" fill="none" stroke="#334155" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+          <ellipse cx="53.5" cy="60" rx="3.3" ry="1.8" fill="#475569" stroke="#334155" stroke-width="1.2"/>
+
+          <!-- 前座Q版可愛男生：圓潤大頭＋蓬鬆短髮髮型＋小安全帽（無眼鏡） -->
+          <g>
+            <!-- 男生蓬鬆立體短髮後腦輪廓 -->
+            <path d="M40.6,26.8 C39.5,16.5 64.5,16.5 63.8,26.8 C63.5,30.2 61.5,32.5 59.5,33.5 L44.5,33.5 C42.2,32.5 40.8,30.0 40.6,26.8 Z" fill="${profile.boyHairColor}" stroke="#334155" stroke-width="1.45"/>
+            <!-- 圓潤臉龐 -->
+            <circle cx="52.5" cy="28.0" r="10.9" fill="#ffe4c4" stroke="#334155" stroke-width="1.45"/>
+            <!-- 可愛小腮紅 -->
+            <ellipse cx="46.5" cy="31.8" rx="2.0" ry="1.15" fill="#fb7185" opacity="0.52"/>
+            <ellipse cx="58.7" cy="31.8" rx="2.0" ry="1.15" fill="#fb7185" opacity="0.52"/>
+            <!-- 放大水汪汪圓眼（無眼鏡） -->
+            <circle cx="49.6" cy="28.8" r="2.35" fill="#1e293b"/>
+            <circle cx="48.9" cy="27.8" r="0.9" fill="#ffffff"/>
+            <circle cx="50.2" cy="29.5" r="0.45" fill="#ffffff"/>
+            <circle cx="57.2" cy="28.8" r="2.35" fill="#1e293b"/>
+            <circle cx="56.5" cy="27.8" r="0.9" fill="#ffffff"/>
+            <circle cx="57.8" cy="29.5" r="0.45" fill="#ffffff"/>
+            <!-- 開心微笑 -->
+            <path d="M51.6,32.6 Q53.4,34.8 55.2,32.6" fill="none" stroke="#e11d48" stroke-width="1.5" stroke-linecap="round"/>
+            <!-- 男生耳側鬢角與蓬鬆分層碎瀏海 -->
+            <path d="M41.4,24.8 C41.0,28.5 42.4,31.2 44.0,32.2 C43.6,29.5 43.8,27.0 44.6,24.8 Z" fill="${profile.boyHairColor}" stroke="#334155" stroke-width="1.25" stroke-linejoin="round"/>
+            <path d="M42.0,24.6 C44.5,18.8 60.5,18.8 63.0,24.6 C60.2,22.4 57.6,24.6 55.2,21.8 C53.2,24.8 50.6,24.6 48.6,21.8 C46.4,24.5 44.2,22.6 42.0,24.6 Z" fill="${profile.boyHairColor}" stroke="#334155" stroke-width="1.35" stroke-linejoin="round"/>
+            <!-- 頭髮高光筆觸 -->
+            <path d="M46.5,20.6 Q49.5,19.4 52.5,20.5" fill="none" stroke="${profile.boyHairHighlight}" stroke-width="1.4" stroke-linecap="round"/>
+            <!-- 男生頭頂小巧半罩安全帽（清楚露出蓬鬆短髮與鬢角） -->
+            <path d="M43.2,19.8 C44.4,11.8 60.6,11.8 61.8,19.8 C56.8,18.0 48.2,18.0 43.2,19.8 Z" fill="url(#${uid}_boyHelmet)" stroke="#334155" stroke-width="1.45" stroke-linejoin="round"/>
+            <path d="M44.2,18.0 Q52.5,16.0 60.8,18.0" fill="none" stroke="${profile.boyHelmetStripe}" stroke-width="2.1" stroke-linecap="round"/>
+            <ellipse cx="49.8" cy="14.8" rx="3.4" ry="1.25" transform="rotate(-12 49.8 14.8)" fill="#ffffff" opacity="0.65"/>
+          </g>
+
+          <!-- 微風吹動的可愛圍巾 -->
+          <g class="chibi-scarf">
+            <path d="M48,40.5 Q38,38.5 29,42.5 Q35,44.5 31,47.5 Q39,46.5 48,43.5 Z" fill="${profile.boyScarfColor}" stroke="#334155" stroke-width="1.4" stroke-linejoin="round"/>
+          </g>
+
+          <!-- 迷你圓潤雙載電動機車車身 -->
+          <g>
+            <path d="M18,56.5 C17,50.5 24,47.5 34,48.5 L64,49.5 C69,50 72,53.5 71,58.5 L20,58.5 Z" fill="url(#${uid}_bodyGrad)" stroke="#334155" stroke-width="1.5" stroke-linejoin="round"/>
+            <path d="M62,45.5 C67,45.5 71,49.5 71,58.5 L63,58.5 L62,45.5 Z" fill="${profile.scooterAccent}" stroke="#334155" stroke-width="1.5" stroke-linejoin="round"/>
+            <circle cx="70.5" cy="51" r="2.8" fill="#fef08a" stroke="#334155" stroke-width="1.4"/>
+            <path d="M62,45.5 L60,40.8 L64.5,40.3" fill="none" stroke="#334155" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+          </g>
+
+          <!-- 男生雙手握把 -->
+          <path d="M52,43.5 L61.5,41.4" fill="none" stroke="#ffe4c4" stroke-width="3.8" stroke-linecap="round"/>
+          <path d="M52,43.5 L61.5,41.4" fill="none" stroke="#334155" stroke-width="1.3" stroke-linecap="round"/>
+          <circle cx="62.2" cy="41.2" r="2.3" fill="#ffe4c4" stroke="#334155" stroke-width="1.3"/>
+
+          <!-- 迷你圓潤車輪（動態旋轉） -->
+          <g class="chibi-wheel-spin">
+            <circle cx="25.5" cy="62" r="7.2" fill="#334155" stroke="#1e293b" stroke-width="1.5"/>
+            <circle cx="25.5" cy="62" r="3.4" fill="#f1f5f9" stroke="#334155" stroke-width="1.2"/>
+            <line x1="25.5" y1="55" x2="25.5" y2="69" stroke="#94a3b8" stroke-width="1"/>
+            <line x1="18.5" y1="62" x2="32.5" y2="62" stroke="#94a3b8" stroke-width="1"/>
+          </g>
+          <g class="chibi-wheel-spin">
+            <circle cx="66.5" cy="62" r="7.2" fill="#334155" stroke="#1e293b" stroke-width="1.5"/>
+            <circle cx="66.5" cy="62" r="3.4" fill="#f1f5f9" stroke="#334155" stroke-width="1.2"/>
+            <line x1="66.5" y1="55" x2="66.5" y2="69" stroke="#94a3b8" stroke-width="1"/>
+            <line x1="59.5" y1="62" x2="73.5" y2="62" stroke="#94a3b8" stroke-width="1"/>
+          </g>
+        </svg>
+      `;
+    }
+
     const DEFAULT_DATA = {
       activeView: "day1",
       day3Plan: "A",
+      sceneMode: "coastal",
       currentIndex: { day1: 0, day2: 0, day3A: 0, day3B: 0 },
       collapsedStops: { day1: [], day2: [], day3A: [], day3B: [] },
       notes: [
@@ -523,336 +815,336 @@
       ],
       day1: [
         {
-                "phase": "行前準備與抵島接洽（10:00 – 11:30）",
-                "time": "10:00",
-                "group": "",
-                "title": "1. 【東港】電話預訂小蝌蚪起司餅（14:00 取）",
-                "note": "於東港預計 10:00 撥打電話預訂小蝌蚪起司餅，預約下午 14:00 取貨。",
-                "lat": 22.4682,
-                "lng": 120.4472
+          "phase": "行前準備與抵島接洽（10:00 – 11:30）",
+          "time": "10:00",
+          "group": "",
+          "title": "1. 【東港】電話預訂小蝌蚪起司餅（14:00 取）",
+          "note": "於東港預計 10:00 撥打電話預訂小蝌蚪起司餅，預約下午 14:00 取貨。",
+          "lat": 22.4682,
+          "lng": 120.4472
         },
         {
-                "phase": "",
-                "time": "11:00－11:30",
-                "group": "",
-                "title": "2. 抵達白沙尾觀光港：接洽車行與民宿",
-                "note": "與車行接洽載行李、領取機車共 8 台，並向民宿確認相關事項（訂購水上活動、晚餐訂位）。",
-                "lat": 22.3522,
-                "lng": 120.3818
+          "phase": "",
+          "time": "11:00－11:30",
+          "group": "",
+          "title": "2. 抵達白沙尾觀光港：接洽車行與民宿",
+          "note": "與車行接洽載行李、領取機車共 8 台，並向民宿確認相關事項（訂購水上活動、晚餐訂位）。",
+          "lat": 22.3522,
+          "lng": 120.3818
         },
         {
-                "phase": "第一階段：全員共同行動（12:00 – 14:15）",
-                "time": "12:00－12:45",
-                "group": "",
-                "title": "3. 小琉球香村滷味麵食館",
-                "note": "午餐時間（45分鐘），12:45 準時出發。",
-                "lat": 22.3456,
-                "lng": 120.3782
+          "phase": "第一階段：全員共同行動（12:00 – 14:15）",
+          "time": "12:00－12:45",
+          "group": "",
+          "title": "3. 小琉球香村滷味麵食館",
+          "note": "午餐時間（45分鐘），12:45 準時出發。",
+          "lat": 22.3456,
+          "lng": 120.3782
         },
         {
-                "phase": "",
-                "time": "12:50－13:10",
-                "group": "",
-                "title": "4. 杉福生態廊道 ＆ 福祿壽囍鯛魚燒",
-                "note": "騎車4分鐘抵達杉福總店外帶鯛魚燒、生態廊道拍照（停留約20分鐘）。",
-                "lat": 22.3418,
-                "lng": 120.3632
+          "phase": "",
+          "time": "12:50－13:10",
+          "group": "",
+          "title": "4. 杉福生態廊道 ＆ 福祿壽囍鯛魚燒",
+          "note": "騎車4分鐘抵達杉福總店外帶鯛魚燒、生態廊道拍照（停留約20分鐘）。",
+          "lat": 22.3418,
+          "lng": 120.3632
         },
         {
-                "phase": "",
-                "time": "13:10－13:25",
-                "group": "",
-                "title": "5. 回「謐之境」民宿放行李＆換裝",
-                "note": "12位獨木舟夥伴優先換好戲水服裝、全員上廁所拿證件，下午一路往北不折返！",
-                "lat": 22.3396,
-                "lng": 120.3665
+          "phase": "",
+          "time": "13:10－13:25",
+          "group": "",
+          "title": "5. 回「謐之境」民宿放行李＆換裝",
+          "note": "12位獨木舟夥伴優先換好戲水服裝、全員上廁所拿證件，下午一路往北不折返！",
+          "lat": 22.3396,
+          "lng": 120.3665
         },
         {
-                "phase": "",
-                "time": "13:30－13:50",
-                "group": "",
-                "title": "6. 美人沙灘 ＆ 望海亭",
-                "note": "往北騎車4分鐘抵達，居高臨下找海龜拍照，13:50 準時離開前往取餐與分流點。",
-                "lat": 22.3492,
-                "lng": 120.3698
+          "phase": "",
+          "time": "13:30－13:50",
+          "group": "",
+          "title": "6. 美人沙灘 ＆ 望海亭",
+          "note": "往北騎車4分鐘抵達，居高臨下找海龜拍照，13:50 準時離開前往取餐與分流點。",
+          "lat": 22.3492,
+          "lng": 120.3698
         },
         {
-                "phase": "",
-                "time": "14:00－14:15",
-                "group": "",
-                "title": "7. 小蝌蚪起司餅（14:00 取餐）",
-                "note": "往市區／碼頭方向順路領取 10:00 電話預訂的小蝌蚪起司餅，取餐後兩組隨即前往水上活動集合點！",
-                "lat": 22.3508,
-                "lng": 120.3806
+          "phase": "",
+          "time": "14:00－14:15",
+          "group": "",
+          "title": "7. 小蝌蚪起司餅（14:00 取餐）",
+          "note": "往市區／碼頭方向順路領取 10:00 電話預訂的小蝌蚪起司餅，取餐後兩組隨即前往水上活動集合點！",
+          "lat": 22.3508,
+          "lng": 120.3806
         },
         {
-                "phase": "第二階段：14:15 水上活動兩批分流",
-                "time": "14:20－15:10",
-                "group": "A",
-                "title": "8. 🚤 A組：玻璃船（3人｜14:30航班）",
-                "note": "14:20 白沙觀光碼頭 15 號攤位準時報到（必帶證件），14:30 出海航程約 40 分鐘。",
-                "lat": 22.3522,
-                "lng": 120.3818
+          "phase": "第二階段：14:15 水上活動兩批分流",
+          "time": "14:20－15:10",
+          "group": "A",
+          "title": "8. 🚤 A組：玻璃船（3人｜14:30航班）",
+          "note": "14:20 白沙觀光碼頭 15 號攤位準時報到（必帶證件），14:30 出海航程約 40 分鐘。",
+          "lat": 22.3522,
+          "lng": 120.3818
         },
         {
-                "phase": "",
-                "time": "14:30－16:30",
-                "group": "B",
-                "title": "9. 🛶 B組：獨木舟（12人｜15:00場次）",
-                "note": "14:30 抵達集合點報到著裝（12人著裝較久務必準時），15:00 下水開划 ➔ 16:30 上岸。",
-                "lat": 22.3536,
-                "lng": 120.3842
+          "phase": "",
+          "time": "14:30－16:30",
+          "group": "B",
+          "title": "9. 🛶 B組：獨木舟（12人｜15:00場次）",
+          "note": "14:30 抵達集合點報到著裝（12人著裝較久務必準時），15:00 下水開划 ➔ 16:30 上岸。",
+          "lat": 22.3536,
+          "lng": 120.3842
         },
         {
-                "phase": "",
-                "time": "15:15－16:45",
-                "group": "AB",
-                "title": "10. 🚤 A組花瓶岩／夯香魚／龍蝦洞／琉冰 ＆ 🛶 B組獨木舟上岸會合（可停留同行）",
-                "note": "A組（15:15起）：下船後走東岸吃喝拍照（花瓶岩步道潮間帶、夯 日式碳烤香魚、龍蝦洞拍照、琉冰手作冰棒）。B組（16:30上岸）：獨木舟上岸後沖洗換裝，可選擇停留與A組一起吃喝拍照同行，或先回民宿梳洗休息。",
-                "lat": 22.3554,
-                "lng": 120.3812
+          "phase": "",
+          "time": "15:15－16:45",
+          "group": "AB",
+          "title": "10. 🚤 A組花瓶岩／夯香魚／龍蝦洞／琉冰 ＆ 🛶 B組獨木舟上岸會合（可停留同行）",
+          "note": "A組（15:15起）：下船後走東岸吃喝拍照（花瓶岩步道潮間帶、夯 日式碳烤香魚、龍蝦洞拍照、琉冰手作冰棒）。B組（16:30上岸）：獨木舟上岸後沖洗換裝，可選擇停留與A組一起吃喝拍照同行，或先回民宿梳洗休息。",
+          "lat": 22.3554,
+          "lng": 120.3812
         },
         {
-                "phase": "第三階段：全體會合、BBQ晚餐與夜間活動",
-                "time": "17:00－17:45",
-                "group": "",
-                "title": "11. 回「謐之境」民宿梳洗休息、兩組會合",
-                "note": "全員回民宿沖洗換乾爽衣服休息。",
-                "lat": 22.3396,
-                "lng": 120.3665
+          "phase": "第三階段：全體會合、BBQ晚餐與夜間活動",
+          "time": "17:00－17:45",
+          "group": "",
+          "title": "11. 回「謐之境」民宿梳洗休息、兩組會合",
+          "note": "全員回民宿沖洗換乾爽衣服休息。",
+          "lat": 22.3396,
+          "lng": 120.3665
         },
         {
-                "phase": "",
-                "time": "18:00－19:30",
-                "group": "",
-                "title": "12. 晚餐：家興海鮮碳烤自助吧",
-                "note": "炭火燒烤吃到飽（記得帶現金）。",
-                "lat": 22.3458,
-                "lng": 120.3752
+          "phase": "",
+          "time": "18:00－19:30",
+          "group": "",
+          "title": "12. 晚餐：家興海鮮碳烤自助吧",
+          "note": "炭火燒烤吃到飽（記得帶現金）。",
+          "lat": 22.3458,
+          "lng": 120.3752
         },
         {
-                "phase": "",
-                "time": "20:00 後",
-                "group": "",
-                "title": "13. 夜間自由活動（夜遊導覽／包棟民宿聚會）",
-                "note": "可參加夜間生態導覽、市區逛街或在民宿包棟聚會。",
-                "lat": 22.3495,
-                "lng": 120.3802
+          "phase": "",
+          "time": "20:00 後",
+          "group": "",
+          "title": "13. 夜間自由活動（夜遊導覽／包棟民宿聚會）",
+          "note": "可參加夜間生態導覽、市區逛街或在民宿包棟聚會。",
+          "lat": 22.3495,
+          "lng": 120.3802
         }
-],
+      ],
       day2: [
         {
-                "phase": "上午：水上活動分流（08:15 – 11:15）",
-                "time": "08:30－10:30",
-                "group": "A",
-                "title": "1. 🤿 A組：深潛體驗（6人）",
-                "note": "08:30 報到教學 ➔ 下水體驗 ➔ 約 10:30 上岸沖洗，回「謐之境」換乾衣服。",
-                "lat": 22.3532,
-                "lng": 120.3826
+          "phase": "上午：水上活動分流（08:15 – 11:15）",
+          "time": "08:30－10:30",
+          "group": "A",
+          "title": "1. 🤿 A組：深潛體驗（6人）",
+          "note": "08:30 報到教學 ➔ 下水體驗 ➔ 約 10:30 上岸沖洗，回「謐之境」換乾衣服。",
+          "lat": 22.3532,
+          "lng": 120.3826
         },
         {
-                "phase": "",
-                "time": "08:30－10:00",
-                "group": "B",
-                "title": "2. 🥽 B組：浮潛找海龜（9人）",
-                "note": "08:30 報到著裝 ➔ 下水找海龜 ➔ 約 10:00 上岸沖洗，回「謐之境」換乾衣服。",
-                "lat": 22.3515,
-                "lng": 120.3712
+          "phase": "",
+          "time": "08:30－10:00",
+          "group": "B",
+          "title": "2. 🥽 B組：浮潛找海龜（9人）",
+          "note": "08:30 報到著裝 ➔ 下水找海龜 ➔ 約 10:00 上岸沖洗，回「謐之境」換乾衣服。",
+          "lat": 22.3515,
+          "lng": 120.3712
         },
         {
-                "phase": "中午：午餐與順時針環島景點",
-                "time": "11:30－12:30",
-                "group": "",
-                "title": "3. 午餐：梨小龍 或 相思麵",
-                "note": "11:15 兩組會合出發！若吃相思麵，請 B 組派 2 人 11:10 先去佔位。",
-                "lat": 22.3422,
-                "lng": 120.3745
+          "phase": "中午：午餐與順時針環島景點",
+          "time": "11:30－12:30",
+          "group": "",
+          "title": "3. 午餐：梨小龍 或 相思麵",
+          "note": "11:15 兩組會合出發！若吃相思麵，請 B 組派 2 人 11:10 先去佔位。",
+          "lat": 22.3422,
+          "lng": 120.3745
         },
         {
-                "phase": "",
-                "time": "12:45－13:10",
-                "group": "",
-                "title": "4. 百年老榕樹（＆ 白燈塔）",
-                "note": "樹蔭乘涼拍照，順遊旁邊白色燈塔。",
-                "lat": 22.3338,
-                "lng": 120.3748
+          "phase": "",
+          "time": "12:45－13:10",
+          "group": "",
+          "title": "4. 百年老榕樹（＆ 白燈塔）",
+          "note": "樹蔭乘涼拍照，順遊旁邊白色燈塔。",
+          "lat": 22.3338,
+          "lng": 120.3748
         },
         {
-                "phase": "",
-                "time": "13:15－13:45",
-                "group": "",
-                "title": "5. 厚石魚澳（拍大合照）",
-                "note": "天然礁岩圍成的秘境海灣，15人必拍大合照。",
-                "lat": 22.3268,
-                "lng": 120.3718
+          "phase": "",
+          "time": "13:15－13:45",
+          "group": "",
+          "title": "5. 厚石魚澳（拍大合照）",
+          "note": "天然礁岩圍成的秘境海灣，15人必拍大合照。",
+          "lat": 22.3268,
+          "lng": 120.3718
         },
         {
-                "phase": "",
-                "time": "13:50－14:35",
-                "group": "",
-                "title": "6. 海找冰",
-                "note": "海景第一排吃冰吹海風休息。",
-                "lat": 22.3238,
-                "lng": 120.3665
+          "phase": "",
+          "time": "13:50－14:35",
+          "group": "",
+          "title": "6. 海找冰",
+          "note": "海景第一排吃冰吹海風休息。",
+          "lat": 22.3238,
+          "lng": 120.3665
         },
         {
-                "phase": "",
-                "time": "14:40－14:50",
-                "group": "",
-                "title": "7. 紅番石",
-                "note": "路邊奇岩合影留念。",
-                "lat": 22.3248,
-                "lng": 120.3618
+          "phase": "",
+          "time": "14:40－14:50",
+          "group": "",
+          "title": "7. 紅番石",
+          "note": "路邊奇岩合影留念。",
+          "lat": 22.3248,
+          "lng": 120.3618
         },
         {
-                "phase": "",
-                "time": "15:00－15:45",
-                "group": "",
-                "title": "8. 小本愛玉 小琉球旗艦店",
-                "note": "必點海龜造型愛玉＋吹冷氣消暑。",
-                "lat": 22.3315,
-                "lng": 120.3622
+          "phase": "",
+          "time": "15:00－15:45",
+          "group": "",
+          "title": "8. 小本愛玉 小琉球旗艦店",
+          "note": "必點海龜造型愛玉＋吹冷氣消暑。",
+          "lat": 22.3315,
+          "lng": 120.3622
         },
         {
-                "phase": "",
-                "time": "15:50－16:45",
-                "group": "",
-                "title": "9. 蛤板灣 威尼斯沙灘",
-                "note": "下午光線最美、貝殼沙灘踩水踏浪。",
-                "lat": 22.3372,
-                "lng": 120.3612
+          "phase": "",
+          "time": "15:50－16:45",
+          "group": "",
+          "title": "9. 蛤板灣 威尼斯沙灘",
+          "note": "下午光線最美、貝殼沙灘踩水踏浪。",
+          "lat": 22.3372,
+          "lng": 120.3612
         },
         {
-                "phase": "傍晚：夕陽海景晚餐",
-                "time": "17:00－17:30",
-                "group": "",
-                "title": "10. 回「謐之境」稍作整理／換穿搭",
-                "note": "補防曬、換美美穿搭準備看夕陽晚餐。",
-                "lat": 22.3396,
-                "lng": 120.3665
+          "phase": "傍晚：夕陽海景晚餐",
+          "time": "17:00－17:30",
+          "group": "",
+          "title": "10. 回「謐之境」稍作整理／換穿搭",
+          "note": "補防曬、換美美穿搭準備看夕陽晚餐。",
+          "lat": 22.3396,
+          "lng": 120.3665
         },
         {
-                "phase": "",
-                "time": "17:30－19:30",
-                "group": "",
-                "title": "11. 晚餐：Sea Daze Liuqiu 或 餐海館",
-                "note": "17:30 入座看西岸海景夕陽享用晚餐。",
-                "lat": 22.3435,
-                "lng": 120.3642
+          "phase": "",
+          "time": "17:30－19:30",
+          "group": "",
+          "title": "11. 晚餐：Sea Daze Liuqiu 或 餐海館",
+          "note": "17:30 入座看西岸海景夕陽享用晚餐。",
+          "lat": 22.3435,
+          "lng": 120.3642
         }
-],
+      ],
       day3A: [
         {
-                "phase": "🅰️ 方案A：回東港吃海鮮午餐（搭 12:00 或 12:30 船班）",
-                "time": "09:00－09:45",
-                "group": "",
-                "title": "1. 起床整理、退房寄行李",
-                "note": "請民宿載行李至碼頭，身分證／健保卡務必留身上！",
-                "lat": 22.3396,
-                "lng": 120.3665
+          "phase": "🅰️ 方案A：回東港吃海鮮午餐（搭 12:00 或 12:30 船班）",
+          "time": "09:00－09:45",
+          "group": "",
+          "title": "1. 起床整理、退房寄行李",
+          "note": "請民宿載行李至碼頭，身分證／健保卡務必留身上！",
+          "lat": 22.3396,
+          "lng": 120.3665
         },
         {
-                "phase": "",
-                "time": "09:50－10:25",
-                "group": "",
-                "title": "2. 12花浪捲（取貨）＆ 寶哥麻花捲旗艦店",
-                "note": "伴手禮第一站取貨與採買。",
-                "lat": 22.3452,
-                "lng": 120.3775
+          "phase": "",
+          "time": "09:50－10:25",
+          "group": "",
+          "title": "2. 12花浪捲（取貨）＆ 寶哥麻花捲旗艦店",
+          "note": "伴手禮第一站取貨與採買。",
+          "lat": 22.3452,
+          "lng": 120.3775
         },
         {
-                "phase": "",
-                "time": "10:35－11:00",
-                "group": "",
-                "title": "3. 澎坊小琉球白沙港店（免稅店）",
-                "note": "⚠️ 務必於「開船前 1 小時」完成結帳！（12:00船➔11:00前；12:30船➔11:30前）",
-                "lat": 22.3518,
-                "lng": 120.3812
+          "phase": "",
+          "time": "10:35－11:00",
+          "group": "",
+          "title": "3. 澎坊小琉球白沙港店（免稅店）",
+          "note": "⚠️ 務必於「開船前 1 小時」完成結帳！（12:00船➔11:00前；12:30船➔11:30前）",
+          "lat": 22.3518,
+          "lng": 120.3812
         },
         {
-                "phase": "",
-                "time": "11:00－11:30",
-                "group": "",
-                "title": "4. 禾豐－手撕魷魚專賣（海龜棒棒糖）中山店",
-                "note": "購買現烤手撕魷魚與海龜棒棒糖伴手禮。",
-                "lat": 22.3495,
-                "lng": 120.3802
+          "phase": "",
+          "time": "11:00－11:30",
+          "group": "",
+          "title": "4. 禾豐－手撕魷魚專賣（海龜棒棒糖）中山店",
+          "note": "購買現烤手撕魷魚與海龜棒棒糖伴手禮。",
+          "lat": 22.3495,
+          "lng": 120.3802
         },
         {
-                "phase": "",
-                "time": "11:30－12:00",
-                "group": "",
-                "title": "5. 還機車、領行李、碼頭提領免稅品 ➔ 登船返東港",
-                "note": "憑身分證件於碼頭免稅提貨處領取商品後登船。",
-                "lat": 22.3522,
-                "lng": 120.3818
+          "phase": "",
+          "time": "11:30－12:00",
+          "group": "",
+          "title": "5. 還機車、領行李、碼頭提領免稅品 ➔ 登船返東港",
+          "note": "憑身分證件於碼頭免稅提貨處領取商品後登船。",
+          "lat": 22.3522,
+          "lng": 120.3818
         },
         {
-                "phase": "",
-                "time": "12:30－14:00",
-                "group": "",
-                "title": "6. 東港午餐（華僑市場生魚片黑輪 或 海產餐廳）",
-                "note": "15人聚餐享用東港新鮮海產。",
-                "lat": 22.4645,
-                "lng": 120.4452
+          "phase": "",
+          "time": "12:30－14:00",
+          "group": "",
+          "title": "6. 東港午餐（華僑市場生魚片黑輪 或 海產餐廳）",
+          "note": "15人聚餐享用東港新鮮海產。",
+          "lat": 22.4645,
+          "lng": 120.4452
         }
-],
+      ],
       day3B: [
         {
-                "phase": "🅱️ 方案B：在小琉球吃午餐（搭 14:00 或 14:30 船班）",
-                "time": "09:30－10:30",
-                "group": "",
-                "title": "1. 睡飽起床、退房寄行李",
-                "note": "請民宿載行李至碼頭，身分證／健保卡務必留身上！",
-                "lat": 22.3396,
-                "lng": 120.3665
+          "phase": "🅱️ 方案B：在小琉球吃午餐（搭 14:00 或 14:30 船班）",
+          "time": "09:30－10:30",
+          "group": "",
+          "title": "1. 睡飽起床、退房寄行李",
+          "note": "請民宿載行李至碼頭，身分證／健保卡務必留身上！",
+          "lat": 22.3396,
+          "lng": 120.3665
         },
         {
-                "phase": "",
-                "time": "10:40－11:20",
-                "group": "",
-                "title": "2. 12花浪捲（取貨）＆ 寶哥麻花捲旗艦店",
-                "note": "伴手禮第一站取貨與採買。",
-                "lat": 22.3452,
-                "lng": 120.3775
+          "phase": "",
+          "time": "10:40－11:20",
+          "group": "",
+          "title": "2. 12花浪捲（取貨）＆ 寶哥麻花捲旗艦店",
+          "note": "伴手禮第一站取貨與採買。",
+          "lat": 22.3452,
+          "lng": 120.3775
         },
         {
-                "phase": "",
-                "time": "11:30－12:30",
-                "group": "",
-                "title": "3. 午餐：白沙碼頭商圈（高記在地小吃／筑安心等）",
-                "note": "在小琉球市區享用在地午餐。",
-                "lat": 22.3502,
-                "lng": 120.3808
+          "phase": "",
+          "time": "11:30－12:30",
+          "group": "",
+          "title": "3. 午餐：白沙碼頭商圈（高記在地小吃／筑安心等）",
+          "note": "在小琉球市區享用在地午餐。",
+          "lat": 22.3502,
+          "lng": 120.3808
         },
         {
-                "phase": "",
-                "time": "12:30－13:00",
-                "group": "",
-                "title": "4. 澎坊小琉球白沙港店（免稅店）",
-                "note": "⚠️ 務必於「開船前 1 小時」完成結帳！（14:00船➔13:00前；14:30船➔13:30前）",
-                "lat": 22.3518,
-                "lng": 120.3812
+          "phase": "",
+          "time": "12:30－13:00",
+          "group": "",
+          "title": "4. 澎坊小琉球白沙港店（免稅店）",
+          "note": "⚠️ 務必於「開船前 1 小時」完成結帳！（14:00船➔13:00前；14:30船➔13:30前）",
+          "lat": 22.3518,
+          "lng": 120.3812
         },
         {
-                "phase": "",
-                "time": "13:00－13:30",
-                "group": "",
-                "title": "5. 禾豐－手撕魷魚專賣（海龜棒棒糖）中山店",
-                "note": "購買現烤手撕魷魚與海龜棒棒糖伴手禮。",
-                "lat": 22.3495,
-                "lng": 120.3802
+          "phase": "",
+          "time": "13:00－13:30",
+          "group": "",
+          "title": "5. 禾豐－手撕魷魚專賣（海龜棒棒糖）中山店",
+          "note": "購買現烤手撕魷魚與海龜棒棒糖伴手禮。",
+          "lat": 22.3495,
+          "lng": 120.3802
         },
         {
-                "phase": "",
-                "time": "13:30－14:00",
-                "group": "",
-                "title": "6. 還機車、領行李、碼頭提領免稅品 ➔ 登船返東港",
-                "note": "憑身分證件於碼頭免稅提貨處領取商品後登船返程。",
-                "lat": 22.3522,
-                "lng": 120.3818
+          "phase": "",
+          "time": "13:30－14:00",
+          "group": "",
+          "title": "6. 還機車、領行李、碼頭提領免稅品 ➔ 登船返東港",
+          "note": "憑身分證件於碼頭免稅提貨處領取商品後登船返程。",
+          "lat": 22.3522,
+          "lng": 120.3818
         }
-]
+      ]
     };
 
     let state = loadLocalState();
@@ -864,6 +1156,7 @@
 
     function normalizeState(rawObj) {
       const merged = Object.assign({}, DEFAULT_DATA, rawObj || {});
+      if (!SCENE_PRESETS[merged.sceneMode]) merged.sceneMode = "coastal";
       merged.collapsedStops = Object.assign({ day1: [], day2: [], day3A: [], day3B: [] }, (rawObj && rawObj.collapsedStops) || {});
       if (!Array.isArray(merged.stay) || merged.stay.length === 0) {
         merged.stay = JSON.parse(JSON.stringify(DEFAULT_DATA.stay));
@@ -917,6 +1210,20 @@
       if (state.activeView === "day2") return "day2";
       if (state.activeView === "day3") return state.day3Plan === "B" ? "day3B" : "day3A";
       return null;
+    }
+
+    function applySceneStyle() {
+      const sceneKey = SCENE_PRESETS[state.sceneMode] ? state.sceneMode : "coastal";
+      const preset = SCENE_PRESETS[sceneKey];
+      const mapBox = document.getElementById("mapBox");
+      const sceneBtn = document.getElementById("cycleSceneBtn");
+      if (mapBox) {
+        mapBox.classList.remove("scene-sunset", "scene-road");
+        if (preset.mapClass) mapBox.classList.add(preset.mapClass);
+      }
+      if (sceneBtn) {
+        sceneBtn.textContent = preset.label;
+      }
     }
 
     function initMap() {
@@ -990,12 +1297,15 @@
 
     function renderMap() {
       if (!map) return;
+      applySceneStyle();
       routeLayer.clearLayers();
       markersLayer.clearLayers();
       const key = getActiveScheduleKey();
       if (!key) return;
       const list = state[key] || [];
       const curIdx = Math.min(state.currentIndex[key] || 0, Math.max(0, list.length - 1));
+      const sceneKey = SCENE_PRESETS[state.sceneMode] ? state.sceneMode : "coastal";
+      const preset = SCENE_PRESETS[sceneKey];
 
       const coords = list.map(s => [s.lat, s.lng]);
       if (coords.length > 1) {
@@ -1008,13 +1318,19 @@
       list.forEach((stop, idx) => {
         if (idx === curIdx) {
           const shortTitle = stop.title.replace(/^\d+\.\s*/, "");
-          const turtleIcon = L.divIcon({
+          const riderHtml = `
+            <div class="chibi-rider-wrap ${preset.riderClass}">
+              <div class="chibi-stage">${buildChibiRiderSvg(RIDER_PROFILE, sceneKey)}</div>
+              <div class="chibi-label">${shortTitle}</div>
+            </div>
+          `;
+          const riderIcon = L.divIcon({
             className: "",
-            html: `<div class="turtle-wrap"><div class="turtle-badge"><img src="data:image/png;base64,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" alt="騎車位置" /></div><div class="turtle-label">${shortTitle}</div></div>`,
-            iconSize: [209, 58],
-            iconAnchor: [29, 29]
+            html: riderHtml,
+            iconSize: [248, 80],
+            iconAnchor: [48, 62]
           });
-          L.marker([stop.lat, stop.lng], { icon: turtleIcon, zIndexOffset: 1000 })
+          L.marker([stop.lat, stop.lng], { icon: riderIcon, zIndexOffset: 1000 })
             .addTo(markersLayer)
             .on("click", () => selectStop(idx));
         } else {
@@ -1641,6 +1957,15 @@
       });
     });
 
+    document.getElementById("cycleSceneBtn").addEventListener("click", () => {
+      const curIdx = SCENE_ORDER.indexOf(state.sceneMode);
+      const nextKey = SCENE_ORDER[(curIdx + 1) % SCENE_ORDER.length];
+      state.sceneMode = nextKey;
+      saveState(true);
+      renderMap();
+      showToast(`已切換場景：${SCENE_PRESETS[nextKey].label}`);
+    });
+
     document.getElementById("fitIslandBtn").addEventListener("click", fitIslandView);
     document.getElementById("toggleMapSizeBtn").addEventListener("click", () => {
       const box = document.getElementById("mapBox");
@@ -1873,4 +2198,3 @@ ${url}` };
   </script>
 </body>
 </html>
-```[cite: 3]
