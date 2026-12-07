@@ -244,6 +244,14 @@
       font-size: 14.5px; font-weight: 800; color: #0f172a; line-height: 1.35;
       letter-spacing: 0.15px; word-break: break-word;
     }
+    .stop-photo {
+      width: 100%; max-height: 220px; object-fit: cover; border-radius: 8px; display: block;
+      margin-top: 7px; border: 1px solid #e2e8f0; background: #e0f2fe;
+    }
+    .stop-photo-fallback {
+      padding: 8px 10px; border-radius: 7px; background: #f1f5f9; border: 1px dashed #cbd5e1;
+      color: #64748b; font-size: 12px; margin-top: 6px; text-align: center;
+    }
     .stop-note {
       font-size: 13px; color: #334155; margin-top: 5px; padding-top: 5px;
       border-top: 1px dashed rgba(148,163,184,0.45); line-height: 1.5; letter-spacing: 0.1px;
@@ -688,11 +696,11 @@
   <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" crossorigin=""></script>
   <script>
     const EDIT_PIN = "3701";
-    const STORAGE_KEY = "xlq_17_trip_v23";
+    const STORAGE_KEY = "xlq_17_trip_v24";
     const VOTER_NAME_KEY = "xlq_17_voter_name";
     const VOTER_DEVICE_KEY = "xlq_17_voter_device_id";
 
-    /* ===== 做法二：高對比雙排預設色票組 ===== */
+    /* ===== 高對比雙排預設色票組 ===== */
     const CARD_BG_PRESETS = [
       { label: "預設白底", value: "", border: "", swatch: "#ffffff" },
       { label: "暖陽淡黃", value: "#fef9c3", border: "#eab308", swatch: "#fef08a" },
@@ -714,7 +722,6 @@
       const panel = document.createElement("div");
       panel.className = "color-picker-panel";
 
-      // 第一排：卡片底色
       const bgRow = document.createElement("div");
       bgRow.className = "color-picker-row";
       const bgLbl = document.createElement("span");
@@ -747,7 +754,6 @@
       bgRow.appendChild(bgSwatches);
       panel.appendChild(bgRow);
 
-      // 第二排：字體顏色
       const txtRow = document.createElement("div");
       txtRow.className = "color-picker-row";
       const txtLbl = document.createElement("span");
@@ -1154,6 +1160,7 @@
           "time": "10:00",
           "group": "",
           "title": "1. 【東港】電話預訂小蝌蚪起司餅（14:00 取）",
+          "image": "",
           "note": "於東港預計 10:00 撥打電話預訂小蝌蚪起司餅，預約下午 14:00 取貨。",
           "lat": 22.4682,
           "lng": 120.4472
@@ -1163,6 +1170,7 @@
           "time": "11:00－11:30",
           "group": "",
           "title": "2. 抵達白沙尾觀光港：接洽車行與民宿",
+          "image": "",
           "note": "與車行接洽載行李、領取機車共 9 台，並向民宿確認相關事項（訂購水上活動、晚餐訂位）。",
           "lat": 22.3522,
           "lng": 120.3818
@@ -1172,6 +1180,7 @@
           "time": "12:00－12:45",
           "group": "",
           "title": "3. 小琉球香村滷味麵食館",
+          "image": "",
           "note": "午餐時間（45分鐘），12:45 準時出發。",
           "lat": 22.3456,
           "lng": 120.3782
@@ -1181,6 +1190,7 @@
           "time": "12:50－13:10",
           "group": "",
           "title": "4. 杉福生態廊道 ＆ 福祿壽囍鯛魚燒",
+          "image": "",
           "note": "騎車4分鐘抵達杉福總店外帶鯛魚燒、生態廊道拍照（停留約20分鐘）。",
           "lat": 22.3418,
           "lng": 120.3632
@@ -1190,6 +1200,7 @@
           "time": "13:10－13:25",
           "group": "",
           "title": "5. 回「謐之境」民宿放行李＆換裝",
+          "image": "",
           "note": "12位獨木舟夥伴優先換好戲水服裝、全員上廁所拿證件，下午一路往北不折返！",
           "lat": 22.3396,
           "lng": 120.3665
@@ -1199,6 +1210,7 @@
           "time": "13:30－13:50",
           "group": "",
           "title": "6. 美人沙灘 ＆ 望海亭",
+          "image": "",
           "note": "往北騎車4分鐘抵達，居高臨下找海龜拍照，13:50 準時離開前往取餐與分流點。",
           "lat": 22.3492,
           "lng": 120.3698
@@ -1208,6 +1220,7 @@
           "time": "14:00－14:15",
           "group": "",
           "title": "7. 小蝌蚪起司餅（14:00 取餐）",
+          "image": "",
           "note": "往市區／碼頭方向順路領取 10:00 電話預訂的小蝌蚪起司餅，取餐後兩組隨即前往水上活動集合點！",
           "lat": 22.3508,
           "lng": 120.3806
@@ -1217,6 +1230,7 @@
           "time": "14:20－15:10",
           "group": "A",
           "title": "8. 🚤 A組：玻璃船（5人｜14:30航班）",
+          "image": "",
           "note": "14:20 白沙觀光碼頭 15 號攤位準時報到（必帶證件），14:30 出海航程約 40 分鐘。",
           "lat": 22.3522,
           "lng": 120.3818
@@ -1226,6 +1240,7 @@
           "time": "14:30－16:30",
           "group": "B",
           "title": "9. 🛶 B組：獨木舟（12人｜15:00場次）",
+          "image": "",
           "note": "14:30 抵達集合點報到著裝（12人著裝較久務必準時），15:00 下水開划 ➔ 16:30 上岸。",
           "lat": 22.3536,
           "lng": 120.3842
@@ -1235,6 +1250,7 @@
           "time": "15:15－16:45",
           "group": "AB",
           "title": "10. 🚤 A組花瓶岩／夯香魚／龍蝦洞／琉冰 ＆ 🛶 B組獨木舟上岸會合（可停留同行）",
+          "image": "",
           "note": "A組（15:15起）：下船後走東岸吃喝拍照（花瓶岩步道潮間帶、夯 日式碳烤香魚、龍蝦洞拍照、琉冰手作冰棒）。B組（16:30上岸）：獨木舟上岸後沖洗換裝，可選擇停留與A組一起吃喝拍照同行，或先回民宿梳洗休息。",
           "lat": 22.3554,
           "lng": 120.3812
@@ -1244,6 +1260,7 @@
           "time": "17:00－17:45",
           "group": "",
           "title": "11. 回「謐之境」民宿梳洗休息、兩組會合",
+          "image": "",
           "note": "全員回民宿沖洗換乾爽衣服休息。",
           "lat": 22.3396,
           "lng": 120.3665
@@ -1253,6 +1270,7 @@
           "time": "18:00－19:30",
           "group": "",
           "title": "12. 晚餐：家興海鮮碳烤自助吧",
+          "image": "",
           "note": "炭火燒烤吃到飽（記得帶現金）。",
           "lat": 22.3458,
           "lng": 120.3752
@@ -1262,6 +1280,7 @@
           "time": "20:00 後",
           "group": "",
           "title": "13. 夜間自由活動（夜遊導覽／包棟民宿聚會）",
+          "image": "",
           "note": "可參加夜間生態導覽、市區逛街或在民宿包棟聚會。",
           "lat": 22.3495,
           "lng": 120.3802
@@ -1273,6 +1292,7 @@
           "time": "08:30－10:30",
           "group": "A",
           "title": "1. 🤿 A組：深潛體驗（6人）",
+          "image": "",
           "note": "08:30 報到教學 ➔ 下水體驗 ➔ 約 10:30 上岸沖洗，回「謐之境」換乾衣服。",
           "lat": 22.3532,
           "lng": 120.3826
@@ -1282,6 +1302,7 @@
           "time": "08:30－10:00",
           "group": "B",
           "title": "2. 🥽 B組：浮潛找海龜（9人）",
+          "image": "",
           "note": "08:30 報到著裝 ➔ 下水找海龜 ➔ 約 10:00 上岸沖洗，回「謐之境」換乾衣服。",
           "lat": 22.3515,
           "lng": 120.3712
@@ -1291,6 +1312,7 @@
           "time": "11:30－12:30",
           "group": "",
           "title": "3. 午餐：梨小龍 或 相思麵",
+          "image": "",
           "note": "11:15 兩組會合出發！若吃相思麵，請 B 組派 2 人 11:10 先去佔位。",
           "lat": 22.3422,
           "lng": 120.3745
@@ -1300,6 +1322,7 @@
           "time": "12:45－13:10",
           "group": "",
           "title": "4. 百年老榕樹（＆ 白燈塔）",
+          "image": "",
           "note": "樹蔭乘涼拍照，順遊旁邊白色燈塔。",
           "lat": 22.3338,
           "lng": 120.3748
@@ -1309,6 +1332,7 @@
           "time": "13:15－13:45",
           "group": "",
           "title": "5. 厚石魚澳（拍大合照）",
+          "image": "",
           "note": "天然礁岩圍成的秘境海灣，17人必拍大合照。",
           "lat": 22.3268,
           "lng": 120.3718
@@ -1318,6 +1342,7 @@
           "time": "13:50－14:35",
           "group": "",
           "title": "6. 海找冰",
+          "image": "",
           "note": "海景第一排吃冰吹海風休息。",
           "lat": 22.3238,
           "lng": 120.3665
@@ -1327,6 +1352,7 @@
           "time": "14:40－14:50",
           "group": "",
           "title": "7. 紅番石",
+          "image": "",
           "note": "路邊奇岩合影留念。",
           "lat": 22.3248,
           "lng": 120.3618
@@ -1336,6 +1362,7 @@
           "time": "15:00－15:45",
           "group": "",
           "title": "8. 小本愛玉 小琉球旗艦店",
+          "image": "",
           "note": "必點海龜造型愛玉＋吹冷氣消暑。",
           "lat": 22.3315,
           "lng": 120.3622
@@ -1345,6 +1372,7 @@
           "time": "15:50－16:45",
           "group": "",
           "title": "9. 蛤板灣 威尼斯沙灘",
+          "image": "",
           "note": "下午光線最美、貝殼沙灘踩水踏浪。",
           "lat": 22.3372,
           "lng": 120.3612
@@ -1354,6 +1382,7 @@
           "time": "17:00－17:30",
           "group": "",
           "title": "10. 回「謐之境」稍作整理／換穿搭",
+          "image": "",
           "note": "補防曬、換美美穿搭準備看夕陽晚餐。",
           "lat": 22.3396,
           "lng": 120.3665
@@ -1363,6 +1392,7 @@
           "time": "17:30－19:30",
           "group": "",
           "title": "11. 晚餐：Sea Daze Liuqiu 或 餐海館",
+          "image": "",
           "note": "17:30 入座看西岸海景夕陽享用晚餐。",
           "lat": 22.3435,
           "lng": 120.3642
@@ -1374,6 +1404,7 @@
           "time": "09:00－09:45",
           "group": "",
           "title": "1. 起床整理、退房寄行李",
+          "image": "",
           "note": "請民宿載行李至碼頭，身分證／健保卡務必留身上！",
           "lat": 22.3396,
           "lng": 120.3665
@@ -1383,6 +1414,7 @@
           "time": "09:50－10:25",
           "group": "",
           "title": "2. 12花浪捲（取貨）＆ 寶哥麻花捲旗艦店",
+          "image": "",
           "note": "伴手禮第一站取貨與採買。",
           "lat": 22.3452,
           "lng": 120.3775
@@ -1392,6 +1424,7 @@
           "time": "10:35－11:00",
           "group": "",
           "title": "3. 澎坊小琉球白沙港店（免稅店）",
+          "image": "",
           "note": "⚠️ 務必於「開船前 1 小時」完成結帳！（12:00船➔11:00前；12:30船➔11:30前）",
           "lat": 22.3518,
           "lng": 120.3812
@@ -1401,6 +1434,7 @@
           "time": "11:00－11:30",
           "group": "",
           "title": "4. 禾豐－手撕魷魚專賣（海龜棒棒糖）中山店",
+          "image": "",
           "note": "購買現烤手撕魷魚與海龜棒棒糖伴手禮。",
           "lat": 22.3495,
           "lng": 120.3802
@@ -1410,6 +1444,7 @@
           "time": "11:30－12:00",
           "group": "",
           "title": "5. 還機車、領行李、碼頭提領免稅品 ➔ 登船返東港",
+          "image": "",
           "note": "憑身分證件於碼頭免稅提貨處領取商品後登船。",
           "lat": 22.3522,
           "lng": 120.3818
@@ -1419,6 +1454,7 @@
           "time": "12:30－14:00",
           "group": "",
           "title": "6. 東港午餐（華僑市場生魚片黑輪 或 海產餐廳）",
+          "image": "",
           "note": "17人聚餐享用東港新鮮海產。",
           "lat": 22.4645,
           "lng": 120.4452
@@ -1430,6 +1466,7 @@
           "time": "09:30－10:30",
           "group": "",
           "title": "1. 睡飽起床、退房寄行李",
+          "image": "",
           "note": "請民宿載行李至碼頭，身分證／健保卡務必留身上！",
           "lat": 22.3396,
           "lng": 120.3665
@@ -1439,6 +1476,7 @@
           "time": "10:40－11:20",
           "group": "",
           "title": "2. 12花浪捲（取貨）＆ 寶哥麻花捲旗艦店",
+          "image": "",
           "note": "伴手禮第一站取貨與採買。",
           "lat": 22.3452,
           "lng": 120.3775
@@ -1448,6 +1486,7 @@
           "time": "11:30－12:30",
           "group": "",
           "title": "3. 午餐：白沙碼頭商圈（高記在地小吃／筑安心等）",
+          "image": "",
           "note": "在小琉球市區享用在地午餐。",
           "lat": 22.3502,
           "lng": 120.3808
@@ -1457,6 +1496,7 @@
           "time": "12:30－13:00",
           "group": "",
           "title": "4. 澎坊小琉球白沙港店（免稅店）",
+          "image": "",
           "note": "⚠️ 務必於「開船前 1 小時」完成結帳！（14:00船➔13:00前；14:30船➔13:30前）",
           "lat": 22.3518,
           "lng": 120.3812
@@ -1466,6 +1506,7 @@
           "time": "13:00－13:30",
           "group": "",
           "title": "5. 禾豐－手撕魷魚專賣（海龜棒棒糖）中山店",
+          "image": "",
           "note": "購買現烤手撕魷魚與海龜棒棒糖伴手禮。",
           "lat": 22.3495,
           "lng": 120.3802
@@ -1475,6 +1516,7 @@
           "time": "13:30－14:00",
           "group": "",
           "title": "6. 還機車、領行李、碼頭提領免稅品 ➔ 登船返東港",
+          "image": "",
           "note": "憑身分證件於碼頭免稅提貨處領取商品後登船返程。",
           "lat": 22.3522,
           "lng": 120.3818
@@ -1889,7 +1931,6 @@
           + (isCollapsed ? " collapsed" : "");
         if (isLiveCurrent) card.id = "activeStopCard";
 
-        // 套用自訂卡片底色
         if (item.bgColor) {
           card.style.background = item.bgColor;
           if (!isLiveCurrent && !isPreviewCard && item.borderColor) {
@@ -1943,6 +1984,21 @@
           title.textContent = item.title;
           if (item.textColor) title.style.color = item.textColor;
           main.appendChild(title);
+
+          if (!isCollapsed && item.image) {
+            const img = document.createElement("img");
+            img.className = "stop-photo";
+            img.src = item.image;
+            img.alt = item.title || "站點圖片";
+            img.loading = "lazy";
+            img.onerror = () => {
+              const fb = document.createElement("div");
+              fb.className = "stop-photo-fallback";
+              fb.textContent = `🖼️ 圖片（${item.image}）尚未上傳或網址無效，請檢查連結`;
+              img.replaceWith(fb);
+            };
+            main.appendChild(img);
+          }
 
           if (!isCollapsed && item.note) {
             const note = document.createElement("div");
@@ -2005,6 +2061,12 @@
           if (item.textColor) titleIn.style.color = item.textColor;
           titleIn.addEventListener("input", () => { item.title = titleIn.value; saveLocalDraftOnly(); });
 
+          const imgIn = document.createElement("input");
+          imgIn.className = "edit-input";
+          imgIn.value = item.image || "";
+          imgIn.placeholder = "圖片網址或路徑（選填，如 https://...jpg）";
+          imgIn.addEventListener("input", () => { item.image = imgIn.value.trim(); saveLocalDraftOnly(); });
+
           const noteIn = document.createElement("textarea");
           noteIn.className = "edit-textarea";
           noteIn.value = item.note || "";
@@ -2056,6 +2118,7 @@
 
           editRow.appendChild(timeIn);
           editRow.appendChild(titleIn);
+          editRow.appendChild(imgIn);
           editRow.appendChild(noteIn);
           editRow.appendChild(colorPicker);
           editRow.appendChild(acts);
@@ -2070,7 +2133,7 @@
         addBtn.className = "add-item-btn";
         addBtn.textContent = "＋ 新增行程站點";
         addBtn.addEventListener("click", () => {
-          list.push({ phase: "", time: "待定", group: "", title: "新站點", note: "", lat: 22.345, lng: 120.375, bgColor: "", borderColor: "", textColor: "" });
+          list.push({ phase: "", time: "待定", group: "", title: "新站點", image: "", note: "", lat: 22.345, lng: 120.375, bgColor: "", borderColor: "", textColor: "" });
           saveLocalDraftOnly();
           renderScheduleList();
           renderMap();
@@ -2471,7 +2534,6 @@
         const card = document.createElement("div");
         card.className = "info-card";
 
-        // 套用自訂卡片底色與邊框色
         if (item.bgColor) {
           card.style.background = item.bgColor;
           if (item.borderColor) card.style.borderColor = item.borderColor;
