@@ -126,13 +126,33 @@
       height: 28%; min-height: 170px; flex-shrink: 0; position: relative; border-bottom: 1px solid #cbd5e1;
       background: #e0f2fe; transition: height 0.22s ease, min-height 0.22s ease; overflow: hidden;
     }
-    /* 地圖放大模式：地圖變大清楚，下方只顯示 1 個地點 */
+    /* 地圖放大模式：呈現如照片大小的放大地圖 */
     .map-box.expanded {
-      height: 62%; min-height: 300px;
+      height: 54vh; min-height: 340px; max-height: 440px;
     }
-    /* 地圖縮小模式：地圖變小，下方顯示多個地點 */
-    .map-box.shrunk {
-      height: 18%; min-height: 124px;
+    /* 地圖收起模式：收起地圖至精簡控制列 */
+    .map-box.collapsed {
+      height: 38px; min-height: 38px; background: #f1f5f9;
+    }
+    .map-box.collapsed #navEmbedFrame,
+    .map-box.collapsed #map,
+    .map-box.collapsed .map-slot-switcher,
+    .map-box.collapsed .pick-banner {
+      display: none !important;
+    }
+    .map-collapsed-bar {
+      display: none;
+      height: 100%;
+      padding: 0 10px;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 12px;
+      font-weight: 800;
+      color: #0369a1;
+      background: #e0f2fe;
+    }
+    .map-box.collapsed .map-collapsed-bar {
+      display: flex;
     }
     #map { width: 100%; height: 100%; }
     #navEmbedFrame {
@@ -153,7 +173,7 @@
       background: #0284c7; border-color: #0284c7; color: #fff;
     }
     .map-ctrl-group {
-      position: absolute; top: 8px; right: 8px; z-index: 800;
+      position: absolute; top: 6px; right: 8px; z-index: 800;
       display: flex; align-items: center; gap: 5px;
     }
     .map-float-btn {
@@ -630,6 +650,9 @@
 
     <div class="map-schedule-wrap" id="mapScheduleWrap">
       <div class="map-box" id="mapBox">
+        <div class="map-collapsed-bar" id="mapCollapsedBar">
+          <span>🗺️ 地圖已收起</span>
+        </div>
         <!-- 同步顯示與「導航按鈕」完全一致的地點地圖 -->
         <iframe id="navEmbedFrame" title="導航地點地圖" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
         <!-- 僅在編輯模式「📍 地圖設位置」時顯示的選點地圖 -->
@@ -637,7 +660,7 @@
         <div class="map-slot-switcher" id="mapSlotSwitcher"></div>
         <div class="map-ctrl-group" id="mapCtrlWrap">
           <button class="map-float-btn" id="expandMapBtn">🔍 放大地圖</button>
-          <button class="map-float-btn" id="shrinkMapBtn">🔽 縮小地圖</button>
+          <button class="map-float-btn" id="toggleCollapseMapBtn">⬆️ 收起</button>
         </div>
         <div class="pick-banner" id="pickBanner">📍 請點擊地圖設定此站位置</div>
       </div>
@@ -698,7 +721,7 @@
   <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" crossorigin=""></script>
   <script>
     const EDIT_PIN = "3701";
-    const STORAGE_KEY = "xlq_17_trip_v27";
+    const STORAGE_KEY = "xlq_17_trip_v28";
     const VOTER_NAME_KEY = "xlq_17_voter_name";
     const VOTER_DEVICE_KEY = "xlq_17_voter_device_id";
     const MAX_NAV_SLOTS = 3;
@@ -945,7 +968,7 @@
     const DEFAULT_DATA = {
       activeView: "day1",
       day3Plan: "A",
-      mapSizeMode: "normal", // "normal" | "expanded" | "shrunk"
+      mapSizeMode: "normal", // "normal" | "expanded" | "collapsed"
       currentIndex: { day1: 0, day2: 0, day3A: 0, day3B: 0 },
       collapsedStops: { day1: [], day2: [], day3A: [], day3B: [] },
       notes: [
@@ -1560,7 +1583,10 @@
 
     function normalizeState(rawObj) {
       const merged = Object.assign({}, DEFAULT_DATA, rawObj || {});
-      if (!["normal", "expanded", "shrunk"].includes(merged.mapSizeMode)) {
+      if (merged.mapSizeMode === "shrunk") {
+        merged.mapSizeMode = "normal";
+      }
+      if (!["normal", "expanded", "collapsed"].includes(merged.mapSizeMode)) {
         merged.mapSizeMode = "normal";
       }
       merged.collapsedStops = Object.assign({ day1: [], day2: [], day3A: [], day3B: [] }, (rawObj && rawObj.collapsedStops) || {});
@@ -1669,20 +1695,23 @@
     function applyMapSizeModeUI() {
       const box = document.getElementById("mapBox");
       const expandBtn = document.getElementById("expandMapBtn");
-      const shrinkBtn = document.getElementById("shrinkMapBtn");
+      const toggleCollapseBtn = document.getElementById("toggleCollapseMapBtn");
       if (!box) return;
 
       const mode = state.mapSizeMode || "normal";
-      box.classList.toggle("expanded", mode === "expanded");
-      box.classList.toggle("shrunk", mode === "shrunk");
+      const isExpanded = mode === "expanded";
+      const isCollapsed = mode === "collapsed";
+
+      box.classList.toggle("expanded", isExpanded);
+      box.classList.toggle("collapsed", isCollapsed);
 
       if (expandBtn) {
-        expandBtn.classList.toggle("active-mode", mode === "expanded");
-        expandBtn.textContent = mode === "expanded" ? "🗺️ 已放大" : "🔍 放大地圖";
+        expandBtn.classList.toggle("active-mode", isExpanded);
+        expandBtn.textContent = isExpanded ? "🗺️ 已放大" : "🔍 放大地圖";
       }
-      if (shrinkBtn) {
-        shrinkBtn.classList.toggle("active-mode", mode === "shrunk");
-        shrinkBtn.textContent = mode === "shrunk" ? "🗺️ 已縮小" : "🔽 縮小地圖";
+      if (toggleCollapseBtn) {
+        toggleCollapseBtn.classList.toggle("active-mode", isCollapsed);
+        toggleCollapseBtn.textContent = isCollapsed ? "⬇️ 展開" : "⬆️ 收起";
       }
     }
 
@@ -1738,6 +1767,8 @@
 
     function renderMap() {
       applyMapSizeModeUI();
+      if (state.mapSizeMode === "collapsed") return;
+
       const frame = document.getElementById("navEmbedFrame");
       const leafletEl = document.getElementById("map");
       const slotSwitcher = document.getElementById("mapSlotSwitcher");
@@ -2211,6 +2242,7 @@
           pinBtn.className = "mini-btn pin";
           pinBtn.textContent = pickingIndex === idx ? "🎯 點擊上方地圖..." : "📍 地圖設位置";
           pinBtn.addEventListener("click", () => {
+            if (state.mapSizeMode === "collapsed") state.mapSizeMode = "normal";
             pickingIndex = pickingIndex === idx ? null : idx;
             document.getElementById("pickBanner").classList.toggle("show", pickingIndex !== null);
             renderScheduleList();
@@ -2852,7 +2884,7 @@
       });
     });
 
-    /* 放大地圖：地圖變大清楚，下方只顯示 1 個地點 */
+    /* 放大地圖：呈現如照片大小的放大地圖，下方顯示目前站點 */
     document.getElementById("expandMapBtn").addEventListener("click", () => {
       state.mapSizeMode = state.mapSizeMode === "expanded" ? "normal" : "expanded";
       saveLocalDraftOnly();
@@ -2862,13 +2894,14 @@
       }
     });
 
-    /* 縮小地圖：地圖變小，下方顯示多個地點 */
-    document.getElementById("shrinkMapBtn").addEventListener("click", () => {
-      state.mapSizeMode = state.mapSizeMode === "shrunk" ? "normal" : "shrunk";
+    /* 收起／展開地圖 */
+    document.getElementById("toggleCollapseMapBtn").addEventListener("click", () => {
+      state.mapSizeMode = state.mapSizeMode === "collapsed" ? "normal" : "collapsed";
       saveLocalDraftOnly();
       renderAll();
-      if (pickingIndex !== null && map) {
-        setTimeout(() => map.invalidateSize({ animate: false }), 240);
+      if (state.mapSizeMode !== "collapsed") {
+        lastEmbedUrl = "";
+        renderMap();
       }
     });
 
