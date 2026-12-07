@@ -138,16 +138,6 @@
     #navEmbedFrame {
       width: 100%; height: 100%; border: 0; display: block; background: #e0f2fe;
     }
-    .map-nav-badge {
-      position: absolute; top: 8px; left: 8px; z-index: 800;
-      max-width: calc(100% - 195px);
-      background: rgba(15, 23, 42, 0.88); color: #fff;
-      border-radius: 12px; padding: 4px 10px;
-      font-size: 11.5px; font-weight: 800;
-      white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
-      box-shadow: 0 2px 6px rgba(15,23,42,0.22);
-      pointer-events: none;
-    }
     .map-slot-switcher {
       position: absolute; bottom: 8px; left: 8px; z-index: 800;
       display: flex; align-items: center; gap: 4px; flex-wrap: wrap;
@@ -640,7 +630,6 @@
 
     <div class="map-schedule-wrap" id="mapScheduleWrap">
       <div class="map-box" id="mapBox">
-        <div class="map-nav-badge" id="mapNavBadge">🧭 導航位置</div>
         <!-- 同步顯示與「導航按鈕」完全一致的地點地圖 -->
         <iframe id="navEmbedFrame" title="導航地點地圖" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
         <!-- 僅在編輯模式「📍 地圖設位置」時顯示的選點地圖 -->
@@ -1751,13 +1740,11 @@
       applyMapSizeModeUI();
       const frame = document.getElementById("navEmbedFrame");
       const leafletEl = document.getElementById("map");
-      const badgeEl = document.getElementById("mapNavBadge");
       const slotSwitcher = document.getElementById("mapSlotSwitcher");
 
       if (pickingIndex !== null) {
         if (frame) frame.style.display = "none";
         if (leafletEl) leafletEl.style.display = "block";
-        if (badgeEl) badgeEl.style.display = "none";
         if (slotSwitcher) slotSwitcher.innerHTML = "";
         ensurePickerMapInitialized();
         if (markersLayer) {
@@ -1790,14 +1777,6 @@
         activeNavSlotIdx = 0;
       }
       const activeSlot = validSlots[activeNavSlotIdx] || validSlots[0];
-      const slotLabel = (activeSlot && activeSlot.label) || "導航";
-      const slotQuery = ((activeSlot && activeSlot.query) || "").trim() || stop.title.replace(/^\d+\.\s*/, "");
-
-      if (badgeEl) {
-        badgeEl.style.display = "block";
-        badgeEl.textContent = `🧭 ${slotLabel}：${slotQuery}`;
-        badgeEl.title = `${slotLabel}：${slotQuery}`;
-      }
 
       if (slotSwitcher) {
         slotSwitcher.innerHTML = "";
