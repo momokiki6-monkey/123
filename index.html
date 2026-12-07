@@ -401,6 +401,12 @@
     }
     .poll-opt-edit-row .edit-input { flex: 1; padding: 6px 9px; font-size: 14px; }
     .edit-row { display: flex; flex-direction: column; gap: 6px; margin-top: 2px; }
+    .edit-field-label {
+      font-size: 11.5px; font-weight: 800; color: #0369a1; margin-top: 2px;
+    }
+    .edit-coord-hint {
+      font-size: 11px; color: #64748b; line-height: 1.35;
+    }
     .edit-input, .edit-textarea {
       width: 100%; padding: 8px 10px; border: 1.5px solid #94a3b8; border-radius: 8px;
       font-size: 15px; font-family: inherit; background: #fff;
@@ -785,6 +791,85 @@
       return panel;
     }
 
+    /* ===== 導航位置輸入解析與連結產生 ===== */
+    function formatCoordText(lat, lng) {
+      const nLat = Number(lat);
+      const nLng = Number(lng);
+      if (Number.isFinite(nLat) && Number.isFinite(nLng)) {
+        return `${nLat.toFixed(5)}, ${nLng.toFixed(5)}`;
+      }
+      return "";
+    }
+
+    function getNavInputDisplayValue(item) {
+      const rawQuery = (item.navQuery || "").trim();
+      if (rawQuery) return rawQuery;
+      return formatCoordText(item.lat, item.lng);
+    }
+
+    function applyNavLocationInput(item, rawInput) {
+      const trimmed = (rawInput || "").trim();
+      if (!trimmed) {
+        item.navQuery = "";
+        return;
+      }
+
+      // 1. 檢查是否為「緯度, 經度」格式（如 22.3522, 120.3818）
+      const coordMatch = trimmed.match(/^\s*(-?\d+(?:\.\d+)?)\s*[,，\s]\s*(-?\d+(?:\.\d+)?)\s*$/);
+      if (coordMatch) {
+        const latVal = Number(coordMatch[1]);
+        const lngVal = Number(coordMatch[2]);
+        if (latVal >= -90 && latVal <= 90 && lngVal >= -180 && lngVal <= 180) {
+          item.lat = Number(latVal.toFixed(5));
+          item.lng = Number(lngVal.toFixed(5));
+          item.navQuery = `${item.lat}, ${item.lng}`;
+          return;
+        }
+      }
+
+      // 2. 檢查是否為 Google Maps 網址，嘗試抽出 @lat,lng 或 query / place 名稱
+      if (/^https?:\/\//i.test(trimmed)) {
+        const atMatch = trimmed.match(/@(-?\d+(?:\.\d+)?),(-?\d+(?:\.\d+)?)/);
+        if (atMatch) {
+          const latVal = Number(atMatch[1]);
+          const lngVal = Number(atMatch[2]);
+          if (latVal >= -90 && latVal <= 90 && lngVal >= -180 && lngVal <= 180) {
+            item.lat = Number(latVal.toFixed(5));
+            item.lng = Number(lngVal.toFixed(5));
+          }
+        }
+        try {
+          const parsedUrl = new URL(trimmed);
+          const qParam = parsedUrl.searchParams.get("query") || parsedUrl.searchParams.get("q") || parsedUrl.searchParams.get("destination");
+          const placeMatch = parsedUrl.pathname.match(/\/maps\/place\/([^/]+)/);
+          if (qParam && qParam.trim()) {
+            item.navQuery = decodeURIComponent(qParam.trim());
+            return;
+          }
+          if (placeMatch && placeMatch[1]) {
+            item.navQuery = decodeURIComponent(placeMatch[1].replace(/\+/g, " "));
+            return;
+          }
+        } catch (e) {}
+        item.navQuery = trimmed;
+        return;
+      }
+
+      // 3. 一般地點／店家關鍵字
+      item.navQuery = trimmed;
+    }
+
+    function buildNavUrl(item) {
+      const q = (item.navQuery || "").trim();
+      if (q) {
+        if (/^https?:\/\//i.test(q)) {
+          return q;
+        }
+        return `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(q)}`;
+      }
+      return `https://www.google.com/maps/search/?api=1&query=${item.lat},${item.lng}`;
+    }
+
     /* ===== 2 頭身 Q 版可愛風男女雙載外觀設定 ===== */
     const RIDER_PROFILE = {
       boyHairColor: "#4a2c18",
@@ -1161,6 +1246,7 @@
           "group": "",
           "title": "1. 【東港】電話預訂小蝌蚪起司餅（14:00 取）",
           "image": "",
+          "navQuery": "",
           "note": "於東港預計 10:00 撥打電話預訂小蝌蚪起司餅，預約下午 14:00 取貨。",
           "lat": 22.4682,
           "lng": 120.4472
@@ -1171,6 +1257,7 @@
           "group": "",
           "title": "2. 抵達白沙尾觀光港：接洽車行與民宿",
           "image": "",
+          "navQuery": "",
           "note": "與車行接洽載行李、領取機車共 9 台，並向民宿確認相關事項（訂購水上活動、晚餐訂位）。",
           "lat": 22.3522,
           "lng": 120.3818
@@ -1181,6 +1268,7 @@
           "group": "",
           "title": "3. 小琉球香村滷味麵食館",
           "image": "",
+          "navQuery": "",
           "note": "午餐時間（45分鐘），12:45 準時出發。",
           "lat": 22.3456,
           "lng": 120.3782
@@ -1191,6 +1279,7 @@
           "group": "",
           "title": "4. 杉福生態廊道 ＆ 福祿壽囍鯛魚燒",
           "image": "",
+          "navQuery": "",
           "note": "騎車4分鐘抵達杉福總店外帶鯛魚燒、生態廊道拍照（停留約20分鐘）。",
           "lat": 22.3418,
           "lng": 120.3632
@@ -1201,6 +1290,7 @@
           "group": "",
           "title": "5. 回「謐之境」民宿放行李＆換裝",
           "image": "",
+          "navQuery": "",
           "note": "12位獨木舟夥伴優先換好戲水服裝、全員上廁所拿證件，下午一路往北不折返！",
           "lat": 22.3396,
           "lng": 120.3665
@@ -1211,6 +1301,7 @@
           "group": "",
           "title": "6. 美人沙灘 ＆ 望海亭",
           "image": "",
+          "navQuery": "",
           "note": "往北騎車4分鐘抵達，居高臨下找海龜拍照，13:50 準時離開前往取餐與分流點。",
           "lat": 22.3492,
           "lng": 120.3698
@@ -1221,6 +1312,7 @@
           "group": "",
           "title": "7. 小蝌蚪起司餅（14:00 取餐）",
           "image": "",
+          "navQuery": "",
           "note": "往市區／碼頭方向順路領取 10:00 電話預訂的小蝌蚪起司餅，取餐後兩組隨即前往水上活動集合點！",
           "lat": 22.3508,
           "lng": 120.3806
@@ -1231,6 +1323,7 @@
           "group": "A",
           "title": "8. 🚤 A組：玻璃船（5人｜14:30航班）",
           "image": "",
+          "navQuery": "",
           "note": "14:20 白沙觀光碼頭 15 號攤位準時報到（必帶證件），14:30 出海航程約 40 分鐘。",
           "lat": 22.3522,
           "lng": 120.3818
@@ -1241,6 +1334,7 @@
           "group": "B",
           "title": "9. 🛶 B組：獨木舟（12人｜15:00場次）",
           "image": "",
+          "navQuery": "",
           "note": "14:30 抵達集合點報到著裝（12人著裝較久務必準時），15:00 下水開划 ➔ 16:30 上岸。",
           "lat": 22.3536,
           "lng": 120.3842
@@ -1251,6 +1345,7 @@
           "group": "AB",
           "title": "10. 🚤 A組花瓶岩／夯香魚／龍蝦洞／琉冰 ＆ 🛶 B組獨木舟上岸會合（可停留同行）",
           "image": "",
+          "navQuery": "",
           "note": "A組（15:15起）：下船後走東岸吃喝拍照（花瓶岩步道潮間帶、夯 日式碳烤香魚、龍蝦洞拍照、琉冰手作冰棒）。B組（16:30上岸）：獨木舟上岸後沖洗換裝，可選擇停留與A組一起吃喝拍照同行，或先回民宿梳洗休息。",
           "lat": 22.3554,
           "lng": 120.3812
@@ -1261,6 +1356,7 @@
           "group": "",
           "title": "11. 回「謐之境」民宿梳洗休息、兩組會合",
           "image": "",
+          "navQuery": "",
           "note": "全員回民宿沖洗換乾爽衣服休息。",
           "lat": 22.3396,
           "lng": 120.3665
@@ -1271,6 +1367,7 @@
           "group": "",
           "title": "12. 晚餐：家興海鮮碳烤自助吧",
           "image": "",
+          "navQuery": "",
           "note": "炭火燒烤吃到飽（記得帶現金）。",
           "lat": 22.3458,
           "lng": 120.3752
@@ -1281,6 +1378,7 @@
           "group": "",
           "title": "13. 夜間自由活動（夜遊導覽／包棟民宿聚會）",
           "image": "",
+          "navQuery": "",
           "note": "可參加夜間生態導覽、市區逛街或在民宿包棟聚會。",
           "lat": 22.3495,
           "lng": 120.3802
@@ -1293,6 +1391,7 @@
           "group": "A",
           "title": "1. 🤿 A組：深潛體驗（6人）",
           "image": "",
+          "navQuery": "",
           "note": "08:30 報到教學 ➔ 下水體驗 ➔ 約 10:30 上岸沖洗，回「謐之境」換乾衣服。",
           "lat": 22.3532,
           "lng": 120.3826
@@ -1303,6 +1402,7 @@
           "group": "B",
           "title": "2. 🥽 B組：浮潛找海龜（9人）",
           "image": "",
+          "navQuery": "",
           "note": "08:30 報到著裝 ➔ 下水找海龜 ➔ 約 10:00 上岸沖洗，回「謐之境」換乾衣服。",
           "lat": 22.3515,
           "lng": 120.3712
@@ -1313,6 +1413,7 @@
           "group": "",
           "title": "3. 午餐：梨小龍 或 相思麵",
           "image": "",
+          "navQuery": "",
           "note": "11:15 兩組會合出發！若吃相思麵，請 B 組派 2 人 11:10 先去佔位。",
           "lat": 22.3422,
           "lng": 120.3745
@@ -1323,6 +1424,7 @@
           "group": "",
           "title": "4. 百年老榕樹（＆ 白燈塔）",
           "image": "",
+          "navQuery": "",
           "note": "樹蔭乘涼拍照，順遊旁邊白色燈塔。",
           "lat": 22.3338,
           "lng": 120.3748
@@ -1333,6 +1435,7 @@
           "group": "",
           "title": "5. 厚石魚澳（拍大合照）",
           "image": "",
+          "navQuery": "",
           "note": "天然礁岩圍成的秘境海灣，17人必拍大合照。",
           "lat": 22.3268,
           "lng": 120.3718
@@ -1343,6 +1446,7 @@
           "group": "",
           "title": "6. 海找冰",
           "image": "",
+          "navQuery": "",
           "note": "海景第一排吃冰吹海風休息。",
           "lat": 22.3238,
           "lng": 120.3665
@@ -1353,6 +1457,7 @@
           "group": "",
           "title": "7. 紅番石",
           "image": "",
+          "navQuery": "",
           "note": "路邊奇岩合影留念。",
           "lat": 22.3248,
           "lng": 120.3618
@@ -1363,6 +1468,7 @@
           "group": "",
           "title": "8. 小本愛玉 小琉球旗艦店",
           "image": "",
+          "navQuery": "",
           "note": "必點海龜造型愛玉＋吹冷氣消暑。",
           "lat": 22.3315,
           "lng": 120.3622
@@ -1373,6 +1479,7 @@
           "group": "",
           "title": "9. 蛤板灣 威尼斯沙灘",
           "image": "",
+          "navQuery": "",
           "note": "下午光線最美、貝殼沙灘踩水踏浪。",
           "lat": 22.3372,
           "lng": 120.3612
@@ -1383,6 +1490,7 @@
           "group": "",
           "title": "10. 回「謐之境」稍作整理／換穿搭",
           "image": "",
+          "navQuery": "",
           "note": "補防曬、換美美穿搭準備看夕陽晚餐。",
           "lat": 22.3396,
           "lng": 120.3665
@@ -1393,6 +1501,7 @@
           "group": "",
           "title": "11. 晚餐：Sea Daze Liuqiu 或 餐海館",
           "image": "",
+          "navQuery": "",
           "note": "17:30 入座看西岸海景夕陽享用晚餐。",
           "lat": 22.3435,
           "lng": 120.3642
@@ -1405,6 +1514,7 @@
           "group": "",
           "title": "1. 起床整理、退房寄行李",
           "image": "",
+          "navQuery": "",
           "note": "請民宿載行李至碼頭，身分證／健保卡務必留身上！",
           "lat": 22.3396,
           "lng": 120.3665
@@ -1415,6 +1525,7 @@
           "group": "",
           "title": "2. 12花浪捲（取貨）＆ 寶哥麻花捲旗艦店",
           "image": "",
+          "navQuery": "",
           "note": "伴手禮第一站取貨與採買。",
           "lat": 22.3452,
           "lng": 120.3775
@@ -1425,6 +1536,7 @@
           "group": "",
           "title": "3. 澎坊小琉球白沙港店（免稅店）",
           "image": "",
+          "navQuery": "",
           "note": "⚠️ 務必於「開船前 1 小時」完成結帳！（12:00船➔11:00前；12:30船➔11:30前）",
           "lat": 22.3518,
           "lng": 120.3812
@@ -1435,6 +1547,7 @@
           "group": "",
           "title": "4. 禾豐－手撕魷魚專賣（海龜棒棒糖）中山店",
           "image": "",
+          "navQuery": "",
           "note": "購買現烤手撕魷魚與海龜棒棒糖伴手禮。",
           "lat": 22.3495,
           "lng": 120.3802
@@ -1445,6 +1558,7 @@
           "group": "",
           "title": "5. 還機車、領行李、碼頭提領免稅品 ➔ 登船返東港",
           "image": "",
+          "navQuery": "",
           "note": "憑身分證件於碼頭免稅提貨處領取商品後登船。",
           "lat": 22.3522,
           "lng": 120.3818
@@ -1455,6 +1569,7 @@
           "group": "",
           "title": "6. 東港午餐（華僑市場生魚片黑輪 或 海產餐廳）",
           "image": "",
+          "navQuery": "",
           "note": "17人聚餐享用東港新鮮海產。",
           "lat": 22.4645,
           "lng": 120.4452
@@ -1467,6 +1582,7 @@
           "group": "",
           "title": "1. 睡飽起床、退房寄行李",
           "image": "",
+          "navQuery": "",
           "note": "請民宿載行李至碼頭，身分證／健保卡務必留身上！",
           "lat": 22.3396,
           "lng": 120.3665
@@ -1477,6 +1593,7 @@
           "group": "",
           "title": "2. 12花浪捲（取貨）＆ 寶哥麻花捲旗艦店",
           "image": "",
+          "navQuery": "",
           "note": "伴手禮第一站取貨與採買。",
           "lat": 22.3452,
           "lng": 120.3775
@@ -1487,6 +1604,7 @@
           "group": "",
           "title": "3. 午餐：白沙碼頭商圈（高記在地小吃／筑安心等）",
           "image": "",
+          "navQuery": "",
           "note": "在小琉球市區享用在地午餐。",
           "lat": 22.3502,
           "lng": 120.3808
@@ -1497,6 +1615,7 @@
           "group": "",
           "title": "4. 澎坊小琉球白沙港店（免稅店）",
           "image": "",
+          "navQuery": "",
           "note": "⚠️ 務必於「開船前 1 小時」完成結帳！（14:00船➔13:00前；14:30船➔13:30前）",
           "lat": 22.3518,
           "lng": 120.3812
@@ -1507,6 +1626,7 @@
           "group": "",
           "title": "5. 禾豐－手撕魷魚專賣（海龜棒棒糖）中山店",
           "image": "",
+          "navQuery": "",
           "note": "購買現烤手撕魷魚與海龜棒棒糖伴手禮。",
           "lat": 22.3495,
           "lng": 120.3802
@@ -1517,6 +1637,7 @@
           "group": "",
           "title": "6. 還機車、領行李、碼頭提領免稅品 ➔ 登船返東港",
           "image": "",
+          "navQuery": "",
           "note": "憑身分證件於碼頭免稅提貨處領取商品後登船返程。",
           "lat": 22.3522,
           "lng": 120.3818
@@ -1537,6 +1658,11 @@
       const merged = Object.assign({}, DEFAULT_DATA, rawObj || {});
       if (!SCENE_PRESETS[merged.sceneMode]) merged.sceneMode = "coastal";
       merged.collapsedStops = Object.assign({ day1: [], day2: [], day3A: [], day3B: [] }, (rawObj && rawObj.collapsedStops) || {});
+      ["day1", "day2", "day3A", "day3B"].forEach(k => {
+        if (Array.isArray(merged[k])) {
+          merged[k] = merged[k].map(st => Object.assign({ navQuery: "" }, st || {}));
+        }
+      });
       if (!Array.isArray(merged.stay) || merged.stay.length === 0) {
         merged.stay = JSON.parse(JSON.stringify(DEFAULT_DATA.stay));
       }
@@ -1694,8 +1820,11 @@
         if (pickingIndex === null) return;
         const key = getActiveScheduleKey();
         if (!key) return;
-        state[key][pickingIndex].lat = Number(e.latlng.lat.toFixed(5));
-        state[key][pickingIndex].lng = Number(e.latlng.lng.toFixed(5));
+        const latVal = Number(e.latlng.lat.toFixed(5));
+        const lngVal = Number(e.latlng.lng.toFixed(5));
+        state[key][pickingIndex].lat = latVal;
+        state[key][pickingIndex].lng = lngVal;
+        state[key][pickingIndex].navQuery = `${latVal}, ${lngVal}`;
         pickingIndex = null;
         saveLocalDraftOnly();
         document.getElementById("pickBanner").classList.remove("show");
@@ -2033,7 +2162,7 @@
           const navLink = document.createElement("a");
           navLink.className = "nav-go-btn";
           navLink.textContent = "導航";
-          navLink.href = `https://www.google.com/maps/search/?api=1&query=${item.lat},${item.lng}`;
+          navLink.href = buildNavUrl(item);
           navLink.target = "_blank";
           navLink.rel = "noopener";
           navLink.addEventListener("click", (e) => e.stopPropagation());
@@ -2060,6 +2189,24 @@
           titleIn.placeholder = "站點名稱";
           if (item.textColor) titleIn.style.color = item.textColor;
           titleIn.addEventListener("input", () => { item.title = titleIn.value; saveLocalDraftOnly(); });
+
+          const navLbl = document.createElement("div");
+          navLbl.className = "edit-field-label";
+          navLbl.textContent = "🧭 正確導航位置（可填地點名稱、經緯度或 Google Maps 連結）";
+
+          const navIn = document.createElement("input");
+          navIn.className = "edit-input";
+          navIn.value = getNavInputDisplayValue(item);
+          navIn.placeholder = "例：小琉球香村滷味麵食館 或 22.3456, 120.3782 或地圖網址";
+          navIn.addEventListener("input", () => {
+            applyNavLocationInput(item, navIn.value);
+            saveLocalDraftOnly();
+            renderMap();
+          });
+
+          const navHint = document.createElement("div");
+          navHint.className = "edit-coord-hint";
+          navHint.textContent = `目前地圖座標：${formatCoordText(item.lat, item.lng)}（輸入經緯度或點地圖可更新標記位置）`;
 
           const imgIn = document.createElement("input");
           imgIn.className = "edit-input";
@@ -2118,6 +2265,9 @@
 
           editRow.appendChild(timeIn);
           editRow.appendChild(titleIn);
+          editRow.appendChild(navLbl);
+          editRow.appendChild(navIn);
+          editRow.appendChild(navHint);
           editRow.appendChild(imgIn);
           editRow.appendChild(noteIn);
           editRow.appendChild(colorPicker);
@@ -2133,7 +2283,7 @@
         addBtn.className = "add-item-btn";
         addBtn.textContent = "＋ 新增行程站點";
         addBtn.addEventListener("click", () => {
-          list.push({ phase: "", time: "待定", group: "", title: "新站點", image: "", note: "", lat: 22.345, lng: 120.375, bgColor: "", borderColor: "", textColor: "" });
+          list.push({ phase: "", time: "待定", group: "", title: "新站點", image: "", navQuery: "", note: "", lat: 22.345, lng: 120.375, bgColor: "", borderColor: "", textColor: "" });
           saveLocalDraftOnly();
           renderScheduleList();
           renderMap();
