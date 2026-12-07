@@ -894,23 +894,6 @@
       letter-spacing: 0.3px;
       word-break: break-word;
     }
-    .selected-group-tag {
-      display: inline-block;
-      margin-right: 6px;
-      padding: 1px 7px;
-      border-radius: 6px;
-      font-size: 14.5px;
-      font-weight: 900;
-      vertical-align: baseline;
-    }
-    .selected-group-tag.live {
-      background: #b45309;
-      color: #ffffff;
-    }
-    .selected-group-tag.preview {
-      background: #0369a1;
-      color: #ffffff;
-    }
     .stop-card.current .stop-title-box {
       background: linear-gradient(90deg, #fde68a 0%, #fef3c7 100%) !important;
       border-color: #f59e0b !important;
@@ -1062,27 +1045,64 @@
       padding-top: 6px; border-top: 1px dashed var(--border); white-space: pre-line;
     }
 
+    /* 編輯模式內嵌：版面配色與字體設定面板 */
+    .edit-appearance-box {
+      background: var(--card);
+      border: 2px solid var(--accent);
+      border-radius: 12px;
+      padding: 10px 12px;
+      margin-bottom: 12px;
+      box-shadow: 0 3px 10px rgba(0, 0, 0, 0.2);
+    }
+    .edit-appearance-toggle {
+      width: 100%;
+      background: transparent;
+      border: none;
+      padding: 2px 0;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      cursor: pointer;
+      color: var(--title-text);
+      font-size: 14.5px;
+      font-weight: 900;
+      text-align: left;
+    }
+    .edit-appearance-sub {
+      font-size: 11.5px;
+      font-weight: 700;
+      color: var(--muted);
+      margin-top: 3px;
+    }
+    .edit-appearance-body {
+      margin-top: 10px;
+      padding-top: 8px;
+      border-top: 1px dashed var(--border);
+    }
+
     /* 版面風格與字體選擇樣式 */
     .theme-group-heading {
-      font-size: 13.5px;
+      font-size: 13px;
       font-weight: 900;
       color: var(--phase-text);
       background: var(--phase-bg);
       border-left: 4px solid var(--phase-border);
-      padding: 6px 10px;
+      padding: 5px 9px;
       border-radius: 7px;
-      margin: 12px 0 8px;
+      margin: 10px 0 7px;
     }
+    .theme-group-heading:first-child { margin-top: 0; }
     .font-grid {
       display: grid;
       grid-template-columns: 1fr 1fr;
-      gap: 8px;
+      gap: 7px;
       margin-bottom: 10px;
     }
     .font-option-card {
       border: 2px solid #cbd5e1;
-      border-radius: 11px;
-      padding: 10px 11px;
+      border-radius: 10px;
+      padding: 8px 10px;
       background: #ffffff;
       cursor: pointer;
       text-align: left;
@@ -1098,23 +1118,23 @@
       box-shadow: 0 3px 10px rgba(245, 158, 11, 0.24);
     }
     .font-option-name {
-      font-size: 13.5px;
+      font-size: 13px;
       font-weight: 900;
       color: #0f172a;
-      margin-bottom: 3px;
+      margin-bottom: 2px;
     }
     .font-option-sample {
-      font-size: 14px;
+      font-size: 13px;
       font-weight: 700;
       color: #334155;
-      line-height: 1.35;
+      line-height: 1.32;
     }
     .font-option-badge {
       display: inline-block;
-      margin-top: 5px;
-      font-size: 10.5px;
+      margin-top: 4px;
+      font-size: 10px;
       font-weight: 900;
-      padding: 1px 7px;
+      padding: 1px 6px;
       border-radius: 999px;
       background: #d97706;
       color: #ffffff;
@@ -1122,15 +1142,15 @@
 
     .theme-option-card {
       border: 2px solid #cbd5e1;
-      border-radius: 12px;
-      padding: 12px;
-      margin-bottom: 10px;
+      border-radius: 11px;
+      padding: 10px;
+      margin-bottom: 8px;
       background: #ffffff;
       cursor: pointer;
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 10px;
+      gap: 9px;
       transition: border-color 0.15s, transform 0.12s, box-shadow 0.15s;
     }
     .theme-option-card:hover {
@@ -1150,28 +1170,28 @@
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 6px;
-      margin-bottom: 6px;
+      gap: 5px;
+      margin-bottom: 5px;
       flex-wrap: wrap;
     }
     .theme-option-name {
-      font-size: 15px;
+      font-size: 14px;
       font-weight: 900;
       color: #0f172a;
     }
     .theme-badge-active {
-      font-size: 11px;
+      font-size: 10.5px;
       font-weight: 900;
-      padding: 2px 8px;
+      padding: 2px 7px;
       border-radius: 999px;
       background: #d97706;
       color: #ffffff;
       white-space: nowrap;
     }
     .theme-badge-elder {
-      font-size: 10.5px;
+      font-size: 10px;
       font-weight: 900;
-      padding: 2px 7px;
+      padding: 2px 6px;
       border-radius: 999px;
       background: #0f766e;
       color: #fef3c7;
@@ -1179,24 +1199,24 @@
     }
     .theme-swatch-strip {
       display: flex;
-      gap: 5px;
-      margin-bottom: 6px;
+      gap: 4px;
+      margin-bottom: 5px;
     }
     .theme-swatch-chip {
-      height: 18px;
+      height: 15px;
       flex: 1;
-      border-radius: 5px;
+      border-radius: 4px;
       border: 1px solid rgba(15, 23, 42, 0.22);
     }
     .theme-option-desc {
-      font-size: 12.5px;
+      font-size: 12px;
       color: #334155;
-      line-height: 1.48;
+      line-height: 1.42;
     }
     .theme-art-preview {
-      width: 62px;
-      height: 62px;
-      border-radius: 12px;
+      width: 54px;
+      height: 54px;
+      border-radius: 10px;
       border: 1px solid #94a3b8;
       flex-shrink: 0;
       display: flex;
@@ -1205,8 +1225,8 @@
       overflow: hidden;
     }
     .theme-art-preview svg {
-      width: 52px;
-      height: 52px;
+      width: 44px;
+      height: 44px;
     }
 
     .color-picker-panel {
@@ -1492,14 +1512,12 @@
         <button class="quick-tab" data-view="pricing">🏍️ 價目</button>
         <button class="quick-tab" data-view="departure">🚄 出發</button>
         <button class="quick-tab" data-view="notes">📋 注意</button>
-        <button class="quick-tab" data-view="theme">🎨 版面</button>
       </nav>
     </header>
 
     <div class="nav-dropdown" id="navDropdown" role="menu">
       <button class="nav-item share-menu-item" id="shareBtn" type="button">📤 分享行程給朋友</button>
       <div class="nav-divider"></div>
-      <button class="nav-item" data-view="theme">🎨 版面配色與字體</button>
       <button class="nav-item" data-view="notes">📋 注意事項</button>
       <button class="nav-item" data-view="stay">🏠 住宿尾款與房型</button>
       <button class="nav-item" data-view="pricing">🏍️ 租車與水上活動價目</button>
@@ -2711,6 +2729,7 @@
 
     let state = loadLocalState();
     let isEditing = false;
+    let isAppearanceOpen = false;
     let editSnapshot = null;
     let isUnlocked = false;
     let pendingAction = null;
@@ -2725,7 +2744,6 @@
     let map, markersLayer, routeLine;
 
     const VIEW_SHORT_LABELS = {
-      theme: "版面",
       notes: "注意",
       stay: "住宿",
       pricing: "價目",
@@ -2774,6 +2792,8 @@
 
     function normalizeState(rawObj) {
       const merged = Object.assign({}, DEFAULT_DATA, rawObj || {});
+      const validViews = ["notes", "stay", "pricing", "poll", "departure", "day1", "day2", "day3"];
+      if (!validViews.includes(merged.activeView)) merged.activeView = "day1";
       if (!THEME_PRESETS.some(t => t.id === merged.themePreset)) merged.themePreset = "dark_turtle";
       if (!FONT_PRESETS.some(f => f.id === merged.fontPreset)) merged.fontPreset = "sans_tc";
       if (merged.mapSizeMode === "shrunk") merged.mapSizeMode = "normal";
@@ -3191,6 +3211,168 @@
       renderAll();
     });
 
+    function createEditAppearancePanel(onRefresh) {
+      const currentTheme = applyThemePreset(state.themePreset || "dark_turtle");
+      const currentFont = applyFontPreset(state.fontPreset || "sans_tc");
+      const themeObj = THEME_PRESETS.find(t => t.id === currentTheme);
+      const fontObj = FONT_PRESETS.find(f => f.id === currentFont);
+
+      const box = document.createElement("div");
+      box.className = "edit-appearance-box";
+
+      const toggleBtn = document.createElement("button");
+      toggleBtn.type = "button";
+      toggleBtn.className = "edit-appearance-toggle";
+
+      const leftWrap = document.createElement("div");
+      const mainTitle = document.createElement("div");
+      mainTitle.textContent = "🎨 版面配色與版面字體設定";
+      const subTitle = document.createElement("div");
+      subTitle.className = "edit-appearance-sub";
+      subTitle.textContent = `目前：${(themeObj && themeObj.name.replace(/（.*）/, "")) || ""} ｜ ${(fontObj && fontObj.name.replace(/（.*）/, "")) || ""}`;
+      leftWrap.appendChild(mainTitle);
+      leftWrap.appendChild(subTitle);
+
+      const arrowSpan = document.createElement("span");
+      arrowSpan.textContent = isAppearanceOpen ? "▲ 收起" : "▼ 展開設定";
+      arrowSpan.style.fontSize = "12px";
+      arrowSpan.style.flexShrink = "0";
+
+      toggleBtn.appendChild(leftWrap);
+      toggleBtn.appendChild(arrowSpan);
+      toggleBtn.addEventListener("click", () => {
+        isAppearanceOpen = !isAppearanceOpen;
+        onRefresh();
+      });
+      box.appendChild(toggleBtn);
+
+      if (!isAppearanceOpen) return box;
+
+      const body = document.createElement("div");
+      body.className = "edit-appearance-body";
+
+      const fontHeading = document.createElement("div");
+      fontHeading.className = "theme-group-heading";
+      fontHeading.textContent = "🔤 版面字體選擇（共 6 款）";
+      body.appendChild(fontHeading);
+
+      const fontGrid = document.createElement("div");
+      fontGrid.className = "font-grid";
+
+      FONT_PRESETS.forEach(fp => {
+        const isFontSel = fp.id === currentFont;
+        const fCard = document.createElement("button");
+        fCard.type = "button";
+        fCard.className = "font-option-card" + (isFontSel ? " selected" : "");
+        fCard.addEventListener("click", () => {
+          state.fontPreset = applyFontPreset(fp.id);
+          saveLocalDraftOnly();
+          showToast(`已切換字體：「${fp.name}」（按「✅ 完成」同步全團）`);
+          onRefresh();
+        });
+
+        const fName = document.createElement("div");
+        fName.className = "font-option-name";
+        fName.textContent = fp.name;
+
+        const fSample = document.createElement("div");
+        fSample.className = "font-option-sample";
+        fSample.textContent = fp.sample;
+
+        fCard.appendChild(fName);
+        fCard.appendChild(fSample);
+
+        if (isFontSel) {
+          const badge = document.createElement("span");
+          badge.className = "font-option-badge";
+          badge.textContent = "✓ 使用中";
+          fCard.appendChild(badge);
+        }
+
+        fontGrid.appendChild(fCard);
+      });
+      body.appendChild(fontGrid);
+
+      const sections = [
+        { key: "dark", heading: "🌙 深色護眼配色（長輩眼睛最舒適・低藍光高對比）" },
+        { key: "light", heading: "☀️ 日間海洋配色（白天陽光下明亮清爽）" }
+      ];
+
+      sections.forEach(sec => {
+        const heading = document.createElement("div");
+        heading.className = "theme-group-heading";
+        heading.textContent = sec.heading;
+        body.appendChild(heading);
+
+        THEME_PRESETS.filter(p => p.group === sec.key).forEach(preset => {
+          const isSel = preset.id === currentTheme;
+          const optCard = document.createElement("div");
+          optCard.className = "theme-option-card" + (isSel ? " selected" : "");
+          optCard.addEventListener("click", () => {
+            const cleanName = preset.name.replace(/（.*）/, "");
+            state.themePreset = applyThemePreset(preset.id);
+            saveLocalDraftOnly();
+            showToast(`已切換配色：「${cleanName}」（按「✅ 完成」同步全團）`);
+            onRefresh();
+          });
+
+          const mainCol = document.createElement("div");
+          mainCol.className = "theme-option-main";
+
+          const top = document.createElement("div");
+          top.className = "theme-option-top";
+
+          const nameEl = document.createElement("div");
+          nameEl.className = "theme-option-name";
+          nameEl.textContent = preset.name;
+          top.appendChild(nameEl);
+
+          if (preset.elderBadge) {
+            const elderTag = document.createElement("span");
+            elderTag.className = "theme-badge-elder";
+            elderTag.textContent = preset.elderBadge;
+            top.appendChild(elderTag);
+          }
+
+          if (isSel) {
+            const badge = document.createElement("span");
+            badge.className = "theme-badge-active";
+            badge.textContent = "✓ 使用中";
+            top.appendChild(badge);
+          }
+
+          const strip = document.createElement("div");
+          strip.className = "theme-swatch-strip";
+          preset.colors.forEach(hex => {
+            const chip = document.createElement("div");
+            chip.className = "theme-swatch-chip";
+            chip.style.background = hex;
+            strip.appendChild(chip);
+          });
+
+          const descEl = document.createElement("div");
+          descEl.className = "theme-option-desc";
+          descEl.textContent = preset.desc;
+
+          mainCol.appendChild(top);
+          mainCol.appendChild(strip);
+          mainCol.appendChild(descEl);
+
+          const artBox = document.createElement("div");
+          artBox.className = "theme-art-preview";
+          artBox.style.background = preset.artBg;
+          artBox.innerHTML = preset.artSvg;
+
+          optCard.appendChild(mainCol);
+          optCard.appendChild(artBox);
+          body.appendChild(optCard);
+        });
+      });
+
+      box.appendChild(body);
+      return box;
+    }
+
     function renderScheduleList() {
       const container = document.getElementById("scheduleListContainer");
       const prevScroll = container.scrollTop;
@@ -3199,6 +3381,10 @@
       if (!key) return;
 
       updatePreviewBanner();
+
+      if (isEditing) {
+        container.appendChild(createEditAppearancePanel(() => renderScheduleList()));
+      }
 
       if (state.activeView === "day3") {
         const bar = document.createElement("div");
@@ -3310,7 +3496,7 @@
           } else if (isPreviewCard) {
             const pvPill = document.createElement("span");
             pvPill.className = "status-pill preview";
-            pvPill.textContent = "👀 預覽跟團位置";
+            pvPill.textContent = "👀 預覽位置";
             meta.appendChild(pvPill);
           }
           if (item.group === "A" || item.group === "AB") {
@@ -3331,16 +3517,7 @@
           titleBox.className = "stop-title-box";
           const title = document.createElement("div");
           title.className = "stop-title";
-
-          if (isLiveCurrent || isPreviewCard) {
-            const tagSpan = document.createElement("span");
-            tagSpan.className = "selected-group-tag " + (isLiveCurrent ? "live" : "preview");
-            tagSpan.textContent = isLiveCurrent ? "📍 目前跟團位置：" : "👀 預覽位置：";
-            title.appendChild(tagSpan);
-          }
-
-          const titleTextNode = document.createTextNode(item.title || "");
-          title.appendChild(titleTextNode);
+          title.textContent = item.title || "";
 
           if (item.textColor && !isLiveCurrent && !isPreviewCard) title.style.color = item.textColor;
           titleBox.appendChild(title);
@@ -3652,153 +3829,6 @@
       }
 
       container.scrollTop = prevScroll;
-    }
-
-    function applyAdminStyleChange(mutatorFn, toastText, pinDescText) {
-      requireAdmin(() => {
-        mutatorFn();
-        saveState(true, toastText);
-        renderInfoPage();
-      }, pinDescText);
-    }
-
-    function renderThemePage(container) {
-      const currentTheme = applyThemePreset(state.themePreset || "dark_turtle");
-      const currentFont = applyFontPreset(state.fontPreset || "sans_tc");
-
-      const introCard = document.createElement("div");
-      introCard.className = "info-card";
-      introCard.innerHTML = `
-        <div class="info-time">${isUnlocked ? "🔓 管理員已解鎖・即時全團同步" : "🔒 依管理員設定同步"}</div>
-        <div class="info-title">版面配色與版面字體設定</div>
-        <div class="info-body">${
-          isUnlocked
-            ? "您目前已解鎖管理權限，點選下方任一「版面字體」或「版面配色」會立即套用並同步至全團所有裝置。"
-            : "本頁面版面配色與字體由管理員統一設定並同步至全團；點選任一選項輸入管理密碼（3701）即可變更全團版面。"
-        }</div>
-      `;
-      container.appendChild(introCard);
-
-      const fontHeading = document.createElement("div");
-      fontHeading.className = "theme-group-heading";
-      fontHeading.textContent = "🔤 版面字體選擇（管理員同步・共 6 款）";
-      container.appendChild(fontHeading);
-
-      const fontGrid = document.createElement("div");
-      fontGrid.className = "font-grid";
-
-      FONT_PRESETS.forEach(fp => {
-        const isFontSel = fp.id === currentFont;
-        const fCard = document.createElement("button");
-        fCard.type = "button";
-        fCard.className = "font-option-card" + (isFontSel ? " selected" : "");
-        fCard.addEventListener("click", () => {
-          applyAdminStyleChange(
-            () => { state.fontPreset = applyFontPreset(fp.id); },
-            `已同步全團版面字體：「${fp.name}」`,
-            "變更全團版面字體需輸入管理者密碼（3701）"
-          );
-        });
-
-        const fName = document.createElement("div");
-        fName.className = "font-option-name";
-        fName.textContent = fp.name;
-
-        const fSample = document.createElement("div");
-        fSample.className = "font-option-sample";
-        fSample.textContent = fp.sample;
-
-        fCard.appendChild(fName);
-        fCard.appendChild(fSample);
-
-        if (isFontSel) {
-          const badge = document.createElement("span");
-          badge.className = "font-option-badge";
-          badge.textContent = "✓ 全團使用中";
-          fCard.appendChild(badge);
-        }
-
-        fontGrid.appendChild(fCard);
-      });
-
-      container.appendChild(fontGrid);
-
-      const sections = [
-        { key: "dark", heading: "🌙 深色護眼配色（長輩眼睛最舒適・低藍光高對比）" },
-        { key: "light", heading: "☀️ 日間海洋配色（白天陽光下明亮清爽）" }
-      ];
-
-      sections.forEach(sec => {
-        const heading = document.createElement("div");
-        heading.className = "theme-group-heading";
-        heading.textContent = sec.heading;
-        container.appendChild(heading);
-
-        THEME_PRESETS.filter(p => p.group === sec.key).forEach(preset => {
-          const isSel = preset.id === currentTheme;
-          const optCard = document.createElement("div");
-          optCard.className = "theme-option-card" + (isSel ? " selected" : "");
-          optCard.addEventListener("click", () => {
-            const cleanName = preset.name.replace(/（.*）/, "");
-            applyAdminStyleChange(
-              () => { state.themePreset = applyThemePreset(preset.id); },
-              `已同步全團版面配色：「${cleanName}」`,
-              "變更全團版面配色需輸入管理者密碼（3701）"
-            );
-          });
-
-          const mainCol = document.createElement("div");
-          mainCol.className = "theme-option-main";
-
-          const top = document.createElement("div");
-          top.className = "theme-option-top";
-
-          const nameEl = document.createElement("div");
-          nameEl.className = "theme-option-name";
-          nameEl.textContent = preset.name;
-          top.appendChild(nameEl);
-
-          if (preset.elderBadge) {
-            const elderTag = document.createElement("span");
-            elderTag.className = "theme-badge-elder";
-            elderTag.textContent = preset.elderBadge;
-            top.appendChild(elderTag);
-          }
-
-          if (isSel) {
-            const badge = document.createElement("span");
-            badge.className = "theme-badge-active";
-            badge.textContent = "✓ 全團使用中";
-            top.appendChild(badge);
-          }
-
-          const strip = document.createElement("div");
-          strip.className = "theme-swatch-strip";
-          preset.colors.forEach(hex => {
-            const chip = document.createElement("div");
-            chip.className = "theme-swatch-chip";
-            chip.style.background = hex;
-            strip.appendChild(chip);
-          });
-
-          const descEl = document.createElement("div");
-          descEl.className = "theme-option-desc";
-          descEl.textContent = preset.desc;
-
-          mainCol.appendChild(top);
-          mainCol.appendChild(strip);
-          mainCol.appendChild(descEl);
-
-          const artBox = document.createElement("div");
-          artBox.className = "theme-art-preview";
-          artBox.style.background = preset.artBg;
-          artBox.innerHTML = preset.artSvg;
-
-          optCard.appendChild(mainCol);
-          optCard.appendChild(artBox);
-          container.appendChild(optCard);
-        });
-      });
     }
 
     function handleCastVote(pollIdx, optIdx, voterNameInputEl) {
@@ -4157,12 +4187,11 @@
       const selEnd = activePollIdx !== null ? activeEl.selectionEnd : null;
 
       container.innerHTML = "";
-      const key = state.activeView;
-      if (key === "theme") {
-        renderThemePage(container);
-        container.scrollTop = prevScroll;
-        return;
+      if (isEditing) {
+        container.appendChild(createEditAppearancePanel(() => renderInfoPage()));
       }
+
+      const key = state.activeView;
       if (key === "poll") {
         renderPollPage(container);
         container.scrollTop = prevScroll;
@@ -4298,7 +4327,6 @@
       updateOnlineCountUI();
 
       const labels = {
-        theme: "版面配色與字體",
         notes: "注意事項",
         stay: "住宿尾款與房型",
         pricing: "租車與水上活動價目",
@@ -4413,6 +4441,7 @@
     document.getElementById("editToggleBtn").addEventListener("click", () => {
       if (isEditing) {
         isEditing = false;
+        isAppearanceOpen = false;
         editSnapshot = null;
         pickingIndex = null;
         lastEmbedUrl = "";
@@ -4439,6 +4468,7 @@
       }
       editSnapshot = null;
       isEditing = false;
+      isAppearanceOpen = false;
       pickingIndex = null;
       lastEmbedUrl = "";
       document.getElementById("pickBanner").classList.remove("show");
@@ -4707,7 +4737,7 @@
         console.warn("Firebase read skipped:", err);
       });
     } catch (err) {
-      console.warn("Firebase init skipped:", err);
+      console.warn("Firebase init fallback to localStorage:", err);
     }
   </script>
 </body>
