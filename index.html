@@ -130,9 +130,11 @@
       height: 28%; min-height: 170px; flex-shrink: 0; position: relative; border-bottom: 1px solid #7dd3fc;
       background: #bae6fd; transition: height 0.22s ease, min-height 0.22s ease; overflow: hidden;
     }
+    /* 地圖放大模式 */
     .map-box.expanded {
       height: 54vh; min-height: 340px; max-height: 440px;
     }
+    /* 地圖收起模式 */
     .map-box.collapsed {
       height: 38px; min-height: 38px; background: #e0f2fe;
     }
@@ -163,7 +165,7 @@
       width: 100%; height: 100%; border: 0; display: block; background: #bae6fd;
     }
 
-    /* 單站內嵌地圖中央紅標發光脈衝光環 */
+    /* ===== 單站內嵌地圖中央紅標發光脈衝光環 ===== */
     .embed-glow-beacon {
       position: absolute;
       top: 50%;
@@ -195,7 +197,7 @@
       100% { transform: scale(1.85); opacity: 0; }
     }
 
-    /* 雙點定位標記：目前位置（藍點）與目的地（紅標） */
+    /* 雙點定位標記：目前位置（藍點）與目的地（發光紅標） */
     .user-loc-pin {
       width: 20px; height: 20px; border-radius: 50%;
       background: #2563eb; border: 3px solid #ffffff;
@@ -248,11 +250,11 @@
       100% { transform: scale(1.95); opacity: 0; }
     }
 
-    /* 雙點距離與 Google 路線按鈕條 */
+    /* 雙點定位距離與 Google 路線按鈕條 */
     .route-info-pill {
       position: absolute; bottom: 8px; left: 8px; z-index: 810;
       display: none; align-items: center; gap: 6px;
-      background: rgba(15, 23, 42, 0.88); color: #fff;
+      background: rgba(15, 23, 42, 0.9); color: #fff;
       padding: 4px 9px; border-radius: 999px; font-size: 11px; font-weight: 800;
       box-shadow: 0 2px 6px rgba(15, 23, 42, 0.28);
       max-width: calc(100% - 16px);
@@ -264,6 +266,7 @@
       white-space: nowrap;
     }
 
+    /* 多組導航切換膠囊：地圖右下角，避開左上角地點卡與左下角 Google 標誌/衛星圖按鈕 */
     .map-slot-switcher {
       position: absolute; bottom: 8px; right: 44px; z-index: 800;
       display: flex; align-items: center; gap: 4px; flex-wrap: wrap; justify-content: flex-end;
@@ -298,6 +301,7 @@
     }
     .pick-banner.show { display: block; }
 
+    /* 本機預覽返回列 */
     .preview-banner {
       display: none;
       align-items: center;
@@ -331,6 +335,7 @@
       white-space: nowrap;
     }
 
+    /* 海洋風漸層＋海浪波紋背景 */
     .list-box,
     .info-page {
       background-color: #e6f6fe;
@@ -458,6 +463,14 @@
       font-size: 14.5px; font-weight: 800; color: #0f172a; line-height: 1.35;
       letter-spacing: 0.15px; word-break: break-word;
     }
+    .stop-photo {
+      width: 100%; max-height: 220px; object-fit: cover; border-radius: 8px; display: block;
+      margin-top: 7px; border: 1px solid #bae6fd; background: #e0f2fe;
+    }
+    .stop-photo-fallback {
+      padding: 8px 10px; border-radius: 7px; background: #f0f9ff; border: 1px dashed #7dd3fc;
+      color: #0369a1; font-size: 12px; margin-top: 6px; text-align: center;
+    }
     .stop-note {
       font-size: 13px; color: #334155; margin-top: 5px; padding-top: 5px;
       border-top: 1px dashed rgba(2, 132, 199, 0.28); line-height: 1.5; letter-spacing: 0.1px;
@@ -477,6 +490,15 @@
     .info-card {
       background: rgba(255, 255, 255, 0.95); border-radius: 11px; padding: 12px 14px; margin-bottom: 10px;
       border: 1px solid #bae6fd; box-shadow: 0 2px 6px rgba(2, 132, 199, 0.07);
+      transition: background 0.15s, border-color 0.15s;
+    }
+    .info-photo {
+      width: 100%; border-radius: 9px; display: block; margin-bottom: 10px;
+      border: 1px solid #bae6fd; background: #e0f2fe;
+    }
+    .info-photo-fallback {
+      padding: 10px 12px; border-radius: 8px; background: #f0f9ff; border: 1px dashed #7dd3fc;
+      color: #0369a1; font-size: 12.5px; margin-bottom: 10px; text-align: center;
     }
     .info-time {
       display: inline-block; background: #e0f2fe; color: #0369a1;
@@ -487,9 +509,180 @@
       font-size: 13.5px; color: #334155; line-height: 1.6; letter-spacing: 0.15px;
       padding-top: 6px; border-top: 1px dashed rgba(2, 132, 199, 0.28); white-space: pre-line;
     }
+
+    /* 雙排預設色票快選器 */
+    .color-picker-panel {
+      background: rgba(240, 249, 255, 0.92);
+      border: 1px solid #bae6fd;
+      border-radius: 8px;
+      padding: 7px 9px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+    .color-picker-row {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+    .color-picker-label {
+      font-size: 11.5px;
+      font-weight: 800;
+      color: #475569;
+      min-width: 56px;
+      flex-shrink: 0;
+    }
+    .color-swatches {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+    .swatch-btn {
+      width: 24px;
+      height: 24px;
+      border-radius: 50%;
+      border: 1.5px solid #94a3b8;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 11px;
+      font-weight: 900;
+      padding: 0;
+      transition: transform 0.12s, box-shadow 0.12s;
+    }
+    .swatch-btn:hover { transform: scale(1.08); }
+    .swatch-btn.selected {
+      box-shadow: 0 0 0 2px #fff, 0 0 0 4px #0284c7;
+      transform: scale(1.08);
+    }
+    .swatch-btn.text-swatch {
+      background: #fff;
+      font-size: 12px;
+      font-weight: 900;
+    }
+
+    .poll-header-row {
+      display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 6px;
+    }
+    .poll-total-badge {
+      font-size: 12px; font-weight: 800; color: #0369a1; background: #e0f2fe;
+      padding: 2px 8px; border-radius: 999px; white-space: nowrap;
+    }
+    .poll-desc {
+      font-size: 13px; color: #475569; line-height: 1.5; margin-bottom: 8px; white-space: pre-line;
+    }
+    .voter-name-box {
+      display: flex; align-items: center; gap: 8px;
+      background: #f0f9ff; border: 1.5px solid #bae6fd; border-radius: 10px;
+      padding: 7px 10px; margin-bottom: 10px;
+    }
+    .voter-name-label {
+      font-size: 12.5px; font-weight: 800; color: #0369a1; white-space: nowrap;
+    }
+    .voter-name-input {
+      flex: 1; min-width: 0; border: 1px solid #93c5fd; border-radius: 7px;
+      padding: 6px 9px; font-size: 14px; font-weight: 700; color: #0f172a; background: #fff;
+    }
+    .poll-status-hint {
+      font-size: 12px; font-weight: 700; color: #475569; margin-bottom: 8px;
+    }
+    .poll-opt-list { display: flex; flex-direction: column; gap: 7px; }
+    .poll-opt-btn {
+      width: 100%; text-align: left; background: #f8fafc; border: 1.5px solid #bae6fd;
+      border-radius: 10px; padding: 9px 11px; cursor: pointer; transition: border-color 0.15s, background 0.15s;
+    }
+    .poll-opt-btn:hover { border-color: #0284c7; background: #f0f9ff; }
+    .poll-opt-btn.my-vote { border-color: #0284c7; background: #e0f2fe; box-shadow: 0 0 0 1px #0284c7; }
+    .poll-opt-btn.leading { border-color: #f97316; background: #fff7ed; }
+    .poll-opt-btn.leading.my-vote { border-color: #ea580c; background: #ffedd5; box-shadow: 0 0 0 1px #ea580c; }
+    .poll-opt-top {
+      display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 5px;
+    }
+    .poll-opt-label { font-size: 14px; font-weight: 800; color: #0f172a; word-break: break-word; }
+    .poll-opt-stat { font-size: 12.5px; font-weight: 800; color: #0369a1; white-space: nowrap; }
+    .poll-opt-btn.leading .poll-opt-stat { color: #c2410c; }
+    .poll-bar-track {
+      width: 100%; height: 7px; border-radius: 999px; background: #e2e8f0; overflow: hidden; margin-bottom: 6px;
+    }
+    .poll-bar-fill {
+      height: 100%; background: #0284c7; border-radius: 999px; transition: width 0.25s ease;
+    }
+    .poll-opt-btn.leading .poll-bar-fill { background: #f97316; }
+    .poll-voters-line {
+      font-size: 12px; color: #334155; line-height: 1.45; word-break: break-word;
+    }
+    .poll-voters-empty {
+      color: #94a3b8; font-style: italic;
+    }
+    .poll-opt-edit-row {
+      display: flex; align-items: center; gap: 6px; margin-top: 6px;
+    }
+    .poll-opt-edit-row .edit-input { flex: 1; padding: 6px 9px; font-size: 14px; }
     .edit-row { display: flex; flex-direction: column; gap: 6px; margin-top: 2px; }
-    .edit-field-label { font-size: 11.5px; font-weight: 800; color: #0369a1; margin-top: 2px; }
-    .edit-coord-hint { font-size: 11px; color: #64748b; line-height: 1.35; }
+    .edit-field-label {
+      font-size: 11.5px; font-weight: 800; color: #0369a1; margin-top: 2px;
+    }
+    .edit-coord-hint {
+      font-size: 11px; color: #64748b; line-height: 1.35;
+    }
+    .nav-slots-box {
+      background: #f0f9ff;
+      border: 1px solid #bae6fd;
+      border-radius: 8px;
+      padding: 7px 8px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+    .nav-slot-row {
+      display: flex;
+      align-items: center;
+      gap: 5px;
+    }
+    .nav-slot-badge {
+      font-size: 11px;
+      font-weight: 800;
+      color: #0369a1;
+      background: #e0f2fe;
+      padding: 3px 6px;
+      border-radius: 5px;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+    .nav-slot-label-in {
+      width: 78px;
+      flex-shrink: 0;
+      padding: 6px 7px;
+      border: 1.5px solid #94a3b8;
+      border-radius: 7px;
+      font-size: 13px;
+      font-family: inherit;
+      background: #fff;
+    }
+    .nav-slot-query-in {
+      flex: 1;
+      min-width: 0;
+      padding: 6px 8px;
+      border: 1.5px solid #94a3b8;
+      border-radius: 7px;
+      font-size: 13.5px;
+      font-family: inherit;
+      background: #fff;
+    }
+    .add-nav-slot-btn {
+      align-self: flex-start;
+      padding: 4px 9px;
+      border-radius: 6px;
+      border: 1px dashed #0284c7;
+      background: #fff;
+      color: #0369a1;
+      font-size: 12px;
+      font-weight: 800;
+      cursor: pointer;
+    }
     .edit-input, .edit-textarea {
       width: 100%; padding: 8px 10px; border: 1.5px solid #94a3b8; border-radius: 8px;
       font-size: 15px; font-family: inherit; background: #fff;
@@ -501,14 +694,63 @@
       font-size: 13px; font-weight: 700; cursor: pointer;
     }
     .mini-btn.pin { background: #fef3c7; border-color: #f59e0b; color: #92400e; }
+    .mini-btn.top-btn { background: #e0f2fe; border-color: #0284c7; color: #0369a1; }
     .mini-btn.del { background: #fee2e2; border-color: #ef4444; color: #b91c1c; }
+    .add-item-btn {
+      width: 100%; padding: 12px; border-radius: 12px; border: 2px dashed #0284c7;
+      background: rgba(224, 242, 254, 0.9); color: #0369a1; font-size: 15px; font-weight: 800; cursor: pointer;
+      margin-top: 6px;
+    }
+    .reset-default-btn {
+      width: 100%; padding: 10px; border-radius: 10px; border: 1.5px solid #fca5a5;
+      background: #fef2f2; color: #b91c1c; font-size: 13.5px; font-weight: 800; cursor: pointer;
+      margin-top: 10px;
+    }
     .toast {
       position: fixed; top: 96px; left: 50%; transform: translateX(-50%);
       background: rgba(12, 74, 110, 0.94); color: #fff; padding: 8px 16px; border-radius: 20px;
       font-size: 13px; font-weight: 700; z-index: 3000; opacity: 0; pointer-events: none;
       transition: opacity 0.2s; max-width: 90%; text-align: center;
+      box-shadow: 0 4px 12px rgba(2, 132, 199, 0.3);
     }
     .toast.show { opacity: 1; }
+    .modal-backdrop {
+      position: fixed; inset: 0; background: rgba(15,23,42,0.6); z-index: 4000;
+      display: none; align-items: center; justify-content: center; padding: 20px;
+    }
+    .modal-backdrop.open { display: flex; }
+    .modal-box {
+      width: 100%; max-width: 320px; background: #fff; border-radius: 16px; padding: 20px;
+      box-shadow: 0 20px 40px rgba(0,0,0,0.3); text-align: center;
+    }
+    .modal-title { font-size: 18px; font-weight: 800; margin-bottom: 6px; }
+    .modal-desc { font-size: 14px; color: #64748b; margin-bottom: 14px; line-height: 1.5; }
+    .pin-input {
+      width: 100%; padding: 11px; font-size: 20px; text-align: center; letter-spacing: 6px;
+      border: 2px solid #cbd5e1; border-radius: 10px; margin-bottom: 8px;
+    }
+    .pin-err { color: #dc2626; font-size: 13.5px; font-weight: 700; min-height: 20px; margin-bottom: 10px; }
+    .modal-btns { display: flex; gap: 8px; }
+    .modal-btn {
+      flex: 1; padding: 10px; border-radius: 10px; border: none; font-size: 15px; font-weight: 800; cursor: pointer;
+    }
+    .modal-cancel { background: #e2e8f0; color: #334155; }
+    .modal-confirm { background: #0284c7; color: #fff; }
+    .modal-danger { background: #dc2626; color: #fff; }
+    .share-url-box {
+      width: 100%; padding: 9px 10px; font-size: 16px; color: #0f172a;
+      background: #f1f5f9; border: 1.5px solid #cbd5e1; border-radius: 9px;
+      margin-bottom: 10px; text-align: left;
+    }
+    .share-actions { display: flex; flex-direction: column; gap: 8px; margin-bottom: 10px; }
+    .share-action-btn {
+      width: 100%; padding: 10px; border-radius: 10px; border: none;
+      font-size: 14.5px; font-weight: 800; cursor: pointer;
+      display: flex; align-items: center; justify-content: center; gap: 6px;
+      text-decoration: none;
+    }
+    .share-line { background: #06c755; color: #fff; }
+    .share-copy { background: #0284c7; color: #fff; }
   </style>
 </head>
 <body>
@@ -529,17 +771,35 @@
           </div>
         </div>
         <div class="topbar-right">
-          <button class="btn-sm btn-cancel-edit" id="cancelEditBtn">↩️ 取消</button>
+          <button class="btn-sm btn-share" id="shareBtn" title="分享行程給朋友">📤 分享</button>
+          <button class="btn-sm btn-cancel-edit" id="cancelEditBtn" title="放棄本次修改並復原">↩️ 取消</button>
           <button class="btn-sm btn-edit" id="editToggleBtn">✏️ 編輯</button>
           <button class="btn-sm btn-next" id="nextStopBtn">下一站 ➔</button>
         </div>
       </div>
+      <!-- 快速分頁列 -->
       <nav class="quick-tabs-bar" aria-label="快速分頁切換">
         <button class="quick-tab active" data-view="day1">3/19 Day1</button>
         <button class="quick-tab" data-view="day2">3/20 Day2</button>
         <button class="quick-tab" data-view="day3">3/21 Day3</button>
+        <button class="quick-tab" data-view="poll">🗳️ 投票</button>
+        <button class="quick-tab" data-view="stay">🏠 住宿</button>
+        <button class="quick-tab" data-view="pricing">🏍️ 價目</button>
+        <button class="quick-tab" data-view="departure">🚄 出發</button>
+        <button class="quick-tab" data-view="notes">📋 注意</button>
       </nav>
     </header>
+
+    <div class="nav-dropdown" id="navDropdown" role="menu">
+      <button class="nav-item" data-view="notes">📋 注意事項</button>
+      <button class="nav-item" data-view="stay">🏠 住宿尾款與房型</button>
+      <button class="nav-item" data-view="pricing">🏍️ 租車與水上活動價目</button>
+      <button class="nav-item" data-view="poll">🗳️ 活動投票</button>
+      <button class="nav-item" data-view="departure">🚄 當天出發時間排程</button>
+      <button class="nav-item active" data-view="day1"><span class="nav-item-inner"><span class="cal-date-icon"><span class="cal-date-top"></span><span class="cal-date-num">19</span></span><span>day1時間排程</span></span></button>
+      <button class="nav-item" data-view="day2"><span class="nav-item-inner"><span class="cal-date-icon"><span class="cal-date-top"></span><span class="cal-date-num">20</span></span><span>day2時間排程</span></span></button>
+      <button class="nav-item" data-view="day3"><span class="nav-item-inner"><span class="cal-date-icon"><span class="cal-date-top"></span><span class="cal-date-num">21</span></span><span>day3時間排程</span></span></button>
+    </div>
 
     <div class="map-schedule-wrap" id="mapScheduleWrap">
       <div class="map-box" id="mapBox">
@@ -569,7 +829,7 @@
       </div>
 
       <div class="preview-banner" id="previewBanner">
-        <span class="preview-banner-text" id="previewBannerText">👀 本機預覽中</span>
+        <span class="preview-banner-text" id="previewBannerText">👀 本機預覽中（不影響全團進度）</span>
         <button type="button" class="preview-return-btn" id="returnLiveBtn">回到全團進度</button>
       </div>
 
@@ -579,75 +839,251 @@
     <div class="info-page" id="infoPageContainer"></div>
   </div>
 
-  <div class="toast" id="toastMsg">已更新</div>
+  <div class="toast" id="toastMsg">已儲存並同步</div>
+
+  <div class="modal-backdrop" id="pinModal">
+    <div class="modal-box">
+      <div class="modal-title">🔒 輸入管理密碼</div>
+      <div class="modal-desc" id="pinModalDesc">請輸入管理者權限密碼（3701）</div>
+      <input type="password" inputmode="numeric" maxlength="8" class="pin-input" id="pinInput" autocomplete="off" />
+      <div class="pin-err" id="pinError"></div>
+      <div class="modal-btns">
+        <button class="modal-btn modal-cancel" id="pinCancelBtn">取消</button>
+        <button class="modal-btn modal-confirm" id="pinConfirmBtn">確認解鎖</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="modal-backdrop" id="confirmResetModal">
+    <div class="modal-box">
+      <div class="modal-title">↺ 恢復預設行程</div>
+      <div class="modal-desc">確定要將行程、住宿、價目與投票議題全部還原為內建預設值嗎？<br>（若要撤銷此動作，可在退出編輯前按「↩️ 取消」）</div>
+      <div class="modal-btns">
+        <button class="modal-btn modal-cancel" id="resetCancelBtn">取消</button>
+        <button class="modal-btn modal-danger" id="resetConfirmBtn">確認還原</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="modal-backdrop" id="shareModal">
+    <div class="modal-box">
+      <div class="modal-title">📤 分享行程給朋友</div>
+      <div class="modal-desc">傳送即時路線地圖連結給同行夥伴，可隨時查看目前所在站點與排程</div>
+      <input type="text" readonly class="share-url-box" id="shareUrlInput" />
+      <div class="share-actions">
+        <button class="share-action-btn share-copy" id="copyShareBtn">📋 複製連結與行程文字</button>
+        <a class="share-action-btn share-line" id="lineShareLink" target="_blank" rel="noopener">💬 直接傳送到 LINE 群組</a>
+      </div>
+      <div class="modal-btns">
+        <button class="modal-btn modal-cancel" id="shareCloseBtn">關閉</button>
+      </div>
+    </div>
+  </div>
 
   <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" crossorigin=""></script>
   <script>
-    const STORAGE_KEY = "xlq_17_trip_dual_loc_v1";
+    const EDIT_PIN = "3701";
+    const STORAGE_KEY = "xlq_17_trip_v30";
+    const VOTER_NAME_KEY = "xlq_17_voter_name";
+    const VOTER_DEVICE_KEY = "xlq_17_voter_device_id";
+    const MAX_NAV_SLOTS = 3;
 
-    const DEFAULT_DATA = {
-      activeView: "day1",
-      day3Plan: "A",
-      mapSizeMode: "normal",
-      currentIndex: { day1: 0, day2: 0, day3A: 0, day3B: 0 },
-      collapsedStops: { day1: [], day2: [], day3A: [], day3B: [] },
-      day1: [
-        { phase: "抵島接洽", time: "11:00－11:30", title: "1. 抵達白沙尾觀光港", navQuery: "白沙尾觀光港", note: "領取機車與接洽民宿。", lat: 22.3522, lng: 120.3818 },
-        { phase: "午餐", time: "12:00－12:45", title: "2. 小琉球香村滷味麵食館", navQuery: "小琉球香村滷味麵食館", note: "午餐時間。", lat: 22.3456, lng: 120.3782 },
-        { phase: "景點", time: "12:50－13:10", title: "3. 杉福生態廊道", navQuery: "杉福生態廊道", note: "生態廊道拍照。", lat: 22.3418, lng: 120.3632 }
-      ],
-      day2: [
-        { phase: "上午", time: "08:30－10:30", title: "1. 深潛／浮潛體驗", navQuery: "小琉球花瓶岩", note: "水上活動。", lat: 22.3532, lng: 120.3826 }
-      ],
-      day3A: [
-        { phase: "方案A", time: "09:00－09:45", title: "1. 退房寄行李", navQuery: "小琉球謐之境", note: "留妥證件。", lat: 22.3396, lng: 120.3665 }
-      ],
-      day3B: [
-        { phase: "方案B", time: "09:30－10:30", title: "1. 退房寄行李", navQuery: "小琉球謐之境", note: "留妥證件。", lat: 22.3396, lng: 120.3665 }
-      ]
-    };
+    const CARD_BG_PRESETS = [
+      { label: "預設白底", value: "", border: "", swatch: "#ffffff" },
+      { label: "暖陽淡黃", value: "#fef9c3", border: "#eab308", swatch: "#fef08a" },
+      { label: "警示淡紅", value: "#fee2e2", border: "#ef4444", swatch: "#fecaca" },
+      { label: "海島淡藍", value: "#e0f2fe", border: "#0284c7", swatch: "#bae6fd" },
+      { label: "翠綠淡綠", value: "#dcfce7", border: "#16a34a", swatch: "#bbf7d0" },
+      { label: "暮光淡紫", value: "#f3e8ff", border: "#9333ea", swatch: "#e9d5ff" }
+    ];
 
-    let state = loadLocalState();
-    let isEditing = false;
-    let pickingIndex = null;
-    let dualLocActive = false;
-    let userCoords = null; // { lat, lng }
-    let watchId = null;
-    let lastEmbedUrl = "";
-    let map, markersLayer, routeLine;
+    const CARD_TEXT_PRESETS = [
+      { label: "預設深黑", value: "", swatch: "#0f172a" },
+      { label: "警示紅字", value: "#b91c1c", swatch: "#dc2626" },
+      { label: "海洋藍字", value: "#0369a1", swatch: "#0284c7" },
+      { label: "森林綠字", value: "#15803d", swatch: "#16a34a" },
+      { label: "暖橘棕字", value: "#9a3412", swatch: "#c2410c" }
+    ];
 
-    function loadLocalState() {
-      try {
-        const raw = localStorage.getItem(STORAGE_KEY);
-        if (raw) return Object.assign({}, DEFAULT_DATA, JSON.parse(raw));
-      } catch (e) {}
-      return JSON.parse(JSON.stringify(DEFAULT_DATA));
+    function buildColorPickerPanel(item, onUpdate) {
+      const panel = document.createElement("div");
+      panel.className = "color-picker-panel";
+
+      const bgRow = document.createElement("div");
+      bgRow.className = "color-picker-row";
+      const bgLbl = document.createElement("span");
+      bgLbl.className = "color-picker-label";
+      bgLbl.textContent = "🎨 卡片底色";
+      const bgSwatches = document.createElement("div");
+      bgSwatches.className = "color-swatches";
+
+      CARD_BG_PRESETS.forEach(preset => {
+        const btn = document.createElement("button");
+        btn.type = "button";
+        const isSel = (item.bgColor || "") === preset.value;
+        btn.className = "swatch-btn" + (isSel ? " selected" : "");
+        btn.style.background = preset.swatch;
+        btn.title = preset.label;
+        if (preset.value === "") {
+          btn.textContent = "無";
+          btn.style.color = "#64748b";
+        }
+        btn.addEventListener("click", () => {
+          item.bgColor = preset.value;
+          item.borderColor = preset.border;
+          saveLocalDraftOnly();
+          onUpdate();
+        });
+        bgSwatches.appendChild(btn);
+      });
+
+      bgRow.appendChild(bgLbl);
+      bgRow.appendChild(bgSwatches);
+      panel.appendChild(bgRow);
+
+      const txtRow = document.createElement("div");
+      txtRow.className = "color-picker-row";
+      const txtLbl = document.createElement("span");
+      txtLbl.className = "color-picker-label";
+      txtLbl.textContent = "✒️ 字體顏色";
+      const txtSwatches = document.createElement("div");
+      txtSwatches.className = "color-swatches";
+
+      CARD_TEXT_PRESETS.forEach(preset => {
+        const btn = document.createElement("button");
+        btn.type = "button";
+        const isSel = (item.textColor || "") === preset.value;
+        btn.className = "swatch-btn text-swatch" + (isSel ? " selected" : "");
+        btn.style.color = preset.swatch;
+        btn.textContent = "A";
+        btn.title = preset.label;
+        btn.addEventListener("click", () => {
+          item.textColor = preset.value;
+          saveLocalDraftOnly();
+          onUpdate();
+        });
+        txtSwatches.appendChild(btn);
+      });
+
+      txtRow.appendChild(txtLbl);
+      txtRow.appendChild(txtSwatches);
+      panel.appendChild(txtRow);
+
+      return panel;
     }
 
-    function saveLocal() {
-      try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch (e) {}
+    function formatCoordText(lat, lng) {
+      const nLat = Number(lat);
+      const nLng = Number(lng);
+      if (Number.isFinite(nLat) && Number.isFinite(nLng)) {
+        return `${nLat.toFixed(5)}, ${nLng.toFixed(5)}`;
+      }
+      return "";
     }
 
-    function showToast(msg) {
-      const el = document.getElementById("toastMsg");
-      el.textContent = msg;
-      el.classList.add("show");
-      clearTimeout(window._toastTimer);
-      window._toastTimer = setTimeout(() => el.classList.remove("show"), 1800);
+    function ensureNavLinks(item) {
+      if (!Array.isArray(item.navLinks) || item.navLinks.length === 0) {
+        const initialQuery = (item.navQuery || "").trim() || formatCoordText(item.lat, item.lng);
+        item.navLinks = [{ label: "導航", query: initialQuery }];
+      }
+      if (item.navLinks.length > MAX_NAV_SLOTS) {
+        item.navLinks = item.navLinks.slice(0, MAX_NAV_SLOTS);
+      }
+      item.navLinks = item.navLinks.map((slot, i) => ({
+        label: (slot && typeof slot.label === "string") ? slot.label : (i === 0 ? "導航" : `導航${i + 1}`),
+        query: (slot && typeof slot.query === "string") ? slot.query : ""
+      }));
+      return item.navLinks;
     }
 
-    function getActiveKey() {
-      if (state.activeView === "day2") return "day2";
-      if (state.activeView === "day3") return state.day3Plan === "B" ? "day3B" : "day3A";
-      return "day1";
+    function parseNavQueryInput(rawInput) {
+      const trimmed = (rawInput || "").trim();
+      if (!trimmed) return { query: "", lat: null, lng: null };
+
+      const coordMatch = trimmed.match(/^\s*(-?\d+(?:\.\d+)?)\s*[,，\s]\s*(-?\d+(?:\.\d+)?)\s*$/);
+      if (coordMatch) {
+        const latVal = Number(coordMatch[1]);
+        const lngVal = Number(coordMatch[2]);
+        if (latVal >= -90 && latVal <= 90 && lngVal >= -180 && lngVal <= 180) {
+          const latFixed = Number(latVal.toFixed(5));
+          const lngFixed = Number(lngVal.toFixed(5));
+          return { query: `${latFixed}, ${lngFixed}`, lat: latFixed, lng: lngFixed };
+        }
+      }
+
+      if (/^https?:\/\//i.test(trimmed)) {
+        let latFixed = null;
+        let lngFixed = null;
+        const atMatch = trimmed.match(/@(-?\d+(?:\.\d+)?),(-?\d+(?:\.\d+)?)/);
+        if (atMatch) {
+          const latVal = Number(atMatch[1]);
+          const lngVal = Number(atMatch[2]);
+          if (latVal >= -90 && latVal <= 90 && lngVal >= -180 && lngVal <= 180) {
+            latFixed = Number(latVal.toFixed(5));
+            lngFixed = Number(lngVal.toFixed(5));
+          }
+        }
+        try {
+          const parsedUrl = new URL(trimmed);
+          const qParam = parsedUrl.searchParams.get("query") || parsedUrl.searchParams.get("q") || parsedUrl.searchParams.get("destination");
+          const placeMatch = parsedUrl.pathname.match(/\/maps\/place\/([^/]+)/);
+          if (qParam && qParam.trim()) {
+            return { query: decodeURIComponent(qParam.trim()), lat: latFixed, lng: lngFixed };
+          }
+          if (placeMatch && placeMatch[1]) {
+            return { query: decodeURIComponent(placeMatch[1].replace(/\+/g, " ")), lat: latFixed, lng: lngFixed };
+          }
+        } catch (e) {}
+        return { query: trimmed, lat: latFixed, lng: lngFixed };
+      }
+
+      return { query: trimmed, lat: null, lng: null };
     }
 
-    function getCurrentDestStop() {
-      const key = getActiveKey();
-      const list = state[key] || [];
-      if (!list.length) return null;
-      const idx = Math.min(state.currentIndex[key] || 0, list.length - 1);
-      return { key, list, idx, stop: list[idx] };
+    function applyNavSlotInput(item, slotIdx, rawInput) {
+      const links = ensureNavLinks(item);
+      if (!links[slotIdx]) return;
+      const parsed = parseNavQueryInput(rawInput);
+      links[slotIdx].query = parsed.query;
+
+      if (slotIdx === 0) {
+        item.navQuery = parsed.query;
+        if (parsed.lat !== null && parsed.lng !== null) {
+          item.lat = parsed.lat;
+          item.lng = parsed.lng;
+        }
+      }
+    }
+
+    function buildSlotNavUrl(slot, fallbackItem) {
+      const q = ((slot && slot.query) || "").trim();
+      if (q) {
+        if (/^https?:\/\//i.test(q)) return q;
+        return `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(q)}`;
+      }
+      return `https://www.google.com/maps/search/?api=1&query=${fallbackItem.lat},${fallbackItem.lng}`;
+    }
+
+    function buildSlotEmbedMapUrl(slot, fallbackItem) {
+      const rawQ = ((slot && slot.query) || "").trim();
+      let embedQuery = "";
+      if (rawQ) {
+        if (/^https?:\/\//i.test(rawQ)) {
+          const parsed = parseNavQueryInput(rawQ);
+          if (parsed.query && !/^https?:\/\//i.test(parsed.query)) {
+            embedQuery = parsed.query;
+          } else if (parsed.lat !== null && parsed.lng !== null) {
+            embedQuery = `${parsed.lat},${parsed.lng}`;
+          } else {
+            embedQuery = `${fallbackItem.lat},${fallbackItem.lng}`;
+          }
+        } else {
+          embedQuery = rawQ;
+        }
+      } else {
+        embedQuery = `${fallbackItem.lat},${fallbackItem.lng}`;
+      }
+      return `https://maps.google.com/maps?q=${encodeURIComponent(embedQuery)}&t=m&z=16&output=embed&hl=zh-TW`;
     }
 
     function haversineMeters(lat1, lng1, lat2, lng2) {
@@ -665,32 +1101,810 @@
       return meters >= 1000 ? `${(meters / 1000).toFixed(2)} km` : `${Math.round(meters)} m`;
     }
 
-    function buildGoogleRouteUrl(origin, destStop) {
-      const originParam = origin ? `${origin.lat},${origin.lng}` : "";
-      const destParam = (destStop.navQuery && destStop.navQuery.trim())
-        ? destStop.navQuery.trim()
-        : `${destStop.lat},${destStop.lng}`;
+    function buildGoogleRouteUrl(origin, destStop, activeSlot) {
+      const destParam = (activeSlot && (activeSlot.query || "").trim())
+        || (destStop.navQuery && destStop.navQuery.trim())
+        || `${destStop.lat},${destStop.lng}`;
       const params = new URLSearchParams({ api: "1", destination: destParam });
-      if (originParam) params.set("origin", originParam);
+      if (origin && Number.isFinite(origin.lat) && Number.isFinite(origin.lng)) {
+        params.set("origin", `${origin.lat},${origin.lng}`);
+      }
       return `https://www.google.com/maps/dir/?${params.toString()}`;
     }
 
-    function ensureLeaflet() {
+    function getSavedVoterName() {
+      try { return (localStorage.getItem(VOTER_NAME_KEY) || "").trim(); } catch (e) { return ""; }
+    }
+
+    function setSavedVoterName(name) {
+      try { localStorage.setItem(VOTER_NAME_KEY, (name || "").trim()); } catch (e) {}
+    }
+
+    function getVoterDeviceId() {
+      try {
+        let id = localStorage.getItem(VOTER_DEVICE_KEY);
+        if (!id) {
+          id = "dev_" + Math.random().toString(36).slice(2, 10) + "_" + Date.now().toString(36);
+          localStorage.setItem(VOTER_DEVICE_KEY, id);
+        }
+        return id;
+      } catch (e) {
+        return "dev_fallback";
+      }
+    }
+
+    function buildVoterKey(name) {
+      const cleanName = (name || "").trim().toLowerCase();
+      return `${getVoterDeviceId()}::${cleanName}`;
+    }
+
+    const DEFAULT_DATA = {
+      activeView: "day1",
+      day3Plan: "A",
+      mapSizeMode: "normal",
+      currentIndex: { day1: 0, day2: 0, day3A: 0, day3B: 0 },
+      collapsedStops: { day1: [], day2: [], day3A: [], day3B: [] },
+      notes: [
+        {
+          time: "行前必備",
+          title: "證件、現金與個人裝備",
+          body: "1. 務必攜帶身分證／健保卡（搭船、水上活動報到、免稅店結帳與碼頭提貨皆需查驗）。\n2. 部分餐飲（如家興海鮮碳烤、在地小吃）與水上活動加購建議備妥現金。\n3. 戲水衣物、防曬用品、換洗衣物與個人常備藥品請依個人需求準備。",
+          bgColor: "",
+          borderColor: "",
+          textColor: ""
+        },
+        {
+          time: "分組與集合",
+          title: "17人分組與時間控管",
+          body: "1. 行程中部分時段將依人數與項目分組進行，集合與報到請務必提前抵達，避免影響後續船班或場次。\n2. 第3天前往澎坊免稅店結帳，請務必於開船前 1 小時完成，並留足還車、取行李與提貨時間。",
+          bgColor: "",
+          borderColor: "",
+          textColor: ""
+        },
+        {
+          time: "安全與環保",
+          title: "海上活動安全與生態維護",
+          body: "1. 參與玻璃船、獨木舟、深潛或浮潛時，請全程聽從教練與工作人員指示並穿戴救生裝備。\n2. 觀察海龜與潮間帶生態時請保持距離、不觸碰、不餵食，共同守護小琉球海洋環境。",
+          bgColor: "",
+          borderColor: "",
+          textColor: ""
+        }
+      ],
+      stay: [
+        {
+          time: "尾款結算",
+          title: "謐之境海景包棟民宿｜住宿尾款結算",
+          image: "./16852.jpg",
+          body: "• 住宿確定：17 人\n• 總金額：$58,800\n• 扣除已付訂金：$21,700\n• 剩餘尾款：$37,100\n\n【每人整數收費】\n• 原 15 人：每人 $2,010（已扣訂金）\n• 新 2 人：每人 $3,460",
+          bgColor: "",
+          borderColor: "",
+          textColor: ""
+        },
+        {
+          time: "樓層與房型",
+          title: "謐之境海景包棟民宿｜樓層規劃與包含項目",
+          image: "./16853.jpg",
+          body: "• 四樓規劃：雙人房（季漾＆男友）、四人房（勁仁、至恩、a朋友）\n• 三樓規劃：雙人房（邱程＆女友）、四人房（采緹、b朋友、b女兒、a朋友女兒）\n• 二樓規劃：雙人房（至呈夫妻）、四人房（宜臻、淑秋、雪玉、孝親）\n• 一樓規劃：休閒活動區\n\n※ 重點說明：住宿包含 2 日早餐會送至大廳＆包含來回船票",
+          bgColor: "",
+          borderColor: "",
+          textColor: ""
+        }
+      ],
+      pricing: [
+        {
+          time: "DAY1｜租賃機車價目表",
+          title: "1. 島上租賃機車",
+          image: "",
+          body: "• 費用：租三天二夜一台 800 元\n• 參與人數：17 人\n• 配置方式：以 2 人 1 台為主（9 台）",
+          bgColor: "",
+          borderColor: "",
+          textColor: ""
+        },
+        {
+          time: "DAY1｜水上活動價目表",
+          title: "1. 一般獨木舟",
+          image: "",
+          body: "• 費用：600 元 / 人\n• 參與人數：12 人\n• 配置方式：以 2 人 1 艘為主（6 艘）",
+          bgColor: "",
+          borderColor: "",
+          textColor: ""
+        },
+        {
+          time: "DAY1｜水上活動價目表",
+          title: "2. 玻璃船潛水艇",
+          image: "",
+          body: "• 費用：全票 380 元/人 + 保險票 60 元/人 = 440 元/人\n• 參與人數：5 人",
+          bgColor: "",
+          borderColor: "",
+          textColor: ""
+        },
+        {
+          time: "DAY2｜水上活動價目表",
+          title: "1. 水肺潛水體驗",
+          image: "",
+          body: "• 費用：2600 元 / 人\n• 參與人數：6 人",
+          bgColor: "",
+          borderColor: "",
+          textColor: ""
+        },
+        {
+          time: "DAY2｜水上活動價目表",
+          title: "2. 精緻浮潛",
+          image: "",
+          body: "• 費用：600 元 / 人\n• 參與人數：9 人",
+          bgColor: "",
+          borderColor: "",
+          textColor: ""
+        }
+      ],
+      polls: [
+        {
+          time: "DAY1 夜間",
+          title: "第一晚夜間活動想怎麼安排？",
+          description: "請先輸入名字再投票；每人限投 1 票，點選其他選項可改投，點選同一選項可收回。",
+          options: [
+            { label: "包棟民宿聚會＋小酌聊天", votes: 0, voters: [] },
+            { label: "夜間生態導覽看海龜與寄居蟹", votes: 0, voters: [] },
+            { label: "市區逛街買宵夜與伴手禮", votes: 0, voters: [] }
+          ]
+        },
+        {
+          time: "DAY2 午餐",
+          title: "第二天中午午餐餐廳投票",
+          description: "11:15 兩組會合後前往用餐，請先輸入名字再投票。",
+          options: [
+            { label: "梨小龍（熱炒／合菜）", votes: 0, voters: [] },
+            { label: "相思麵（在地麵食小吃）", votes: 0, voters: [] }
+          ]
+        },
+        {
+          time: "DAY3 回程方案",
+          title: "第三天午餐與回程船班偏好",
+          description: "投票決定回程節奏，方便統一抓免稅店結帳與還車時間。",
+          options: [
+            { label: "方案A：回東港吃海鮮午餐（12:00 / 12:30 船班）", votes: 0, voters: [] },
+            { label: "方案B：在小琉球吃午餐（14:00 / 14:30 船班）", votes: 0, voters: [] }
+          ]
+        }
+      ],
+      departure: [
+        {
+          time: "去程集合（勁仁3人、至呈3人）",
+          title: "🚄高鐵桃園站06:40 ➔高鐵左營站 08:40➔東港碼頭09:40",
+          body: "全員準時於約定集合點會合，搭乘9人座休旅車前往東港碼頭領取來回船票。",
+          bgColor: "",
+          borderColor: "",
+          textColor: ""
+        },
+        {
+          time: "去程集合（致恩6人）",
+          title: "🚄高鐵台中站07:15 ➔高鐵左營站 08:40➔東港碼頭09:40",
+          body: "全員準時於約定集合點會合，搭乘9人座休旅車前往東港碼頭領取來回船票。",
+          bgColor: "",
+          borderColor: "",
+          textColor: ""
+        },
+        {
+          time: "去程集合（邱程3人）",
+          title: "🚄桃園開車05:30➔ 東港碼頭09:30",
+          body: "全員準時於約定集合點會合，開車前往東港碼頭領取來回船票。",
+          bgColor: "",
+          borderColor: "",
+          textColor: ""
+        },
+        {
+          time: "登船航程 3/19去程3/21回程",
+          title: "🚢 東港 ➔ 小琉球白沙尾觀光港",
+          body: "【東港 ⇄ 小琉球 民營交通船時刻表】\n※ 各家船票不通用，須搭乘同一家船公司往返\n\n■ 東琉線聯營處\n去程（東港➔小琉球）：10:00 、 10:45\n回程（小琉球➔東港）：10:30 、 12:00 、（13:00）、14：00\n\n■ 泰富航運\n去程（東港➔小琉球）：10:30\n回程（小琉球➔東港）：09:50 、 11:20 、 12:50 、 14:30\n\n■ 藍白航運\n去程（東港➔小琉球）：10:20\n回程（小琉球➔東港）：11:10 、 12:50 、 14:20\n\n※ 括號 ( ) 為假日或旺季機動加班次；連假視現場人潮客滿即開。\n※ 搭船提醒：需帶身分證件取票，平日提前 30-40 分鐘、假日提前 60 分鐘到場排隊。",
+          bgColor: "",
+          borderColor: "",
+          textColor: ""
+        }
+      ],
+      day1: [
+        {
+          "phase": "行前準備與抵島接洽（10:00 – 11:30）",
+          "time": "10:00",
+          "group": "",
+          "title": "1. 【東港】電話預訂小蝌蚪起司餅（14:00 取）",
+          "image": "",
+          "navQuery": "東港碼頭",
+          "navLinks": [{ "label": "導航", "query": "東港碼頭" }],
+          "note": "於東港預計 10:00 撥打電話預訂小蝌蚪起司餅，預約下午 14:00 取貨。",
+          "lat": 22.4682,
+          "lng": 120.4472
+        },
+        {
+          "phase": "",
+          "time": "11:00－11:30",
+          "group": "",
+          "title": "2. 抵達白沙尾觀光港：接洽車行與民宿",
+          "image": "",
+          "navQuery": "白沙尾觀光港",
+          "navLinks": [{ "label": "導航", "query": "白沙尾觀光港" }],
+          "note": "與車行接洽載行李、領取機車共 9 台，並向民宿確認相關事項（訂購水上活動、晚餐訂位）。",
+          "lat": 22.3522,
+          "lng": 120.3818
+        },
+        {
+          "phase": "第一階段：全員共同行動（12:00 – 14:15）",
+          "time": "12:00－12:45",
+          "group": "",
+          "title": "3. 小琉球香村滷味麵食館",
+          "image": "",
+          "navQuery": "小琉球香村滷味麵食館",
+          "navLinks": [{ "label": "導航", "query": "小琉球香村滷味麵食館" }],
+          "note": "午餐時間（45分鐘），12:45 準時出發。",
+          "lat": 22.3456,
+          "lng": 120.3782
+        },
+        {
+          "phase": "",
+          "time": "12:50－13:10",
+          "group": "",
+          "title": "4. 杉福生態廊道 ＆ 福祿壽囍鯛魚燒",
+          "image": "",
+          "navQuery": "杉福生態廊道",
+          "navLinks": [{ "label": "導航", "query": "杉福生態廊道" }],
+          "note": "騎車4分鐘抵達杉福總店外帶鯛魚燒、生態廊道拍照（停留約20分鐘）。",
+          "lat": 22.3418,
+          "lng": 120.3632
+        },
+        {
+          "phase": "",
+          "time": "13:10－13:25",
+          "group": "",
+          "title": "5. 回「謐之境」民宿放行李＆換裝",
+          "image": "",
+          "navQuery": "小琉球謐之境",
+          "navLinks": [{ "label": "導航", "query": "小琉球謐之境" }],
+          "note": "12位獨木舟夥伴優先換好戲水服裝、全員上廁所拿證件，下午一路往北不折返！",
+          "lat": 22.3396,
+          "lng": 120.3665
+        },
+        {
+          "phase": "",
+          "time": "13:30－13:50",
+          "group": "",
+          "title": "6. 美人沙灘 ＆ 望海亭",
+          "image": "",
+          "navQuery": "小琉球望海亭",
+          "navLinks": [{ "label": "導航", "query": "小琉球望海亭" }],
+          "note": "往北騎車4分鐘抵達，居高臨下找海龜拍照，13:50 準時離開前往取餐與分流點。",
+          "lat": 22.3492,
+          "lng": 120.3698
+        },
+        {
+          "phase": "",
+          "time": "14:00－14:15",
+          "group": "",
+          "title": "7. 小蝌蚪起司餅（14:00 取餐）",
+          "image": "",
+          "navQuery": "小蝌蚪起司餅",
+          "navLinks": [{ "label": "導航", "query": "小蝌蚪起司餅" }],
+          "note": "往市區／碼頭方向順路領取 10:00 電話預訂的小蝌蚪起司餅，取餐後兩組隨即前往水上活動集合點！",
+          "lat": 22.3508,
+          "lng": 120.3806
+        },
+        {
+          "phase": "第二階段：14:15 水上活動兩批分流",
+          "time": "14:20－15:10",
+          "group": "A",
+          "title": "8. 🚤 A組：玻璃船（5人｜14:30航班）",
+          "image": "",
+          "navQuery": "白沙尾觀光港",
+          "navLinks": [{ "label": "導航", "query": "白沙尾觀光港" }],
+          "note": "14:20 白沙觀光碼頭 15 號攤位準時報到（必帶證件），14:30 出海航程約 40 分鐘。",
+          "lat": 22.3522,
+          "lng": 120.3818
+        },
+        {
+          "phase": "",
+          "time": "14:30－16:30",
+          "group": "B",
+          "title": "9. 🛶 B組：獨木舟（12人｜15:00場次）",
+          "image": "",
+          "navQuery": "小琉球花瓶岩",
+          "navLinks": [{ "label": "導航", "query": "小琉球花瓶岩" }],
+          "note": "14:30 抵達集合點報到著裝（12人著裝較久務必準時），15:00 下水開划 ➔ 16:30 上岸。",
+          "lat": 22.3536,
+          "lng": 120.3842
+        },
+        {
+          "phase": "",
+          "time": "15:15－16:45",
+          "group": "AB",
+          "title": "10. 🚤 A組花瓶岩／夯香魚／龍蝦洞／琉冰 ＆ 🛶 B組獨木舟上岸會合（可停留同行）",
+          "image": "",
+          "navQuery": "小琉球花瓶岩",
+          "navLinks": [{ "label": "導航", "query": "小琉球花瓶岩" }],
+          "note": "A組（15:15起）：下船後走東岸吃喝拍照（花瓶岩步道潮間帶、夯 日式碳烤香魚、龍蝦洞拍照、琉冰手作冰棒）。B組（16:30上岸）：獨木舟上岸後沖洗換裝，可選擇停留與A組一起吃喝拍照同行，或先回民宿梳洗休息。",
+          "lat": 22.3554,
+          "lng": 120.3812
+        },
+        {
+          "phase": "第三階段：全體會合、BBQ晚餐與夜間活動",
+          "time": "17:00－17:45",
+          "group": "",
+          "title": "11. 回「謐之境」民宿梳洗休息、兩組會合",
+          "image": "",
+          "navQuery": "小琉球謐之境",
+          "navLinks": [{ "label": "導航", "query": "小琉球謐之境" }],
+          "note": "全員回民宿沖洗換乾爽衣服休息。",
+          "lat": 22.3396,
+          "lng": 120.3665
+        },
+        {
+          "phase": "",
+          "time": "18:00－19:30",
+          "group": "",
+          "title": "12. 晚餐：家興海鮮碳烤自助吧",
+          "image": "",
+          "navQuery": "家興海鮮碳烤自助吧",
+          "navLinks": [{ "label": "導航", "query": "家興海鮮碳烤自助吧" }],
+          "note": "炭火燒烤吃到飽（記得帶現金）。",
+          "lat": 22.3458,
+          "lng": 120.3752
+        },
+        {
+          "phase": "",
+          "time": "20:00 後",
+          "group": "",
+          "title": "13. 夜間自由活動（夜遊導覽／包棟民宿聚會）",
+          "image": "",
+          "navQuery": "小琉球市區",
+          "navLinks": [{ "label": "導航", "query": "小琉球市區" }],
+          "note": "可參加夜間生態導覽、市區逛街或在民宿包棟聚會。",
+          "lat": 22.3495,
+          "lng": 120.3802
+        }
+      ],
+      day2: [
+        {
+          "phase": "上午：水上活動分流（08:15 – 11:15）",
+          "time": "08:30－10:30",
+          "group": "A",
+          "title": "1. 🤿 A組：深潛體驗（6人）",
+          "image": "",
+          "navQuery": "小琉球花瓶岩",
+          "navLinks": [{ "label": "導航", "query": "小琉球花瓶岩" }],
+          "note": "08:30 報到教學 ➔ 下水體驗 ➔ 約 10:30 上岸沖洗，回「謐之境」換乾衣服。",
+          "lat": 22.3532,
+          "lng": 120.3826
+        },
+        {
+          "phase": "",
+          "time": "08:30－10:00",
+          "group": "B",
+          "title": "2. 🥽 B組：浮潛找海龜（9人）",
+          "image": "",
+          "navQuery": "小琉球美人洞",
+          "navLinks": [{ "label": "導航", "query": "小琉球美人洞" }],
+          "note": "08:30 報到著裝 ➔ 下水找海龜 ➔ 約 10:00 上岸沖洗，回「謐之境」換乾衣服。",
+          "lat": 22.3515,
+          "lng": 120.3712
+        },
+        {
+          "phase": "中午：午餐與順時針環島景點",
+          "time": "11:30－12:30",
+          "group": "",
+          "title": "3. 午餐：梨小龍 或 相思麵",
+          "image": "",
+          "navQuery": "小琉球相思麵",
+          "navLinks": [{ "label": "導航", "query": "小琉球相思麵" }],
+          "note": "11:15 兩組會合出發！若吃相思麵，請 B 組派 2 人 11:10 先去佔位。",
+          "lat": 22.3422,
+          "lng": 120.3745
+        },
+        {
+          "phase": "",
+          "time": "12:45－13:10",
+          "group": "",
+          "title": "4. 百年老榕樹（＆ 白燈塔）",
+          "image": "",
+          "navQuery": "小琉球百年老榕樹",
+          "navLinks": [{ "label": "導航", "query": "小琉球百年老榕樹" }],
+          "note": "樹蔭乘涼拍照，順遊旁邊白色燈塔。",
+          "lat": 22.3338,
+          "lng": 120.3748
+        },
+        {
+          "phase": "",
+          "time": "13:15－13:45",
+          "group": "",
+          "title": "5. 厚石魚澳（拍大合照）",
+          "image": "",
+          "navQuery": "厚石魚澳",
+          "navLinks": [{ "label": "導航", "query": "厚石魚澳" }],
+          "note": "天然礁岩圍成的秘境海灣，17人必拍大合照。",
+          "lat": 22.3268,
+          "lng": 120.3718
+        },
+        {
+          "phase": "",
+          "time": "13:50－14:35",
+          "group": "",
+          "title": "6. 海找冰",
+          "image": "",
+          "navQuery": "小琉球海找冰",
+          "navLinks": [{ "label": "導航", "query": "小琉球海找冰" }],
+          "note": "海景第一排吃冰吹海風休息。",
+          "lat": 22.3238,
+          "lng": 120.3665
+        },
+        {
+          "phase": "",
+          "time": "14:40－14:50",
+          "group": "",
+          "title": "7. 紅番石",
+          "image": "",
+          "navQuery": "小琉球紅番石",
+          "navLinks": [{ "label": "導航", "query": "小琉球紅番石" }],
+          "note": "路邊奇岩合影留念。",
+          "lat": 22.3248,
+          "lng": 120.3618
+        },
+        {
+          "phase": "",
+          "time": "15:00－15:45",
+          "group": "",
+          "title": "8. 小本愛玉 小琉球旗艦店",
+          "image": "",
+          "navQuery": "小本愛玉 小琉球旗艦店",
+          "navLinks": [{ "label": "導航", "query": "小本愛玉 小琉球旗艦店" }],
+          "note": "必點海龜造型愛玉＋吹冷氣消暑。",
+          "lat": 22.3315,
+          "lng": 120.3622
+        },
+        {
+          "phase": "",
+          "time": "15:50－16:45",
+          "group": "",
+          "title": "9. 蛤板灣 威尼斯沙灘",
+          "image": "",
+          "navQuery": "蛤板灣",
+          "navLinks": [{ "label": "導航", "query": "蛤板灣" }],
+          "note": "下午光線最美、貝殼沙灘踩水踏浪。",
+          "lat": 22.3372,
+          "lng": 120.3612
+        },
+        {
+          "phase": "傍晚：夕陽海景晚餐",
+          "time": "17:00－17:30",
+          "group": "",
+          "title": "10. 回「謐之境」稍作整理／換穿搭",
+          "image": "",
+          "navQuery": "小琉球謐之境",
+          "navLinks": [{ "label": "導航", "query": "小琉球謐之境" }],
+          "note": "補防曬、換美美穿搭準備看夕陽晚餐。",
+          "lat": 22.3396,
+          "lng": 120.3665
+        },
+        {
+          "phase": "",
+          "time": "17:30－19:30",
+          "group": "",
+          "title": "11. 晚餐：Sea Daze Liuqiu 或 餐海館",
+          "image": "",
+          "navQuery": "Sea Daze Liuqiu",
+          "navLinks": [{ "label": "導航", "query": "Sea Daze Liuqiu" }],
+          "note": "17:30 入座看西岸海景夕陽享用晚餐。",
+          "lat": 22.3435,
+          "lng": 120.3642
+        }
+      ],
+      day3A: [
+        {
+          "phase": "🅰️ 方案A：回東港吃海鮮午餐（搭 12:00 或 12:30 船班）",
+          "time": "09:00－09:45",
+          "group": "",
+          "title": "1. 起床整理、退房寄行李",
+          "image": "",
+          "navQuery": "小琉球謐之境",
+          "navLinks": [{ "label": "導航", "query": "小琉球謐之境" }],
+          "note": "請民宿載行李至碼頭，身分證／健保卡務必留身上！",
+          "lat": 22.3396,
+          "lng": 120.3665
+        },
+        {
+          "phase": "",
+          "time": "09:50－10:25",
+          "group": "",
+          "title": "2. 12花浪捲（取貨）＆ 寶哥麻花捲旗艦店",
+          "image": "",
+          "navQuery": "寶哥麻花捲旗艦店",
+          "navLinks": [{ "label": "導航", "query": "寶哥麻花捲旗艦店" }],
+          "note": "伴手禮第一站取貨與採買。",
+          "lat": 22.3452,
+          "lng": 120.3775
+        },
+        {
+          "phase": "",
+          "time": "10:35－11:00",
+          "group": "",
+          "title": "3. 澎坊小琉球白沙港店（免稅店）",
+          "image": "",
+          "navQuery": "澎坊小琉球白沙港店",
+          "navLinks": [{ "label": "導航", "query": "澎坊小琉球白沙港店" }],
+          "note": "⚠️ 務必於「開船前 1 小時」完成結帳！（12:00船➔11:00前；12:30船➔11:30前）",
+          "lat": 22.3518,
+          "lng": 120.3812
+        },
+        {
+          "phase": "",
+          "time": "11:00－11:30",
+          "group": "",
+          "title": "4. 禾豐－手撕魷魚專賣（海龜棒棒糖）中山店",
+          "image": "",
+          "navQuery": "禾豐手撕魷魚專賣",
+          "navLinks": [{ "label": "導航", "query": "禾豐手撕魷魚專賣" }],
+          "note": "購買現烤手撕魷魚與海龜棒棒糖伴手禮。",
+          "lat": 22.3495,
+          "lng": 120.3802
+        },
+        {
+          "phase": "",
+          "time": "11:30－12:00",
+          "group": "",
+          "title": "5. 還機車、領行李、碼頭提領免稅品 ➔ 登船返東港",
+          "image": "",
+          "navQuery": "白沙尾觀光港",
+          "navLinks": [{ "label": "導航", "query": "白沙尾觀光港" }],
+          "note": "憑身分證件於碼頭免稅提貨處領取商品後登船。",
+          "lat": 22.3522,
+          "lng": 120.3818
+        },
+        {
+          "phase": "",
+          "time": "12:30－14:00",
+          "group": "",
+          "title": "6. 東港午餐（華僑市場生魚片黑輪 或 海產餐廳）",
+          "image": "",
+          "navQuery": "東港華僑市場",
+          "navLinks": [{ "label": "導航", "query": "東港華僑市場" }],
+          "note": "17人聚餐享用東港新鮮海產。",
+          "lat": 22.4645,
+          "lng": 120.4452
+        }
+      ],
+      day3B: [
+        {
+          "phase": "🅱️ 方案B：在小琉球吃午餐（搭 14:00 或 14:30 船班）",
+          "time": "09:30－10:30",
+          "group": "",
+          "title": "1. 睡飽起床、退房寄行李",
+          "image": "",
+          "navQuery": "小琉球謐之境",
+          "navLinks": [{ "label": "導航", "query": "小琉球謐之境" }],
+          "note": "請民宿載行李至碼頭，身分證／健保卡務必留身上！",
+          "lat": 22.3396,
+          "lng": 120.3665
+        },
+        {
+          "phase": "",
+          "time": "10:40－11:20",
+          "group": "",
+          "title": "2. 12花浪捲（取貨）＆ 寶哥麻花捲旗艦店",
+          "image": "",
+          "navQuery": "寶哥麻花捲旗艦店",
+          "navLinks": [{ "label": "導航", "query": "寶哥麻花捲旗艦店" }],
+          "note": "伴手禮第一站取貨與採買。",
+          "lat": 22.3452,
+          "lng": 120.3775
+        },
+        {
+          "phase": "",
+          "time": "11:30－12:30",
+          "group": "",
+          "title": "3. 午餐：白沙碼頭商圈（高記在地小吃／筑安心等）",
+          "image": "",
+          "navQuery": "小琉球高記在地小吃",
+          "navLinks": [{ "label": "導航", "query": "小琉球高記在地小吃" }],
+          "note": "在小琉球市區享用在地午餐。",
+          "lat": 22.3502,
+          "lng": 120.3808
+        },
+        {
+          "phase": "",
+          "time": "12:30－13:00",
+          "group": "",
+          "title": "4. 澎坊小琉球白沙港店（免稅店）",
+          "image": "",
+          "navQuery": "澎坊小琉球白沙港店",
+          "navLinks": [{ "label": "導航", "query": "澎坊小琉球白沙港店" }],
+          "note": "⚠️ 務必於「開船前 1 小時」完成結帳！（14:00船➔13:00前；14:30船➔13:30前）",
+          "lat": 22.3518,
+          "lng": 120.3812
+        },
+        {
+          "phase": "",
+          "time": "13:00－13:30",
+          "group": "",
+          "title": "5. 禾豐－手撕魷魚專賣（海龜棒棒糖）中山店",
+          "image": "",
+          "navQuery": "禾豐手撕魷魚專賣",
+          "navLinks": [{ "label": "導航", "query": "禾豐手撕魷魚專賣" }],
+          "note": "購買現烤手撕魷魚與海龜棒棒糖伴手禮。",
+          "lat": 22.3495,
+          "lng": 120.3802
+        },
+        {
+          "phase": "",
+          "time": "13:30－14:00",
+          "group": "",
+          "title": "6. 還機車、領行李、碼頭提領免稅品 ➔ 登船返東港",
+          "image": "",
+          "navQuery": "白沙尾觀光港",
+          "navLinks": [{ "label": "導航", "query": "白沙尾觀光港" }],
+          "note": "憑身分證件於碼頭免稅提貨處領取商品後登船返程。",
+          "lat": 22.3522,
+          "lng": 120.3818
+        }
+      ]
+    };
+
+    let state = loadLocalState();
+    let isEditing = false;
+    let editSnapshot = null;
+    let isUnlocked = false;
+    let pendingAction = null;
+    let pickingIndex = null;
+    let dualLocActive = false;
+    let userCoords = null;
+    let watchId = null;
+    let activeNavSlotIdx = 0;
+    let lastEmbedUrl = "";
+    let previewIndexMap = { day1: null, day2: null, day3A: null, day3B: null };
+    let map, markersLayer, routeLine;
+
+    function normalizeState(rawObj) {
+      const merged = Object.assign({}, DEFAULT_DATA, rawObj || {});
+      if (merged.mapSizeMode === "shrunk") merged.mapSizeMode = "normal";
+      if (!["normal", "expanded", "collapsed"].includes(merged.mapSizeMode)) merged.mapSizeMode = "normal";
+      merged.collapsedStops = Object.assign({ day1: [], day2: [], day3A: [], day3B: [] }, (rawObj && rawObj.collapsedStops) || {});
+      ["day1", "day2", "day3A", "day3B"].forEach(k => {
+        if (Array.isArray(merged[k])) {
+          merged[k] = merged[k].map(st => {
+            const itemObj = Object.assign({ navQuery: "" }, st || {});
+            ensureNavLinks(itemObj);
+            return itemObj;
+          });
+        }
+      });
+      if (!Array.isArray(merged.stay) || merged.stay.length === 0) {
+        merged.stay = JSON.parse(JSON.stringify(DEFAULT_DATA.stay));
+      }
+      if (!Array.isArray(merged.pricing) || merged.pricing.length === 0) {
+        merged.pricing = JSON.parse(JSON.stringify(DEFAULT_DATA.pricing));
+      }
+      if (!Array.isArray(merged.polls)) {
+        merged.polls = JSON.parse(JSON.stringify(DEFAULT_DATA.polls));
+      } else {
+        merged.polls = merged.polls.map(p => ({
+          time: (p && p.time) || "",
+          title: (p && p.title) || "投票議題",
+          description: (p && p.description) || "",
+          options: Array.isArray(p && p.options)
+            ? p.options.map(o => {
+                const voters = Array.isArray(o && o.voters)
+                  ? o.voters.map(v => ({
+                      key: (v && v.key) || "",
+                      name: ((v && v.name) || "").trim() || "匿名"
+                    }))
+                  : [];
+                const rawVotes = Number(o && o.votes) || 0;
+                return {
+                  label: (o && o.label) || "選項",
+                  votes: voters.length > 0 ? voters.length : rawVotes,
+                  voters
+                };
+              })
+            : []
+        }));
+      }
+      return merged;
+    }
+
+    function loadLocalState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (raw) return normalizeState(JSON.parse(raw));
+      } catch (e) {}
+      return JSON.parse(JSON.stringify(DEFAULT_DATA));
+    }
+
+    function saveLocalDraftOnly() {
+      try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch (e) {}
+    }
+
+    function saveState(pushCloud = true, customToast = "已儲存並同步") {
+      saveLocalDraftOnly();
+      if (customToast) showToast(customToast);
+      if (pushCloud && window._syncToFirebase) {
+        window._syncToFirebase(state);
+      }
+    }
+
+    function showToast(msg) {
+      const el = document.getElementById("toastMsg");
+      el.textContent = msg;
+      el.classList.add("show");
+      clearTimeout(window._toastTimer);
+      window._toastTimer = setTimeout(() => el.classList.remove("show"), 1800);
+    }
+
+    function getActiveScheduleKey() {
+      if (state.activeView === "day1") return "day1";
+      if (state.activeView === "day2") return "day2";
+      if (state.activeView === "day3") return state.day3Plan === "B" ? "day3B" : "day3A";
+      return null;
+    }
+
+    function getCurrentDisplayStop() {
+      const key = getActiveScheduleKey();
+      if (!key) return null;
+      const list = state[key] || [];
+      if (!list.length) return null;
+      const liveIdx = Math.min(state.currentIndex[key] || 0, Math.max(0, list.length - 1));
+      const pvIdx = (!isUnlocked && previewIndexMap[key] !== null && list[previewIndexMap[key]])
+        ? previewIndexMap[key]
+        : null;
+      const displayIdx = pvIdx !== null ? pvIdx : liveIdx;
+      return { key, list, liveIdx, pvIdx, displayIdx, stop: list[displayIdx] };
+    }
+
+    function applyMapSizeModeUI() {
+      const box = document.getElementById("mapBox");
+      const expandBtn = document.getElementById("expandMapBtn");
+      const toggleCollapseBtn = document.getElementById("toggleCollapseMapBtn");
+      const dualBtn = document.getElementById("dualLocBtn");
+      if (!box) return;
+
+      const mode = state.mapSizeMode || "normal";
+      const isExpanded = mode === "expanded";
+      const isCollapsed = mode === "collapsed";
+
+      box.classList.toggle("expanded", isExpanded);
+      box.classList.toggle("collapsed", isCollapsed);
+
+      if (expandBtn) {
+        expandBtn.classList.toggle("active-mode", isExpanded);
+        expandBtn.textContent = isExpanded ? "🗺️ 已放大" : "🔍 放大地圖";
+      }
+      if (toggleCollapseBtn) {
+        toggleCollapseBtn.classList.toggle("active-mode", isCollapsed);
+        toggleCollapseBtn.textContent = isCollapsed ? "⬇️ 展開" : "⬆️ 收起";
+      }
+      if (dualBtn) {
+        dualBtn.classList.toggle("active-mode", dualLocActive);
+      }
+    }
+
+    function ensureLeafletMapInitialized() {
       if (map) return;
-      map = L.map("map", { zoomControl: true, attributionControl: false }).setView([22.345, 120.375], 14);
+      const islandBounds = [[22.321, 120.358], [22.357, 120.391]];
+      map = L.map("map", { zoomControl: true, attributionControl: false }).fitBounds(islandBounds);
       L.tileLayer("https://server.arcgisonline.com/ArcGIS/rest/services/World_Street_Map/MapServer/tile/{z}/{y}/{x}", { maxZoom: 18 }).addTo(map);
       markersLayer = L.layerGroup().addTo(map);
 
       map.on("click", (e) => {
         if (pickingIndex === null) return;
-        const key = getActiveKey();
-        const item = state[key][pickingIndex];
-        item.lat = Number(e.latlng.lat.toFixed(5));
-        item.lng = Number(e.latlng.lng.toFixed(5));
+        const key = getActiveScheduleKey();
+        if (!key) return;
+        const targetItem = state[key][pickingIndex];
+        const latVal = Number(e.latlng.lat.toFixed(5));
+        const lngVal = Number(e.latlng.lng.toFixed(5));
+        targetItem.lat = latVal;
+        targetItem.lng = lngVal;
+        targetItem.navQuery = `${latVal}, ${lngVal}`;
+        const links = ensureNavLinks(targetItem);
+        links[0].query = `${latVal}, ${lngVal}`;
         pickingIndex = null;
+        activeNavSlotIdx = 0;
+        lastEmbedUrl = "";
+        saveLocalDraftOnly();
         document.getElementById("pickBanner").classList.remove("show");
-        saveLocal();
-        showToast("已更新目的地座標");
+        showToast("已更新站點導航與地圖位置（按「✅ 完成」同步）");
         renderAll();
       });
     }
@@ -703,11 +1917,11 @@
       navigator.geolocation.getCurrentPosition(
         (pos) => {
           userCoords = { lat: pos.coords.latitude, lng: pos.coords.longitude };
-          renderMap();
+          if (dualLocActive && pickingIndex === null) renderMap();
         },
         () => {
           showToast("無法取得目前位置，請確認已開啟定位權限");
-          renderMap();
+          if (dualLocActive && pickingIndex === null) renderMap();
         },
         { enableHighAccuracy: true, timeout: 10000, maximumAge: 5000 }
       );
@@ -724,172 +1938,1178 @@
       }
     }
 
+    function updatePreviewBanner() {
+      const banner = document.getElementById("previewBanner");
+      const textEl = document.getElementById("previewBannerText");
+      const key = getActiveScheduleKey();
+      if (!banner || !key) {
+        if (banner) banner.classList.remove("show");
+        return;
+      }
+      const list = state[key] || [];
+      const liveIdx = Math.min(state.currentIndex[key] || 0, Math.max(0, list.length - 1));
+      const pvIdx = previewIndexMap[key];
+
+      if (!isUnlocked && pvIdx !== null && pvIdx !== liveIdx && list[pvIdx]) {
+        const liveTitle = (list[liveIdx] && list[liveIdx].title || "").replace(/^\d+\.\s*/, "");
+        textEl.textContent = `👀 預覽第 ${pvIdx + 1} 站（全團目前：${liveTitle}）`;
+        banner.classList.add("show");
+      } else {
+        banner.classList.remove("show");
+      }
+    }
+
     function renderMap() {
-      const box = document.getElementById("mapBox");
-      const isCollapsed = state.mapSizeMode === "collapsed";
-      const isExpanded = state.mapSizeMode === "expanded";
-      box.classList.toggle("collapsed", isCollapsed);
-      box.classList.toggle("expanded", isExpanded);
-      document.getElementById("expandMapBtn").textContent = isExpanded ? "🗺️ 已放大" : "🔍 放大地圖";
-      document.getElementById("toggleCollapseMapBtn").textContent = isCollapsed ? "⬇️ 展開" : "⬆️ 收起";
-      document.getElementById("dualLocBtn").classList.toggle("active-mode", dualLocActive);
-      if (isCollapsed) return;
+      applyMapSizeModeUI();
+      if (state.mapSizeMode === "collapsed") return;
 
       const frame = document.getElementById("navEmbedFrame");
       const beacon = document.getElementById("embedGlowBeacon");
       const leafletEl = document.getElementById("map");
+      const slotSwitcher = document.getElementById("mapSlotSwitcher");
       const routePill = document.getElementById("routeInfoPill");
-      const destInfo = getCurrentDestStop();
+      const info = getCurrentDisplayStop();
 
+      /* 編輯選點模式 或 我＋目的地雙點定位模式 */
       if (pickingIndex !== null || dualLocActive) {
-        frame.style.display = "none";
-        beacon.style.display = "none";
-        leafletEl.style.display = "block";
-        ensureLeaflet();
-        markersLayer.clearLayers();
-        if (routeLine) { map.removeLayer(routeLine); routeLine = null; }
+        if (frame) frame.style.display = "none";
+        if (beacon) beacon.style.display = "none";
+        if (leafletEl) leafletEl.style.display = "block";
+        if (slotSwitcher) slotSwitcher.innerHTML = "";
+        ensureLeafletMapInitialized();
+        if (markersLayer) {
+          markersLayer.clearLayers();
+          if (routeLine) { map.removeLayer(routeLine); routeLine = null; }
 
-        const boundsPoints = [];
-        if (destInfo && destInfo.stop) {
-          const dLat = Number(destInfo.stop.lat) || 22.345;
-          const dLng = Number(destInfo.stop.lng) || 120.375;
-          boundsPoints.push([dLat, dLng]);
+          const boundsPoints = [];
+          const key = getActiveScheduleKey();
+          const targetItem = pickingIndex !== null && key && state[key] ? state[key][pickingIndex] : (info && info.stop);
+          const pinLabel = pickingIndex !== null ? String(pickingIndex + 1) : "目";
 
-          const destIcon = L.divIcon({
-            className: "",
-            html: `<div class="glow-red-pin-wrap"><span class="glow-red-halo"></span><div class="glow-red-core"><span class="glow-red-num">目</span></div></div>`,
-            iconSize: [44, 44],
-            iconAnchor: [22, 26]
-          });
-          L.marker([dLat, dLng], { icon: destIcon }).addTo(markersLayer).bindPopup(`目的地：${destInfo.stop.title}`);
-        }
-
-        if (dualLocActive && userCoords) {
-          boundsPoints.push([userCoords.lat, userCoords.lng]);
-          const userIcon = L.divIcon({
-            className: "",
-            html: `<div class="user-loc-pin"></div>`,
-            iconSize: [20, 20],
-            iconAnchor: [10, 10]
-          });
-          L.marker([userCoords.lat, userCoords.lng], { icon: userIcon }).addTo(markersLayer).bindPopup("我的目前位置");
-
-          if (destInfo && destInfo.stop) {
-            const dLat = Number(destInfo.stop.lat) || 22.345;
-            const dLng = Number(destInfo.stop.lng) || 120.375;
-            routeLine = L.polyline([[userCoords.lat, userCoords.lng], [dLat, dLng]], {
-              color: "#0284c7", weight: 3, dashArray: "6,6"
-            }).addTo(map);
-
-            const distMeters = haversineMeters(userCoords.lat, userCoords.lng, dLat, dLng);
-            document.getElementById("routeDistText").textContent = `📏 距離目的地約 ${formatDistance(distMeters)}`;
-            document.getElementById("routeGmapsLink").href = buildGoogleRouteUrl(userCoords, destInfo.stop);
-            routePill.classList.add("show");
+          if (targetItem) {
+            const dLat = Number(targetItem.lat) || 22.345;
+            const dLng = Number(targetItem.lng) || 120.375;
+            boundsPoints.push([dLat, dLng]);
+            const destIcon = L.divIcon({
+              className: "",
+              html: `<div class="glow-red-pin-wrap"><span class="glow-red-halo"></span><div class="glow-red-core"><span class="glow-red-num">${pinLabel}</span></div></div>`,
+              iconSize: [44, 44],
+              iconAnchor: [22, 26]
+            });
+            L.marker([dLat, dLng], { icon: destIcon }).addTo(markersLayer).bindPopup(`目的地：${targetItem.title}`);
           }
-        } else if (dualLocActive && destInfo && destInfo.stop) {
-          document.getElementById("routeDistText").textContent = "📍 等待取得目前位置...";
-          document.getElementById("routeGmapsLink").href = buildGoogleRouteUrl(null, destInfo.stop);
-          routePill.classList.add("show");
-        } else {
-          routePill.classList.remove("show");
-        }
 
-        setTimeout(() => {
-          map.invalidateSize({ animate: false });
-          if (boundsPoints.length >= 2) {
-            map.fitBounds(boundsPoints, { padding: [26, 26], maxZoom: 16 });
-          } else if (boundsPoints.length === 1) {
-            map.setView(boundsPoints[0], 15, { animate: false });
+          if (pickingIndex === null && dualLocActive && targetItem) {
+            const dLat = Number(targetItem.lat) || 22.345;
+            const dLng = Number(targetItem.lng) || 120.375;
+            const activeSlot = (ensureNavLinks(targetItem))[activeNavSlotIdx] || null;
+
+            if (userCoords) {
+              boundsPoints.push([userCoords.lat, userCoords.lng]);
+              const userIcon = L.divIcon({
+                className: "",
+                html: `<div class="user-loc-pin"></div>`,
+                iconSize: [20, 20],
+                iconAnchor: [10, 10]
+              });
+              L.marker([userCoords.lat, userCoords.lng], { icon: userIcon }).addTo(markersLayer).bindPopup("我的目前位置");
+
+              routeLine = L.polyline([[userCoords.lat, userCoords.lng], [dLat, dLng]], {
+                color: "#0284c7", weight: 3, dashArray: "6,6"
+              }).addTo(map);
+
+              const distMeters = haversineMeters(userCoords.lat, userCoords.lng, dLat, dLng);
+              if (routePill) {
+                document.getElementById("routeDistText").textContent = `📏 距離目的地約 ${formatDistance(distMeters)}`;
+                document.getElementById("routeGmapsLink").href = buildGoogleRouteUrl(userCoords, targetItem, activeSlot);
+                routePill.classList.add("show");
+              }
+            } else if (routePill) {
+              document.getElementById("routeDistText").textContent = "📍 等待取得目前位置...";
+              document.getElementById("routeGmapsLink").href = buildGoogleRouteUrl(null, targetItem, activeSlot);
+              routePill.classList.add("show");
+            }
+          } else if (routePill) {
+            routePill.classList.remove("show");
           }
-        }, 60);
+
+          setTimeout(() => {
+            map.invalidateSize({ animate: false });
+            if (boundsPoints.length >= 2) {
+              map.fitBounds(boundsPoints, { padding: [26, 26], maxZoom: 16 });
+            } else if (boundsPoints.length === 1) {
+              map.setView(boundsPoints[0], 16, { animate: false });
+            }
+          }, 60);
+        }
         return;
       }
 
-      routePill.classList.remove("show");
-      leafletEl.style.display = "none";
-      frame.style.display = "block";
-      beacon.style.display = "flex";
+      if (routePill) routePill.classList.remove("show");
+      if (leafletEl) leafletEl.style.display = "none";
+      if (frame) frame.style.display = "block";
+      if (beacon) beacon.style.display = "flex";
 
-      if (destInfo && destInfo.stop) {
-        const q = (destInfo.stop.navQuery && destInfo.stop.navQuery.trim())
-          ? destInfo.stop.navQuery.trim()
-          : `${destInfo.stop.lat},${destInfo.stop.lng}`;
-        const nextUrl = `https://maps.google.com/maps?q=${encodeURIComponent(q)}&t=m&z=16&output=embed&hl=zh-TW`;
-        if (nextUrl !== lastEmbedUrl) {
-          lastEmbedUrl = nextUrl;
-          frame.src = nextUrl;
+      if (!info || !info.stop) return;
+
+      const stop = info.stop;
+      const navLinks = ensureNavLinks(stop);
+      const validSlots = navLinks.filter((slot, sIdx) => sIdx === 0 || (slot.query || "").trim() !== "");
+      if (activeNavSlotIdx >= validSlots.length) activeNavSlotIdx = 0;
+      const activeSlot = validSlots[activeNavSlotIdx] || validSlots[0];
+
+      if (slotSwitcher) {
+        slotSwitcher.innerHTML = "";
+        if (validSlots.length > 1) {
+          validSlots.forEach((slot, sIdx) => {
+            const pill = document.createElement("button");
+            pill.type = "button";
+            pill.className = "map-slot-pill" + (sIdx === activeNavSlotIdx ? " active" : "");
+            pill.textContent = (slot.label || "").trim() || `導航${sIdx + 1}`;
+            pill.addEventListener("click", () => {
+              activeNavSlotIdx = sIdx;
+              lastEmbedUrl = "";
+              renderMap();
+            });
+            slotSwitcher.appendChild(pill);
+          });
         }
+      }
+
+      const nextEmbedUrl = buildSlotEmbedMapUrl(activeSlot, stop);
+      if (frame && nextEmbedUrl !== lastEmbedUrl) {
+        lastEmbedUrl = nextEmbedUrl;
+        frame.src = nextEmbedUrl;
       }
     }
 
+    function requireAdmin(actionFn, descText = "請輸入管理者權限密碼以進行操作") {
+      if (isUnlocked) {
+        actionFn();
+        return;
+      }
+      pendingAction = actionFn;
+      document.getElementById("pinModalDesc").textContent = descText;
+      document.getElementById("pinInput").value = "";
+      document.getElementById("pinError").textContent = "";
+      document.getElementById("pinModal").classList.add("open");
+      setTimeout(() => document.getElementById("pinInput").focus(), 60);
+    }
+
+    function handleStopSelect(idx) {
+      const key = getActiveScheduleKey();
+      if (!key) return;
+      const list = state[key] || [];
+      const targetStop = list[idx];
+      if (!targetStop) return;
+      const cleanName = targetStop.title.replace(/^\d+\.\s*/, "");
+      activeNavSlotIdx = 0;
+
+      if (isUnlocked) {
+        previewIndexMap[key] = null;
+        state.currentIndex[key] = idx;
+        saveState(true, `已同步全團進度：第 ${idx + 1} 站（${cleanName}）`);
+        renderAll();
+      } else {
+        const liveIdx = Math.min(state.currentIndex[key] || 0, Math.max(0, list.length - 1));
+        if (idx === liveIdx) {
+          previewIndexMap[key] = null;
+          showToast(`目前已是全團即時進度：第 ${idx + 1} 站`);
+        } else {
+          previewIndexMap[key] = idx;
+          showToast(`👀 本機預覽第 ${idx + 1} 站（不影響全團）`);
+        }
+        renderAll();
+      }
+    }
+
+    document.getElementById("returnLiveBtn").addEventListener("click", () => {
+      const key = getActiveScheduleKey();
+      if (!key) return;
+      previewIndexMap[key] = null;
+      activeNavSlotIdx = 0;
+      renderAll();
+      const activeEl = document.getElementById("activeStopCard");
+      if (activeEl) activeEl.scrollIntoView({ behavior: "smooth", block: "nearest" });
+      showToast("已回到全團目前進度");
+    });
+
+    function createResetDefaultButton() {
+      const btn = document.createElement("button");
+      btn.type = "button";
+      btn.className = "reset-default-btn";
+      btn.textContent = "↺ 恢復預設行程";
+      btn.addEventListener("click", () => {
+        document.getElementById("confirmResetModal").classList.add("open");
+      });
+      return btn;
+    }
+
+    document.getElementById("resetCancelBtn").addEventListener("click", () => {
+      document.getElementById("confirmResetModal").classList.remove("open");
+    });
+
+    document.getElementById("resetConfirmBtn").addEventListener("click", () => {
+      document.getElementById("confirmResetModal").classList.remove("open");
+      const keepView = state.activeView;
+      state = normalizeState(Object.assign({}, JSON.parse(JSON.stringify(DEFAULT_DATA)), { activeView: keepView }));
+      previewIndexMap = { day1: null, day2: null, day3A: null, day3B: null };
+      activeNavSlotIdx = 0;
+      lastEmbedUrl = "";
+      saveState(true, "↺ 已恢復為內建預設行程並同步");
+      renderAll();
+    });
+
     function renderScheduleList() {
       const container = document.getElementById("scheduleListContainer");
+      const prevScroll = container.scrollTop;
       container.innerHTML = "";
-      const key = getActiveKey();
+      const key = getActiveScheduleKey();
+      if (!key) return;
+
+      updatePreviewBanner();
+
+      if (state.activeView === "day3") {
+        const bar = document.createElement("div");
+        bar.className = "plan-switch-bar";
+        const btnA = document.createElement("button");
+        btnA.className = "plan-btn" + (state.day3Plan === "A" ? " active" : "");
+        btnA.textContent = "🅰️ 方案A（東港午餐）";
+        btnA.addEventListener("click", () => {
+          state.day3Plan = "A";
+          activeNavSlotIdx = 0;
+          lastEmbedUrl = "";
+          saveState(true, "已切換至 Day3 方案A");
+          renderAll();
+        });
+        const btnB = document.createElement("button");
+        btnB.className = "plan-btn" + (state.day3Plan === "B" ? " active" : "");
+        btnB.textContent = "🅱️ 方案B（小琉球午餐）";
+        btnB.addEventListener("click", () => {
+          state.day3Plan = "B";
+          activeNavSlotIdx = 0;
+          lastEmbedUrl = "";
+          saveState(true, "已切換至 Day3 方案B");
+          renderAll();
+        });
+        bar.appendChild(btnA);
+        bar.appendChild(btnB);
+        container.appendChild(bar);
+      }
+
       const list = state[key] || [];
-      const curIdx = Math.min(state.currentIndex[key] || 0, Math.max(0, list.length - 1));
+      const liveIdx = Math.min(state.currentIndex[key] || 0, Math.max(0, list.length - 1));
+      const pvIdx = (!isUnlocked && previewIndexMap[key] !== null && list[previewIndexMap[key]])
+        ? previewIndexMap[key]
+        : null;
+      const focusIdx = pvIdx !== null ? pvIdx : liveIdx;
+      const isExpandedMap = !isEditing && state.mapSizeMode === "expanded";
+
+      if (isExpandedMap && list.length > 0) {
+        const hintBar = document.createElement("div");
+        hintBar.className = "single-stop-hint";
+        const hintTxt = document.createElement("span");
+        hintTxt.textContent = `🔍 地圖放大中｜下方顯示目前站點（第 ${focusIdx + 1} / ${list.length} 站）`;
+        const showAllBtn = document.createElement("button");
+        showAllBtn.type = "button";
+        showAllBtn.className = "single-stop-hint-btn";
+        showAllBtn.textContent = "顯示全部";
+        showAllBtn.addEventListener("click", () => {
+          state.mapSizeMode = "normal";
+          saveLocalDraftOnly();
+          renderAll();
+        });
+        hintBar.appendChild(hintTxt);
+        hintBar.appendChild(showAllBtn);
+        container.appendChild(hintBar);
+      }
 
       list.forEach((item, idx) => {
+        if (isExpandedMap && idx !== focusIdx) return;
+
+        if (!isExpandedMap && item.phase) {
+          const div = document.createElement("div");
+          div.className = "phase-divider";
+          div.textContent = item.phase;
+          container.appendChild(div);
+        }
+
+        const collapsedSet = state.collapsedStops[key] || [];
+        const isCollapsed = collapsedSet.includes(idx);
+        const isLiveCurrent = idx === liveIdx;
+        const isPreviewCard = pvIdx !== null && idx === pvIdx && pvIdx !== liveIdx;
+        const isDone = idx < liveIdx;
+
         const card = document.createElement("div");
-        card.className = "stop-card" + (idx === curIdx ? " current" : "");
+        card.className = "stop-card"
+          + (isLiveCurrent ? " current" : "")
+          + (isPreviewCard ? " previewing" : "")
+          + (isDone && !isPreviewCard ? " done-stop" : "")
+          + (isCollapsed ? " collapsed" : "");
+        if (isLiveCurrent) card.id = "activeStopCard";
+
+        if (item.bgColor && !isLiveCurrent && !isPreviewCard) {
+          card.style.background = item.bgColor;
+          if (item.borderColor) card.style.borderColor = item.borderColor;
+        }
+
+        const navLinks = ensureNavLinks(item);
+
         if (!isEditing) {
-          card.addEventListener("click", () => {
-            state.currentIndex[key] = idx;
-            lastEmbedUrl = "";
-            saveLocal();
+          card.addEventListener("click", () => handleStopSelect(idx));
+          const top = document.createElement("div");
+          top.className = "stop-top";
+
+          const main = document.createElement("div");
+          main.className = "stop-main";
+
+          const meta = document.createElement("div");
+          meta.className = "stop-meta";
+          if (item.time) {
+            const tb = document.createElement("span");
+            tb.className = "time-badge";
+            tb.textContent = item.time;
+            meta.appendChild(tb);
+          }
+          if (isLiveCurrent) {
+            const livePill = document.createElement("span");
+            livePill.className = "status-pill live";
+            livePill.innerHTML = `<span class="live-pulse-dot"></span><span>📍 目前選取（全團進度）</span>`;
+            meta.appendChild(livePill);
+          } else if (isPreviewCard) {
+            const pvPill = document.createElement("span");
+            pvPill.className = "status-pill preview";
+            pvPill.textContent = "👀 目前預覽選取";
+            meta.appendChild(pvPill);
+          }
+          if (item.group === "A" || item.group === "AB") {
+            const gbA = document.createElement("span");
+            gbA.className = "group-badge group-a";
+            gbA.textContent = "🚤 A組";
+            meta.appendChild(gbA);
+          }
+          if (item.group === "B" || item.group === "AB") {
+            const gbB = document.createElement("span");
+            gbB.className = "group-badge group-b";
+            gbB.textContent = "🛶 B組";
+            meta.appendChild(gbB);
+          }
+          main.appendChild(meta);
+
+          const title = document.createElement("div");
+          title.className = "stop-title";
+          title.textContent = item.title;
+          if (item.textColor && !isLiveCurrent && !isPreviewCard) title.style.color = item.textColor;
+          main.appendChild(title);
+
+          if (!isCollapsed && item.image) {
+            const img = document.createElement("img");
+            img.className = "stop-photo";
+            img.src = item.image;
+            img.alt = item.title || "站點圖片";
+            img.loading = "lazy";
+            img.onerror = () => {
+              const fb = document.createElement("div");
+              fb.className = "stop-photo-fallback";
+              fb.textContent = `🖼️ 圖片（${item.image}）尚未上傳或網址無效，請檢查連結`;
+              img.replaceWith(fb);
+            };
+            main.appendChild(img);
+          }
+
+          if (!isCollapsed && item.note) {
+            const note = document.createElement("div");
+            note.className = "stop-note";
+            note.textContent = item.note;
+            if (item.textColor && !isLiveCurrent && !isPreviewCard) note.style.color = item.textColor;
+            main.appendChild(note);
+          }
+
+          const rightBox = document.createElement("div");
+          rightBox.className = "right-actions";
+
+          const shrinkBtn = document.createElement("button");
+          shrinkBtn.type = "button";
+          shrinkBtn.className = "collapse-btn" + (isCollapsed ? " active" : "");
+          shrinkBtn.textContent = isCollapsed ? "展開" : "縮小";
+          shrinkBtn.title = isCollapsed ? "展開此站說明" : "縮小此站卡片";
+          shrinkBtn.addEventListener("click", (e) => {
+            e.stopPropagation();
+            const arr = state.collapsedStops[key] || [];
+            const pos = arr.indexOf(idx);
+            if (pos >= 0) arr.splice(pos, 1);
+            else arr.push(idx);
+            state.collapsedStops[key] = arr;
+            saveLocalDraftOnly();
             renderAll();
           });
-          card.innerHTML = `
-            <div class="stop-top">
-              <div class="stop-main">
-                <div class="stop-meta">
-                  <span class="time-badge">${item.time || ""}</span>
-                  ${idx === curIdx ? `<span class="status-pill live"><span class="live-pulse-dot"></span><span>目前目的地</span></span>` : ""}
-                </div>
-                <div class="stop-title">${item.title}</div>
-                ${item.note ? `<div class="stop-note">${item.note}</div>` : ""}
-              </div>
-              <a class="nav-go-btn" href="${buildGoogleRouteUrl(userCoords, item)}" target="_blank" rel="noopener" onclick="event.stopPropagation()">路線導航</a>
-            </div>
-          `;
+
+          rightBox.appendChild(shrinkBtn);
+
+          const validSlots = navLinks.filter((slot, sIdx) => sIdx === 0 || (slot.query || "").trim() !== "");
+          validSlots.forEach((slot, sIdx) => {
+            const navLink = document.createElement("a");
+            navLink.className = "nav-go-btn" + (sIdx === 1 ? " alt-2" : (sIdx === 2 ? " alt-3" : ""));
+            const btnLabel = (slot.label || "").trim() || (sIdx === 0 ? "導航" : `導航${sIdx + 1}`);
+            navLink.textContent = btnLabel;
+            navLink.title = `${btnLabel}：${slot.query || formatCoordText(item.lat, item.lng)}`;
+            navLink.href = buildSlotNavUrl(slot, item);
+            navLink.target = "_blank";
+            navLink.rel = "noopener";
+            navLink.addEventListener("click", (e) => e.stopPropagation());
+            rightBox.appendChild(navLink);
+          });
+
+          top.appendChild(main);
+          top.appendChild(rightBox);
+          card.appendChild(top);
         } else {
-          const row = document.createElement("div");
-          row.className = "edit-row";
+          const editRow = document.createElement("div");
+          editRow.className = "edit-row";
+
+          const timeIn = document.createElement("input");
+          timeIn.className = "edit-input";
+          timeIn.value = item.time || "";
+          timeIn.placeholder = "時間（如 12:00－12:45）";
+          timeIn.addEventListener("input", () => { item.time = timeIn.value; saveLocalDraftOnly(); });
+
           const titleIn = document.createElement("input");
           titleIn.className = "edit-input";
           titleIn.value = item.title || "";
-          titleIn.addEventListener("input", () => { item.title = titleIn.value; saveLocal(); });
+          titleIn.placeholder = "站點名稱";
+          if (item.textColor) titleIn.style.color = item.textColor;
+          titleIn.addEventListener("input", () => { item.title = titleIn.value; saveLocalDraftOnly(); });
 
-          const qIn = document.createElement("input");
-          qIn.className = "edit-input";
-          qIn.value = item.navQuery || "";
-          qIn.placeholder = "目的地關鍵字或座標";
-          qIn.addEventListener("input", () => { item.navQuery = qIn.value; lastEmbedUrl = ""; saveLocal(); });
+          const navLbl = document.createElement("div");
+          navLbl.className = "edit-field-label";
+          navLbl.textContent = "🧭 導航位置設定（最多 3 組，上方地圖會與導航1同步呈現）";
+
+          const navSlotsBox = document.createElement("div");
+          navSlotsBox.className = "nav-slots-box";
+
+          navLinks.forEach((slot, sIdx) => {
+            const slotRow = document.createElement("div");
+            slotRow.className = "nav-slot-row";
+
+            const badge = document.createElement("span");
+            badge.className = "nav-slot-badge";
+            badge.textContent = `導航${sIdx + 1}`;
+
+            const lblIn = document.createElement("input");
+            lblIn.className = "nav-slot-label-in";
+            lblIn.value = slot.label || (sIdx === 0 ? "導航" : `導航${sIdx + 1}`);
+            lblIn.placeholder = "按鈕名稱";
+            lblIn.addEventListener("input", () => {
+              slot.label = lblIn.value;
+              saveLocalDraftOnly();
+              if (sIdx === 0) renderMap();
+            });
+
+            const qIn = document.createElement("input");
+            qIn.className = "nav-slot-query-in";
+            qIn.value = slot.query || (sIdx === 0 ? formatCoordText(item.lat, item.lng) : "");
+            qIn.placeholder = sIdx === 0 ? "主導航：店名、經緯度或 Google Maps 網址" : "額外導航：店名、經緯度或地圖網址";
+            qIn.addEventListener("input", () => {
+              applyNavSlotInput(item, sIdx, qIn.value);
+              saveLocalDraftOnly();
+              if (sIdx === 0) {
+                lastEmbedUrl = "";
+                renderMap();
+              }
+            });
+
+            slotRow.appendChild(badge);
+            slotRow.appendChild(lblIn);
+            slotRow.appendChild(qIn);
+
+            if (sIdx > 0) {
+              const remBtn = document.createElement("button");
+              remBtn.type = "button";
+              remBtn.className = "mini-btn del";
+              remBtn.style.padding = "5px 7px";
+              remBtn.textContent = "✕";
+              remBtn.addEventListener("click", () => {
+                item.navLinks.splice(sIdx, 1);
+                activeNavSlotIdx = 0;
+                saveLocalDraftOnly();
+                renderScheduleList();
+                renderMap();
+              });
+              slotRow.appendChild(remBtn);
+            }
+
+            navSlotsBox.appendChild(slotRow);
+          });
+
+          if (navLinks.length < MAX_NAV_SLOTS) {
+            const addNavBtn = document.createElement("button");
+            addNavBtn.type = "button";
+            addNavBtn.className = "add-nav-slot-btn";
+            addNavBtn.textContent = `＋ 新增第 ${navLinks.length + 1} 個導航位置（最多 3 個）`;
+            addNavBtn.addEventListener("click", () => {
+              item.navLinks.push({ label: `導航${navLinks.length + 1}`, query: "" });
+              saveLocalDraftOnly();
+              renderScheduleList();
+            });
+            navSlotsBox.appendChild(addNavBtn);
+          }
+
+          const navHint = document.createElement("div");
+          navHint.className = "edit-coord-hint";
+          navHint.textContent = `目前地圖同步目標：${navLinks[0].query || formatCoordText(item.lat, item.lng)}`;
+
+          const imgIn = document.createElement("input");
+          imgIn.className = "edit-input";
+          imgIn.value = item.image || "";
+          imgIn.placeholder = "圖片網址或路徑（選填，如 https://...jpg）";
+          imgIn.addEventListener("input", () => { item.image = imgIn.value.trim(); saveLocalDraftOnly(); });
+
+          const noteIn = document.createElement("textarea");
+          noteIn.className = "edit-textarea";
+          noteIn.value = item.note || "";
+          noteIn.placeholder = "說明備註";
+          if (item.textColor) noteIn.style.color = item.textColor;
+          noteIn.addEventListener("input", () => { item.note = noteIn.value; saveLocalDraftOnly(); });
+
+          const colorPicker = buildColorPickerPanel(item, () => {
+            renderScheduleList();
+          });
+
+          const acts = document.createElement("div");
+          acts.className = "edit-actions";
 
           const pinBtn = document.createElement("button");
-          pinBtn.type = "button";
           pinBtn.className = "mini-btn pin";
-          pinBtn.textContent = pickingIndex === idx ? "🎯 點擊地圖設定目的地..." : "📍 地圖設目的地座標";
+          pinBtn.textContent = pickingIndex === idx ? "🎯 點擊上方地圖..." : "📍 地圖設位置";
           pinBtn.addEventListener("click", () => {
+            if (state.mapSizeMode === "collapsed") state.mapSizeMode = "normal";
             pickingIndex = pickingIndex === idx ? null : idx;
             document.getElementById("pickBanner").classList.toggle("show", pickingIndex !== null);
+            renderScheduleList();
             renderMap();
           });
 
+          const upBtn = document.createElement("button");
+          upBtn.className = "mini-btn";
+          upBtn.textContent = "↑ 上移";
+          upBtn.addEventListener("click", () => {
+            if (idx > 0) {
+              [list[idx - 1], list[idx]] = [list[idx], list[idx - 1]];
+              saveLocalDraftOnly();
+              renderScheduleList();
+              renderMap();
+            }
+          });
+
+          const delBtn = document.createElement("button");
+          delBtn.className = "mini-btn del";
+          delBtn.textContent = "🗑️ 刪除";
+          delBtn.addEventListener("click", () => {
+            list.splice(idx, 1);
+            saveLocalDraftOnly();
+            renderScheduleList();
+            renderMap();
+          });
+
+          acts.appendChild(pinBtn);
+          acts.appendChild(upBtn);
+          acts.appendChild(delBtn);
+
+          editRow.appendChild(timeIn);
+          editRow.appendChild(titleIn);
+          editRow.appendChild(navLbl);
+          editRow.appendChild(navSlotsBox);
+          editRow.appendChild(navHint);
+          editRow.appendChild(imgIn);
+          editRow.appendChild(noteIn);
+          editRow.appendChild(colorPicker);
+          editRow.appendChild(acts);
+          card.appendChild(editRow);
+        }
+
+        container.appendChild(card);
+      });
+
+      if (isEditing) {
+        const addBtn = document.createElement("button");
+        addBtn.className = "add-item-btn";
+        addBtn.textContent = "＋ 新增行程站點";
+        addBtn.addEventListener("click", () => {
+          list.push({
+            phase: "",
+            time: "待定",
+            group: "",
+            title: "新站點",
+            image: "",
+            navQuery: "小琉球白沙尾觀光港",
+            navLinks: [{ label: "導航", query: "小琉球白沙尾觀光港" }],
+            note: "",
+            lat: 22.3522,
+            lng: 120.3818,
+            bgColor: "",
+            borderColor: "",
+            textColor: ""
+          });
+          saveLocalDraftOnly();
+          renderScheduleList();
+          renderMap();
+        });
+        container.appendChild(addBtn);
+        container.appendChild(createResetDefaultButton());
+      }
+
+      container.scrollTop = prevScroll;
+    }
+
+    function handleCastVote(pollIdx, optIdx, voterNameInputEl) {
+      const nameVal = ((voterNameInputEl && voterNameInputEl.value) || getSavedVoterName() || "").trim();
+      if (!nameVal) {
+        showToast("請先輸入你的名字再投票！");
+        if (voterNameInputEl) voterNameInputEl.focus();
+        return;
+      }
+      setSavedVoterName(nameVal);
+
+      const poll = state.polls[pollIdx];
+      if (!poll || !Array.isArray(poll.options) || !poll.options[optIdx]) return;
+
+      const lowerName = nameVal.toLowerCase();
+      const targetKey = buildVoterKey(nameVal);
+
+      const matchesCurrentVoter = (v) => {
+        if (!v) return false;
+        if (v.key && v.key === targetKey) return true;
+        return ((v.name || "").trim().toLowerCase() === lowerName);
+      };
+
+      let alreadyVotedSameOption = false;
+
+      poll.options.forEach((opt, idx) => {
+        if (!Array.isArray(opt.voters)) opt.voters = [];
+        const hadOnThis = opt.voters.some(matchesCurrentVoter);
+        if (idx === optIdx && hadOnThis) alreadyVotedSameOption = true;
+        opt.voters = opt.voters.filter(v => !matchesCurrentVoter(v));
+      });
+
+      if (alreadyVotedSameOption) {
+        poll.options.forEach(opt => { opt.votes = opt.voters.length; });
+        saveState(true, `已收回「${nameVal}」的投票`);
+        renderInfoPage();
+        return;
+      }
+
+      poll.options[optIdx].voters.push({ key: targetKey, name: nameVal });
+      poll.options.forEach(opt => { opt.votes = opt.voters.length; });
+      saveState(true, `「${nameVal}」已投給「${poll.options[optIdx].label}」`);
+      renderInfoPage();
+    }
+
+    function renderPollPage(container) {
+      const polls = state.polls || [];
+      const savedName = getSavedVoterName();
+
+      polls.forEach((poll, pIdx) => {
+        const card = document.createElement("div");
+        card.className = "info-card";
+        const opts = poll.options || [];
+        const totalVotes = opts.reduce((sum, o) => {
+          const cnt = Array.isArray(o.voters) && o.voters.length > 0 ? o.voters.length : (Number(o.votes) || 0);
+          return sum + cnt;
+        }, 0);
+        const maxVotes = opts.reduce((max, o) => {
+          const cnt = Array.isArray(o.voters) && o.voters.length > 0 ? o.voters.length : (Number(o.votes) || 0);
+          return Math.max(max, cnt);
+        }, 0);
+
+        if (!isEditing) {
+          const topRow = document.createElement("div");
+          topRow.className = "poll-header-row";
+          if (poll.time) {
+            const t = document.createElement("span");
+            t.className = "info-time";
+            t.style.marginBottom = "0";
+            t.textContent = poll.time;
+            topRow.appendChild(t);
+          } else {
+            topRow.appendChild(document.createElement("span"));
+          }
+          const totalBadge = document.createElement("span");
+          totalBadge.className = "poll-total-badge";
+          totalBadge.textContent = `總票數：${totalVotes} 票`;
+          topRow.appendChild(totalBadge);
+          card.appendChild(topRow);
+
+          const h = document.createElement("div");
+          h.className = "info-title";
+          h.textContent = poll.title;
+          card.appendChild(h);
+
+          if (poll.description) {
+            const desc = document.createElement("div");
+            desc.className = "poll-desc";
+            desc.textContent = poll.description;
+            card.appendChild(desc);
+          }
+
+          const nameBox = document.createElement("div");
+          nameBox.className = "voter-name-box";
+
+          const nameLbl = document.createElement("label");
+          nameLbl.className = "voter-name-label";
+          nameLbl.textContent = "👤 你的名字：";
+
+          const nameInput = document.createElement("input");
+          nameInput.type = "text";
+          nameInput.className = "voter-name-input";
+          nameInput.dataset.pollIdx = String(pIdx);
+          nameInput.placeholder = "請輸入姓名或暱稱";
+          nameInput.value = getSavedVoterName();
+          nameInput.addEventListener("input", () => {
+            setSavedVoterName(nameInput.value);
+          });
+
+          nameBox.appendChild(nameLbl);
+          nameBox.appendChild(nameInput);
+          card.appendChild(nameBox);
+
+          const activeNameLower = (getSavedVoterName() || savedName || "").trim().toLowerCase();
+          const activeTargetKey = buildVoterKey(getSavedVoterName() || savedName || "");
+          let myVotedLabel = "";
+          opts.forEach(opt => {
+            const voters = Array.isArray(opt.voters) ? opt.voters : [];
+            const isMine = activeNameLower && voters.some(v =>
+              (v && v.key && v.key === activeTargetKey) ||
+              (v && (v.name || "").trim().toLowerCase() === activeNameLower)
+            );
+            if (isMine) myVotedLabel = opt.label || "選項";
+          });
+
+          const statusHint = document.createElement("div");
+          statusHint.className = "poll-status-hint";
+          statusHint.textContent = myVotedLabel
+            ? `✅ 每人限投 1 票｜目前已投「${myVotedLabel}」（點其他選項可改投，點同一項可收回）`
+            : "💡 每人限投 1 票（可改投或收回），投票人名單會即時顯示於選項下方";
+          card.appendChild(statusHint);
+
+          const optList = document.createElement("div");
+          optList.className = "poll-opt-list";
+
+          opts.forEach((opt, oIdx) => {
+            const voters = Array.isArray(opt.voters) ? opt.voters : [];
+            const votes = voters.length > 0 ? voters.length : (Number(opt.votes) || 0);
+            const pct = totalVotes > 0 ? Math.round((votes / totalVotes) * 100) : 0;
+            const isLeading = maxVotes > 0 && votes === maxVotes;
+            const isMyVote = activeNameLower && voters.some(v =>
+              (v && v.key && v.key === activeTargetKey) ||
+              (v && (v.name || "").trim().toLowerCase() === activeNameLower)
+            );
+
+            const btn = document.createElement("button");
+            btn.type = "button";
+            btn.className = "poll-opt-btn" + (isLeading ? " leading" : "") + (isMyVote ? " my-vote" : "");
+            btn.addEventListener("click", () => {
+              handleCastVote(pIdx, oIdx, nameInput);
+            });
+
+            const optTop = document.createElement("div");
+            optTop.className = "poll-opt-top";
+
+            const lbl = document.createElement("span");
+            lbl.className = "poll-opt-label";
+            lbl.textContent = (isMyVote ? "✓ " : (isLeading ? "🏆 " : "🗳️ ")) + (opt.label || "選項");
+
+            const stat = document.createElement("span");
+            stat.className = "poll-opt-stat";
+            stat.textContent = `${votes} 票 (${pct}%)`;
+
+            optTop.appendChild(lbl);
+            optTop.appendChild(stat);
+
+            const track = document.createElement("div");
+            track.className = "poll-bar-track";
+            const fill = document.createElement("div");
+            fill.className = "poll-bar-fill";
+            fill.style.width = `${pct}%`;
+            track.appendChild(fill);
+
+            const votersLine = document.createElement("div");
+            votersLine.className = "poll-voters-line";
+            if (voters.length > 0) {
+              const namesText = voters.map(v => v.name || "匿名").join("、");
+              votersLine.textContent = `已投：${namesText}`;
+            } else if (votes > 0) {
+              votersLine.textContent = `已投：${votes} 票（舊紀錄未記名）`;
+            } else {
+              votersLine.innerHTML = `<span class="poll-voters-empty">尚無人投票</span>`;
+            }
+
+            btn.appendChild(optTop);
+            btn.appendChild(track);
+            btn.appendChild(votersLine);
+            optList.appendChild(btn);
+          });
+
+          card.appendChild(optList);
+        } else {
+          const row = document.createElement("div");
+          row.className = "edit-row";
+
+          const timeIn = document.createElement("input");
+          timeIn.className = "edit-input";
+          timeIn.value = poll.time || "";
+          timeIn.placeholder = "時段／分類標籤（如 DAY1 夜間）";
+          timeIn.addEventListener("input", () => { poll.time = timeIn.value; saveLocalDraftOnly(); });
+
+          const titleIn = document.createElement("input");
+          titleIn.className = "edit-input";
+          titleIn.value = poll.title || "";
+          titleIn.placeholder = "投票議題標題";
+          titleIn.addEventListener("input", () => { poll.title = titleIn.value; saveLocalDraftOnly(); });
+
+          const descIn = document.createElement("textarea");
+          descIn.className = "edit-textarea";
+          descIn.value = poll.description || "";
+          descIn.placeholder = "補充說明（選填）";
+          descIn.addEventListener("input", () => { poll.description = descIn.value; saveLocalDraftOnly(); });
+
+          row.appendChild(timeIn);
           row.appendChild(titleIn);
-          row.appendChild(qIn);
-          row.appendChild(pinBtn);
+          row.appendChild(descIn);
+
+          opts.forEach((opt, oIdx) => {
+            if (!Array.isArray(opt.voters)) opt.voters = [];
+            const optRow = document.createElement("div");
+            optRow.className = "poll-opt-edit-row";
+
+            const optIn = document.createElement("input");
+            optIn.className = "edit-input";
+            optIn.value = opt.label || "";
+            optIn.placeholder = `選項 ${oIdx + 1}`;
+            optIn.addEventListener("input", () => { opt.label = optIn.value; saveLocalDraftOnly(); });
+
+            const resetVoteBtn = document.createElement("button");
+            resetVoteBtn.type = "button";
+            resetVoteBtn.className = "mini-btn";
+            resetVoteBtn.textContent = `${opt.voters.length}票 ↺`;
+            resetVoteBtn.addEventListener("click", () => {
+              opt.voters = [];
+              opt.votes = 0;
+              saveLocalDraftOnly();
+              renderInfoPage();
+            });
+
+            const delOptBtn = document.createElement("button");
+            delOptBtn.type = "button";
+            delOptBtn.className = "mini-btn del";
+            delOptBtn.textContent = "✕";
+            delOptBtn.addEventListener("click", () => {
+              poll.options.splice(oIdx, 1);
+              saveLocalDraftOnly();
+              renderInfoPage();
+            });
+
+            optRow.appendChild(optIn);
+            optRow.appendChild(resetVoteBtn);
+            optRow.appendChild(delOptBtn);
+            row.appendChild(optRow);
+          });
+
+          const acts = document.createElement("div");
+          acts.className = "edit-actions";
+
+          if (pIdx > 0) {
+            const upPollBtn = document.createElement("button");
+            upPollBtn.type = "button";
+            upPollBtn.className = "mini-btn";
+            upPollBtn.textContent = "↑ 上移";
+            upPollBtn.addEventListener("click", () => {
+              [polls[pIdx - 1], polls[pIdx]] = [polls[pIdx], polls[pIdx - 1]];
+              saveLocalDraftOnly();
+              renderInfoPage();
+            });
+            acts.appendChild(upPollBtn);
+
+            const topPollBtn = document.createElement("button");
+            topPollBtn.type = "button";
+            topPollBtn.className = "mini-btn top-btn";
+            topPollBtn.textContent = "⏫ 移至最上層";
+            topPollBtn.addEventListener("click", () => {
+              const [moved] = polls.splice(pIdx, 1);
+              polls.unshift(moved);
+              saveLocalDraftOnly();
+              renderInfoPage();
+            });
+            acts.appendChild(topPollBtn);
+          }
+
+          const addOptBtn = document.createElement("button");
+          addOptBtn.type = "button";
+          addOptBtn.className = "mini-btn pin";
+          addOptBtn.textContent = "＋ 新增選項";
+          addOptBtn.addEventListener("click", () => {
+            poll.options.push({ label: `新選項 ${poll.options.length + 1}`, votes: 0, voters: [] });
+            saveLocalDraftOnly();
+            renderInfoPage();
+          });
+
+          const resetAllBtn = document.createElement("button");
+          resetAllBtn.type = "button";
+          resetAllBtn.className = "mini-btn";
+          resetAllBtn.textContent = "↺ 全部歸零";
+          resetAllBtn.addEventListener("click", () => {
+            poll.options.forEach(o => { o.voters = []; o.votes = 0; });
+            saveLocalDraftOnly();
+            renderInfoPage();
+          });
+
+          const delPollBtn = document.createElement("button");
+          delPollBtn.type = "button";
+          delPollBtn.className = "mini-btn del";
+          delPollBtn.textContent = "🗑️ 刪除議題";
+          delPollBtn.addEventListener("click", () => {
+            polls.splice(pIdx, 1);
+            saveLocalDraftOnly();
+            renderInfoPage();
+          });
+
+          acts.appendChild(addOptBtn);
+          acts.appendChild(resetAllBtn);
+          acts.appendChild(delPollBtn);
+          row.appendChild(acts);
+          card.appendChild(row);
+        }
+
+        container.appendChild(card);
+      });
+
+      if (isEditing) {
+        const addPollBtn = document.createElement("button");
+        addPollBtn.type = "button";
+        addPollBtn.className = "add-item-btn";
+        addPollBtn.textContent = "＋ 新增投票議題";
+        addPollBtn.addEventListener("click", () => {
+          polls.push({
+            time: "新增投票",
+            title: "新活動投票議題",
+            description: "請先輸入名字再投票；每人限投 1 票，可改投或收回。",
+            options: [
+              { label: "選項 A", votes: 0, voters: [] },
+              { label: "選項 B", votes: 0, voters: [] }
+            ]
+          });
+          saveLocalDraftOnly();
+          renderInfoPage();
+        });
+        container.appendChild(addPollBtn);
+        container.appendChild(createResetDefaultButton());
+      }
+    }
+
+    function renderInfoPage() {
+      const container = document.getElementById("infoPageContainer");
+      const prevScroll = container.scrollTop;
+
+      const activeEl = document.activeElement;
+      const activePollIdx = activeEl && activeEl.classList && activeEl.classList.contains("voter-name-input")
+        ? activeEl.dataset.pollIdx
+        : null;
+      const selStart = activePollIdx !== null ? activeEl.selectionStart : null;
+      const selEnd = activePollIdx !== null ? activeEl.selectionEnd : null;
+
+      container.innerHTML = "";
+      const key = state.activeView;
+      if (key === "poll") {
+        renderPollPage(container);
+        container.scrollTop = prevScroll;
+        if (activePollIdx !== null) {
+          const restoredInput = container.querySelector(`.voter-name-input[data-poll-idx="${activePollIdx}"]`);
+          if (restoredInput) {
+            restoredInput.focus();
+            if (selStart !== null && selEnd !== null) {
+              try { restoredInput.setSelectionRange(selStart, selEnd); } catch (e) {}
+            }
+          }
+        }
+        return;
+      }
+      if (!["notes", "stay", "pricing", "departure"].includes(key)) return;
+      const items = state[key] || [];
+
+      items.forEach((item, idx) => {
+        const card = document.createElement("div");
+        card.className = "info-card";
+
+        if (item.bgColor) {
+          card.style.background = item.bgColor;
+          if (item.borderColor) card.style.borderColor = item.borderColor;
+        }
+
+        if (!isEditing) {
+          if (item.time) {
+            const t = document.createElement("div");
+            t.className = "info-time";
+            t.textContent = item.time;
+            card.appendChild(t);
+          }
+          const h = document.createElement("div");
+          h.className = "info-title";
+          h.textContent = item.title;
+          if (item.textColor) h.style.color = item.textColor;
+          card.appendChild(h);
+
+          if (item.image) {
+            const img = document.createElement("img");
+            img.className = "info-photo";
+            img.src = item.image;
+            img.alt = item.title || "民宿資訊圖片";
+            img.loading = "lazy";
+            img.onerror = () => {
+              const fb = document.createElement("div");
+              fb.className = "info-photo-fallback";
+              fb.textContent = `🖼️ 圖片（${item.image}）尚未上傳或路徑未對應，請參考下方文字明細`;
+              img.replaceWith(fb);
+            };
+            card.appendChild(img);
+          }
+
+          const b = document.createElement("div");
+          b.className = "info-body";
+          b.textContent = item.body;
+          if (item.textColor) b.style.color = item.textColor;
+          card.appendChild(b);
+        } else {
+          const row = document.createElement("div");
+          row.className = "edit-row";
+
+          const timeIn = document.createElement("input");
+          timeIn.className = "edit-input";
+          timeIn.value = item.time || "";
+          timeIn.placeholder = "標籤／時段";
+          timeIn.addEventListener("input", () => { item.time = timeIn.value; saveLocalDraftOnly(); });
+
+          const titleIn = document.createElement("input");
+          titleIn.className = "edit-input";
+          titleIn.value = item.title || "";
+          titleIn.placeholder = "標題";
+          if (item.textColor) titleIn.style.color = item.textColor;
+          titleIn.addEventListener("input", () => { item.title = titleIn.value; saveLocalDraftOnly(); });
+
+          const imgIn = document.createElement("input");
+          imgIn.className = "edit-input";
+          imgIn.value = item.image || "";
+          imgIn.placeholder = "圖片網址或路徑（選填）";
+          imgIn.addEventListener("input", () => { item.image = imgIn.value.trim(); saveLocalDraftOnly(); });
+
+          const bodyIn = document.createElement("textarea");
+          bodyIn.className = "edit-textarea";
+          bodyIn.value = item.body || "";
+          bodyIn.placeholder = "詳細內容";
+          if (item.textColor) bodyIn.style.color = item.textColor;
+          bodyIn.addEventListener("input", () => { item.body = bodyIn.value; saveLocalDraftOnly(); });
+
+          const colorPicker = buildColorPickerPanel(item, () => {
+            renderInfoPage();
+          });
+
+          const delBtn = document.createElement("button");
+          delBtn.className = "mini-btn del";
+          delBtn.textContent = "🗑️ 刪除此卡片";
+          delBtn.addEventListener("click", () => {
+            items.splice(idx, 1);
+            saveLocalDraftOnly();
+            renderInfoPage();
+          });
+
+          row.appendChild(timeIn);
+          row.appendChild(titleIn);
+          row.appendChild(imgIn);
+          row.appendChild(bodyIn);
+          row.appendChild(colorPicker);
+          row.appendChild(delBtn);
           card.appendChild(row);
         }
         container.appendChild(card);
       });
+
+      if (isEditing) {
+        const addBtn = document.createElement("button");
+        addBtn.className = "add-item-btn";
+        addBtn.textContent = "＋ 新增卡片";
+        addBtn.addEventListener("click", () => {
+          items.push({ time: "新增項目", title: "標題", image: "", body: "內容說明", bgColor: "", borderColor: "", textColor: "" });
+          saveLocalDraftOnly();
+          renderInfoPage();
+        });
+        container.appendChild(addBtn);
+        container.appendChild(createResetDefaultButton());
+      }
+
+      container.scrollTop = prevScroll;
     }
 
     function renderAll() {
-      document.getElementById("editToggleBtn").textContent = isEditing ? "✅ 完成" : "✏️ 編輯";
-      renderScheduleList();
-      renderMap();
+      const labels = {
+        notes: "注意事項",
+        stay: "住宿尾款與房型",
+        pricing: "租車與水上活動價目",
+        poll: "活動投票",
+        departure: "當天出發時間排程",
+        day1: "3/19｜day1時間排程",
+        day2: "3/20｜day2時間排程",
+        day3: "3/21｜day3時間排程"
+      };
+      document.getElementById("currentViewLabel").textContent = labels[state.activeView] || "3/19｜day1時間排程";
+
+      document.querySelectorAll(".nav-item, .quick-tab").forEach(btn => {
+        btn.classList.toggle("active", btn.dataset.view === state.activeView);
+      });
+
+      const editBtn = document.getElementById("editToggleBtn");
+      const cancelEditBtn = document.getElementById("cancelEditBtn");
+      editBtn.textContent = isEditing ? "✅ 完成" : "✏️ 編輯";
+      editBtn.classList.toggle("active", isEditing);
+      if (cancelEditBtn) cancelEditBtn.classList.toggle("show", isEditing);
+
+      const isSchedule = ["day1", "day2", "day3"].includes(state.activeView);
+      document.getElementById("mapScheduleWrap").style.display = isSchedule ? "flex" : "none";
+      document.getElementById("nextStopBtn").style.display = isSchedule ? "inline-flex" : "none";
+      document.getElementById("infoPageContainer").classList.toggle("active", !isSchedule);
+
+      if (isSchedule) {
+        renderScheduleList();
+        renderMap();
+      } else {
+        renderInfoPage();
+      }
     }
+
+    document.getElementById("menuToggleBtn").addEventListener("click", (e) => {
+      e.stopPropagation();
+      document.getElementById("navDropdown").classList.toggle("open");
+    });
+
+    document.addEventListener("click", () => {
+      document.getElementById("navDropdown").classList.remove("open");
+    });
+
+    function switchView(viewName) {
+      if (!viewName) return;
+      state.activeView = viewName;
+      activeNavSlotIdx = 0;
+      lastEmbedUrl = "";
+      document.getElementById("navDropdown").classList.remove("open");
+      renderAll();
+      const activeQuickTab = document.querySelector(`.quick-tab[data-view="${viewName}"]`);
+      if (activeQuickTab) {
+        activeQuickTab.scrollIntoView({ behavior: "smooth", block: "nearest", inline: "center" });
+      }
+    }
+
+    document.querySelectorAll(".nav-item, .quick-tab").forEach(btn => {
+      btn.addEventListener("click", () => {
+        switchView(btn.dataset.view);
+      });
+    });
 
     document.getElementById("dualLocBtn").addEventListener("click", () => {
       dualLocActive = !dualLocActive;
@@ -904,46 +3124,284 @@
 
     document.getElementById("expandMapBtn").addEventListener("click", () => {
       state.mapSizeMode = state.mapSizeMode === "expanded" ? "normal" : "expanded";
-      saveLocal();
+      saveLocalDraftOnly();
       renderAll();
+      if ((pickingIndex !== null || dualLocActive) && map) {
+        setTimeout(() => map.invalidateSize({ animate: false }), 240);
+      }
     });
 
     document.getElementById("toggleCollapseMapBtn").addEventListener("click", () => {
       state.mapSizeMode = state.mapSizeMode === "collapsed" ? "normal" : "collapsed";
-      saveLocal();
+      saveLocalDraftOnly();
       renderAll();
+      if (state.mapSizeMode !== "collapsed") {
+        lastEmbedUrl = "";
+        renderMap();
+      }
     });
 
     document.getElementById("nextStopBtn").addEventListener("click", () => {
-      const key = getActiveKey();
-      const list = state[key] || [];
-      if (!list.length) return;
-      state.currentIndex[key] = ((state.currentIndex[key] || 0) + 1) % list.length;
-      lastEmbedUrl = "";
-      saveLocal();
-      renderAll();
+      requireAdmin(() => {
+        const key = getActiveScheduleKey();
+        if (!key) return;
+        const list = state[key] || [];
+        if (!list.length) return;
+        previewIndexMap[key] = null;
+        activeNavSlotIdx = 0;
+        const nextIdx = ((state.currentIndex[key] || 0) + 1) % list.length;
+        state.currentIndex[key] = nextIdx;
+        const cleanName = list[nextIdx].title.replace(/^\d+\.\s*/, "");
+        saveState(true, `已同步全團進度：第 ${nextIdx + 1} 站（${cleanName}）`);
+        renderAll();
+        const activeEl = document.getElementById("activeStopCard");
+        if (activeEl) activeEl.scrollIntoView({ behavior: "smooth", block: "nearest" });
+      }, "「下一站 ➔」僅限管理者操作，請輸入密碼");
     });
 
     document.getElementById("editToggleBtn").addEventListener("click", () => {
-      isEditing = !isEditing;
-      if (!isEditing) {
+      if (isEditing) {
+        isEditing = false;
+        editSnapshot = null;
         pickingIndex = null;
+        lastEmbedUrl = "";
         document.getElementById("pickBanner").classList.remove("show");
+        saveState(true, "已儲存編輯內容並同步至雲端");
+        renderAll();
+        return;
       }
+      requireAdmin(() => {
+        editSnapshot = JSON.parse(JSON.stringify(state));
+        isEditing = true;
+        previewIndexMap = { day1: null, day2: null, day3A: null, day3B: null };
+        showToast("已進入編輯模式（改錯可按「↩️ 取消」復原）");
+        renderAll();
+      }, "請輸入管理者權限密碼以編輯行程");
+    });
+
+    document.getElementById("cancelEditBtn").addEventListener("click", () => {
+      if (!isEditing) return;
+      if (editSnapshot) {
+        const keepView = state.activeView;
+        state = normalizeState(Object.assign({}, editSnapshot, { activeView: keepView }));
+        saveLocalDraftOnly();
+      }
+      editSnapshot = null;
+      isEditing = false;
+      pickingIndex = null;
+      lastEmbedUrl = "";
+      document.getElementById("pickBanner").classList.remove("show");
+      showToast("↩️ 已放棄修改並復原至編輯前狀態");
       renderAll();
     });
 
-    document.querySelectorAll(".quick-tab").forEach(btn => {
-      btn.addEventListener("click", () => {
-        document.querySelectorAll(".quick-tab").forEach(b => b.classList.remove("active"));
-        btn.classList.add("active");
-        state.activeView = btn.dataset.view;
-        lastEmbedUrl = "";
-        renderAll();
-      });
+    window.addEventListener("beforeunload", (e) => {
+      if (isEditing) {
+        e.preventDefault();
+        e.returnValue = "";
+      }
+    });
+
+    document.getElementById("pinCancelBtn").addEventListener("click", () => {
+      pendingAction = null;
+      document.getElementById("pinModal").classList.remove("open");
+    });
+
+    function verifyPin() {
+      const val = document.getElementById("pinInput").value.trim();
+      if (val === EDIT_PIN) {
+        isUnlocked = true;
+        previewIndexMap = { day1: null, day2: null, day3A: null, day3B: null };
+        document.getElementById("pinModal").classList.remove("open");
+        const act = pendingAction;
+        pendingAction = null;
+        if (act) act();
+        else renderAll();
+      } else {
+        document.getElementById("pinError").textContent = "❌ 密碼錯誤，請重新輸入";
+        document.getElementById("pinInput").value = "";
+        document.getElementById("pinInput").focus();
+      }
+    }
+
+    document.getElementById("pinConfirmBtn").addEventListener("click", verifyPin);
+    document.getElementById("pinInput").addEventListener("keydown", (e) => {
+      if (e.key === "Enter") verifyPin();
+    });
+
+    function getSharePayload() {
+      const url = window.location.href;
+      const key = getActiveScheduleKey();
+      let curStopText = "";
+      if (key && state[key] && state[key].length) {
+        const curIdx = Math.min(state.currentIndex[key] || 0, state[key].length - 1);
+        const stop = state[key][curIdx];
+        const dayMap = { day1: "Day1 (3/19)", day2: "Day2 (3/20)", day3A: "Day3 方案A (3/21)", day3B: "Day3 方案B (3/21)" };
+        curStopText = `\n📍 目前進度（${dayMap[key] || ""}）：${stop.title.replace(/^\d+\.\s*/, "")}`;
+      }
+      const text = `🏝️ 趣小琉球Hi三天二夜｜即時路線同步地圖${curStopText}\n👉 點擊查看即時行程與導航：`;
+      return { url, text, fullText: `${text}\n${url}` };
+    }
+
+    function openShareModalFallback() {
+      const payload = getSharePayload();
+      const urlInput = document.getElementById("shareUrlInput");
+      const lineLink = document.getElementById("lineShareLink");
+      const modal = document.getElementById("shareModal");
+      if (urlInput) urlInput.value = payload.url;
+      if (lineLink) lineLink.href = `https://line.me/R/msg/text/?${encodeURIComponent(payload.fullText)}`;
+      if (modal) modal.classList.add("open");
+    }
+
+    document.getElementById("shareBtn").addEventListener("click", async (e) => {
+      e.preventDefault();
+      e.stopPropagation();
+      const payload = getSharePayload();
+      const isHttp = /^https?:$/i.test(window.location.protocol);
+      if (isHttp && typeof navigator.share === "function") {
+        try {
+          await navigator.share({
+            title: "趣小琉球Hi三天二夜｜即時路線同步地圖",
+            text: payload.text,
+            url: payload.url
+          });
+          return;
+        } catch (err) {
+          if (err && err.name === "AbortError") return;
+        }
+      }
+      openShareModalFallback();
+    });
+
+    document.getElementById("copyShareBtn").addEventListener("click", async () => {
+      const payload = getSharePayload();
+      let copied = false;
+      if (navigator.clipboard && window.isSecureContext) {
+        try {
+          await navigator.clipboard.writeText(payload.fullText);
+          copied = true;
+          showToast("已複製連結與目前進度！");
+        } catch (e) {}
+      }
+      if (!copied) {
+        const inp = document.getElementById("shareUrlInput");
+        if (inp) inp.select();
+        showToast("請手動複製下方網址");
+      }
+      closeShareModal();
+    });
+
+    function resetViewportAndLayout() {
+      try {
+        if (document.activeElement && typeof document.activeElement.blur === "function") {
+          document.activeElement.blur();
+        }
+        window.scrollTo(0, 0);
+        document.documentElement.scrollTop = 0;
+        document.body.scrollTop = 0;
+      } catch (e) {}
+      if ((pickingIndex !== null || dualLocActive) && map) {
+        setTimeout(() => { map.invalidateSize({ animate: false }); }, 100);
+      }
+    }
+
+    function closeShareModal() {
+      const modal = document.getElementById("shareModal");
+      if (modal) modal.classList.remove("open");
+      resetViewportAndLayout();
+    }
+
+    document.getElementById("shareCloseBtn").addEventListener("click", closeShareModal);
+    document.getElementById("shareModal").addEventListener("click", (e) => {
+      if (e.target.id === "shareModal") closeShareModal();
+    });
+
+    document.addEventListener("visibilitychange", () => {
+      if (!document.hidden) resetViewportAndLayout();
+    });
+
+    window.addEventListener("pageshow", resetViewportAndLayout);
+    window.addEventListener("resize", () => {
+      if ((pickingIndex !== null || dualLocActive) && map) {
+        clearTimeout(window._resizeMapTimer);
+        window._resizeMapTimer = setTimeout(() => map.invalidateSize({ animate: false }), 120);
+      }
     });
 
     renderAll();
+  </script>
+
+  <script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+    import { getFirestore, doc, onSnapshot, setDoc } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+
+    const firebaseConfig = {
+      projectId: "project-4310350545072047895",
+      appId: "1:4310350545072047895:web:xlq15group"
+    };
+
+    function formatSyncTime(ts) {
+      if (!ts) return "雲端已連線";
+      const d = new Date(ts);
+      const hh = String(d.getHours()).padStart(2, "0");
+      const mm = String(d.getMinutes()).padStart(2, "0");
+      return `同步 ${hh}:${mm}`;
+    }
+
+    try {
+      const app = initializeApp(firebaseConfig);
+      const db = getFirestore(app);
+      const tripDocRef = doc(db, "trips", "xiaoliuqiu-15-group-v10");
+      let ignoreNextSnapshot = false;
+
+      window._syncToFirebase = async (latestState) => {
+        try {
+          ignoreNextSnapshot = true;
+          const now = Date.now();
+          await setDoc(tripDocRef, {
+            payload: JSON.stringify(latestState),
+            updatedAt: now
+          }, { merge: true });
+          const statusEl = document.getElementById("syncStatusText");
+          if (statusEl) statusEl.textContent = formatSyncTime(now);
+        } catch (err) {
+          console.warn("Firebase write skipped:", err);
+        }
+      };
+
+      onSnapshot(tripDocRef, (snap) => {
+        const dot = document.getElementById("syncDot");
+        const statusEl = document.getElementById("syncStatusText");
+        if (dot) {
+          dot.classList.add("online");
+          dot.title = "雲端即時同步中";
+        }
+        if (ignoreNextSnapshot) {
+          ignoreNextSnapshot = false;
+          return;
+        }
+        if (snap.exists() && snap.data().payload && !isEditing) {
+          try {
+            const remoteData = snap.data();
+            const remoteState = JSON.parse(remoteData.payload);
+            const currentViewKeep = state.activeView;
+            const localMapSizeMode = state.mapSizeMode;
+            state = normalizeState(Object.assign({}, state, remoteState, {
+              activeView: currentViewKeep,
+              mapSizeMode: localMapSizeMode
+            }));
+            localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+            if (statusEl) statusEl.textContent = formatSyncTime(remoteData.updatedAt);
+            lastEmbedUrl = "";
+            renderAll();
+          } catch (e) {}
+        } else if (statusEl) {
+          statusEl.textContent = "雲端已連線";
+        }
+      });
+    } catch (e) {
+      console.warn("Firebase init fallback:", e);
+    }
   </script>
 </body>
 </html>
