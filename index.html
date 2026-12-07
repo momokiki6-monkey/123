@@ -20,6 +20,8 @@
       --shell-bg: radial-gradient(circle at 50% 0%, #0c4a6e 0%, #082f49 58%, #041c2c 100%);
       --page-bg: linear-gradient(180deg, #e8f2f9 0%, #eef6fb 40%, #f4f9fc 100%);
       --tabbar-bg: #082f49;
+      --title-chip-bg: #f0f9ff;
+      --title-chip-border: #bae6fd;
     }
 
     /* 版面風格 1：深海琉璃（預設） */
@@ -37,6 +39,8 @@
       --shell-bg: radial-gradient(circle at 50% 0%, #0c4a6e 0%, #082f49 58%, #041c2c 100%);
       --page-bg: linear-gradient(180deg, #e8f2f9 0%, #eef6fb 40%, #f4f9fc 100%);
       --tabbar-bg: #082f49;
+      --title-chip-bg: #f0f9ff;
+      --title-chip-border: #bae6fd;
     }
 
     /* 版面風格 2：暖陽沙灘 */
@@ -54,6 +58,8 @@
       --shell-bg: radial-gradient(circle at 50% 0%, #9a3412 0%, #431407 60%, #240a03 100%);
       --page-bg: linear-gradient(180deg, #faebd7 0%, #fdf6ec 45%, #fffcf7 100%);
       --tabbar-bg: #431407;
+      --title-chip-bg: #fff7ed;
+      --title-chip-border: #fed7aa;
     }
 
     /* 版面風格 3：極簡晴空 */
@@ -71,6 +77,8 @@
       --shell-bg: linear-gradient(180deg, #e2e8f0 0%, #cbd5e1 100%);
       --page-bg: linear-gradient(180deg, #f1f5f9 0%, #f8fafc 50%, #ffffff 100%);
       --tabbar-bg: #0f172a;
+      --title-chip-bg: #f1f5f9;
+      --title-chip-border: #cbd5e1;
     }
 
     * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
@@ -209,37 +217,66 @@
       font-size: 10.5px; font-weight: 900; color: #0f172a; letter-spacing: -0.5px;
     }
     .map-schedule-wrap { flex: 1; display: flex; flex-direction: column; min-height: 0; overflow: hidden; }
+
+    /* 獨立地圖上方工具列（不遮擋 Google 地圖畫面） */
+    .map-toolbar {
+      flex-shrink: 0;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+      padding: 5px 8px;
+      background: linear-gradient(90deg, #dbeafe 0%, #eef6fb 100%);
+      border-bottom: 1px solid var(--border);
+      z-index: 850;
+    }
+    .map-toolbar-label {
+      font-size: 11.5px;
+      font-weight: 800;
+      color: var(--primary-dark);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      min-width: 0;
+    }
+    .map-ctrl-group {
+      display: flex;
+      align-items: center;
+      gap: 5px;
+      flex-shrink: 0;
+    }
+    .map-float-btn {
+      background: #ffffff;
+      border: 1px solid #94a3b8;
+      border-radius: 999px;
+      padding: 3.5px 9px;
+      font-size: 11px;
+      font-weight: 800;
+      color: #0f172a;
+      cursor: pointer;
+      box-shadow: 0 1px 3px rgba(8, 47, 73, 0.12);
+      white-space: nowrap;
+      transition: background 0.15s, color 0.15s, border-color 0.15s;
+    }
+    .map-float-btn:hover {
+      background: #f0f9ff;
+      border-color: var(--primary);
+    }
+    .map-float-btn.active-mode {
+      background: var(--primary-dark);
+      border-color: var(--primary-dark);
+      color: #fff;
+    }
+
     .map-box {
       height: 28%; min-height: 170px; flex-shrink: 0; position: relative; border-bottom: 1px solid var(--border);
       background: #dbeafe; transition: height 0.22s ease, min-height 0.22s ease; overflow: hidden;
     }
     .map-box.expanded {
-      height: 54vh; min-height: 340px; max-height: 440px;
+      height: 52vh; min-height: 320px; max-height: 430px;
     }
     .map-box.collapsed {
-      height: 38px; min-height: 38px; background: #e2eef7;
-    }
-    .map-box.collapsed #navEmbedFrame,
-    .map-box.collapsed #map,
-    .map-box.collapsed .map-slot-switcher,
-    .map-box.collapsed .pick-banner,
-    .map-box.collapsed .embed-glow-beacon,
-    .map-box.collapsed .route-info-pill {
-      display: none !important;
-    }
-    .map-collapsed-bar {
-      display: none;
-      height: 100%;
-      padding: 0 10px;
-      align-items: center;
-      justify-content: space-between;
-      font-size: 12px;
-      font-weight: 800;
-      color: var(--primary-dark);
-      background: linear-gradient(90deg, #dbeafe 0%, #eef6fb 100%);
-    }
-    .map-box.collapsed .map-collapsed-bar {
-      display: flex;
+      height: 0; min-height: 0; border-bottom: none;
     }
     #map { width: 100%; height: 100%; }
     #navEmbedFrame {
@@ -362,19 +399,6 @@
     .map-slot-pill.active {
       background: var(--primary-dark); border-color: var(--primary-dark); color: #fff;
     }
-    .map-ctrl-group {
-      position: absolute; top: 6px; right: 8px; z-index: 800;
-      display: flex; align-items: center; gap: 5px;
-    }
-    .map-float-btn {
-      background: rgba(255,255,255,0.96); border: 1px solid #cbd5e1; border-radius: 14px;
-      padding: 4px 8px; font-size: 11px; font-weight: 800; color: #0f172a; cursor: pointer;
-      box-shadow: 0 2px 6px rgba(8, 47, 73, 0.16);
-      white-space: nowrap;
-    }
-    .map-float-btn.active-mode {
-      background: var(--primary-dark); border-color: var(--primary-dark); color: #fff;
-    }
     .pick-banner {
       position: absolute; bottom: 8px; left: 50%; transform: translateX(-50%); z-index: 800;
       background: #dc2626; color: #fff; padding: 5px 12px; border-radius: 14px;
@@ -454,7 +478,7 @@
     }
     .phase-divider:first-child { margin-top: 0; }
     .stop-card {
-      background: var(--card); border-radius: 11px; padding: 10px 11px; margin-bottom: 8px;
+      background: var(--card); border-radius: 11px; padding: 10px 11px; margin-bottom: 9px;
       border: 1px solid var(--border); cursor: pointer; position: relative;
       box-shadow: 0 2px 6px rgba(8, 47, 73, 0.06);
       transition: border-color 0.15s, background 0.15s, box-shadow 0.15s, transform 0.15s;
@@ -465,10 +489,6 @@
       background: linear-gradient(135deg, #fffbeb 0%, #fef3c7 100%) !important;
       box-shadow: 0 4px 14px rgba(217, 119, 6, 0.24), 0 0 0 1px rgba(245, 158, 11, 0.35);
       opacity: 1 !important;
-    }
-    .stop-card.current .stop-title {
-      color: #082f49 !important;
-      font-weight: 900;
     }
     .stop-card.current .stop-note {
       color: #1e293b !important;
@@ -481,17 +501,12 @@
       box-shadow: 0 4px 14px rgba(3, 105, 161, 0.22);
       opacity: 1 !important;
     }
-    .stop-card.previewing .stop-title {
-      color: #082f49 !important;
-      font-weight: 900;
-    }
     .stop-card.previewing .stop-note {
       color: #1e293b !important;
       border-top-color: rgba(3, 105, 161, 0.28);
     }
-    .stop-card.done-stop { border-color: var(--border); background: var(--bg); opacity: 0.78; }
+    .stop-card.done-stop { border-color: var(--border); background: var(--bg); opacity: 0.82; }
     .stop-card.collapsed { padding: 7px 11px; margin-bottom: 5px; }
-    .stop-card.collapsed .stop-title { font-size: 13.5px; color: var(--muted); }
     .collapse-btn {
       background: #f1f5f9; color: #334155; border: 1px solid #cbd5e1; border-radius: 6px;
       padding: 3px 7px; font-size: 11.5px; font-weight: 700; cursor: pointer; flex-shrink: 0;
@@ -501,21 +516,21 @@
       display: flex; align-items: center; gap: 4px; flex-shrink: 0;
       flex-wrap: wrap; justify-content: flex-end; max-width: 165px;
     }
-    .stop-top { display: flex; align-items: flex-start; justify-content: space-between; gap: 6px; }
+    .stop-top { display: flex; align-items: flex-start; justify-content: space-between; gap: 7px; }
     .stop-main { flex: 1; min-width: 0; }
     .stop-body-split {
       display: flex;
       align-items: flex-start;
       gap: 9px;
-      margin-top: 5px;
-      padding-top: 5px;
+      margin-top: 6px;
+      padding-top: 6px;
       border-top: 1px dashed var(--border);
     }
     .stop-body-text {
       flex: 1;
       min-width: 0;
     }
-    .stop-meta { display: flex; flex-wrap: wrap; align-items: center; gap: 5px; margin-bottom: 4px; }
+    .stop-meta { display: flex; flex-wrap: wrap; align-items: center; gap: 5px; margin-bottom: 5px; }
     .time-badge {
       background: var(--deep-navy); color: #ffffff; font-size: 11.5px; font-weight: 700;
       padding: 1.5px 7px; border-radius: 5px; letter-spacing: 0.2px;
@@ -544,9 +559,57 @@
     .group-badge { font-size: 11.5px; font-weight: 800; padding: 1.5px 6px; border-radius: 5px; }
     .group-a { background: #dbeafe; color: #1e40af; }
     .group-b { background: #d1fae5; color: #065f46; }
+
+    /* 顯眼地點標題框 */
+    .stop-title-box {
+      display: block;
+      background: var(--title-chip-bg);
+      border: 1px solid var(--title-chip-border);
+      border-left: 4px solid var(--primary);
+      border-radius: 8px;
+      padding: 6px 9px;
+      margin-top: 2px;
+    }
     .stop-title {
-      font-size: 14.5px; font-weight: 800; color: var(--text); line-height: 1.35;
-      letter-spacing: 0.15px; word-break: break-word;
+      font-size: 16px;
+      font-weight: 900;
+      color: var(--deep-navy);
+      line-height: 1.38;
+      letter-spacing: 0.25px;
+      word-break: break-word;
+    }
+    .stop-card.current .stop-title-box {
+      background: linear-gradient(90deg, #fde68a 0%, #fef3c7 100%) !important;
+      border-color: #f59e0b !important;
+      border-left: 5px solid #b45309 !important;
+      box-shadow: 0 1px 4px rgba(180, 83, 9, 0.16);
+    }
+    .stop-card.current .stop-title {
+      color: #451a03 !important;
+      font-size: 16.5px;
+    }
+    .stop-card.previewing .stop-title-box {
+      background: linear-gradient(90deg, #bae6fd 0%, #e0f2fe 100%) !important;
+      border-color: #0284c7 !important;
+      border-left: 5px solid #0369a1 !important;
+    }
+    .stop-card.previewing .stop-title {
+      color: #082f49 !important;
+      font-size: 16.5px;
+    }
+    .stop-card.done-stop .stop-title-box {
+      background: rgba(255, 255, 255, 0.72);
+      border-color: #cbd5e1;
+      border-left-color: #64748b;
+    }
+    .stop-card.done-stop .stop-title {
+      color: #334155;
+    }
+    .stop-card.collapsed .stop-title-box {
+      padding: 4px 8px;
+    }
+    .stop-card.collapsed .stop-title {
+      font-size: 14.5px;
     }
 
     /* 右側目的地照片顯示區 */
@@ -657,7 +720,18 @@
       display: inline-block; background: #e0f2fe; color: var(--primary-dark);
       font-size: 12px; font-weight: 800; padding: 2px 8px; border-radius: 6px; margin-bottom: 6px;
     }
-    .info-title { font-size: 15.5px; font-weight: 800; color: var(--text); line-height: 1.4; margin-bottom: 6px; }
+    .info-title {
+      font-size: 16px;
+      font-weight: 900;
+      color: var(--deep-navy);
+      background: var(--title-chip-bg);
+      border: 1px solid var(--title-chip-border);
+      border-left: 4px solid var(--primary);
+      border-radius: 8px;
+      padding: 6px 10px;
+      line-height: 1.4;
+      margin-bottom: 8px;
+    }
     .info-body {
       font-size: 13.5px; color: var(--muted); line-height: 1.6; letter-spacing: 0.15px;
       padding-top: 6px; border-top: 1px dashed var(--border); white-space: pre-line;
@@ -1018,10 +1092,17 @@
     </div>
 
     <div class="map-schedule-wrap" id="mapScheduleWrap">
-      <div class="map-box" id="mapBox">
-        <div class="map-collapsed-bar" id="mapCollapsedBar">
-          <span>🗺️ 地圖已收起</span>
+      <!-- 獨立地圖上方控制工具列，不遮擋 Google 地圖 -->
+      <div class="map-toolbar" id="mapToolbar">
+        <span class="map-toolbar-label" id="mapToolbarLabel">🗺️ 即時地圖</span>
+        <div class="map-ctrl-group" id="mapCtrlWrap">
+          <button class="map-float-btn" id="dualLocBtn" title="顯示我目前的位置與目的地">🎯 我＋目的地</button>
+          <button class="map-float-btn" id="expandMapBtn">🔍 放大地圖</button>
+          <button class="map-float-btn" id="toggleCollapseMapBtn">⬆️ 收起</button>
         </div>
+      </div>
+
+      <div class="map-box" id="mapBox">
         <iframe id="navEmbedFrame" title="導航地點地圖" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
         <div class="embed-glow-beacon" id="embedGlowBeacon" aria-hidden="true">
           <span class="embed-glow-ring"></span>
@@ -1036,11 +1117,6 @@
         </div>
 
         <div class="map-slot-switcher" id="mapSlotSwitcher"></div>
-        <div class="map-ctrl-group" id="mapCtrlWrap">
-          <button class="map-float-btn" id="dualLocBtn" title="顯示我目前的位置與目的地">🎯 我＋目的地</button>
-          <button class="map-float-btn" id="expandMapBtn">🔍 放大地圖</button>
-          <button class="map-float-btn" id="toggleCollapseMapBtn">⬆️ 收起</button>
-        </div>
         <div class="pick-banner" id="pickBanner">📍 請點擊地圖設定此站位置</div>
       </div>
 
@@ -2236,6 +2312,7 @@
       const expandBtn = document.getElementById("expandMapBtn");
       const toggleCollapseBtn = document.getElementById("toggleCollapseMapBtn");
       const dualBtn = document.getElementById("dualLocBtn");
+      const toolbarLabel = document.getElementById("mapToolbarLabel");
       if (!box) return;
 
       const mode = state.mapSizeMode || "normal";
@@ -2244,6 +2321,18 @@
 
       box.classList.toggle("expanded", isExpanded);
       box.classList.toggle("collapsed", isCollapsed);
+
+      if (toolbarLabel) {
+        const info = getCurrentDisplayStop();
+        const stopName = info && info.stop ? info.stop.title.replace(/^\d+\.\s*/, "") : "即時地圖";
+        if (isCollapsed) {
+          toolbarLabel.textContent = `🗺️ 已收起｜${stopName}`;
+        } else if (dualLocActive) {
+          toolbarLabel.textContent = `🎯 雙點定位｜${stopName}`;
+        } else {
+          toolbarLabel.textContent = `📍 ${stopName}`;
+        }
+      }
 
       if (expandBtn) {
         expandBtn.classList.toggle("active-mode", isExpanded);
@@ -2674,11 +2763,14 @@
           }
           main.appendChild(meta);
 
+          const titleBox = document.createElement("div");
+          titleBox.className = "stop-title-box";
           const title = document.createElement("div");
           title.className = "stop-title";
           title.textContent = item.title;
           if (item.textColor && !isLiveCurrent && !isPreviewCard) title.style.color = item.textColor;
-          main.appendChild(title);
+          titleBox.appendChild(title);
+          main.appendChild(titleBox);
 
           const hasPhoto = !isCollapsed && Boolean(item.image);
           const hasNote = !isCollapsed && Boolean(item.note);
