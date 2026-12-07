@@ -244,17 +244,17 @@
       100% { transform: scale(1.95); opacity: 0; }
     }
 
-    /* 多組導航切換膠囊：移至地圖上方左側，完全避開左下角 Google 衛星圖切換鈕 */
+    /* 多組導航切換膠囊：移至地圖右下角，避開左上角地點卡與左下角 Google 標誌/衛星圖按鈕 */
     .map-slot-switcher {
-      position: absolute; top: 6px; left: 8px; z-index: 800;
-      display: flex; align-items: center; gap: 4px; flex-wrap: wrap;
-      max-width: calc(100% - 165px);
+      position: absolute; bottom: 8px; right: 44px; z-index: 800;
+      display: flex; align-items: center; gap: 4px; flex-wrap: wrap; justify-content: flex-end;
+      max-width: calc(100% - 145px);
     }
     .map-slot-pill {
       background: rgba(255,255,255,0.96); border: 1px solid #0284c7;
       color: #0369a1; border-radius: 999px; padding: 3px 9px;
       font-size: 11px; font-weight: 800; cursor: pointer;
-      box-shadow: 0 2px 5px rgba(15,23,42,0.18);
+      box-shadow: 0 2px 5px rgba(15,23,42,0.22);
     }
     .map-slot-pill.active {
       background: #0284c7; border-color: #0284c7; color: #fff;
@@ -360,19 +360,43 @@
     .phase-divider:first-child { margin-top: 0; }
     .stop-card {
       background: rgba(255, 255, 255, 0.95); border-radius: 10px; padding: 9px 11px; margin-bottom: 7px;
-      border: 1px solid #bae6fd; cursor: pointer;
+      border: 1px solid #bae6fd; cursor: pointer; position: relative;
       box-shadow: 0 2px 6px rgba(2, 132, 199, 0.07);
-      transition: border-color 0.15s, background 0.15s;
+      transition: border-color 0.15s, background 0.15s, box-shadow 0.15s, transform 0.15s;
     }
+    /* 顯眼標示目前全團所在站點（暖琥珀金黃＋亮橘粗框＋左側橘紅光條） */
     .stop-card.current {
-      border: 1.5px solid #f97316; background: #fff7ed;
-      box-shadow: 0 2px 10px rgba(249,115,22,0.16);
+      border: 2.5px solid #ea580c !important;
+      border-left: 7px solid #ea580c !important;
+      background: linear-gradient(135deg, #fef08a 0%, #ffedd5 65%, #fed7aa 100%) !important;
+      box-shadow: 0 4px 16px rgba(234, 88, 12, 0.34), 0 0 0 2px rgba(251, 146, 60, 0.35);
+      opacity: 1 !important;
     }
+    .stop-card.current .stop-title {
+      color: #7c2d12 !important;
+      font-weight: 900;
+    }
+    .stop-card.current .stop-note {
+      color: #431407 !important;
+      border-top-color: rgba(194, 65, 12, 0.32);
+    }
+    /* 本機預覽選取站點（高對比靛紫藍漸層＋紫藍粗框＋左側深紫光條） */
     .stop-card.previewing {
-      border: 1.5px solid #0284c7; background: #f0f9ff;
-      box-shadow: 0 2px 10px rgba(2,132,199,0.18);
+      border: 2.5px solid #6366f1 !important;
+      border-left: 7px solid #4f46e5 !important;
+      background: linear-gradient(135deg, #e0e7ff 0%, #ede9fe 70%, #ddd6fe 100%) !important;
+      box-shadow: 0 4px 16px rgba(79, 70, 229, 0.32), 0 0 0 2px rgba(99, 102, 241, 0.28);
+      opacity: 1 !important;
     }
-    .stop-card.done-stop { border-color: #cbd5e1; background: rgba(248, 250, 252, 0.86); opacity: 0.86; }
+    .stop-card.previewing .stop-title {
+      color: #312e81 !important;
+      font-weight: 900;
+    }
+    .stop-card.previewing .stop-note {
+      color: #1e1b4b !important;
+      border-top-color: rgba(79, 70, 229, 0.3);
+    }
+    .stop-card.done-stop { border-color: #cbd5e1; background: rgba(248, 250, 252, 0.84); opacity: 0.82; }
     .stop-card.collapsed { padding: 7px 11px; margin-bottom: 5px; }
     .stop-card.collapsed .stop-title { font-size: 13.5px; color: #475569; }
     .collapse-btn {
@@ -393,10 +417,25 @@
       font-variant-numeric: tabular-nums;
     }
     .status-pill {
-      font-size: 11px; font-weight: 800; padding: 1.5px 6px; border-radius: 5px;
+      font-size: 11.5px; font-weight: 900; padding: 2px 8px; border-radius: 999px;
+      display: inline-flex; align-items: center; gap: 4px;
     }
-    .status-pill.live { background: #ffedd5; color: #c2410c; }
-    .status-pill.preview { background: #e0f2fe; color: #0369a1; }
+    .status-pill.live {
+      background: #ea580c; color: #ffffff;
+      box-shadow: 0 1px 5px rgba(234, 88, 12, 0.45);
+    }
+    .status-pill.preview {
+      background: #4f46e5; color: #ffffff;
+      box-shadow: 0 1px 5px rgba(79, 70, 229, 0.42);
+    }
+    .live-pulse-dot {
+      width: 7px; height: 7px; border-radius: 50%; background: #fef08a;
+      display: inline-block; animation: livePillDot 1.2s ease-in-out infinite;
+    }
+    @keyframes livePillDot {
+      0%, 100% { transform: scale(0.85); opacity: 0.7; }
+      50% { transform: scale(1.35); opacity: 1; }
+    }
     .group-badge { font-size: 11.5px; font-weight: 800; padding: 1.5px 6px; border-radius: 5px; }
     .group-a { background: #dbeafe; color: #1d4ed8; }
     .group-b { background: #dcfce7; color: #15803d; }
@@ -2108,9 +2147,9 @@
           + (isCollapsed ? " collapsed" : "");
         if (isLiveCurrent) card.id = "activeStopCard";
 
-        if (item.bgColor) {
+        if (item.bgColor && !isLiveCurrent && !isPreviewCard) {
           card.style.background = item.bgColor;
-          if (!isLiveCurrent && !isPreviewCard && item.borderColor) {
+          if (item.borderColor) {
             card.style.borderColor = item.borderColor;
           }
         }
@@ -2136,12 +2175,12 @@
           if (isLiveCurrent) {
             const livePill = document.createElement("span");
             livePill.className = "status-pill live";
-            livePill.textContent = "📍 全團目前位置";
+            livePill.innerHTML = `<span class="live-pulse-dot"></span><span>📍 目前選取（全團進度）</span>`;
             meta.appendChild(livePill);
           } else if (isPreviewCard) {
             const pvPill = document.createElement("span");
             pvPill.className = "status-pill preview";
-            pvPill.textContent = "👀 預覽中";
+            pvPill.textContent = "👀 目前預覽選取";
             meta.appendChild(pvPill);
           }
           if (item.group === "A" || item.group === "AB") {
@@ -2161,7 +2200,7 @@
           const title = document.createElement("div");
           title.className = "stop-title";
           title.textContent = item.title;
-          if (item.textColor) title.style.color = item.textColor;
+          if (item.textColor && !isLiveCurrent && !isPreviewCard) title.style.color = item.textColor;
           main.appendChild(title);
 
           if (!isCollapsed && item.image) {
@@ -2183,7 +2222,7 @@
             const note = document.createElement("div");
             note.className = "stop-note";
             note.textContent = item.note;
-            if (item.textColor) note.style.color = item.textColor;
+            if (item.textColor && !isLiveCurrent && !isPreviewCard) note.style.color = item.textColor;
             main.appendChild(note);
           }
 
