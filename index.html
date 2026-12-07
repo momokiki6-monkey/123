@@ -123,24 +123,56 @@
     }
     .map-schedule-wrap { flex: 1; display: flex; flex-direction: column; min-height: 0; overflow: hidden; }
     .map-box {
-      height: 22%; min-height: 128px; flex-shrink: 0; position: relative; border-bottom: 1px solid #cbd5e1;
-      background: #bae6fd; transition: height 0.22s ease, filter 0.25s ease;
+      height: 28%; min-height: 170px; flex-shrink: 0; position: relative; border-bottom: 1px solid #cbd5e1;
+      background: #e0f2fe; transition: height 0.22s ease, min-height 0.22s ease; overflow: hidden;
     }
+    /* 地圖放大模式：地圖變大清楚，下方只顯示 1 個地點 */
     .map-box.expanded {
-      height: 44%;
+      height: 62%; min-height: 300px;
     }
-    .map-box.scene-sunset #map {
-      filter: saturate(1.18) hue-rotate(-8deg) brightness(0.98);
-    }
-    .map-box.scene-road #map {
-      filter: contrast(1.04) saturate(1.12);
+    /* 地圖縮小模式：地圖變小，下方顯示多個地點 */
+    .map-box.shrunk {
+      height: 18%; min-height: 124px;
     }
     #map { width: 100%; height: 100%; }
+    #navEmbedFrame {
+      width: 100%; height: 100%; border: 0; display: block; background: #e0f2fe;
+    }
+    .map-nav-badge {
+      position: absolute; top: 8px; left: 8px; z-index: 800;
+      max-width: calc(100% - 195px);
+      background: rgba(15, 23, 42, 0.88); color: #fff;
+      border-radius: 12px; padding: 4px 10px;
+      font-size: 11.5px; font-weight: 800;
+      white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+      box-shadow: 0 2px 6px rgba(15,23,42,0.22);
+      pointer-events: none;
+    }
+    .map-slot-switcher {
+      position: absolute; bottom: 8px; left: 8px; z-index: 800;
+      display: flex; align-items: center; gap: 4px; flex-wrap: wrap;
+      max-width: calc(100% - 16px);
+    }
+    .map-slot-pill {
+      background: rgba(255,255,255,0.95); border: 1px solid #94a3b8;
+      color: #0f172a; border-radius: 999px; padding: 3px 9px;
+      font-size: 11px; font-weight: 800; cursor: pointer;
+      box-shadow: 0 2px 5px rgba(15,23,42,0.18);
+    }
+    .map-slot-pill.active {
+      background: #0284c7; border-color: #0284c7; color: #fff;
+    }
+    .map-ctrl-group {
+      position: absolute; top: 8px; right: 8px; z-index: 800;
+      display: flex; align-items: center; gap: 5px;
+    }
     .map-float-btn {
-      position: relative;
-      background: rgba(255,255,255,0.94); border: 1px solid #cbd5e1; border-radius: 14px;
-      padding: 4px 10px; font-size: 12px; font-weight: 700; color: #0f172a; cursor: pointer;
-      box-shadow: 0 2px 6px rgba(15,23,42,0.12);
+      background: rgba(255,255,255,0.95); border: 1px solid #cbd5e1; border-radius: 14px;
+      padding: 4px 10px; font-size: 12px; font-weight: 800; color: #0f172a; cursor: pointer;
+      box-shadow: 0 2px 6px rgba(15,23,42,0.16);
+    }
+    .map-float-btn.active-mode {
+      background: #0284c7; border-color: #0284c7; color: #fff;
     }
     .pick-banner {
       position: absolute; bottom: 8px; left: 50%; transform: translateX(-50%); z-index: 800;
@@ -184,8 +216,19 @@
     }
 
     .list-box {
-      height: 78%; flex: 1; overflow-y: auto; padding: 8px 10px 24px;
+      flex: 1; overflow-y: auto; padding: 8px 10px 24px;
       background: #f8fafc; -webkit-overflow-scrolling: touch;
+    }
+    .single-stop-hint {
+      display: flex; align-items: center; justify-content: space-between; gap: 8px;
+      background: #e0f2fe; border: 1px solid #bae6fd; color: #0369a1;
+      border-radius: 8px; padding: 6px 10px; margin-bottom: 8px;
+      font-size: 12px; font-weight: 800;
+    }
+    .single-stop-hint-btn {
+      background: #0284c7; color: #fff; border: none; border-radius: 6px;
+      padding: 3px 8px; font-size: 11.5px; font-weight: 800; cursor: pointer;
+      white-space: nowrap;
     }
     .plan-switch-bar {
       display: flex; gap: 6px; margin-bottom: 8px; background: #e2e8f0; padding: 3px; border-radius: 9px;
@@ -541,108 +584,6 @@
       color: #0f172a; font-weight: 800; font-size: 12px; display: flex; align-items: center; justify-content: center;
       box-shadow: 0 2px 5px rgba(0,0,0,0.25);
     }
-    .num-pin.done { background: #cbd5e1; border-color: #64748b; color: #475569; }
-    .num-pin.live-anchor {
-      background: #f97316; border-color: #fff; color: #fff;
-      box-shadow: 0 0 0 2px #f97316, 0 2px 6px rgba(0,0,0,0.3);
-    }
-
-    /* ===== 2頭身 Q 版可愛風男女雙載動態標記 ===== */
-    .chibi-rider-wrap {
-      position: relative;
-      display: flex;
-      align-items: center;
-      pointer-events: auto;
-    }
-    .chibi-stage {
-      position: relative;
-      width: 98px;
-      height: 80px;
-      flex-shrink: 0;
-      filter: drop-shadow(0 6px 8px rgba(15, 23, 42, 0.28));
-      animation: chibi-scooter-bob 1.15s ease-in-out infinite;
-    }
-    .chibi-stage svg {
-      width: 100%;
-      height: 100%;
-      overflow: visible;
-      display: block;
-    }
-    .chibi-ground-shadow {
-      transform-origin: 48px 70px;
-      animation: chibi-shadow-pulse 1.15s ease-in-out infinite;
-    }
-    .chibi-scarf {
-      transform-origin: 47px 43px;
-      animation: chibi-breeze-scarf 0.85s ease-in-out infinite;
-    }
-    .chibi-hem {
-      transform-origin: 27px 49px;
-      animation: chibi-breeze-hem 0.9s ease-in-out infinite;
-    }
-    .chibi-pigtail-left {
-      transform-origin: 19px 23px;
-      animation: chibi-breeze-pigtail 0.92s ease-in-out infinite;
-    }
-    .chibi-pigtail-right {
-      transform-origin: 35px 22px;
-      animation: chibi-breeze-pigtail 0.92s ease-in-out infinite 0.15s;
-    }
-    .chibi-wheel-spin {
-      transform-box: fill-box;
-      transform-origin: center;
-      animation: chibi-spin 0.75s linear infinite;
-    }
-    @keyframes chibi-scooter-bob {
-      0%, 100% { transform: translateY(0px) rotate(-1deg); }
-      50% { transform: translateY(-3.5px) rotate(1deg); }
-    }
-    @keyframes chibi-shadow-pulse {
-      0%, 100% { transform: scaleX(1); opacity: 0.26; }
-      50% { transform: scaleX(0.88); opacity: 0.16; }
-    }
-    @keyframes chibi-breeze-scarf {
-      0%, 100% { transform: rotate(-5deg) scaleX(1); }
-      50% { transform: rotate(9deg) scaleX(1.12); }
-    }
-    @keyframes chibi-breeze-hem {
-      0%, 100% { transform: rotate(0deg); }
-      50% { transform: rotate(-9deg); }
-    }
-    @keyframes chibi-breeze-pigtail {
-      0%, 100% { transform: rotate(-4deg); }
-      50% { transform: rotate(8deg); }
-    }
-    @keyframes chibi-spin {
-      from { transform: rotate(0deg); }
-      to { transform: rotate(360deg); }
-    }
-
-    .chibi-label {
-      margin-left: 4px;
-      background: linear-gradient(135deg, #0f172a 0%, #1e293b 100%);
-      color: #fff;
-      font-size: 12px;
-      font-weight: 800;
-      padding: 4px 9px;
-      border-radius: 12px;
-      white-space: nowrap;
-      box-shadow: 0 3px 8px rgba(15, 23, 42, 0.32);
-      border: 1.5px solid rgba(255, 255, 255, 0.22);
-    }
-    .chibi-rider-wrap.is-preview .chibi-label {
-      background: linear-gradient(135deg, #0369a1 0%, #0284c7 100%);
-      border-color: #7dd3fc;
-    }
-    .chibi-rider-wrap.scene-sunset .chibi-label {
-      background: linear-gradient(135deg, #9a3412 0%, #c2410c 100%);
-      border-color: #fde68a;
-    }
-    .chibi-rider-wrap.scene-road .chibi-label {
-      background: linear-gradient(135deg, #0369a1 0%, #0284c7 100%);
-      border-color: #bae6fd;
-    }
-
     .island-text-label {
       background: transparent; border: none; color: #0369a1; font-size: 11px; font-weight: 800;
       text-shadow: 0 0 3px #fff, 0 0 3px #fff; white-space: nowrap;
@@ -699,11 +640,15 @@
 
     <div class="map-schedule-wrap" id="mapScheduleWrap">
       <div class="map-box" id="mapBox">
-        <div id="map"></div>
-        <div style="position:absolute; top:8px; right:8px; z-index:800; display:flex; gap:5px; flex-wrap:wrap; justify-content:flex-end;">
-          <button class="map-float-btn" id="cycleSceneBtn" title="切換角色場景與光影">🌊 海島晴空</button>
-          <button class="map-float-btn" id="toggleMapSizeBtn">↕️ 放大地圖</button>
-          <button class="map-float-btn" id="fitIslandBtn">🏝️ 全島視角</button>
+        <div class="map-nav-badge" id="mapNavBadge">🧭 導航位置</div>
+        <!-- 同步顯示與「導航按鈕」完全一致的地點地圖 -->
+        <iframe id="navEmbedFrame" title="導航地點地圖" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+        <!-- 僅在編輯模式「📍 地圖設位置」時顯示的選點地圖 -->
+        <div id="map" style="display:none;"></div>
+        <div class="map-slot-switcher" id="mapSlotSwitcher"></div>
+        <div class="map-ctrl-group" id="mapCtrlWrap">
+          <button class="map-float-btn" id="expandMapBtn">🔍 放大地圖</button>
+          <button class="map-float-btn" id="shrinkMapBtn">🔽 縮小地圖</button>
         </div>
         <div class="pick-banner" id="pickBanner">📍 請點擊地圖設定此站位置</div>
       </div>
@@ -764,7 +709,7 @@
   <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" crossorigin=""></script>
   <script>
     const EDIT_PIN = "3701";
-    const STORAGE_KEY = "xlq_17_trip_v24";
+    const STORAGE_KEY = "xlq_17_trip_v27";
     const VOTER_NAME_KEY = "xlq_17_voter_name";
     const VOTER_DEVICE_KEY = "xlq_17_voter_device_id";
     const MAX_NAV_SLOTS = 3;
@@ -885,7 +830,6 @@
         return { query: "", lat: null, lng: null };
       }
 
-      // 1. 檢查是否為「緯度, 經度」格式（如 22.3522, 120.3818）
       const coordMatch = trimmed.match(/^\s*(-?\d+(?:\.\d+)?)\s*[,，\s]\s*(-?\d+(?:\.\d+)?)\s*$/);
       if (coordMatch) {
         const latVal = Number(coordMatch[1]);
@@ -897,7 +841,6 @@
         }
       }
 
-      // 2. 檢查是否為 Google Maps 網址，嘗試抽出 @lat,lng 或 query / place 名稱
       if (/^https?:\/\//i.test(trimmed)) {
         let latFixed = null;
         let lngFixed = null;
@@ -924,7 +867,6 @@
         return { query: trimmed, lat: latFixed, lng: lngFixed };
       }
 
-      // 3. 一般地點／店家關鍵字
       return { query: trimmed, lat: null, lng: null };
     }
 
@@ -934,7 +876,6 @@
       const parsed = parseNavQueryInput(rawInput);
       links[slotIdx].query = parsed.query;
 
-      // 第 1 組導航同步更新地圖座標與舊版相容欄位 navQuery
       if (slotIdx === 0) {
         item.navQuery = parsed.query;
         if (parsed.lat !== null && parsed.lng !== null) {
@@ -955,178 +896,29 @@
       return `https://www.google.com/maps/search/?api=1&query=${fallbackItem.lat},${fallbackItem.lng}`;
     }
 
-    /* ===== 2 頭身 Q 版可愛風男女雙載外觀設定 ===== */
-    const RIDER_PROFILE = {
-      boyHairColor: "#4a2c18",
-      boyHairHighlight: "#7c4a2d",
-      boyHelmetColor: "#fde047",
-      boyHelmetStripe: "#38bdf8",
-      boyShirtColor: "#38bdf8",
-      boyScarfColor: "#fb7185",
-      girlHairColor: "#6d3820",
-      girlHairHighlight: "#9c5636",
-      girlTieColor: "#f43f5e",
-      girlHelmetColor: "#fda4af",
-      girlHelmetStripe: "#fb7185",
-      girlShirtColor: "#fef08a",
-      scooterColor: "#fb923c",
-      scooterAccent: "#fffbeb"
-    };
+    /* 產生與「導航按鈕」完全一致的內嵌 Google 地圖網址 */
+    function buildSlotEmbedMapUrl(slot, fallbackItem) {
+      const rawQ = ((slot && slot.query) || "").trim();
+      let embedQuery = "";
 
-    const SCENE_PRESETS = {
-      coastal: {
-        label: "🌊 海島晴空",
-        mapClass: "",
-        riderClass: "scene-coastal",
-        glowColor: "#7dd3fc",
-        rimLight: "#ffffff"
-      },
-      sunset: {
-        label: "🌇 夕陽暖光",
-        mapClass: "scene-sunset",
-        riderClass: "scene-sunset",
-        glowColor: "#fdba74",
-        rimLight: "#fde68a"
-      },
-      road: {
-        label: "🛣️ 環島山路",
-        mapClass: "scene-road",
-        riderClass: "scene-road",
-        glowColor: "#86efac",
-        rimLight: "#fef08a"
+      if (rawQ) {
+        if (/^https?:\/\//i.test(rawQ)) {
+          const parsed = parseNavQueryInput(rawQ);
+          if (parsed.query && !/^https?:\/\//i.test(parsed.query)) {
+            embedQuery = parsed.query;
+          } else if (parsed.lat !== null && parsed.lng !== null) {
+            embedQuery = `${parsed.lat},${parsed.lng}`;
+          } else {
+            embedQuery = `${fallbackItem.lat},${fallbackItem.lng}`;
+          }
+        } else {
+          embedQuery = rawQ;
+        }
+      } else {
+        embedQuery = `${fallbackItem.lat},${fallbackItem.lng}`;
       }
-    };
-    const SCENE_ORDER = ["coastal", "sunset", "road"];
 
-    function buildChibiRiderSvg(profile = RIDER_PROFILE, sceneKey = "coastal") {
-      const sc = SCENE_PRESETS[sceneKey] || SCENE_PRESETS.coastal;
-      const uid = `chibi_hair_duo_${sceneKey}`;
-
-      return `
-        <svg viewBox="0 0 98 80" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-          <defs>
-            <radialGradient id="${uid}_aura" cx="50%" cy="54%" r="50%">
-              <stop offset="0%" stop-color="${sc.glowColor}" stop-opacity="0.58"/>
-              <stop offset="100%" stop-color="${sc.glowColor}" stop-opacity="0"/>
-            </radialGradient>
-            <linearGradient id="${uid}_bodyGrad" x1="0%" y1="0%" x2="100%" y2="100%">
-              <stop offset="0%" stop-color="${sc.rimLight}" stop-opacity="0.55"/>
-              <stop offset="50%" stop-color="${profile.scooterColor}" stop-opacity="1"/>
-              <stop offset="100%" stop-color="${profile.scooterColor}" stop-opacity="0.88"/>
-            </linearGradient>
-            <linearGradient id="${uid}_boyHelmet" x1="15%" y1="0%" x2="85%" y2="100%">
-              <stop offset="0%" stop-color="${sc.rimLight}" stop-opacity="0.68"/>
-              <stop offset="45%" stop-color="${profile.boyHelmetColor}" stop-opacity="1"/>
-              <stop offset="100%" stop-color="${profile.boyHelmetColor}" stop-opacity="0.88"/>
-            </linearGradient>
-            <linearGradient id="${uid}_girlHelmet" x1="15%" y1="0%" x2="85%" y2="100%">
-              <stop offset="0%" stop-color="${sc.rimLight}" stop-opacity="0.68"/>
-              <stop offset="45%" stop-color="${profile.girlHelmetColor}" stop-opacity="1"/>
-              <stop offset="100%" stop-color="${profile.girlHelmetColor}" stop-opacity="0.88"/>
-            </linearGradient>
-          </defs>
-
-          <ellipse cx="48" cy="56" rx="37" ry="18" fill="url(#${uid}_aura)"/>
-          <ellipse class="chibi-ground-shadow" cx="48" cy="70" rx="32" ry="4.5" fill="#0f172a" opacity="0.22"/>
-
-          <g class="chibi-pigtail-right">
-            <path d="M35,19.5 C40,15 44.5,19.5 41.5,26.5 C39.5,25 37.5,23 35,22 Z" fill="${profile.girlHairColor}" stroke="#334155" stroke-width="1.35" stroke-linejoin="round"/>
-            <circle cx="35.8" cy="20.2" r="1.7" fill="${profile.girlTieColor}" stroke="#334155" stroke-width="1"/>
-          </g>
-
-          <g class="chibi-pigtail-left">
-            <path d="M20.2,21 C11.5,17.2 8.2,26.2 13.8,34.5 C16.5,32.5 17.8,28.5 21,26.5 Z" fill="${profile.girlHairColor}" stroke="#334155" stroke-width="1.4" stroke-linejoin="round"/>
-            <path d="M18.2,22.8 C13.5,22 12.2,26.5 14.5,30.5" fill="none" stroke="${profile.girlHairHighlight}" stroke-width="1.3" stroke-linecap="round"/>
-            <circle cx="20.4" cy="22.4" r="2.1" fill="${profile.girlTieColor}" stroke="#334155" stroke-width="1.1"/>
-          </g>
-
-          <g class="chibi-hem">
-            <path d="M23.5,41.5 C23.5,38 35.5,38 35.5,41.5 L37.5,53 L20.5,53 Z" fill="${profile.girlShirtColor}" stroke="#334155" stroke-width="1.5" stroke-linejoin="round"/>
-            <path d="M27,53 L26,59 L32,59" fill="none" stroke="#fed7aa" stroke-width="3.8" stroke-linecap="round" stroke-linejoin="round"/>
-            <path d="M27,53 L26,59 L32,59" fill="none" stroke="#334155" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/>
-          </g>
-
-          <g>
-            <path d="M18.2,26.5 C17.5,16.5 40.5,16.5 40.2,26.5 C40.2,31.5 37.8,34.2 35.5,34.8 L22.5,34.8 C19.8,34.2 18.2,31.2 18.2,26.5 Z" fill="${profile.girlHairColor}" stroke="#334155" stroke-width="1.4"/>
-            <circle cx="29.5" cy="28.2" r="10.4" fill="#ffe4c4" stroke="#334155" stroke-width="1.45"/>
-            <ellipse cx="23.8" cy="31.8" rx="2.2" ry="1.25" fill="#fb7185" opacity="0.65"/>
-            <ellipse cx="35.4" cy="31.8" rx="2.2" ry="1.25" fill="#fb7185" opacity="0.65"/>
-            <circle cx="26.7" cy="29.0" r="2.3" fill="#1e293b"/>
-            <circle cx="26.0" cy="28.0" r="0.9" fill="#ffffff"/>
-            <circle cx="27.3" cy="29.7" r="0.45" fill="#ffffff"/>
-            <circle cx="34.2" cy="29.0" r="2.3" fill="#1e293b"/>
-            <circle cx="33.5" cy="28.0" r="0.9" fill="#ffffff"/>
-            <circle cx="34.8" cy="29.7" r="0.45" fill="#ffffff"/>
-            <path d="M29.0,32.6 Q30.5,34.6 32.0,32.6" fill="none" stroke="#e11d48" stroke-width="1.5" stroke-linecap="round"/>
-            <path d="M19.0,25.2 C18.8,29.5 20.4,32.5 22.0,33.5 C21.5,30.2 21.6,27.5 22.4,25.2 Z" fill="${profile.girlHairColor}" stroke="#334155" stroke-width="1.2" stroke-linejoin="round"/>
-            <path d="M39.8,25.2 C40.0,29.2 38.6,32.2 37.2,33.2 C37.6,30.2 37.5,27.5 36.8,25.2 Z" fill="${profile.girlHairColor}" stroke="#334155" stroke-width="1.2" stroke-linejoin="round"/>
-            <path d="M19.6,24.8 C21.8,19.2 37.2,19.2 39.4,24.8 C36.8,23.2 34.6,24.8 32.6,22.4 C30.8,25.0 28.4,25.0 26.8,22.4 C24.8,24.8 22.2,23.2 19.6,24.8 Z" fill="${profile.girlHairColor}" stroke="#334155" stroke-width="1.3" stroke-linejoin="round"/>
-            <path d="M20.8,20.2 C21.8,12.5 37.2,12.5 38.2,20.2 C33.5,18.4 25.5,18.4 20.8,20.2 Z" fill="url(#${uid}_girlHelmet)" stroke="#334155" stroke-width="1.45" stroke-linejoin="round"/>
-            <path d="M21.8,18.4 Q29.5,16.4 37.2,18.4" fill="none" stroke="${profile.girlHelmetStripe}" stroke-width="2" stroke-linecap="round"/>
-            <ellipse cx="27.2" cy="15.2" rx="3.2" ry="1.2" transform="rotate(-12 27.2 15.2)" fill="#ffffff" opacity="0.65"/>
-          </g>
-
-          <g>
-            <path d="M44.5,41.5 C44.5,38 57.5,38 57.5,41.5 L59.5,53 L42.5,53 Z" fill="${profile.boyShirtColor}" stroke="#334155" stroke-width="1.5" stroke-linejoin="round"/>
-            <path d="M47,43 L49,51" stroke="${sc.rimLight}" stroke-width="1.6" stroke-linecap="round" opacity="0.6"/>
-          </g>
-
-          <path d="M33,43.5 L45,44.5" fill="none" stroke="#ffe4c4" stroke-width="3.4" stroke-linecap="round"/>
-          <path d="M33,43.5 L45,44.5" fill="none" stroke="#334155" stroke-width="1.2" stroke-linecap="round"/>
-
-          <path d="M48,53 L46,59.5 L53,59.5" fill="none" stroke="#fde68a" stroke-width="4.2" stroke-linecap="round" stroke-linejoin="round"/>
-          <path d="M48,53 L46,59.5 L53,59.5" fill="none" stroke="#334155" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
-          <ellipse cx="53.5" cy="60" rx="3.3" ry="1.8" fill="#475569" stroke="#334155" stroke-width="1.2"/>
-
-          <g>
-            <path d="M40.6,26.8 C39.5,16.5 64.5,16.5 63.8,26.8 C63.5,30.2 61.5,32.5 59.5,33.5 L44.5,33.5 C42.2,32.5 40.8,30.0 40.6,26.8 Z" fill="${profile.boyHairColor}" stroke="#334155" stroke-width="1.45"/>
-            <circle cx="52.5" cy="28.0" r="10.9" fill="#ffe4c4" stroke="#334155" stroke-width="1.45"/>
-            <ellipse cx="46.5" cy="31.8" rx="2.0" ry="1.15" fill="#fb7185" opacity="0.52"/>
-            <ellipse cx="58.7" cy="31.8" rx="2.0" ry="1.15" fill="#fb7185" opacity="0.52"/>
-            <circle cx="49.6" cy="28.8" r="2.35" fill="#1e293b"/>
-            <circle cx="48.9" cy="27.8" r="0.9" fill="#ffffff"/>
-            <circle cx="50.2" cy="29.5" r="0.45" fill="#ffffff"/>
-            <circle cx="57.2" cy="28.8" r="2.35" fill="#1e293b"/>
-            <circle cx="56.5" cy="27.8" r="0.9" fill="#ffffff"/>
-            <circle cx="57.8" cy="29.5" r="0.45" fill="#ffffff"/>
-            <path d="M51.6,32.6 Q53.4,34.8 55.2,32.6" fill="none" stroke="#e11d48" stroke-width="1.5" stroke-linecap="round"/>
-            <path d="M41.4,24.8 C41.0,28.5 42.4,31.2 44.0,32.2 C43.6,29.5 43.8,27.0 44.6,24.8 Z" fill="${profile.boyHairColor}" stroke="#334155" stroke-width="1.25" stroke-linejoin="round"/>
-            <path d="M42.0,24.6 C44.5,18.8 60.5,18.8 63.0,24.6 C60.2,22.4 57.6,24.6 55.2,21.8 C53.2,24.8 50.6,24.6 48.6,21.8 C46.4,24.5 44.2,22.6 42.0,24.6 Z" fill="${profile.boyHairColor}" stroke="#334155" stroke-width="1.35" stroke-linejoin="round"/>
-            <path d="M46.5,20.6 Q49.5,19.4 52.5,20.5" fill="none" stroke="${profile.boyHairHighlight}" stroke-width="1.4" stroke-linecap="round"/>
-            <path d="M43.2,19.8 C44.4,11.8 60.6,11.8 61.8,19.8 C56.8,18.0 48.2,18.0 43.2,19.8 Z" fill="url(#${uid}_boyHelmet)" stroke="#334155" stroke-width="1.45" stroke-linejoin="round"/>
-            <path d="M44.2,18.0 Q52.5,16.0 60.8,18.0" fill="none" stroke="${profile.boyHelmetStripe}" stroke-width="2.1" stroke-linecap="round"/>
-            <ellipse cx="49.8" cy="14.8" rx="3.4" ry="1.25" transform="rotate(-12 49.8 14.8)" fill="#ffffff" opacity="0.65"/>
-          </g>
-
-          <g class="chibi-scarf">
-            <path d="M48,40.5 Q38,38.5 29,42.5 Q35,44.5 31,47.5 Q39,46.5 48,43.5 Z" fill="${profile.boyScarfColor}" stroke="#334155" stroke-width="1.4" stroke-linejoin="round"/>
-          </g>
-
-          <g>
-            <path d="M18,56.5 C17,50.5 24,47.5 34,48.5 L64,49.5 C69,50 72,53.5 71,58.5 L20,58.5 Z" fill="url(#${uid}_bodyGrad)" stroke="#334155" stroke-width="1.5" stroke-linejoin="round"/>
-            <path d="M62,45.5 C67,45.5 71,49.5 71,58.5 L63,58.5 L62,45.5 Z" fill="${profile.scooterAccent}" stroke="#334155" stroke-width="1.5" stroke-linejoin="round"/>
-            <circle cx="70.5" cy="51" r="2.8" fill="#fef08a" stroke="#334155" stroke-width="1.4"/>
-            <path d="M62,45.5 L60,40.8 L64.5,40.3" fill="none" stroke="#334155" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
-          </g>
-
-          <path d="M52,43.5 L61.5,41.4" fill="none" stroke="#ffe4c4" stroke-width="3.8" stroke-linecap="round"/>
-          <path d="M52,43.5 L61.5,41.4" fill="none" stroke="#334155" stroke-width="1.3" stroke-linecap="round"/>
-          <circle cx="62.2" cy="41.2" r="2.3" fill="#ffe4c4" stroke="#334155" stroke-width="1.3"/>
-
-          <g class="chibi-wheel-spin">
-            <circle cx="25.5" cy="62" r="7.2" fill="#334155" stroke="#1e293b" stroke-width="1.5"/>
-            <circle cx="25.5" cy="62" r="3.4" fill="#f1f5f9" stroke="#334155" stroke-width="1.2"/>
-            <line x1="25.5" y1="55" x2="25.5" y2="69" stroke="#94a3b8" stroke-width="1"/>
-            <line x1="18.5" y1="62" x2="32.5" y2="62" stroke="#94a3b8" stroke-width="1"/>
-          </g>
-          <g class="chibi-wheel-spin">
-            <circle cx="66.5" cy="62" r="7.2" fill="#334155" stroke="#1e293b" stroke-width="1.5"/>
-            <circle cx="66.5" cy="62" r="3.4" fill="#f1f5f9" stroke="#334155" stroke-width="1.2"/>
-            <line x1="66.5" y1="55" x2="66.5" y2="69" stroke="#94a3b8" stroke-width="1"/>
-            <line x1="59.5" y1="62" x2="73.5" y2="62" stroke="#94a3b8" stroke-width="1"/>
-          </g>
-        </svg>
-      `;
+      return `https://maps.google.com/maps?q=${encodeURIComponent(embedQuery)}&t=m&z=16&output=embed&hl=zh-TW`;
     }
 
     function getSavedVoterName() {
@@ -1164,7 +956,7 @@
     const DEFAULT_DATA = {
       activeView: "day1",
       day3Plan: "A",
-      sceneMode: "coastal",
+      mapSizeMode: "normal", // "normal" | "expanded" | "shrunk"
       currentIndex: { day1: 0, day2: 0, day3A: 0, day3B: 0 },
       collapsedStops: { day1: [], day2: [], day3A: [], day3B: [] },
       notes: [
@@ -1331,8 +1123,8 @@
           "group": "",
           "title": "1. 【東港】電話預訂小蝌蚪起司餅（14:00 取）",
           "image": "",
-          "navQuery": "",
-          "navLinks": [{ "label": "導航", "query": "22.46820, 120.44720" }],
+          "navQuery": "東港碼頭",
+          "navLinks": [{ "label": "導航", "query": "東港碼頭" }],
           "note": "於東港預計 10:00 撥打電話預訂小蝌蚪起司餅，預約下午 14:00 取貨。",
           "lat": 22.4682,
           "lng": 120.4472
@@ -1343,8 +1135,8 @@
           "group": "",
           "title": "2. 抵達白沙尾觀光港：接洽車行與民宿",
           "image": "",
-          "navQuery": "",
-          "navLinks": [{ "label": "導航", "query": "22.35220, 120.38180" }],
+          "navQuery": "白沙尾觀光港",
+          "navLinks": [{ "label": "導航", "query": "白沙尾觀光港" }],
           "note": "與車行接洽載行李、領取機車共 9 台，並向民宿確認相關事項（訂購水上活動、晚餐訂位）。",
           "lat": 22.3522,
           "lng": 120.3818
@@ -1355,8 +1147,8 @@
           "group": "",
           "title": "3. 小琉球香村滷味麵食館",
           "image": "",
-          "navQuery": "",
-          "navLinks": [{ "label": "導航", "query": "22.34560, 120.37820" }],
+          "navQuery": "小琉球香村滷味麵食館",
+          "navLinks": [{ "label": "導航", "query": "小琉球香村滷味麵食館" }],
           "note": "午餐時間（45分鐘），12:45 準時出發。",
           "lat": 22.3456,
           "lng": 120.3782
@@ -1367,8 +1159,8 @@
           "group": "",
           "title": "4. 杉福生態廊道 ＆ 福祿壽囍鯛魚燒",
           "image": "",
-          "navQuery": "",
-          "navLinks": [{ "label": "導航", "query": "22.34180, 120.36320" }],
+          "navQuery": "杉福生態廊道",
+          "navLinks": [{ "label": "導航", "query": "杉福生態廊道" }],
           "note": "騎車4分鐘抵達杉福總店外帶鯛魚燒、生態廊道拍照（停留約20分鐘）。",
           "lat": 22.3418,
           "lng": 120.3632
@@ -1379,8 +1171,8 @@
           "group": "",
           "title": "5. 回「謐之境」民宿放行李＆換裝",
           "image": "",
-          "navQuery": "",
-          "navLinks": [{ "label": "導航", "query": "22.33960, 120.36650" }],
+          "navQuery": "小琉球謐之境",
+          "navLinks": [{ "label": "導航", "query": "小琉球謐之境" }],
           "note": "12位獨木舟夥伴優先換好戲水服裝、全員上廁所拿證件，下午一路往北不折返！",
           "lat": 22.3396,
           "lng": 120.3665
@@ -1391,8 +1183,8 @@
           "group": "",
           "title": "6. 美人沙灘 ＆ 望海亭",
           "image": "",
-          "navQuery": "",
-          "navLinks": [{ "label": "導航", "query": "22.34920, 120.36980" }],
+          "navQuery": "小琉球望海亭",
+          "navLinks": [{ "label": "導航", "query": "小琉球望海亭" }],
           "note": "往北騎車4分鐘抵達，居高臨下找海龜拍照，13:50 準時離開前往取餐與分流點。",
           "lat": 22.3492,
           "lng": 120.3698
@@ -1403,8 +1195,8 @@
           "group": "",
           "title": "7. 小蝌蚪起司餅（14:00 取餐）",
           "image": "",
-          "navQuery": "",
-          "navLinks": [{ "label": "導航", "query": "22.35080, 120.38060" }],
+          "navQuery": "小蝌蚪起司餅",
+          "navLinks": [{ "label": "導航", "query": "小蝌蚪起司餅" }],
           "note": "往市區／碼頭方向順路領取 10:00 電話預訂的小蝌蚪起司餅，取餐後兩組隨即前往水上活動集合點！",
           "lat": 22.3508,
           "lng": 120.3806
@@ -1415,8 +1207,8 @@
           "group": "A",
           "title": "8. 🚤 A組：玻璃船（5人｜14:30航班）",
           "image": "",
-          "navQuery": "",
-          "navLinks": [{ "label": "導航", "query": "22.35220, 120.38180" }],
+          "navQuery": "白沙尾觀光港",
+          "navLinks": [{ "label": "導航", "query": "白沙尾觀光港" }],
           "note": "14:20 白沙觀光碼頭 15 號攤位準時報到（必帶證件），14:30 出海航程約 40 分鐘。",
           "lat": 22.3522,
           "lng": 120.3818
@@ -1427,8 +1219,8 @@
           "group": "B",
           "title": "9. 🛶 B組：獨木舟（12人｜15:00場次）",
           "image": "",
-          "navQuery": "",
-          "navLinks": [{ "label": "導航", "query": "22.35360, 120.38420" }],
+          "navQuery": "小琉球花瓶岩",
+          "navLinks": [{ "label": "導航", "query": "小琉球花瓶岩" }],
           "note": "14:30 抵達集合點報到著裝（12人著裝較久務必準時），15:00 下水開划 ➔ 16:30 上岸。",
           "lat": 22.3536,
           "lng": 120.3842
@@ -1439,8 +1231,8 @@
           "group": "AB",
           "title": "10. 🚤 A組花瓶岩／夯香魚／龍蝦洞／琉冰 ＆ 🛶 B組獨木舟上岸會合（可停留同行）",
           "image": "",
-          "navQuery": "",
-          "navLinks": [{ "label": "導航", "query": "22.35540, 120.38120" }],
+          "navQuery": "小琉球花瓶岩",
+          "navLinks": [{ "label": "導航", "query": "小琉球花瓶岩" }],
           "note": "A組（15:15起）：下船後走東岸吃喝拍照（花瓶岩步道潮間帶、夯 日式碳烤香魚、龍蝦洞拍照、琉冰手作冰棒）。B組（16:30上岸）：獨木舟上岸後沖洗換裝，可選擇停留與A組一起吃喝拍照同行，或先回民宿梳洗休息。",
           "lat": 22.3554,
           "lng": 120.3812
@@ -1451,8 +1243,8 @@
           "group": "",
           "title": "11. 回「謐之境」民宿梳洗休息、兩組會合",
           "image": "",
-          "navQuery": "",
-          "navLinks": [{ "label": "導航", "query": "22.33960, 120.36650" }],
+          "navQuery": "小琉球謐之境",
+          "navLinks": [{ "label": "導航", "query": "小琉球謐之境" }],
           "note": "全員回民宿沖洗換乾爽衣服休息。",
           "lat": 22.3396,
           "lng": 120.3665
@@ -1463,8 +1255,8 @@
           "group": "",
           "title": "12. 晚餐：家興海鮮碳烤自助吧",
           "image": "",
-          "navQuery": "",
-          "navLinks": [{ "label": "導航", "query": "22.34580, 120.37520" }],
+          "navQuery": "家興海鮮碳烤自助吧",
+          "navLinks": [{ "label": "導航", "query": "家興海鮮碳烤自助吧" }],
           "note": "炭火燒烤吃到飽（記得帶現金）。",
           "lat": 22.3458,
           "lng": 120.3752
@@ -1475,8 +1267,8 @@
           "group": "",
           "title": "13. 夜間自由活動（夜遊導覽／包棟民宿聚會）",
           "image": "",
-          "navQuery": "",
-          "navLinks": [{ "label": "導航", "query": "22.34950, 120.38020" }],
+          "navQuery": "小琉球市區",
+          "navLinks": [{ "label": "導航", "query": "小琉球市區" }],
           "note": "可參加夜間生態導覽、市區逛街或在民宿包棟聚會。",
           "lat": 22.3495,
           "lng": 120.3802
@@ -1489,8 +1281,8 @@
           "group": "A",
           "title": "1. 🤿 A組：深潛體驗（6人）",
           "image": "",
-          "navQuery": "",
-          "navLinks": [{ "label": "導航", "query": "22.35320, 120.38260" }],
+          "navQuery": "小琉球花瓶岩",
+          "navLinks": [{ "label": "導航", "query": "小琉球花瓶岩" }],
           "note": "08:30 報到教學 ➔ 下水體驗 ➔ 約 10:30 上岸沖洗，回「謐之境」換乾衣服。",
           "lat": 22.3532,
           "lng": 120.3826
@@ -1501,8 +1293,8 @@
           "group": "B",
           "title": "2. 🥽 B組：浮潛找海龜（9人）",
           "image": "",
-          "navQuery": "",
-          "navLinks": [{ "label": "導航", "query": "22.35150, 120.37120" }],
+          "navQuery": "小琉球美人洞",
+          "navLinks": [{ "label": "導航", "query": "小琉球美人洞" }],
           "note": "08:30 報到著裝 ➔ 下水找海龜 ➔ 約 10:00 上岸沖洗，回「謐之境」換乾衣服。",
           "lat": 22.3515,
           "lng": 120.3712
@@ -1513,8 +1305,8 @@
           "group": "",
           "title": "3. 午餐：梨小龍 或 相思麵",
           "image": "",
-          "navQuery": "",
-          "navLinks": [{ "label": "導航", "query": "22.34220, 120.37450" }],
+          "navQuery": "小琉球相思麵",
+          "navLinks": [{ "label": "導航", "query": "小琉球相思麵" }],
           "note": "11:15 兩組會合出發！若吃相思麵，請 B 組派 2 人 11:10 先去佔位。",
           "lat": 22.3422,
           "lng": 120.3745
@@ -1525,8 +1317,8 @@
           "group": "",
           "title": "4. 百年老榕樹（＆ 白燈塔）",
           "image": "",
-          "navQuery": "",
-          "navLinks": [{ "label": "導航", "query": "22.33380, 120.37480" }],
+          "navQuery": "小琉球百年老榕樹",
+          "navLinks": [{ "label": "導航", "query": "小琉球百年老榕樹" }],
           "note": "樹蔭乘涼拍照，順遊旁邊白色燈塔。",
           "lat": 22.3338,
           "lng": 120.3748
@@ -1537,8 +1329,8 @@
           "group": "",
           "title": "5. 厚石魚澳（拍大合照）",
           "image": "",
-          "navQuery": "",
-          "navLinks": [{ "label": "導航", "query": "22.32680, 120.37180" }],
+          "navQuery": "厚石魚澳",
+          "navLinks": [{ "label": "導航", "query": "厚石魚澳" }],
           "note": "天然礁岩圍成的秘境海灣，17人必拍大合照。",
           "lat": 22.3268,
           "lng": 120.3718
@@ -1549,8 +1341,8 @@
           "group": "",
           "title": "6. 海找冰",
           "image": "",
-          "navQuery": "",
-          "navLinks": [{ "label": "導航", "query": "22.32380, 120.36650" }],
+          "navQuery": "小琉球海找冰",
+          "navLinks": [{ "label": "導航", "query": "小琉球海找冰" }],
           "note": "海景第一排吃冰吹海風休息。",
           "lat": 22.3238,
           "lng": 120.3665
@@ -1561,8 +1353,8 @@
           "group": "",
           "title": "7. 紅番石",
           "image": "",
-          "navQuery": "",
-          "navLinks": [{ "label": "導航", "query": "22.32480, 120.36180" }],
+          "navQuery": "小琉球紅番石",
+          "navLinks": [{ "label": "導航", "query": "小琉球紅番石" }],
           "note": "路邊奇岩合影留念。",
           "lat": 22.3248,
           "lng": 120.3618
@@ -1573,8 +1365,8 @@
           "group": "",
           "title": "8. 小本愛玉 小琉球旗艦店",
           "image": "",
-          "navQuery": "",
-          "navLinks": [{ "label": "導航", "query": "22.33150, 120.36220" }],
+          "navQuery": "小本愛玉 小琉球旗艦店",
+          "navLinks": [{ "label": "導航", "query": "小本愛玉 小琉球旗艦店" }],
           "note": "必點海龜造型愛玉＋吹冷氣消暑。",
           "lat": 22.3315,
           "lng": 120.3622
@@ -1585,8 +1377,8 @@
           "group": "",
           "title": "9. 蛤板灣 威尼斯沙灘",
           "image": "",
-          "navQuery": "",
-          "navLinks": [{ "label": "導航", "query": "22.33720, 120.36120" }],
+          "navQuery": "蛤板灣",
+          "navLinks": [{ "label": "導航", "query": "蛤板灣" }],
           "note": "下午光線最美、貝殼沙灘踩水踏浪。",
           "lat": 22.3372,
           "lng": 120.3612
@@ -1597,8 +1389,8 @@
           "group": "",
           "title": "10. 回「謐之境」稍作整理／換穿搭",
           "image": "",
-          "navQuery": "",
-          "navLinks": [{ "label": "導航", "query": "22.33960, 120.36650" }],
+          "navQuery": "小琉球謐之境",
+          "navLinks": [{ "label": "導航", "query": "小琉球謐之境" }],
           "note": "補防曬、換美美穿搭準備看夕陽晚餐。",
           "lat": 22.3396,
           "lng": 120.3665
@@ -1609,8 +1401,8 @@
           "group": "",
           "title": "11. 晚餐：Sea Daze Liuqiu 或 餐海館",
           "image": "",
-          "navQuery": "",
-          "navLinks": [{ "label": "導航", "query": "22.34350, 120.36420" }],
+          "navQuery": "Sea Daze Liuqiu",
+          "navLinks": [{ "label": "導航", "query": "Sea Daze Liuqiu" }],
           "note": "17:30 入座看西岸海景夕陽享用晚餐。",
           "lat": 22.3435,
           "lng": 120.3642
@@ -1623,8 +1415,8 @@
           "group": "",
           "title": "1. 起床整理、退房寄行李",
           "image": "",
-          "navQuery": "",
-          "navLinks": [{ "label": "導航", "query": "22.33960, 120.36650" }],
+          "navQuery": "小琉球謐之境",
+          "navLinks": [{ "label": "導航", "query": "小琉球謐之境" }],
           "note": "請民宿載行李至碼頭，身分證／健保卡務必留身上！",
           "lat": 22.3396,
           "lng": 120.3665
@@ -1635,8 +1427,8 @@
           "group": "",
           "title": "2. 12花浪捲（取貨）＆ 寶哥麻花捲旗艦店",
           "image": "",
-          "navQuery": "",
-          "navLinks": [{ "label": "導航", "query": "22.34520, 120.37750" }],
+          "navQuery": "寶哥麻花捲旗艦店",
+          "navLinks": [{ "label": "導航", "query": "寶哥麻花捲旗艦店" }],
           "note": "伴手禮第一站取貨與採買。",
           "lat": 22.3452,
           "lng": 120.3775
@@ -1647,8 +1439,8 @@
           "group": "",
           "title": "3. 澎坊小琉球白沙港店（免稅店）",
           "image": "",
-          "navQuery": "",
-          "navLinks": [{ "label": "導航", "query": "22.35180, 120.38120" }],
+          "navQuery": "澎坊小琉球白沙港店",
+          "navLinks": [{ "label": "導航", "query": "澎坊小琉球白沙港店" }],
           "note": "⚠️ 務必於「開船前 1 小時」完成結帳！（12:00船➔11:00前；12:30船➔11:30前）",
           "lat": 22.3518,
           "lng": 120.3812
@@ -1659,8 +1451,8 @@
           "group": "",
           "title": "4. 禾豐－手撕魷魚專賣（海龜棒棒糖）中山店",
           "image": "",
-          "navQuery": "",
-          "navLinks": [{ "label": "導航", "query": "22.34950, 120.38020" }],
+          "navQuery": "禾豐手撕魷魚專賣",
+          "navLinks": [{ "label": "導航", "query": "禾豐手撕魷魚專賣" }],
           "note": "購買現烤手撕魷魚與海龜棒棒糖伴手禮。",
           "lat": 22.3495,
           "lng": 120.3802
@@ -1671,8 +1463,8 @@
           "group": "",
           "title": "5. 還機車、領行李、碼頭提領免稅品 ➔ 登船返東港",
           "image": "",
-          "navQuery": "",
-          "navLinks": [{ "label": "導航", "query": "22.35220, 120.38180" }],
+          "navQuery": "白沙尾觀光港",
+          "navLinks": [{ "label": "導航", "query": "白沙尾觀光港" }],
           "note": "憑身分證件於碼頭免稅提貨處領取商品後登船。",
           "lat": 22.3522,
           "lng": 120.3818
@@ -1683,8 +1475,8 @@
           "group": "",
           "title": "6. 東港午餐（華僑市場生魚片黑輪 或 海產餐廳）",
           "image": "",
-          "navQuery": "",
-          "navLinks": [{ "label": "導航", "query": "22.46450, 120.44520" }],
+          "navQuery": "東港華僑市場",
+          "navLinks": [{ "label": "導航", "query": "東港華僑市場" }],
           "note": "17人聚餐享用東港新鮮海產。",
           "lat": 22.4645,
           "lng": 120.4452
@@ -1697,8 +1489,8 @@
           "group": "",
           "title": "1. 睡飽起床、退房寄行李",
           "image": "",
-          "navQuery": "",
-          "navLinks": [{ "label": "導航", "query": "22.33960, 120.36650" }],
+          "navQuery": "小琉球謐之境",
+          "navLinks": [{ "label": "導航", "query": "小琉球謐之境" }],
           "note": "請民宿載行李至碼頭，身分證／健保卡務必留身上！",
           "lat": 22.3396,
           "lng": 120.3665
@@ -1709,8 +1501,8 @@
           "group": "",
           "title": "2. 12花浪捲（取貨）＆ 寶哥麻花捲旗艦店",
           "image": "",
-          "navQuery": "",
-          "navLinks": [{ "label": "導航", "query": "22.34520, 120.37750" }],
+          "navQuery": "寶哥麻花捲旗艦店",
+          "navLinks": [{ "label": "導航", "query": "寶哥麻花捲旗艦店" }],
           "note": "伴手禮第一站取貨與採買。",
           "lat": 22.3452,
           "lng": 120.3775
@@ -1721,8 +1513,8 @@
           "group": "",
           "title": "3. 午餐：白沙碼頭商圈（高記在地小吃／筑安心等）",
           "image": "",
-          "navQuery": "",
-          "navLinks": [{ "label": "導航", "query": "22.35020, 120.38080" }],
+          "navQuery": "小琉球高記在地小吃",
+          "navLinks": [{ "label": "導航", "query": "小琉球高記在地小吃" }],
           "note": "在小琉球市區享用在地午餐。",
           "lat": 22.3502,
           "lng": 120.3808
@@ -1733,8 +1525,8 @@
           "group": "",
           "title": "4. 澎坊小琉球白沙港店（免稅店）",
           "image": "",
-          "navQuery": "",
-          "navLinks": [{ "label": "導航", "query": "22.35180, 120.38120" }],
+          "navQuery": "澎坊小琉球白沙港店",
+          "navLinks": [{ "label": "導航", "query": "澎坊小琉球白沙港店" }],
           "note": "⚠️ 務必於「開船前 1 小時」完成結帳！（14:00船➔13:00前；14:30船➔13:30前）",
           "lat": 22.3518,
           "lng": 120.3812
@@ -1745,8 +1537,8 @@
           "group": "",
           "title": "5. 禾豐－手撕魷魚專賣（海龜棒棒糖）中山店",
           "image": "",
-          "navQuery": "",
-          "navLinks": [{ "label": "導航", "query": "22.34950, 120.38020" }],
+          "navQuery": "禾豐手撕魷魚專賣",
+          "navLinks": [{ "label": "導航", "query": "禾豐手撕魷魚專賣" }],
           "note": "購買現烤手撕魷魚與海龜棒棒糖伴手禮。",
           "lat": 22.3495,
           "lng": 120.3802
@@ -1757,8 +1549,8 @@
           "group": "",
           "title": "6. 還機車、領行李、碼頭提領免稅品 ➔ 登船返東港",
           "image": "",
-          "navQuery": "",
-          "navLinks": [{ "label": "導航", "query": "22.35220, 120.38180" }],
+          "navQuery": "白沙尾觀光港",
+          "navLinks": [{ "label": "導航", "query": "白沙尾觀光港" }],
           "note": "憑身分證件於碼頭免稅提貨處領取商品後登船返程。",
           "lat": 22.3522,
           "lng": 120.3818
@@ -1772,12 +1564,16 @@
     let isUnlocked = false;
     let pendingAction = null;
     let pickingIndex = null;
+    let activeNavSlotIdx = 0;
+    let lastEmbedUrl = "";
     let previewIndexMap = { day1: null, day2: null, day3A: null, day3B: null };
-    let map, routeLayer, markersLayer, fallbackOutlineLayer;
+    let map, markersLayer;
 
     function normalizeState(rawObj) {
       const merged = Object.assign({}, DEFAULT_DATA, rawObj || {});
-      if (!SCENE_PRESETS[merged.sceneMode]) merged.sceneMode = "coastal";
+      if (!["normal", "expanded", "shrunk"].includes(merged.mapSizeMode)) {
+        merged.mapSizeMode = "normal";
+      }
       merged.collapsedStops = Object.assign({ day1: [], day2: [], day3A: [], day3B: [] }, (rawObj && rawObj.collapsedStops) || {});
       ["day1", "day2", "day3A", "day3B"].forEach(k => {
         if (Array.isArray(merged[k])) {
@@ -1861,84 +1657,51 @@
       return null;
     }
 
-    function applySceneStyle() {
-      const sceneKey = SCENE_PRESETS[state.sceneMode] ? state.sceneMode : "coastal";
-      const preset = SCENE_PRESETS[sceneKey];
-      const mapBox = document.getElementById("mapBox");
-      const sceneBtn = document.getElementById("cycleSceneBtn");
-      if (mapBox) {
-        mapBox.classList.remove("scene-sunset", "scene-road");
-        if (preset.mapClass) mapBox.classList.add(preset.mapClass);
+    function getCurrentDisplayStop() {
+      const key = getActiveScheduleKey();
+      if (!key) return null;
+      const list = state[key] || [];
+      if (!list.length) return null;
+      const liveIdx = Math.min(state.currentIndex[key] || 0, Math.max(0, list.length - 1));
+      const pvIdx = (!isUnlocked && previewIndexMap[key] !== null && list[previewIndexMap[key]])
+        ? previewIndexMap[key]
+        : null;
+      const displayIdx = pvIdx !== null ? pvIdx : liveIdx;
+      return {
+        key,
+        list,
+        liveIdx,
+        pvIdx,
+        displayIdx,
+        stop: list[displayIdx]
+      };
+    }
+
+    function applyMapSizeModeUI() {
+      const box = document.getElementById("mapBox");
+      const expandBtn = document.getElementById("expandMapBtn");
+      const shrinkBtn = document.getElementById("shrinkMapBtn");
+      if (!box) return;
+
+      const mode = state.mapSizeMode || "normal";
+      box.classList.toggle("expanded", mode === "expanded");
+      box.classList.toggle("shrunk", mode === "shrunk");
+
+      if (expandBtn) {
+        expandBtn.classList.toggle("active-mode", mode === "expanded");
+        expandBtn.textContent = mode === "expanded" ? "🗺️ 已放大" : "🔍 放大地圖";
       }
-      if (sceneBtn) {
-        sceneBtn.textContent = preset.label;
+      if (shrinkBtn) {
+        shrinkBtn.classList.toggle("active-mode", mode === "shrunk");
+        shrinkBtn.textContent = mode === "shrunk" ? "🗺️ 已縮小" : "🔽 縮小地圖";
       }
     }
 
-    function initMap() {
+    function ensurePickerMapInitialized() {
+      if (map) return;
       const islandBounds = [[22.321, 120.358], [22.357, 120.391]];
       map = L.map("map", { zoomControl: true, attributionControl: false }).fitBounds(islandBounds);
-
-      const tileSources = [
-        "https://server.arcgisonline.com/ArcGIS/rest/services/World_Street_Map/MapServer/tile/{z}/{y}/{x}",
-        "https://tile.openstreetmap.de/{z}/{x}/{y}.png"
-      ];
-      let tileIdx = 0;
-      let loadedTileCount = 0;
-      const tileLayer = L.tileLayer(tileSources[0], { maxZoom: 18 }).addTo(map);
-
-      fallbackOutlineLayer = L.layerGroup().addTo(map);
-
-      const coastline = [
-        [22.3556, 120.3812], [22.3532, 120.3888], [22.3465, 120.3875],
-        [22.3375, 120.3822], [22.3282, 120.3752], [22.3228, 120.3695],
-        [22.3238, 120.3612], [22.3315, 120.3605], [22.3412, 120.3618],
-        [22.3495, 120.3692], [22.3538, 120.3765]
-      ];
-      const coastPoly = L.polygon(coastline, {
-        color: "#0284c7", weight: 1.5, opacity: 0.35, fillColor: "#dcfce7", fillOpacity: 0.15
-      }).addTo(fallbackOutlineLayer);
-
-      const ringRoad = [
-        [22.3522, 120.3812], [22.3515, 120.3875], [22.3448, 120.3852],
-        [22.3358, 120.3792], [22.3268, 120.3718], [22.3248, 120.3628],
-        [22.3325, 120.3622], [22.3418, 120.3635], [22.3492, 120.3702],
-        [22.3522, 120.3812]
-      ];
-      const ringLine = L.polyline(ringRoad, { color: "#f59e0b", weight: 2, opacity: 0.35 }).addTo(fallbackOutlineLayer);
-
-      tileLayer.on("tileload", () => {
-        loadedTileCount++;
-        if (loadedTileCount >= 2) {
-          coastPoly.setStyle({ opacity: 0.2, fillOpacity: 0.04 });
-          ringLine.setStyle({ opacity: 0.22 });
-        }
-      });
-
-      tileLayer.on("tileerror", () => {
-        if (tileIdx + 1 < tileSources.length) {
-          tileIdx++;
-          tileLayer.setUrl(tileSources[tileIdx]);
-        } else if (loadedTileCount === 0) {
-          coastPoly.setStyle({ weight: 2.5, opacity: 0.9, fillOpacity: 0.45 });
-          ringLine.setStyle({ weight: 2.5, opacity: 0.8 });
-        }
-      });
-
-      const landmarks = [
-        { lat: 22.3528, lng: 120.3820, text: "白沙尾港" },
-        { lat: 22.3492, lng: 120.3695, text: "美人洞" },
-        { lat: 22.3372, lng: 120.3610, text: "蛤板灣" },
-        { lat: 22.3265, lng: 120.3718, text: "厚石魚澳" }
-      ];
-      landmarks.forEach(lm => {
-        L.marker([lm.lat, lm.lng], {
-          interactive: false,
-          icon: L.divIcon({ className: "island-text-label", html: lm.text, iconSize: [60, 16] })
-        }).addTo(map);
-      });
-
-      routeLayer = L.layerGroup().addTo(map);
+      L.tileLayer("https://server.arcgisonline.com/ArcGIS/rest/services/World_Street_Map/MapServer/tile/{z}/{y}/{x}", { maxZoom: 18 }).addTo(map);
       markersLayer = L.layerGroup().addTo(map);
 
       map.on("click", (e) => {
@@ -1954,16 +1717,13 @@
         const links = ensureNavLinks(targetItem);
         links[0].query = `${latVal}, ${lngVal}`;
         pickingIndex = null;
+        activeNavSlotIdx = 0;
+        lastEmbedUrl = "";
         saveLocalDraftOnly();
         document.getElementById("pickBanner").classList.remove("show");
-        showToast("已更新站點地圖位置（按「✅ 完成」同步）");
+        showToast("已更新站點導航與地圖位置（按「✅ 完成」同步）");
         renderAll();
       });
-    }
-
-    function fitIslandView() {
-      if (!map) return;
-      map.fitBounds([[22.321, 120.358], [22.357, 120.391]], { padding: [12, 12] });
     }
 
     function updatePreviewBanner() {
@@ -1988,64 +1748,80 @@
     }
 
     function renderMap() {
-      if (!map) return;
-      applySceneStyle();
-      routeLayer.clearLayers();
-      markersLayer.clearLayers();
-      const key = getActiveScheduleKey();
-      if (!key) return;
-      const list = state[key] || [];
-      const liveIdx = Math.min(state.currentIndex[key] || 0, Math.max(0, list.length - 1));
-      const pvIdx = (!isUnlocked && previewIndexMap[key] !== null && list[previewIndexMap[key]])
-        ? previewIndexMap[key]
-        : null;
-      const displayIdx = pvIdx !== null ? pvIdx : liveIdx;
-      const isPreviewing = pvIdx !== null && pvIdx !== liveIdx;
+      applyMapSizeModeUI();
+      const frame = document.getElementById("navEmbedFrame");
+      const leafletEl = document.getElementById("map");
+      const badgeEl = document.getElementById("mapNavBadge");
+      const slotSwitcher = document.getElementById("mapSlotSwitcher");
 
-      const sceneKey = SCENE_PRESETS[state.sceneMode] ? state.sceneMode : "coastal";
-      const preset = SCENE_PRESETS[sceneKey];
+      if (pickingIndex !== null) {
+        if (frame) frame.style.display = "none";
+        if (leafletEl) leafletEl.style.display = "block";
+        if (badgeEl) badgeEl.style.display = "none";
+        if (slotSwitcher) slotSwitcher.innerHTML = "";
+        ensurePickerMapInitialized();
+        if (markersLayer) {
+          markersLayer.clearLayers();
+          const key = getActiveScheduleKey();
+          const item = key && state[key] && state[key][pickingIndex];
+          if (item) {
+            const lat = Number(item.lat) || 22.345;
+            const lng = Number(item.lng) || 120.375;
+            L.marker([lat, lng]).addTo(markersLayer);
+            setTimeout(() => {
+              map.invalidateSize({ animate: false });
+              map.setView([lat, lng], 16, { animate: false });
+            }, 60);
+          }
+        }
+        return;
+      }
 
-      const coords = list.map(s => [s.lat, s.lng]);
-      if (coords.length > 1) {
-        L.polyline(coords, { color: "#64748b", weight: 3, dashArray: "6,6", opacity: 0.8 }).addTo(routeLayer);
-        if (liveIdx > 0) {
-          L.polyline(coords.slice(0, liveIdx + 1), { color: "#0284c7", weight: 4.5 }).addTo(routeLayer);
+      if (leafletEl) leafletEl.style.display = "none";
+      if (frame) frame.style.display = "block";
+
+      const info = getCurrentDisplayStop();
+      if (!info || !info.stop) return;
+
+      const stop = info.stop;
+      const navLinks = ensureNavLinks(stop);
+      const validSlots = navLinks.filter((slot, sIdx) => sIdx === 0 || (slot.query || "").trim() !== "");
+      if (activeNavSlotIdx >= validSlots.length) {
+        activeNavSlotIdx = 0;
+      }
+      const activeSlot = validSlots[activeNavSlotIdx] || validSlots[0];
+      const slotLabel = (activeSlot && activeSlot.label) || "導航";
+      const slotQuery = ((activeSlot && activeSlot.query) || "").trim() || stop.title.replace(/^\d+\.\s*/, "");
+
+      if (badgeEl) {
+        badgeEl.style.display = "block";
+        badgeEl.textContent = `🧭 ${slotLabel}：${slotQuery}`;
+        badgeEl.title = `${slotLabel}：${slotQuery}`;
+      }
+
+      if (slotSwitcher) {
+        slotSwitcher.innerHTML = "";
+        if (validSlots.length > 1) {
+          validSlots.forEach((slot, sIdx) => {
+            const pill = document.createElement("button");
+            pill.type = "button";
+            pill.className = "map-slot-pill" + (sIdx === activeNavSlotIdx ? " active" : "");
+            pill.textContent = (slot.label || "").trim() || `導航${sIdx + 1}`;
+            pill.addEventListener("click", () => {
+              activeNavSlotIdx = sIdx;
+              lastEmbedUrl = "";
+              renderMap();
+            });
+            slotSwitcher.appendChild(pill);
+          });
         }
       }
 
-      list.forEach((stop, idx) => {
-        if (idx === displayIdx) {
-          const shortTitle = stop.title.replace(/^\d+\.\s*/, "");
-          const labelPrefix = isPreviewing ? "👀 預覽：" : "";
-          const riderHtml = `
-            <div class="chibi-rider-wrap ${preset.riderClass} ${isPreviewing ? "is-preview" : ""}">
-              <div class="chibi-stage">${buildChibiRiderSvg(RIDER_PROFILE, sceneKey)}</div>
-              <div class="chibi-label">${labelPrefix}${shortTitle}</div>
-            </div>
-          `;
-          const riderIcon = L.divIcon({
-            className: "",
-            html: riderHtml,
-            iconSize: [260, 80],
-            iconAnchor: [48, 62]
-          });
-          L.marker([stop.lat, stop.lng], { icon: riderIcon, zIndexOffset: 1000 })
-            .addTo(markersLayer)
-            .on("click", () => handleStopSelect(idx));
-        } else {
-          const isLiveAnchor = isPreviewing && idx === liveIdx;
-          const pinClass = isLiveAnchor ? "live-anchor" : (idx < liveIdx ? "done" : "");
-          const pinIcon = L.divIcon({
-            className: "",
-            html: `<div class="num-pin ${pinClass}">${idx + 1}</div>`,
-            iconSize: [26, 26],
-            iconAnchor: [13, 13]
-          });
-          L.marker([stop.lat, stop.lng], { icon: pinIcon })
-            .addTo(markersLayer)
-            .on("click", () => handleStopSelect(idx));
-        }
-      });
+      const nextEmbedUrl = buildSlotEmbedMapUrl(activeSlot, stop);
+      if (frame && nextEmbedUrl !== lastEmbedUrl) {
+        lastEmbedUrl = nextEmbedUrl;
+        frame.src = nextEmbedUrl;
+      }
     }
 
     function requireAdmin(actionFn, descText = "請輸入管理者權限密碼以進行操作") {
@@ -2065,15 +1841,16 @@
       const key = getActiveScheduleKey();
       if (!key) return;
       const list = state[key] || [];
-      if (!list[idx]) return;
-      const cleanName = list[idx].title.replace(/^\d+\.\s*/, "");
+      const targetStop = list[idx];
+      if (!targetStop) return;
+      const cleanName = targetStop.title.replace(/^\d+\.\s*/, "");
+      activeNavSlotIdx = 0;
 
       if (isUnlocked) {
         previewIndexMap[key] = null;
         state.currentIndex[key] = idx;
         saveState(true, `已同步全團進度：第 ${idx + 1} 站（${cleanName}）`);
         renderAll();
-        if (map) map.panTo([list[idx].lat, list[idx].lng], { animate: true });
       } else {
         const liveIdx = Math.min(state.currentIndex[key] || 0, Math.max(0, list.length - 1));
         if (idx === liveIdx) {
@@ -2084,7 +1861,6 @@
           showToast(`👀 本機預覽第 ${idx + 1} 站（不影響全團）`);
         }
         renderAll();
-        if (map) map.panTo([list[idx].lat, list[idx].lng], { animate: true });
       }
     }
 
@@ -2092,12 +1868,8 @@
       const key = getActiveScheduleKey();
       if (!key) return;
       previewIndexMap[key] = null;
+      activeNavSlotIdx = 0;
       renderAll();
-      const list = state[key] || [];
-      const liveIdx = Math.min(state.currentIndex[key] || 0, Math.max(0, list.length - 1));
-      if (map && list[liveIdx]) {
-        map.panTo([list[liveIdx].lat, list[liveIdx].lng], { animate: true });
-      }
       const activeEl = document.getElementById("activeStopCard");
       if (activeEl) activeEl.scrollIntoView({ behavior: "smooth", block: "nearest" });
       showToast("已回到全團目前進度");
@@ -2123,6 +1895,8 @@
       const keepView = state.activeView;
       state = normalizeState(Object.assign({}, JSON.parse(JSON.stringify(DEFAULT_DATA)), { activeView: keepView }));
       previewIndexMap = { day1: null, day2: null, day3A: null, day3B: null };
+      activeNavSlotIdx = 0;
+      lastEmbedUrl = "";
       saveState(true, "↺ 已恢復為內建預設行程並同步");
       renderAll();
     });
@@ -2144,6 +1918,8 @@
         btnA.textContent = "🅰️ 方案A（東港午餐）";
         btnA.addEventListener("click", () => {
           state.day3Plan = "A";
+          activeNavSlotIdx = 0;
+          lastEmbedUrl = "";
           saveState(true, "已切換至 Day3 方案A");
           renderAll();
         });
@@ -2152,6 +1928,8 @@
         btnB.textContent = "🅱️ 方案B（小琉球午餐）";
         btnB.addEventListener("click", () => {
           state.day3Plan = "B";
+          activeNavSlotIdx = 0;
+          lastEmbedUrl = "";
           saveState(true, "已切換至 Day3 方案B");
           renderAll();
         });
@@ -2165,9 +1943,32 @@
       const pvIdx = (!isUnlocked && previewIndexMap[key] !== null && list[previewIndexMap[key]])
         ? previewIndexMap[key]
         : null;
+      const focusIdx = pvIdx !== null ? pvIdx : liveIdx;
+      const isExpandedMap = !isEditing && state.mapSizeMode === "expanded";
+
+      if (isExpandedMap && list.length > 0) {
+        const hintBar = document.createElement("div");
+        hintBar.className = "single-stop-hint";
+        const hintTxt = document.createElement("span");
+        hintTxt.textContent = `🔍 地圖放大中｜下方顯示目前站點（第 ${focusIdx + 1} / ${list.length} 站）`;
+        const showAllBtn = document.createElement("button");
+        showAllBtn.type = "button";
+        showAllBtn.className = "single-stop-hint-btn";
+        showAllBtn.textContent = "顯示全部";
+        showAllBtn.addEventListener("click", () => {
+          state.mapSizeMode = "normal";
+          saveLocalDraftOnly();
+          renderAll();
+        });
+        hintBar.appendChild(hintTxt);
+        hintBar.appendChild(showAllBtn);
+        container.appendChild(hintBar);
+      }
 
       list.forEach((item, idx) => {
-        if (item.phase) {
+        if (isExpandedMap && idx !== focusIdx) return;
+
+        if (!isExpandedMap && item.phase) {
           const div = document.createElement("div");
           div.className = "phase-divider";
           div.textContent = item.phase;
@@ -2327,7 +2128,7 @@
 
           const navLbl = document.createElement("div");
           navLbl.className = "edit-field-label";
-          navLbl.textContent = "🧭 導航位置設定（最多 3 組，可填地點名稱、經緯度或 Google Maps 連結）";
+          navLbl.textContent = "🧭 導航位置設定（最多 3 組，上方地圖會與導航1同步呈現）";
 
           const navSlotsBox = document.createElement("div");
           navSlotsBox.className = "nav-slots-box";
@@ -2348,18 +2149,22 @@
             lblIn.addEventListener("input", () => {
               slot.label = lblIn.value;
               saveLocalDraftOnly();
+              if (sIdx === 0) renderMap();
             });
 
             const qIn = document.createElement("input");
             qIn.className = "nav-slot-query-in";
             qIn.value = slot.query || (sIdx === 0 ? formatCoordText(item.lat, item.lng) : "");
             qIn.placeholder = sIdx === 0
-              ? "主導航：店名、22.3456, 120.3782 或地圖網址"
+              ? "主導航：店名、經緯度或 Google Maps 網址"
               : "額外導航：店名、經緯度或地圖網址";
             qIn.addEventListener("input", () => {
               applyNavSlotInput(item, sIdx, qIn.value);
               saveLocalDraftOnly();
-              if (sIdx === 0) renderMap();
+              if (sIdx === 0) {
+                lastEmbedUrl = "";
+                renderMap();
+              }
             });
 
             slotRow.appendChild(badge);
@@ -2375,8 +2180,10 @@
               remBtn.title = "刪除此導航位置";
               remBtn.addEventListener("click", () => {
                 item.navLinks.splice(sIdx, 1);
+                activeNavSlotIdx = 0;
                 saveLocalDraftOnly();
                 renderScheduleList();
+                renderMap();
               });
               slotRow.appendChild(remBtn);
             }
@@ -2399,7 +2206,7 @@
 
           const navHint = document.createElement("div");
           navHint.className = "edit-coord-hint";
-          navHint.textContent = `地圖主座標：${formatCoordText(item.lat, item.lng)}（導航1填經緯度或點地圖會同步移動標記）`;
+          navHint.textContent = `目前地圖同步目標：${navLinks[0].query || formatCoordText(item.lat, item.lng)}`;
 
           const imgIn = document.createElement("input");
           imgIn.className = "edit-input";
@@ -2425,9 +2232,10 @@
           pinBtn.className = "mini-btn pin";
           pinBtn.textContent = pickingIndex === idx ? "🎯 點擊上方地圖..." : "📍 地圖設位置";
           pinBtn.addEventListener("click", () => {
-            pickingIndex = idx;
-            document.getElementById("pickBanner").classList.add("show");
+            pickingIndex = pickingIndex === idx ? null : idx;
+            document.getElementById("pickBanner").classList.toggle("show", pickingIndex !== null);
             renderScheduleList();
+            renderMap();
           });
 
           const upBtn = document.createElement("button");
@@ -2482,11 +2290,11 @@
             group: "",
             title: "新站點",
             image: "",
-            navQuery: "22.34500, 120.37500",
-            navLinks: [{ label: "導航", query: "22.34500, 120.37500" }],
+            navQuery: "小琉球白沙尾觀光港",
+            navLinks: [{ label: "導航", query: "小琉球白沙尾觀光港" }],
             note: "",
-            lat: 22.345,
-            lng: 120.375,
+            lat: 22.3522,
+            lng: 120.3818,
             bgColor: "",
             borderColor: "",
             textColor: ""
@@ -3032,7 +2840,6 @@
       if (isSchedule) {
         renderScheduleList();
         renderMap();
-        setTimeout(() => { if (map) map.invalidateSize(); }, 50);
       } else {
         renderInfoPage();
       }
@@ -3050,6 +2857,8 @@
     function switchView(viewName) {
       if (!viewName) return;
       state.activeView = viewName;
+      activeNavSlotIdx = 0;
+      lastEmbedUrl = "";
       document.getElementById("navDropdown").classList.remove("open");
       renderAll();
       const activeQuickTab = document.querySelector(`.quick-tab[data-view="${viewName}"]`);
@@ -3064,21 +2873,24 @@
       });
     });
 
-    document.getElementById("cycleSceneBtn").addEventListener("click", () => {
-      const curIdx = SCENE_ORDER.indexOf(state.sceneMode);
-      const nextKey = SCENE_ORDER[(curIdx + 1) % SCENE_ORDER.length];
-      state.sceneMode = nextKey;
-      saveState(true, `已切換場景：${SCENE_PRESETS[nextKey].label}`);
-      renderMap();
+    /* 放大地圖：地圖變大清楚，下方只顯示 1 個地點 */
+    document.getElementById("expandMapBtn").addEventListener("click", () => {
+      state.mapSizeMode = state.mapSizeMode === "expanded" ? "normal" : "expanded";
+      saveLocalDraftOnly();
+      renderAll();
+      if (pickingIndex !== null && map) {
+        setTimeout(() => map.invalidateSize({ animate: false }), 240);
+      }
     });
 
-    document.getElementById("fitIslandBtn").addEventListener("click", fitIslandView);
-    document.getElementById("toggleMapSizeBtn").addEventListener("click", () => {
-      const box = document.getElementById("mapBox");
-      const btn = document.getElementById("toggleMapSizeBtn");
-      const expanded = box.classList.toggle("expanded");
-      btn.textContent = expanded ? "↕️ 縮小地圖" : "↕️ 放大地圖";
-      setTimeout(() => { if (map) { map.invalidateSize(); fitIslandView(); } }, 240);
+    /* 縮小地圖：地圖變小，下方顯示多個地點 */
+    document.getElementById("shrinkMapBtn").addEventListener("click", () => {
+      state.mapSizeMode = state.mapSizeMode === "shrunk" ? "normal" : "shrunk";
+      saveLocalDraftOnly();
+      renderAll();
+      if (pickingIndex !== null && map) {
+        setTimeout(() => map.invalidateSize({ animate: false }), 240);
+      }
     });
 
     document.getElementById("nextStopBtn").addEventListener("click", () => {
@@ -3088,14 +2900,12 @@
         const list = state[key] || [];
         if (!list.length) return;
         previewIndexMap[key] = null;
+        activeNavSlotIdx = 0;
         const nextIdx = ((state.currentIndex[key] || 0) + 1) % list.length;
         state.currentIndex[key] = nextIdx;
         const cleanName = list[nextIdx].title.replace(/^\d+\.\s*/, "");
         saveState(true, `已同步全團進度：第 ${nextIdx + 1} 站（${cleanName}）`);
         renderAll();
-        if (map && list[nextIdx]) {
-          map.panTo([list[nextIdx].lat, list[nextIdx].lng], { animate: true });
-        }
         const activeEl = document.getElementById("activeStopCard");
         if (activeEl) activeEl.scrollIntoView({ behavior: "smooth", block: "nearest" });
       }, "「下一站 ➔」僅限管理者操作，請輸入密碼");
@@ -3106,6 +2916,7 @@
         isEditing = false;
         editSnapshot = null;
         pickingIndex = null;
+        lastEmbedUrl = "";
         document.getElementById("pickBanner").classList.remove("show");
         saveState(true, "已儲存編輯內容並同步至雲端");
         renderAll();
@@ -3130,6 +2941,7 @@
       editSnapshot = null;
       isEditing = false;
       pickingIndex = null;
+      lastEmbedUrl = "";
       document.getElementById("pickBanner").classList.remove("show");
       showToast("↩️ 已放棄修改並復原至編輯前狀態");
       renderAll();
@@ -3243,9 +3055,9 @@
         document.documentElement.scrollTop = 0;
         document.body.scrollTop = 0;
       } catch (e) {}
-      if (map) {
+      if (pickingIndex !== null && map) {
         setTimeout(() => {
-          map.invalidateSize();
+          map.invalidateSize({ animate: false });
         }, 100);
       }
     }
@@ -3272,13 +3084,12 @@
 
     window.addEventListener("pageshow", resetViewportAndLayout);
     window.addEventListener("resize", () => {
-      if (map) {
+      if (pickingIndex !== null && map) {
         clearTimeout(window._resizeMapTimer);
-        window._resizeMapTimer = setTimeout(() => map.invalidateSize(), 120);
+        window._resizeMapTimer = setTimeout(() => map.invalidateSize({ animate: false }), 120);
       }
     });
 
-    initMap();
     renderAll();
   </script>
 
@@ -3336,9 +3147,14 @@
             const remoteData = snap.data();
             const remoteState = JSON.parse(remoteData.payload);
             const currentViewKeep = state.activeView;
-            state = normalizeState(Object.assign({}, state, remoteState, { activeView: currentViewKeep }));
+            const localMapSizeMode = state.mapSizeMode;
+            state = normalizeState(Object.assign({}, state, remoteState, {
+              activeView: currentViewKeep,
+              mapSizeMode: localMapSizeMode
+            }));
             localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
             if (statusEl) statusEl.textContent = formatSyncTime(remoteData.updatedAt);
+            lastEmbedUrl = "";
             renderAll();
           } catch (e) {}
         } else if (statusEl) {
