@@ -894,11 +894,28 @@
       letter-spacing: 0.3px;
       word-break: break-word;
     }
+    .selected-group-tag {
+      display: inline-block;
+      margin-right: 6px;
+      padding: 1px 7px;
+      border-radius: 6px;
+      font-size: 14.5px;
+      font-weight: 900;
+      vertical-align: baseline;
+    }
+    .selected-group-tag.live {
+      background: #b45309;
+      color: #ffffff;
+    }
+    .selected-group-tag.preview {
+      background: #0369a1;
+      color: #ffffff;
+    }
     .stop-card.current .stop-title-box {
       background: linear-gradient(90deg, #fde68a 0%, #fef3c7 100%) !important;
       border-color: #f59e0b !important;
       border-left: 5px solid #b45309 !important;
-      box-shadow: 0 1px 4px rgba(180, 83, 9, 0.16);
+      box-shadow: 0 2px 6px rgba(180, 83, 9, 0.22);
     }
     .stop-card.current .stop-title {
       color: #451a03 !important;
@@ -1007,14 +1024,6 @@
       font-size: 14px; color: var(--muted); line-height: 1.58; letter-spacing: 0.2px;
       white-space: pre-line; word-break: break-word;
     }
-    .nav-go-btn {
-      background: #0284c7; color: #fff; border: none; border-radius: 7px;
-      padding: 4px 8px; font-size: 12px; font-weight: 800; cursor: pointer; flex-shrink: 0;
-      text-decoration: none; display: inline-block; max-width: 105px;
-      overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
-    }
-    .nav-go-btn.alt-2 { background: #0d9488; }
-    .nav-go-btn.alt-3 { background: #d97706; }
 
     .info-page { flex: 1; overflow-y: auto; padding: 12px 12px 28px; display: none; -webkit-overflow-scrolling: touch; }
     .info-page.active { display: block; }
@@ -2019,15 +2028,6 @@
       }
     }
 
-    function buildSlotNavUrl(slot, fallbackItem) {
-      const q = ((slot && slot.query) || "").trim();
-      if (q) {
-        if (/^https?:\/\//i.test(q)) return q;
-        return `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(q)}`;
-      }
-      return `https://www.google.com/maps/search/?api=1&query=${fallbackItem.lat},${fallbackItem.lng}`;
-    }
-
     function buildSlotEmbedMapUrl(slot, fallbackItem) {
       const rawQ = ((slot && slot.query) || "").trim();
       let embedQuery = "";
@@ -2889,11 +2889,11 @@
         const info = getCurrentDisplayStop();
         const stopName = info && info.stop ? info.stop.title.replace(/^\d+\.\s*/, "") : "即時地圖";
         if (isCollapsed) {
-          toolbarLabel.textContent = `🗺️ 已收起｜${stopName}`;
+          toolbarLabel.textContent = `🗺️ 已收起｜目前跟團位置：${stopName}`;
         } else if (dualLocActive) {
-          toolbarLabel.textContent = `🎯 雙點定位｜${stopName}`;
+          toolbarLabel.textContent = `🎯 雙點定位｜目前跟團位置：${stopName}`;
         } else {
-          toolbarLabel.textContent = `📍 ${stopName}`;
+          toolbarLabel.textContent = `📍 目前跟團位置：${stopName}`;
         }
       }
 
@@ -2982,7 +2982,7 @@
 
       if (!isUnlocked && pvIdx !== null && pvIdx !== liveIdx && list[pvIdx]) {
         const liveTitle = (list[liveIdx] && list[liveIdx].title || "").replace(/^\d+\.\s*/, "");
-        textEl.textContent = `👀 預覽第 ${pvIdx + 1} 站（全團目前：${liveTitle}）`;
+        textEl.textContent = `👀 預覽第 ${pvIdx + 1} 站（目前跟團位置：${liveTitle}）`;
         banner.classList.add("show");
       } else {
         banner.classList.remove("show");
@@ -3137,16 +3137,16 @@
       if (isUnlocked) {
         previewIndexMap[key] = null;
         state.currentIndex[key] = idx;
-        saveState(true, `已同步全團進度：第 ${idx + 1} 站（${cleanName}）`);
+        saveState(true, `目前跟團位置：${cleanName}`);
         renderAll();
       } else {
         const liveIdx = Math.min(state.currentIndex[key] || 0, Math.max(0, list.length - 1));
         if (idx === liveIdx) {
           previewIndexMap[key] = null;
-          showToast(`目前已是全團即時進度：第 ${idx + 1} 站`);
+          showToast(`目前跟團位置：${cleanName}`);
         } else {
           previewIndexMap[key] = idx;
-          showToast(`👀 本機預覽第 ${idx + 1} 站（不影響全團）`);
+          showToast(`👀 預覽選取：${cleanName}`);
         }
         renderAll();
       }
@@ -3160,7 +3160,7 @@
       renderAll();
       const activeEl = document.getElementById("activeStopCard");
       if (activeEl) activeEl.scrollIntoView({ behavior: "smooth", block: "nearest" });
-      showToast("已回到全團目前進度");
+      showToast("已回到目前跟團位置");
     });
 
     function createResetDefaultButton() {
@@ -3305,12 +3305,12 @@
           if (isLiveCurrent) {
             const livePill = document.createElement("span");
             livePill.className = "status-pill live";
-            livePill.innerHTML = `<span class="live-pulse-dot"></span><span>📍 目前選取（全團進度）</span>`;
+            livePill.innerHTML = `<span class="live-pulse-dot"></span><span>📍 目前跟團位置</span>`;
             meta.appendChild(livePill);
           } else if (isPreviewCard) {
             const pvPill = document.createElement("span");
             pvPill.className = "status-pill preview";
-            pvPill.textContent = "👀 目前預覽選取";
+            pvPill.textContent = "👀 預覽跟團位置";
             meta.appendChild(pvPill);
           }
           if (item.group === "A" || item.group === "AB") {
@@ -3331,7 +3331,17 @@
           titleBox.className = "stop-title-box";
           const title = document.createElement("div");
           title.className = "stop-title";
-          title.textContent = item.title;
+
+          if (isLiveCurrent || isPreviewCard) {
+            const tagSpan = document.createElement("span");
+            tagSpan.className = "selected-group-tag " + (isLiveCurrent ? "live" : "preview");
+            tagSpan.textContent = isLiveCurrent ? "📍 目前跟團位置：" : "👀 預覽位置：";
+            title.appendChild(tagSpan);
+          }
+
+          const titleTextNode = document.createTextNode(item.title || "");
+          title.appendChild(titleTextNode);
+
           if (item.textColor && !isLiveCurrent && !isPreviewCard) title.style.color = item.textColor;
           titleBox.appendChild(title);
           main.appendChild(titleBox);
@@ -3406,20 +3416,6 @@
           });
 
           rightBox.appendChild(shrinkBtn);
-
-          const validSlots = navLinks.filter((slot, sIdx) => sIdx === 0 || (slot.query || "").trim() !== "");
-          validSlots.forEach((slot, sIdx) => {
-            const navLink = document.createElement("a");
-            navLink.className = "nav-go-btn" + (sIdx === 1 ? " alt-2" : (sIdx === 2 ? " alt-3" : ""));
-            const btnLabel = (slot.label || "").trim() || (sIdx === 0 ? "導航" : `導航${sIdx + 1}`);
-            navLink.textContent = btnLabel;
-            navLink.title = `${btnLabel}：${slot.query || formatCoordText(item.lat, item.lng)}`;
-            navLink.href = buildSlotNavUrl(slot, item);
-            navLink.target = "_blank";
-            navLink.rel = "noopener";
-            navLink.addEventListener("click", (e) => e.stopPropagation());
-            rightBox.appendChild(navLink);
-          });
 
           top.appendChild(main);
           top.appendChild(rightBox);
@@ -4407,7 +4403,7 @@
         const nextIdx = ((state.currentIndex[key] || 0) + 1) % list.length;
         state.currentIndex[key] = nextIdx;
         const cleanName = list[nextIdx].title.replace(/^\d+\.\s*/, "");
-        saveState(true, `已同步全團進度：第 ${nextIdx + 1} 站（${cleanName}）`);
+        saveState(true, `目前跟團位置：${cleanName}`);
         renderAll();
         const activeEl = document.getElementById("activeStopCard");
         if (activeEl) activeEl.scrollIntoView({ behavior: "smooth", block: "nearest" });
@@ -4493,7 +4489,7 @@
         const curIdx = Math.min(state.currentIndex[key] || 0, Math.max(0, state[key].length - 1));
         const stop = state[key][curIdx];
         const dayMap = { day1: "Day1 (3/19)", day2: "Day2 (3/20)", day3A: "Day3 方案A (3/21)", day3B: "Day3 方案B (3/21)" };
-        curStopText = `\n📍 目前進度（${dayMap[key] || ""}）：${stop.title.replace(/^\d+\.\s*/, "")}`;
+        curStopText = `\n📍 目前跟團位置（${dayMap[key] || ""}）：${stop.title.replace(/^\d+\.\s*/, "")}`;
       }
       const text = `🏝️ 趣小琉球Hi三天二夜｜即時路線同步地圖${curStopText}\n👉 點擊查看即時行程與導航：`;
       return { url, text, fullText: `${text}\n${url}` };
@@ -4537,7 +4533,7 @@
         try {
           await navigator.clipboard.writeText(payload.fullText);
           copied = true;
-          showToast("已複製瀏覽器連結與目前進度！");
+          showToast("已複製瀏覽器連結與目前跟團位置！");
         } catch (e) {}
       }
       if (!copied) {
