@@ -10,32 +10,36 @@
       --primary: #0284c7;
       --primary-dark: #0369a1;
       --accent: #f97316;
-      --bg: #f1f5f9;
+      --bg: #e0f2fe;
       --card: #ffffff;
       --text: #0f172a;
       --muted: #475569;
-      --border: #e2e8f0;
+      --border: #bae6fd;
     }
     * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
     html, body {
       margin: 0; padding: 0; height: 100%; width: 100%;
       font-family: -apple-system, BlinkMacSystemFont, "Noto Sans TC", "Microsoft JhengHei", sans-serif;
-      background: #0f172a; color: var(--text); overflow: hidden;
+      background: radial-gradient(circle at 50% 0%, #0369a1 0%, #0c4a6e 55%, #082f49 100%);
+      color: var(--text); overflow: hidden;
     }
     .app-shell {
       width: 100%; max-width: 520px; height: 100dvh;
-      margin: 0 auto; background: var(--bg);
+      margin: 0 auto;
+      background: linear-gradient(180deg, #e0f2fe 0%, #f0f9ff 45%, #cffafe 100%);
       display: flex; flex-direction: column; position: relative;
-      box-shadow: 0 0 30px rgba(0,0,0,0.45);
+      box-shadow: 0 0 36px rgba(3, 105, 161, 0.55);
     }
     .topbar {
       flex-shrink: 0;
-      background: #0284c7; color: #fff; display: flex; flex-direction: column;
+      background: linear-gradient(135deg, #0284c7 0%, #0ea5e9 100%);
+      color: #fff; display: flex; flex-direction: column;
       z-index: 1000; border-bottom: 1px solid #0369a1;
     }
     .topbar-title-row {
       width: 100%; padding: 6px 10px 5px;
-      background: #0369a1; border-bottom: 1px solid rgba(255,255,255,0.16);
+      background: linear-gradient(90deg, #0369a1 0%, #075985 100%);
+      border-bottom: 1px solid rgba(255,255,255,0.18);
       display: flex; align-items: center; justify-content: space-between; gap: 6px;
     }
     .app-title {
@@ -53,7 +57,7 @@
     .topbar-left { display: flex; align-items: center; gap: 6px; min-width: 0; flex: 1; }
     .menu-btn {
       width: 30px; height: 30px; border-radius: 7px; border: 1px solid rgba(255,255,255,0.28);
-      background: rgba(255,255,255,0.14); color: #fff; font-size: 16px;
+      background: rgba(255,255,255,0.16); color: #fff; font-size: 16px;
       display: flex; align-items: center; justify-content: center; cursor: pointer; flex-shrink: 0;
     }
     .title-wrap { min-width: 0; line-height: 1.2; flex: 1; }
@@ -88,7 +92,7 @@
     .quick-tabs-bar::-webkit-scrollbar { display: none; }
     .quick-tab {
       flex-shrink: 0; border: 1px solid rgba(255,255,255,0.24);
-      background: rgba(255,255,255,0.12); color: #e0f2fe;
+      background: rgba(255,255,255,0.14); color: #e0f2fe;
       font-size: 11.5px; font-weight: 800; padding: 4px 9px; border-radius: 999px;
       cursor: pointer; white-space: nowrap; transition: all 0.15s;
     }
@@ -108,8 +112,8 @@
       border-radius: 8px; font-size: 14px; font-weight: 700; color: var(--text);
       cursor: pointer; display: flex; align-items: center; justify-content: space-between;
     }
-    .nav-item:hover { background: #f1f5f9; }
-    .nav-item.active { background: #e0f2fe; color: #0369a1; }
+    .nav-item:hover { background: #e0f2fe; }
+    .nav-item.active { background: #bae6fd; color: #0369a1; }
     .nav-item-inner { display: inline-flex; align-items: center; gap: 7px; }
     .cal-date-icon {
       display: inline-flex; flex-direction: column; align-items: center; justify-content: center;
@@ -123,8 +127,8 @@
     }
     .map-schedule-wrap { flex: 1; display: flex; flex-direction: column; min-height: 0; overflow: hidden; }
     .map-box {
-      height: 28%; min-height: 170px; flex-shrink: 0; position: relative; border-bottom: 1px solid #cbd5e1;
-      background: #e0f2fe; transition: height 0.22s ease, min-height 0.22s ease; overflow: hidden;
+      height: 28%; min-height: 170px; flex-shrink: 0; position: relative; border-bottom: 1px solid #7dd3fc;
+      background: #bae6fd; transition: height 0.22s ease, min-height 0.22s ease; overflow: hidden;
     }
     /* 地圖放大模式 */
     .map-box.expanded {
@@ -132,7 +136,7 @@
     }
     /* 地圖收起模式 */
     .map-box.collapsed {
-      height: 38px; min-height: 38px; background: #f1f5f9;
+      height: 38px; min-height: 38px; background: #e0f2fe;
     }
     .map-box.collapsed #navEmbedFrame,
     .map-box.collapsed #map,
@@ -150,14 +154,14 @@
       font-size: 12px;
       font-weight: 800;
       color: #0369a1;
-      background: #e0f2fe;
+      background: linear-gradient(90deg, #bae6fd 0%, #e0f2fe 100%);
     }
     .map-box.collapsed .map-collapsed-bar {
       display: flex;
     }
     #map { width: 100%; height: 100%; }
     #navEmbedFrame {
-      width: 100%; height: 100%; border: 0; display: block; background: #e0f2fe;
+      width: 100%; height: 100%; border: 0; display: block; background: #bae6fd;
     }
 
     /* ===== 單站內嵌地圖中央紅標發光脈衝光環 ===== */
@@ -190,51 +194,6 @@
       0% { transform: scale(0.55); opacity: 0.95; }
       75% { transform: scale(1.65); opacity: 0.18; }
       100% { transform: scale(1.85); opacity: 0; }
-    }
-
-    /* ===== 環海小琉球小島地圖：一男一女雙載騎車 Q 版發光標記 ===== */
-    .tandem-leaflet-icon {
-      background: transparent !important;
-      border: none !important;
-    }
-    .tandem-scooter-pin {
-      position: relative;
-      width: 72px;
-      height: 72px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-    }
-    .tandem-glow-halo {
-      position: absolute;
-      width: 58px;
-      height: 58px;
-      border-radius: 50%;
-      background: radial-gradient(circle, rgba(239, 68, 68, 0.72) 0%, rgba(249, 115, 22, 0.32) 58%, rgba(239, 68, 68, 0) 76%);
-      border: 2.5px solid #ef4444;
-      box-shadow: 0 0 16px rgba(239, 68, 68, 0.95), 0 0 28px rgba(220, 38, 38, 0.8);
-      animation: tandemRedGlow 1.5s ease-out infinite;
-      pointer-events: none;
-    }
-    .tandem-img {
-      position: relative;
-      z-index: 2;
-      width: 68px !important;
-      height: 62px !important;
-      max-width: none !important;
-      display: block !important;
-      object-fit: contain;
-      filter: drop-shadow(0 3px 5px rgba(15, 23, 42, 0.48));
-      animation: scooterBounce 0.9s ease-in-out infinite alternate;
-    }
-    @keyframes tandemRedGlow {
-      0% { transform: scale(0.82); opacity: 1; }
-      75% { transform: scale(1.48); opacity: 0.22; }
-      100% { transform: scale(1.65); opacity: 0; }
-    }
-    @keyframes scooterBounce {
-      0% { transform: translateY(0px); }
-      100% { transform: translateY(-2.5px); }
     }
 
     /* 編輯選點時的發光紅標 */
@@ -285,14 +244,15 @@
       100% { transform: scale(1.95); opacity: 0; }
     }
 
+    /* 多組導航切換膠囊：移至地圖上方左側，完全避開左下角 Google 衛星圖切換鈕 */
     .map-slot-switcher {
-      position: absolute; bottom: 8px; left: 8px; z-index: 800;
+      position: absolute; top: 6px; left: 8px; z-index: 800;
       display: flex; align-items: center; gap: 4px; flex-wrap: wrap;
-      max-width: calc(100% - 16px);
+      max-width: calc(100% - 165px);
     }
     .map-slot-pill {
-      background: rgba(255,255,255,0.95); border: 1px solid #94a3b8;
-      color: #0f172a; border-radius: 999px; padding: 3px 9px;
+      background: rgba(255,255,255,0.96); border: 1px solid #0284c7;
+      color: #0369a1; border-radius: 999px; padding: 3px 9px;
       font-size: 11px; font-weight: 800; cursor: pointer;
       box-shadow: 0 2px 5px rgba(15,23,42,0.18);
     }
@@ -312,9 +272,6 @@
     .map-float-btn.active-mode {
       background: #0284c7; border-color: #0284c7; color: #fff;
     }
-    .map-float-btn.island-active {
-      background: #0d9488; border-color: #0f766e; color: #fff;
-    }
     .pick-banner {
       position: absolute; bottom: 8px; left: 50%; transform: translateX(-50%); z-index: 800;
       background: #dc2626; color: #fff; padding: 5px 12px; border-radius: 14px;
@@ -329,11 +286,11 @@
       justify-content: space-between;
       gap: 8px;
       padding: 6px 10px;
-      background: #1e293b;
-      color: #f8fafc;
+      background: #0c4a6e;
+      color: #f0f9ff;
       font-size: 12px;
       font-weight: 700;
-      border-bottom: 1px solid #334155;
+      border-bottom: 1px solid #0284c7;
       flex-shrink: 0;
     }
     .preview-banner.show { display: flex; }
@@ -356,13 +313,26 @@
       white-space: nowrap;
     }
 
+    /* 海洋風漸層＋海浪波紋背景 */
+    .list-box,
+    .info-page {
+      background-color: #e6f6fe;
+      background-image:
+        radial-gradient(circle at 12% 10%, rgba(56, 189, 248, 0.22) 0%, transparent 42%),
+        radial-gradient(circle at 88% 28%, rgba(20, 184, 166, 0.16) 0%, transparent 45%),
+        radial-gradient(circle at 22% 78%, rgba(14, 165, 233, 0.18) 0%, transparent 48%),
+        url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='28' viewBox='0 0 120 28'%3E%3Cpath d='M0 14 Q 15 6, 30 14 T 60 14 T 90 14 T 120 14' fill='none' stroke='%230284c7' stroke-opacity='0.09' stroke-width='2'/%3E%3Cpath d='M0 22 Q 15 14, 30 22 T 60 22 T 90 22 T 120 22' fill='none' stroke='%230d9488' stroke-opacity='0.07' stroke-width='1.6'/%3E%3C/svg%3E"),
+        linear-gradient(180deg, #e0f2fe 0%, #f0f9ff 50%, #ccfbf1 100%);
+      background-size: auto, auto, auto, 120px 28px, auto;
+    }
+
     .list-box {
       flex: 1; overflow-y: auto; padding: 8px 10px 24px;
-      background: #f8fafc; -webkit-overflow-scrolling: touch;
+      -webkit-overflow-scrolling: touch;
     }
     .single-stop-hint {
       display: flex; align-items: center; justify-content: space-between; gap: 8px;
-      background: #e0f2fe; border: 1px solid #bae6fd; color: #0369a1;
+      background: rgba(224, 242, 254, 0.94); border: 1px solid #7dd3fc; color: #0369a1;
       border-radius: 8px; padding: 6px 10px; margin-bottom: 8px;
       font-size: 12px; font-weight: 800;
     }
@@ -372,38 +342,41 @@
       white-space: nowrap;
     }
     .plan-switch-bar {
-      display: flex; gap: 6px; margin-bottom: 8px; background: #e2e8f0; padding: 3px; border-radius: 9px;
+      display: flex; gap: 6px; margin-bottom: 8px;
+      background: rgba(186, 230, 253, 0.75); padding: 3px; border-radius: 9px;
+      border: 1px solid #7dd3fc;
     }
     .plan-btn {
       flex: 1; padding: 6px 5px; border: none; border-radius: 7px; font-size: 12.5px; font-weight: 800;
-      cursor: pointer; background: transparent; color: #475569; letter-spacing: 0.15px;
+      cursor: pointer; background: transparent; color: #0369a1; letter-spacing: 0.15px;
     }
-    .plan-btn.active { background: #fff; color: #0369a1; box-shadow: 0 1px 3px rgba(15,23,42,0.1); }
+    .plan-btn.active { background: #fff; color: #0369a1; box-shadow: 0 1px 4px rgba(3, 105, 161, 0.16); }
     .phase-divider {
-      background: linear-gradient(90deg, #e0f2fe 0%, #f0f9ff 100%);
+      background: linear-gradient(90deg, rgba(186, 230, 253, 0.92) 0%, rgba(240, 249, 255, 0.92) 100%);
       color: #0369a1; font-size: 12.5px; font-weight: 800; letter-spacing: 0.2px;
       padding: 5px 10px; border-radius: 7px; margin: 9px 0 6px; border-left: 3.5px solid #0284c7;
+      box-shadow: 0 1px 2px rgba(2, 132, 199, 0.08);
     }
     .phase-divider:first-child { margin-top: 0; }
     .stop-card {
-      background: #fff; border-radius: 10px; padding: 9px 11px; margin-bottom: 7px;
-      border: 1px solid #e2e8f0; cursor: pointer;
-      box-shadow: 0 1px 2px rgba(15,23,42,0.04);
+      background: rgba(255, 255, 255, 0.95); border-radius: 10px; padding: 9px 11px; margin-bottom: 7px;
+      border: 1px solid #bae6fd; cursor: pointer;
+      box-shadow: 0 2px 6px rgba(2, 132, 199, 0.07);
       transition: border-color 0.15s, background 0.15s;
     }
     .stop-card.current {
       border: 1.5px solid #f97316; background: #fff7ed;
-      box-shadow: 0 2px 8px rgba(249,115,22,0.12);
+      box-shadow: 0 2px 10px rgba(249,115,22,0.16);
     }
     .stop-card.previewing {
       border: 1.5px solid #0284c7; background: #f0f9ff;
-      box-shadow: 0 2px 8px rgba(2,132,199,0.14);
+      box-shadow: 0 2px 10px rgba(2,132,199,0.18);
     }
-    .stop-card.done-stop { border-color: #e2e8f0; background: #f8fafc; opacity: 0.85; }
+    .stop-card.done-stop { border-color: #cbd5e1; background: rgba(248, 250, 252, 0.86); opacity: 0.86; }
     .stop-card.collapsed { padding: 7px 11px; margin-bottom: 5px; }
     .stop-card.collapsed .stop-title { font-size: 13.5px; color: #475569; }
     .collapse-btn {
-      background: rgba(241,245,249,0.9); color: #475569; border: 1px solid #cbd5e1; border-radius: 6px;
+      background: rgba(240, 249, 255, 0.95); color: #0369a1; border: 1px solid #bae6fd; border-radius: 6px;
       padding: 3px 7px; font-size: 11.5px; font-weight: 700; cursor: pointer; flex-shrink: 0;
     }
     .collapse-btn.active { background: #0284c7; border-color: #0284c7; color: #fff; }
@@ -415,7 +388,7 @@
     .stop-main { flex: 1; min-width: 0; }
     .stop-meta { display: flex; flex-wrap: wrap; align-items: center; gap: 5px; margin-bottom: 4px; }
     .time-badge {
-      background: #0f172a; color: #fff; font-size: 11.5px; font-weight: 700;
+      background: #0c4a6e; color: #fff; font-size: 11.5px; font-weight: 700;
       padding: 1.5px 7px; border-radius: 5px; letter-spacing: 0.2px;
       font-variant-numeric: tabular-nums;
     }
@@ -433,15 +406,15 @@
     }
     .stop-photo {
       width: 100%; max-height: 220px; object-fit: cover; border-radius: 8px; display: block;
-      margin-top: 7px; border: 1px solid #e2e8f0; background: #e0f2fe;
+      margin-top: 7px; border: 1px solid #bae6fd; background: #e0f2fe;
     }
     .stop-photo-fallback {
-      padding: 8px 10px; border-radius: 7px; background: #f1f5f9; border: 1px dashed #cbd5e1;
-      color: #64748b; font-size: 12px; margin-top: 6px; text-align: center;
+      padding: 8px 10px; border-radius: 7px; background: #f0f9ff; border: 1px dashed #7dd3fc;
+      color: #0369a1; font-size: 12px; margin-top: 6px; text-align: center;
     }
     .stop-note {
       font-size: 13px; color: #334155; margin-top: 5px; padding-top: 5px;
-      border-top: 1px dashed rgba(148,163,184,0.45); line-height: 1.5; letter-spacing: 0.1px;
+      border-top: 1px dashed rgba(2, 132, 199, 0.28); line-height: 1.5; letter-spacing: 0.1px;
       white-space: pre-line; word-break: break-word;
     }
     .nav-go-btn {
@@ -453,20 +426,20 @@
     .nav-go-btn.alt-2 { background: #0d9488; }
     .nav-go-btn.alt-3 { background: #d97706; }
 
-    .info-page { flex: 1; overflow-y: auto; padding: 12px 12px 28px; display: none; background: #f8fafc; -webkit-overflow-scrolling: touch; }
+    .info-page { flex: 1; overflow-y: auto; padding: 12px 12px 28px; display: none; -webkit-overflow-scrolling: touch; }
     .info-page.active { display: block; }
     .info-card {
-      background: #fff; border-radius: 11px; padding: 12px 14px; margin-bottom: 10px;
-      border: 1px solid #e2e8f0; box-shadow: 0 1px 2px rgba(15,23,42,0.04);
+      background: rgba(255, 255, 255, 0.95); border-radius: 11px; padding: 12px 14px; margin-bottom: 10px;
+      border: 1px solid #bae6fd; box-shadow: 0 2px 6px rgba(2, 132, 199, 0.07);
       transition: background 0.15s, border-color 0.15s;
     }
     .info-photo {
       width: 100%; border-radius: 9px; display: block; margin-bottom: 10px;
-      border: 1px solid #e2e8f0; background: #e0f2fe;
+      border: 1px solid #bae6fd; background: #e0f2fe;
     }
     .info-photo-fallback {
-      padding: 10px 12px; border-radius: 8px; background: #f1f5f9; border: 1px dashed #cbd5e1;
-      color: #64748b; font-size: 12.5px; margin-bottom: 10px; text-align: center;
+      padding: 10px 12px; border-radius: 8px; background: #f0f9ff; border: 1px dashed #7dd3fc;
+      color: #0369a1; font-size: 12.5px; margin-bottom: 10px; text-align: center;
     }
     .info-time {
       display: inline-block; background: #e0f2fe; color: #0369a1;
@@ -475,13 +448,13 @@
     .info-title { font-size: 15.5px; font-weight: 800; color: #0f172a; line-height: 1.4; margin-bottom: 6px; }
     .info-body {
       font-size: 13.5px; color: #334155; line-height: 1.6; letter-spacing: 0.15px;
-      padding-top: 6px; border-top: 1px dashed rgba(148,163,184,0.45); white-space: pre-line;
+      padding-top: 6px; border-top: 1px dashed rgba(2, 132, 199, 0.28); white-space: pre-line;
     }
 
     /* ===== 雙排預設色票快選器 ===== */
     .color-picker-panel {
-      background: rgba(248, 250, 252, 0.92);
-      border: 1px solid #cbd5e1;
+      background: rgba(240, 249, 255, 0.92);
+      border: 1px solid #bae6fd;
       border-radius: 8px;
       padding: 7px 9px;
       display: flex;
@@ -559,7 +532,7 @@
     }
     .poll-opt-list { display: flex; flex-direction: column; gap: 7px; }
     .poll-opt-btn {
-      width: 100%; text-align: left; background: #f8fafc; border: 1.5px solid #cbd5e1;
+      width: 100%; text-align: left; background: #f8fafc; border: 1.5px solid #bae6fd;
       border-radius: 10px; padding: 9px 11px; cursor: pointer; transition: border-color 0.15s, background 0.15s;
     }
     .poll-opt-btn:hover { border-color: #0284c7; background: #f0f9ff; }
@@ -666,7 +639,7 @@
     .mini-btn.del { background: #fee2e2; border-color: #ef4444; color: #b91c1c; }
     .add-item-btn {
       width: 100%; padding: 12px; border-radius: 12px; border: 2px dashed #0284c7;
-      background: #e0f2fe; color: #0369a1; font-size: 15px; font-weight: 800; cursor: pointer;
+      background: rgba(224, 242, 254, 0.9); color: #0369a1; font-size: 15px; font-weight: 800; cursor: pointer;
       margin-top: 6px;
     }
     .reset-default-btn {
@@ -676,9 +649,10 @@
     }
     .toast {
       position: fixed; top: 96px; left: 50%; transform: translateX(-50%);
-      background: rgba(15,23,42,0.92); color: #fff; padding: 8px 16px; border-radius: 20px;
+      background: rgba(12, 74, 110, 0.94); color: #fff; padding: 8px 16px; border-radius: 20px;
       font-size: 13px; font-weight: 700; z-index: 3000; opacity: 0; pointer-events: none;
       transition: opacity 0.2s; max-width: 90%; text-align: center;
+      box-shadow: 0 4px 12px rgba(2, 132, 199, 0.3);
     }
     .toast.show { opacity: 1; }
     .modal-backdrop {
@@ -780,11 +754,10 @@
           <span class="embed-glow-ring"></span>
           <span class="embed-glow-ring delay"></span>
         </div>
-        <!-- 環海小琉球小島全覽地圖 & 編輯選點地圖 -->
+        <!-- 編輯選點地圖 -->
         <div id="map" style="display:none;"></div>
         <div class="map-slot-switcher" id="mapSlotSwitcher"></div>
         <div class="map-ctrl-group" id="mapCtrlWrap">
-          <button class="map-float-btn" id="islandOverviewBtn" title="檢視環海小琉球小島與目前選取地點">🏝️ 環海小島</button>
           <button class="map-float-btn" id="expandMapBtn">🔍 放大地圖</button>
           <button class="map-float-btn" id="toggleCollapseMapBtn">⬆️ 收起</button>
         </div>
@@ -851,48 +824,6 @@
     const VOTER_NAME_KEY = "xlq_17_voter_name";
     const VOTER_DEVICE_KEY = "xlq_17_voter_device_id";
     const MAX_NAV_SLOTS = 3;
-
-    /* Q 版一男一女雙載騎機車圖示（1.8頭身比例、無眼鏡、以 data URI 圖片渲染確保全瀏覽器穩定顯示） */
-    const TANDEM_SCOOTER_SVG_RAW = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 92 84" width="92" height="84">
-      <ellipse cx="46" cy="76" rx="30" ry="5" fill="rgba(15,23,42,0.35)"/>
-      <g>
-        <path d="M18 28 Q11 26 12 36 Q16 39 20 34 Z" fill="#451a03"/>
-        <rect x="20" y="42" width="14" height="14" rx="6" fill="#fb7185" stroke="#0f172a" stroke-width="2.2"/>
-        <path d="M17 44 L12 36 M32 43 L37 36" stroke="#fde68a" stroke-width="3.6" stroke-linecap="round"/>
-        <path d="M11 33 L10 29 M13 33 L15 29" stroke="#fde68a" stroke-width="2.2" stroke-linecap="round"/>
-        <circle cx="27" cy="27" r="12" fill="#fde68a" stroke="#0f172a" stroke-width="2.2"/>
-        <path d="M15 25 C16 14, 38 14, 39 25 C34 21, 21 21, 15 25 Z" fill="#451a03"/>
-        <path d="M14 24 C14 12, 40 12, 40 24 Z" fill="#f43f5e" stroke="#0f172a" stroke-width="2.2"/>
-        <circle cx="24" cy="27" r="1.7" fill="#0f172a"/>
-        <circle cx="32" cy="27" r="1.7" fill="#0f172a"/>
-        <circle cx="21" cy="30" r="2.3" fill="#fda4af"/>
-        <circle cx="35" cy="30" r="2.3" fill="#fda4af"/>
-        <path d="M26 31 Q28.5 34 31 31" stroke="#0f172a" stroke-width="1.9" fill="none" stroke-linecap="round"/>
-      </g>
-      <g>
-        <rect x="44" y="40" width="16" height="16" rx="6" fill="#38bdf8" stroke="#0f172a" stroke-width="2.2"/>
-        <path d="M58 46 L68 47" stroke="#fde68a" stroke-width="4" stroke-linecap="round"/>
-        <circle cx="52" cy="24" r="13" fill="#fde68a" stroke="#0f172a" stroke-width="2.2"/>
-        <path d="M39 22 C40 10, 64 10, 65 22 C58 19, 45 19, 39 22 Z" fill="#1e293b"/>
-        <path d="M38 21 C38 8, 66 8, 66 21 Z" fill="#0284c7" stroke="#0f172a" stroke-width="2.2"/>
-        <path d="M59 17 L68 20 L60 22 Z" fill="#e0f2fe" stroke="#0f172a" stroke-width="1.5"/>
-        <circle cx="50" cy="25" r="1.8" fill="#0f172a"/>
-        <circle cx="58" cy="25" r="1.8" fill="#0f172a"/>
-        <circle cx="46" cy="28.5" r="2.3" fill="#fca5a5"/>
-        <path d="M52 29.5 Q54.5 32.5 57 29.5" stroke="#0f172a" stroke-width="1.9" fill="none" stroke-linecap="round"/>
-      </g>
-      <g>
-        <circle cx="24" cy="67" r="8.5" fill="#1e293b" stroke="#0f172a" stroke-width="2.2"/>
-        <circle cx="24" cy="67" r="3.5" fill="#cbd5e1"/>
-        <circle cx="68" cy="67" r="8.5" fill="#1e293b" stroke="#0f172a" stroke-width="2.2"/>
-        <circle cx="68" cy="67" r="3.5" fill="#cbd5e1"/>
-        <path d="M16 56 L42 56 L47 63 L58 63 L62 45 L72 47 L75 63 L18 63 Z" fill="#f97316" stroke="#0f172a" stroke-width="2.2" stroke-linejoin="round"/>
-        <path d="M21 53 L43 53 L45 57 L20 57 Z" fill="#334155" stroke="#0f172a" stroke-width="1.7"/>
-        <circle cx="74" cy="49" r="3.6" fill="#fef08a" stroke="#0f172a" stroke-width="1.7"/>
-        <path d="M62 43 L67 39" stroke="#0f172a" stroke-width="2.6" stroke-linecap="round"/>
-      </g>
-    </svg>`;
-    const TANDEM_SCOOTER_DATA_URI = "data:image/svg+xml;charset=UTF-8," + encodeURIComponent(TANDEM_SCOOTER_SVG_RAW);
 
     /* ===== 高對比雙排預設色票組 ===== */
     const CARD_BG_PRESETS = [
@@ -1136,7 +1067,6 @@
       activeView: "day1",
       day3Plan: "A",
       mapSizeMode: "normal",
-      islandOverview: false,
       currentIndex: { day1: 0, day2: 0, day3A: 0, day3B: 0 },
       collapsedStops: { day1: [], day2: [], day3A: [], day3B: [] },
       notes: [
@@ -1757,7 +1687,6 @@
       if (!["normal", "expanded", "collapsed"].includes(merged.mapSizeMode)) {
         merged.mapSizeMode = "normal";
       }
-      merged.islandOverview = Boolean(merged.islandOverview);
       merged.collapsedStops = Object.assign({ day1: [], day2: [], day3A: [], day3B: [] }, (rawObj && rawObj.collapsedStops) || {});
       ["day1", "day2", "day3A", "day3B"].forEach(k => {
         if (Array.isArray(merged[k])) {
@@ -1863,7 +1792,6 @@
 
     function applyMapSizeModeUI() {
       const box = document.getElementById("mapBox");
-      const islandBtn = document.getElementById("islandOverviewBtn");
       const expandBtn = document.getElementById("expandMapBtn");
       const toggleCollapseBtn = document.getElementById("toggleCollapseMapBtn");
       if (!box) return;
@@ -1871,15 +1799,10 @@
       const mode = state.mapSizeMode || "normal";
       const isExpanded = mode === "expanded";
       const isCollapsed = mode === "collapsed";
-      const isIsland = Boolean(state.islandOverview);
 
       box.classList.toggle("expanded", isExpanded);
       box.classList.toggle("collapsed", isCollapsed);
 
-      if (islandBtn) {
-        islandBtn.classList.toggle("island-active", isIsland);
-        islandBtn.textContent = isIsland ? "📍 單站導航" : "🏝️ 環海小島";
-      }
       if (expandBtn) {
         expandBtn.classList.toggle("active-mode", isExpanded);
         expandBtn.textContent = isExpanded ? "🗺️ 已放大" : "🔍 放大地圖";
@@ -1917,49 +1840,6 @@
         showToast("已更新站點導航與地圖位置（按「✅ 完成」同步）");
         renderAll();
       });
-    }
-
-    /* 環海小琉球小島模式：取消其他標記點及路線紀錄，只顯示目前選取地點的一男一女雙載騎車圖標記 */
-    function renderIslandOverviewMarkers() {
-      ensureLeafletMapInitialized();
-      if (!markersLayer) return;
-      markersLayer.clearLayers();
-
-      const info = getCurrentDisplayStop();
-      if (!info || !info.stop) return;
-      const { stop, displayIdx } = info;
-      const curLat = Number(stop.lat);
-      const curLng = Number(stop.lng);
-
-      const islandBounds = L.latLngBounds([[22.320, 120.356], [22.358, 120.392]]);
-
-      if (Number.isFinite(curLat) && Number.isFinite(curLng)) {
-        const tandemIcon = L.divIcon({
-          className: "tandem-leaflet-icon",
-          html: `<div class="tandem-scooter-pin"><span class="tandem-glow-halo"></span><img class="tandem-img" src="${TANDEM_SCOOTER_DATA_URI}" alt="一男一女雙載騎機車" /></div>`,
-          iconSize: [72, 72],
-          iconAnchor: [36, 52]
-        });
-
-        const marker = L.marker([curLat, curLng], {
-          icon: tandemIcon,
-          zIndexOffset: 1000
-        }).addTo(markersLayer);
-
-        marker.bindTooltip(`${displayIdx + 1}. ${stop.title.replace(/^\d+\.\s*/, "")}`, {
-          direction: "top",
-          offset: [0, -38]
-        });
-
-        if (curLat > 22.38 || curLng > 120.41) {
-          islandBounds.extend([curLat, curLng]);
-        }
-      }
-
-      setTimeout(() => {
-        map.invalidateSize({ animate: false });
-        map.fitBounds(islandBounds, { padding: [22, 22], animate: false });
-      }, 60);
     }
 
     function updatePreviewBanner() {
@@ -2019,16 +1899,6 @@
             }, 60);
           }
         }
-        return;
-      }
-
-      /* 環海小琉球小島全覽模式（僅顯示目前選取地點的一男一女雙載騎車標記） */
-      if (state.islandOverview) {
-        if (frame) frame.style.display = "none";
-        if (beacon) beacon.style.display = "none";
-        if (leafletEl) leafletEl.style.display = "block";
-        if (slotSwitcher) slotSwitcher.innerHTML = "";
-        renderIslandOverviewMarkers();
         return;
       }
 
@@ -3123,26 +2993,12 @@
       });
     });
 
-    /* 環海小琉球小島全覽切換按鈕 */
-    document.getElementById("islandOverviewBtn").addEventListener("click", () => {
-      if (state.mapSizeMode === "collapsed") {
-        state.mapSizeMode = "normal";
-      }
-      state.islandOverview = !state.islandOverview;
-      if (!state.islandOverview) {
-        lastEmbedUrl = "";
-      }
-      saveLocalDraftOnly();
-      renderAll();
-      showToast(state.islandOverview ? "🏝️ 已切換至環海小島（僅顯示目前選取地點）" : "📍 已切回單站導航地圖");
-    });
-
     /* 放大地圖 */
     document.getElementById("expandMapBtn").addEventListener("click", () => {
       state.mapSizeMode = state.mapSizeMode === "expanded" ? "normal" : "expanded";
       saveLocalDraftOnly();
       renderAll();
-      if ((pickingIndex !== null || state.islandOverview) && map) {
+      if (pickingIndex !== null && map) {
         setTimeout(() => map.invalidateSize({ animate: false }), 240);
       }
     });
@@ -3320,7 +3176,7 @@
         document.documentElement.scrollTop = 0;
         document.body.scrollTop = 0;
       } catch (e) {}
-      if ((pickingIndex !== null || state.islandOverview) && map) {
+      if (pickingIndex !== null && map) {
         setTimeout(() => {
           map.invalidateSize({ animate: false });
         }, 100);
@@ -3349,7 +3205,7 @@
 
     window.addEventListener("pageshow", resetViewportAndLayout);
     window.addEventListener("resize", () => {
-      if ((pickingIndex !== null || state.islandOverview) && map) {
+      if (pickingIndex !== null && map) {
         clearTimeout(window._resizeMapTimer);
         window._resizeMapTimer = setTimeout(() => map.invalidateSize({ animate: false }), 120);
       }
@@ -3413,11 +3269,9 @@
             const remoteState = JSON.parse(remoteData.payload);
             const currentViewKeep = state.activeView;
             const localMapSizeMode = state.mapSizeMode;
-            const localIslandOverview = state.islandOverview;
             state = normalizeState(Object.assign({}, state, remoteState, {
               activeView: currentViewKeep,
-              mapSizeMode: localMapSizeMode,
-              islandOverview: localIslandOverview
+              mapSizeMode: localMapSizeMode
             }));
             localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
             if (statusEl) statusEl.textContent = formatSyncTime(remoteData.updatedAt);
