@@ -215,11 +215,11 @@
       border: 1.5px solid #0284c7; background: #f0f9ff;
       box-shadow: 0 2px 8px rgba(2,132,199,0.14);
     }
-    .stop-card.done-stop { border-color: #e2e8f0; background: #f8fafc; opacity: 0.82; }
+    .stop-card.done-stop { border-color: #e2e8f0; background: #f8fafc; opacity: 0.85; }
     .stop-card.collapsed { padding: 7px 11px; margin-bottom: 5px; }
     .stop-card.collapsed .stop-title { font-size: 13.5px; color: #475569; }
     .collapse-btn {
-      background: #f1f5f9; color: #475569; border: 1px solid #cbd5e1; border-radius: 6px;
+      background: rgba(241,245,249,0.9); color: #475569; border: 1px solid #cbd5e1; border-radius: 6px;
       padding: 3px 7px; font-size: 11.5px; font-weight: 700; cursor: pointer; flex-shrink: 0;
     }
     .collapse-btn.active { background: #0284c7; border-color: #0284c7; color: #fff; }
@@ -246,7 +246,7 @@
     }
     .stop-note {
       font-size: 13px; color: #334155; margin-top: 5px; padding-top: 5px;
-      border-top: 1px dashed #e2e8f0; line-height: 1.5; letter-spacing: 0.1px;
+      border-top: 1px dashed rgba(148,163,184,0.45); line-height: 1.5; letter-spacing: 0.1px;
       white-space: pre-line; word-break: break-word;
     }
     .nav-go-btn {
@@ -259,6 +259,7 @@
     .info-card {
       background: #fff; border-radius: 11px; padding: 12px 14px; margin-bottom: 10px;
       border: 1px solid #e2e8f0; box-shadow: 0 1px 2px rgba(15,23,42,0.04);
+      transition: background 0.15s, border-color 0.15s;
     }
     .info-photo {
       width: 100%; border-radius: 9px; display: block; margin-bottom: 10px;
@@ -275,8 +276,65 @@
     .info-title { font-size: 15.5px; font-weight: 800; color: #0f172a; line-height: 1.4; margin-bottom: 6px; }
     .info-body {
       font-size: 13.5px; color: #334155; line-height: 1.6; letter-spacing: 0.15px;
-      padding-top: 6px; border-top: 1px dashed #e2e8f0; white-space: pre-line;
+      padding-top: 6px; border-top: 1px dashed rgba(148,163,184,0.45); white-space: pre-line;
     }
+
+    /* ===== 雙排預設色票快選器 ===== */
+    .color-picker-panel {
+      background: rgba(248, 250, 252, 0.92);
+      border: 1px solid #cbd5e1;
+      border-radius: 8px;
+      padding: 7px 9px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+    .color-picker-row {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+    .color-picker-label {
+      font-size: 11.5px;
+      font-weight: 800;
+      color: #475569;
+      min-width: 56px;
+      flex-shrink: 0;
+    }
+    .color-swatches {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+    .swatch-btn {
+      width: 24px;
+      height: 24px;
+      border-radius: 50%;
+      border: 1.5px solid #94a3b8;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 11px;
+      font-weight: 900;
+      padding: 0;
+      transition: transform 0.12s, box-shadow 0.12s;
+    }
+    .swatch-btn:hover {
+      transform: scale(1.08);
+    }
+    .swatch-btn.selected {
+      box-shadow: 0 0 0 2px #fff, 0 0 0 4px #0284c7;
+      transform: scale(1.08);
+    }
+    .swatch-btn.text-swatch {
+      background: #fff;
+      font-size: 12px;
+      font-weight: 900;
+    }
+
     .poll-header-row {
       display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 6px;
     }
@@ -334,13 +392,13 @@
       display: flex; align-items: center; gap: 6px; margin-top: 6px;
     }
     .poll-opt-edit-row .edit-input { flex: 1; padding: 6px 9px; font-size: 14px; }
-    .edit-row { display: flex; flex-direction: column; gap: 6px; margin-top: 6px; }
+    .edit-row { display: flex; flex-direction: column; gap: 6px; margin-top: 2px; }
     .edit-input, .edit-textarea {
       width: 100%; padding: 8px 10px; border: 1.5px solid #94a3b8; border-radius: 8px;
       font-size: 15px; font-family: inherit; background: #fff;
     }
     .edit-textarea { min-height: 64px; resize: vertical; }
-    .edit-actions { display: flex; gap: 6px; margin-top: 6px; flex-wrap: wrap; }
+    .edit-actions { display: flex; gap: 6px; margin-top: 4px; flex-wrap: wrap; }
     .mini-btn {
       padding: 6px 10px; border-radius: 7px; border: 1px solid #cbd5e1; background: #f1f5f9;
       font-size: 13px; font-weight: 700; cursor: pointer;
@@ -630,9 +688,96 @@
   <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" crossorigin=""></script>
   <script>
     const EDIT_PIN = "3701";
-    const STORAGE_KEY = "xlq_17_trip_v22";
+    const STORAGE_KEY = "xlq_17_trip_v23";
     const VOTER_NAME_KEY = "xlq_17_voter_name";
     const VOTER_DEVICE_KEY = "xlq_17_voter_device_id";
+
+    /* ===== 做法二：高對比雙排預設色票組 ===== */
+    const CARD_BG_PRESETS = [
+      { label: "預設白底", value: "", border: "", swatch: "#ffffff" },
+      { label: "暖陽淡黃", value: "#fef9c3", border: "#eab308", swatch: "#fef08a" },
+      { label: "警示淡紅", value: "#fee2e2", border: "#ef4444", swatch: "#fecaca" },
+      { label: "海島淡藍", value: "#e0f2fe", border: "#0284c7", swatch: "#bae6fd" },
+      { label: "翠綠淡綠", value: "#dcfce7", border: "#16a34a", swatch: "#bbf7d0" },
+      { label: "暮光淡紫", value: "#f3e8ff", border: "#9333ea", swatch: "#e9d5ff" }
+    ];
+
+    const CARD_TEXT_PRESETS = [
+      { label: "預設深黑", value: "", swatch: "#0f172a" },
+      { label: "警示紅字", value: "#b91c1c", swatch: "#dc2626" },
+      { label: "海洋藍字", value: "#0369a1", swatch: "#0284c7" },
+      { label: "森林綠字", value: "#15803d", swatch: "#16a34a" },
+      { label: "暖橘棕字", value: "#9a3412", swatch: "#c2410c" }
+    ];
+
+    function buildColorPickerPanel(item, onUpdate) {
+      const panel = document.createElement("div");
+      panel.className = "color-picker-panel";
+
+      // 第一排：卡片底色
+      const bgRow = document.createElement("div");
+      bgRow.className = "color-picker-row";
+      const bgLbl = document.createElement("span");
+      bgLbl.className = "color-picker-label";
+      bgLbl.textContent = "🎨 卡片底色";
+      const bgSwatches = document.createElement("div");
+      bgSwatches.className = "color-swatches";
+
+      CARD_BG_PRESETS.forEach(preset => {
+        const btn = document.createElement("button");
+        btn.type = "button";
+        const isSel = (item.bgColor || "") === preset.value;
+        btn.className = "swatch-btn" + (isSel ? " selected" : "");
+        btn.style.background = preset.swatch;
+        btn.title = preset.label;
+        if (preset.value === "") {
+          btn.textContent = "無";
+          btn.style.color = "#64748b";
+        }
+        btn.addEventListener("click", () => {
+          item.bgColor = preset.value;
+          item.borderColor = preset.border;
+          saveLocalDraftOnly();
+          onUpdate();
+        });
+        bgSwatches.appendChild(btn);
+      });
+
+      bgRow.appendChild(bgLbl);
+      bgRow.appendChild(bgSwatches);
+      panel.appendChild(bgRow);
+
+      // 第二排：字體顏色
+      const txtRow = document.createElement("div");
+      txtRow.className = "color-picker-row";
+      const txtLbl = document.createElement("span");
+      txtLbl.className = "color-picker-label";
+      txtLbl.textContent = "✒️ 字體顏色";
+      const txtSwatches = document.createElement("div");
+      txtSwatches.className = "color-swatches";
+
+      CARD_TEXT_PRESETS.forEach(preset => {
+        const btn = document.createElement("button");
+        btn.type = "button";
+        const isSel = (item.textColor || "") === preset.value;
+        btn.className = "swatch-btn text-swatch" + (isSel ? " selected" : "");
+        btn.style.color = preset.swatch;
+        btn.textContent = "A";
+        btn.title = preset.label;
+        btn.addEventListener("click", () => {
+          item.textColor = preset.value;
+          saveLocalDraftOnly();
+          onUpdate();
+        });
+        txtSwatches.appendChild(btn);
+      });
+
+      txtRow.appendChild(txtLbl);
+      txtRow.appendChild(txtSwatches);
+      panel.appendChild(txtRow);
+
+      return panel;
+    }
 
     /* ===== 2 頭身 Q 版可愛風男女雙載外觀設定 ===== */
     const RIDER_PROFILE = {
@@ -850,17 +995,26 @@
         {
           time: "行前必備",
           title: "證件、現金與個人裝備",
-          body: "1. 務必攜帶身分證／健保卡（搭船、水上活動報到、免稅店結帳與碼頭提貨皆需查驗）。\n2. 部分餐飲（如家興海鮮碳烤、在地小吃）與水上活動加購建議備妥現金。\n3. 戲水衣物、防曬用品、換洗衣物與個人常備藥品請依個人需求準備。"
+          body: "1. 務必攜帶身分證／健保卡（搭船、水上活動報到、免稅店結帳與碼頭提貨皆需查驗）。\n2. 部分餐飲（如家興海鮮碳烤、在地小吃）與水上活動加購建議備妥現金。\n3. 戲水衣物、防曬用品、換洗衣物與個人常備藥品請依個人需求準備。",
+          bgColor: "",
+          borderColor: "",
+          textColor: ""
         },
         {
           time: "分組與集合",
           title: "17人分組與時間控管",
-          body: "1. 行程中部分時段將依人數與項目分組進行，集合與報到請務必提前抵達，避免影響後續船班或場次。\n2. 第3天前往澎坊免稅店結帳，請務必於開船前 1 小時完成，並留足還車、取行李與提貨時間。"
+          body: "1. 行程中部分時段將依人數與項目分組進行，集合與報到請務必提前抵達，避免影響後續船班或場次。\n2. 第3天前往澎坊免稅店結帳，請務必於開船前 1 小時完成，並留足還車、取行李與提貨時間。",
+          bgColor: "",
+          borderColor: "",
+          textColor: ""
         },
         {
           time: "安全與環保",
           title: "海上活動安全與生態維護",
-          body: "1. 參與玻璃船、獨木舟、深潛或浮潛時，請全程聽從教練與工作人員指示並穿戴救生裝備。\n2. 觀察海龜與潮間帶生態時請保持距離、不觸碰、不餵食，共同守護小琉球海洋環境。"
+          body: "1. 參與玻璃船、獨木舟、深潛或浮潛時，請全程聽從教練與工作人員指示並穿戴救生裝備。\n2. 觀察海龜與潮間帶生態時請保持距離、不觸碰、不餵食，共同守護小琉球海洋環境。",
+          bgColor: "",
+          borderColor: "",
+          textColor: ""
         }
       ],
       stay: [
@@ -868,13 +1022,19 @@
           time: "尾款結算",
           title: "謐之境海景包棟民宿｜住宿尾款結算",
           image: "./16852.jpg",
-          body: "• 住宿確定：17 人\n• 總金額：$58,800\n• 扣除已付訂金：$21,700\n• 剩餘尾款：$37,100\n\n【每人整數收費】\n• 原 15 人：每人 $2,010（已扣訂金）\n• 新 2 人：每人 $3,460"
+          body: "• 住宿確定：17 人\n• 總金額：$58,800\n• 扣除已付訂金：$21,700\n• 剩餘尾款：$37,100\n\n【每人整數收費】\n• 原 15 人：每人 $2,010（已扣訂金）\n• 新 2 人：每人 $3,460",
+          bgColor: "",
+          borderColor: "",
+          textColor: ""
         },
         {
           time: "樓層與房型",
           title: "謐之境海景包棟民宿｜樓層規劃與包含項目",
           image: "./16853.jpg",
-          body: "• 四樓規劃：雙人房（季漾＆男友）、四人房（勁仁、至恩、a朋友）\n• 三樓規劃：雙人房（邱程＆女友）、四人房（采緹、b朋友、b女兒、a朋友女兒）\n• 二樓規劃：雙人房（至呈夫妻）、四人房（宜臻、淑秋、雪玉、孝親）\n• 一樓規劃：休閒活動區\n\n※ 重點說明：住宿包含 2 日早餐會送至大廳＆包含來回船票"
+          body: "• 四樓規劃：雙人房（季漾＆男友）、四人房（勁仁、至恩、a朋友）\n• 三樓規劃：雙人房（邱程＆女友）、四人房（采緹、b朋友、b女兒、a朋友女兒）\n• 二樓規劃：雙人房（至呈夫妻）、四人房（宜臻、淑秋、雪玉、孝親）\n• 一樓規劃：休閒活動區\n\n※ 重點說明：住宿包含 2 日早餐會送至大廳＆包含來回船票",
+          bgColor: "",
+          borderColor: "",
+          textColor: ""
         }
       ],
       pricing: [
@@ -882,31 +1042,46 @@
           time: "DAY1｜租賃機車價目表",
           title: "1. 島上租賃機車",
           image: "",
-          body: "• 費用：租三天二夜一台 800 元\n• 參與人數：17 人\n• 配置方式：以 2 人 1 台為主（9 台）"
+          body: "• 費用：租三天二夜一台 800 元\n• 參與人數：17 人\n• 配置方式：以 2 人 1 台為主（9 台）",
+          bgColor: "",
+          borderColor: "",
+          textColor: ""
         },
         {
           time: "DAY1｜水上活動價目表",
           title: "1. 一般獨木舟",
           image: "",
-          body: "• 費用：600 元 / 人\n• 參與人數：12 人\n• 配置方式：以 2 人 1 艘為主（6 艘）"
+          body: "• 費用：600 元 / 人\n• 參與人數：12 人\n• 配置方式：以 2 人 1 艘為主（6 艘）",
+          bgColor: "",
+          borderColor: "",
+          textColor: ""
         },
         {
           time: "DAY1｜水上活動價目表",
           title: "2. 玻璃船潛水艇",
           image: "",
-          body: "• 費用：全票 380 元/人 + 保險票 60 元/人 = 440 元/人\n• 參與人數：5 人"
+          body: "• 費用：全票 380 元/人 + 保險票 60 元/人 = 440 元/人\n• 參與人數：5 人",
+          bgColor: "",
+          borderColor: "",
+          textColor: ""
         },
         {
           time: "DAY2｜水上活動價目表",
           title: "1. 水肺潛水體驗",
           image: "",
-          body: "• 費用：2600 元 / 人\n• 參與人數：6 人"
+          body: "• 費用：2600 元 / 人\n• 參與人數：6 人",
+          bgColor: "",
+          borderColor: "",
+          textColor: ""
         },
         {
           time: "DAY2｜水上活動價目表",
           title: "2. 精緻浮潛",
           image: "",
-          body: "• 費用：600 元 / 人\n• 參與人數：9 人"
+          body: "• 費用：600 元 / 人\n• 參與人數：9 人",
+          bgColor: "",
+          borderColor: "",
+          textColor: ""
         }
       ],
       polls: [
@@ -943,22 +1118,34 @@
         {
           time: "去程集合（勁仁3人、至呈3人）",
           title: "🚄高鐵桃園站06:40 ➔高鐵左營站 08:40➔東港碼頭09:40",
-          body: "全員準時於約定集合點會合，搭乘9人座休旅車前往東港碼頭領取來回船票。"
+          body: "全員準時於約定集合點會合，搭乘9人座休旅車前往東港碼頭領取來回船票。",
+          bgColor: "",
+          borderColor: "",
+          textColor: ""
         },
         {
           time: "去程集合（致恩6人）",
           title: "🚄高鐵台中站07:15 ➔高鐵左營站 08:40➔東港碼頭09:40",
-          body: "全員準時於約定集合點會合，搭乘9人座休旅車前往東港碼頭領取來回船票。"
+          body: "全員準時於約定集合點會合，搭乘9人座休旅車前往東港碼頭領取來回船票。",
+          bgColor: "",
+          borderColor: "",
+          textColor: ""
         },
         {
           time: "去程集合（邱程3人）",
           title: "🚄桃園開車05:30➔ 東港碼頭09:30",
-          body: "全員準時於約定集合點會合，開車前往東港碼頭領取來回船票。"
+          body: "全員準時於約定集合點會合，開車前往東港碼頭領取來回船票。",
+          bgColor: "",
+          borderColor: "",
+          textColor: ""
         },
         {
           time: "登船航程 3/19去程3/21回程",
           title: "🚢 東港 ➔ 小琉球白沙尾觀光港",
-          body: "【東港 ⇄ 小琉球 民營交通船時刻表】\n※ 各家船票不通用，須搭乘同一家船公司往返\n\n■ 東琉線聯營處\n去程（東港➔小琉球）：10:00 、 10:45\n回程（小琉球➔東港）：10:30 、 12:00 、（13:00）、14：00\n\n■ 泰富航運\n去程（東港➔小琉球）：10:30\n回程（小琉球➔東港）：09:50 、 11:20 、 12:50 、 14:30\n\n■ 藍白航運\n去程（東港➔小琉球）：10:20\n回程（小琉球➔東港）：11:10 、 12:50 、 14:20\n\n※ 括號 ( ) 為假日或旺季機動加班次；連假視現場人潮客滿即開。\n※ 搭船提醒：需帶身分證件取票，平日提前 30-40 分鐘、假日提前 60 分鐘到場排隊。"
+          body: "【東港 ⇄ 小琉球 民營交通船時刻表】\n※ 各家船票不通用，須搭乘同一家船公司往返\n\n■ 東琉線聯營處\n去程（東港➔小琉球）：10:00 、 10:45\n回程（小琉球➔東港）：10:30 、 12:00 、（13:00）、14：00\n\n■ 泰富航運\n去程（東港➔小琉球）：10:30\n回程（小琉球➔東港）：09:50 、 11:20 、 12:50 、 14:30\n\n■ 藍白航運\n去程（東港➔小琉球）：10:20\n回程（小琉球➔東港）：11:10 、 12:50 、 14:20\n\n※ 括號 ( ) 為假日或旺季機動加班次；連假視現場人潮客滿即開。\n※ 搭船提醒：需帶身分證件取票，平日提前 30-40 分鐘、假日提前 60 分鐘到場排隊。",
+          bgColor: "",
+          borderColor: "",
+          textColor: ""
         }
       ],
       day1: [
@@ -1702,6 +1889,14 @@
           + (isCollapsed ? " collapsed" : "");
         if (isLiveCurrent) card.id = "activeStopCard";
 
+        // 套用自訂卡片底色
+        if (item.bgColor) {
+          card.style.background = item.bgColor;
+          if (!isLiveCurrent && !isPreviewCard && item.borderColor) {
+            card.style.borderColor = item.borderColor;
+          }
+        }
+
         if (!isEditing) {
           card.addEventListener("click", () => handleStopSelect(idx));
           const top = document.createElement("div");
@@ -1746,12 +1941,14 @@
           const title = document.createElement("div");
           title.className = "stop-title";
           title.textContent = item.title;
+          if (item.textColor) title.style.color = item.textColor;
           main.appendChild(title);
 
           if (!isCollapsed && item.note) {
             const note = document.createElement("div");
             note.className = "stop-note";
             note.textContent = item.note;
+            if (item.textColor) note.style.color = item.textColor;
             main.appendChild(note);
           }
 
@@ -1805,13 +2002,19 @@
           titleIn.className = "edit-input";
           titleIn.value = item.title || "";
           titleIn.placeholder = "站點名稱";
+          if (item.textColor) titleIn.style.color = item.textColor;
           titleIn.addEventListener("input", () => { item.title = titleIn.value; saveLocalDraftOnly(); });
 
           const noteIn = document.createElement("textarea");
           noteIn.className = "edit-textarea";
           noteIn.value = item.note || "";
           noteIn.placeholder = "說明備註";
+          if (item.textColor) noteIn.style.color = item.textColor;
           noteIn.addEventListener("input", () => { item.note = noteIn.value; saveLocalDraftOnly(); });
+
+          const colorPicker = buildColorPickerPanel(item, () => {
+            renderScheduleList();
+          });
 
           const acts = document.createElement("div");
           acts.className = "edit-actions";
@@ -1854,6 +2057,7 @@
           editRow.appendChild(timeIn);
           editRow.appendChild(titleIn);
           editRow.appendChild(noteIn);
+          editRow.appendChild(colorPicker);
           editRow.appendChild(acts);
           card.appendChild(editRow);
         }
@@ -1866,7 +2070,7 @@
         addBtn.className = "add-item-btn";
         addBtn.textContent = "＋ 新增行程站點";
         addBtn.addEventListener("click", () => {
-          list.push({ phase: "", time: "待定", group: "", title: "新站點", note: "", lat: 22.345, lng: 120.375 });
+          list.push({ phase: "", time: "待定", group: "", title: "新站點", note: "", lat: 22.345, lng: 120.375, bgColor: "", borderColor: "", textColor: "" });
           saveLocalDraftOnly();
           renderScheduleList();
           renderMap();
@@ -2266,6 +2470,13 @@
       items.forEach((item, idx) => {
         const card = document.createElement("div");
         card.className = "info-card";
+
+        // 套用自訂卡片底色與邊框色
+        if (item.bgColor) {
+          card.style.background = item.bgColor;
+          if (item.borderColor) card.style.borderColor = item.borderColor;
+        }
+
         if (!isEditing) {
           if (item.time) {
             const t = document.createElement("div");
@@ -2276,6 +2487,7 @@
           const h = document.createElement("div");
           h.className = "info-title";
           h.textContent = item.title;
+          if (item.textColor) h.style.color = item.textColor;
           card.appendChild(h);
 
           if (item.image) {
@@ -2296,6 +2508,7 @@
           const b = document.createElement("div");
           b.className = "info-body";
           b.textContent = item.body;
+          if (item.textColor) b.style.color = item.textColor;
           card.appendChild(b);
         } else {
           const row = document.createElement("div");
@@ -2311,6 +2524,7 @@
           titleIn.className = "edit-input";
           titleIn.value = item.title || "";
           titleIn.placeholder = "標題";
+          if (item.textColor) titleIn.style.color = item.textColor;
           titleIn.addEventListener("input", () => { item.title = titleIn.value; saveLocalDraftOnly(); });
 
           const imgIn = document.createElement("input");
@@ -2323,7 +2537,12 @@
           bodyIn.className = "edit-textarea";
           bodyIn.value = item.body || "";
           bodyIn.placeholder = "詳細內容";
+          if (item.textColor) bodyIn.style.color = item.textColor;
           bodyIn.addEventListener("input", () => { item.body = bodyIn.value; saveLocalDraftOnly(); });
+
+          const colorPicker = buildColorPickerPanel(item, () => {
+            renderInfoPage();
+          });
 
           const delBtn = document.createElement("button");
           delBtn.className = "mini-btn del";
@@ -2338,6 +2557,7 @@
           row.appendChild(titleIn);
           row.appendChild(imgIn);
           row.appendChild(bodyIn);
+          row.appendChild(colorPicker);
           row.appendChild(delBtn);
           card.appendChild(row);
         }
@@ -2349,7 +2569,7 @@
         addBtn.className = "add-item-btn";
         addBtn.textContent = "＋ 新增卡片";
         addBtn.addEventListener("click", () => {
-          items.push({ time: "新增項目", title: "標題", image: "", body: "內容說明" });
+          items.push({ time: "新增項目", title: "標題", image: "", body: "內容說明", bgColor: "", borderColor: "", textColor: "" });
           saveLocalDraftOnly();
           renderInfoPage();
         });
