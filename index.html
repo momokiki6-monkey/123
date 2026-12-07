@@ -449,9 +449,9 @@
     }
     .topbar-ctrl-row {
       height: 42px; padding: 0 8px;
-      display: flex; align-items: center; justify-content: space-between; gap: 8px;
+      display: flex; align-items: center; justify-content: space-between; gap: 6px;
     }
-    .topbar-left { display: flex; align-items: center; gap: 7px; min-width: 0; flex: 1; }
+    .topbar-left { display: flex; align-items: center; gap: 6px; min-width: 0; flex: 1; }
     .menu-btn {
       width: 32px; height: 32px; border-radius: 8px; border: 1px solid rgba(255,255,255,0.24);
       background: rgba(255,255,255,0.12); color: #fff; font-size: 16px;
@@ -463,19 +463,28 @@
     }
     .sync-dot.online { background: #4ade80; box-shadow: 0 0 6px rgba(74, 222, 128, 0.75); }
     .sub-view-name {
-      font-size: 13.5px; color: #ffffff; font-weight: 900;
+      font-size: 13px; color: #ffffff; font-weight: 900;
       white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
     }
-    .topbar-right { display: flex; align-items: center; gap: 6px; flex-shrink: 0; }
+    .topbar-right { display: flex; align-items: center; gap: 4px; flex-shrink: 0; }
     .btn-sm {
-      height: 30px; padding: 0 9px; border-radius: 8px; border: none;
-      font-size: 12px; font-weight: 800; cursor: pointer; display: inline-flex; align-items: center; gap: 3px;
+      height: 30px; padding: 0 7px; border-radius: 8px; border: none;
+      font-size: 11.5px; font-weight: 800; cursor: pointer; display: inline-flex; align-items: center; gap: 2px;
       white-space: nowrap;
     }
     .btn-cancel-edit { background: #dc2626; color: #fff; display: none; }
     .btn-cancel-edit.show { display: inline-flex; }
     .btn-edit { background: rgba(255,255,255,0.16); color: #f8fafc; border: 1px solid rgba(255,255,255,0.3); }
     .btn-edit.active { background: #16a34a; border-color: #16a34a; color: #fff; }
+    .btn-prev {
+      background: rgba(251, 191, 36, 0.2);
+      color: #fef3c7;
+      border: 1px solid rgba(251, 191, 36, 0.65);
+      font-weight: 900;
+    }
+    .btn-prev:hover {
+      background: rgba(251, 191, 36, 0.34);
+    }
     .btn-next {
       background: linear-gradient(135deg, #fbbf24 0%, #f59e0b 100%);
       color: #082f49; font-weight: 900;
@@ -1500,7 +1509,8 @@
         <div class="topbar-right">
           <button class="btn-sm btn-cancel-edit" id="cancelEditBtn" title="放棄本次修改並復原">↩️ 取消</button>
           <button class="btn-sm btn-edit" id="editToggleBtn">✏️ 編輯</button>
-          <button class="btn-sm btn-next" id="nextStopBtn">下一站 ➔</button>
+          <button class="btn-sm btn-prev" id="prevStopBtn" title="返回上一站（限管理者）">⬅ 上一站</button>
+          <button class="btn-sm btn-next" id="nextStopBtn" title="前往下一站（限管理者）">下一站 ➔</button>
         </div>
       </div>
       <nav class="quick-tabs-bar" aria-label="快速分頁切換">
@@ -4350,6 +4360,7 @@
 
       const isSchedule = ["day1", "day2", "day3"].includes(state.activeView);
       document.getElementById("mapScheduleWrap").style.display = isSchedule ? "flex" : "none";
+      document.getElementById("prevStopBtn").style.display = isSchedule ? "inline-flex" : "none";
       document.getElementById("nextStopBtn").style.display = isSchedule ? "inline-flex" : "none";
       document.getElementById("infoPageContainer").classList.toggle("active", !isSchedule);
 
@@ -4418,6 +4429,25 @@
         lastEmbedUrl = "";
         renderMap();
       }
+    });
+
+    document.getElementById("prevStopBtn").addEventListener("click", () => {
+      requireAdmin(() => {
+        const key = getActiveScheduleKey();
+        if (!key) return;
+        const list = state[key] || [];
+        if (!list.length) return;
+        previewIndexMap[key] = null;
+        activeNavSlotIdx = 0;
+        const curIdx = state.currentIndex[key] || 0;
+        const prevIdx = (curIdx - 1 + list.length) % list.length;
+        state.currentIndex[key] = prevIdx;
+        const cleanName = list[prevIdx].title.replace(/^\d+\.\s*/, "");
+        saveState(true, `目前跟團位置：${cleanName}`);
+        renderAll();
+        const activeEl = document.getElementById("activeStopCard");
+        if (activeEl) activeEl.scrollIntoView({ behavior: "smooth", block: "nearest" });
+      }, "「⬅ 上一站」僅限管理者操作，請輸入密碼");
     });
 
     document.getElementById("nextStopBtn").addEventListener("click", () => {
@@ -4687,57 +4717,57 @@
         if (!document.hidden && window._heartbeatPresence) {
           window._heartbeatPresence();
         }
-      }, 25000);
+      }, 20000);
 
-      window._syncToFirebase = async (latestState) => {
+      window._syncToFirebase = async (newState) => {
         try {
           ignoreNextSnapshot = true;
-          const now = Date.now();
+          const nowTs = Date.now();
           await setDoc(tripDocRef, {
-            payload: JSON.stringify(latestState),
-            updatedAt: now
-          }, { merge: true });
-          const statusEl = document.getElementById("syncStatusText");
-          if (statusEl) statusEl.textContent = formatSyncTime(now);
+            payload: JSON.stringify(newState),
+            updatedAt: nowTs
+          });
+          document.getElementById("syncDot").classList.add("online");
+          document.getElementById("syncDot").title = "Firebase 雲端即時連線中";
+          document.getElementById("syncStatusText").textContent = formatSyncTime(nowTs);
         } catch (err) {
           console.warn("Firebase write skipped:", err);
         }
       };
 
       onSnapshot(tripDocRef, (snap) => {
-        const dot = document.getElementById("syncDot");
-        const statusEl = document.getElementById("syncStatusText");
-        if (dot) {
-          dot.classList.add("online");
-          dot.title = "雲端即時同步中";
-        }
-        if (ignoreNextSnapshot) {
-          ignoreNextSnapshot = false;
-          return;
-        }
-        if (snap.exists() && snap.data().payload && !isEditing) {
-          try {
-            const remoteData = snap.data();
-            const remoteState = JSON.parse(remoteData.payload);
-            const currentViewKeep = state.activeView;
-            const localMapSizeMode = state.mapSizeMode;
-            state = normalizeState(Object.assign({}, state, remoteState, {
-              activeView: currentViewKeep,
-              mapSizeMode: localMapSizeMode
+        document.getElementById("syncDot").classList.add("online");
+        document.getElementById("syncDot").title = "Firebase 雲端即時連線中";
+        if (snap.exists() && snap.data().payload) {
+          const data = snap.data();
+          document.getElementById("syncStatusText").textContent = formatSyncTime(data.updatedAt);
+          if (ignoreNextSnapshot) {
+            ignoreNextSnapshot = false;
+            return;
+          }
+          if (!isEditing) {
+            const remote = JSON.parse(data.payload);
+            const keepLocalView = state.activeView;
+            const keepMapMode = state.mapSizeMode;
+            const keepCollapsed = state.collapsedStops;
+            state = normalizeState(Object.assign({}, remote, {
+              activeView: keepLocalView,
+              mapSizeMode: keepMapMode,
+              collapsedStops: keepCollapsed
             }));
             localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
-            if (statusEl) statusEl.textContent = formatSyncTime(remoteData.updatedAt);
             lastEmbedUrl = "";
             renderAll();
-          } catch (e) {}
-        } else if (statusEl && (!snap.exists() || !snap.data().payload)) {
-          statusEl.textContent = "雲端已連線";
+          }
+        } else {
+          document.getElementById("syncStatusText").textContent = "雲端已連線";
         }
       }, (err) => {
-        console.warn("Firebase read skipped:", err);
+        console.warn("Firebase listener fallback to local:", err);
+        document.getElementById("syncStatusText").textContent = "本機模式";
       });
-    } catch (err) {
-      console.warn("Firebase init fallback to localStorage:", err);
+    } catch (e) {
+      console.warn("Firebase init skipped:", e);
     }
   </script>
 </body>
