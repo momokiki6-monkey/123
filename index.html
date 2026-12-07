@@ -123,33 +123,28 @@
     }
     .map-schedule-wrap { flex: 1; display: flex; flex-direction: column; min-height: 0; overflow: hidden; }
     .map-box {
-      height: 28%; min-height: 175px; flex-shrink: 0; position: relative; border-bottom: 1px solid #cbd5e1;
-      background: #bae6fd; transition: height 0.2s ease, min-height 0.2s ease; overflow: hidden;
+      height: 26%; min-height: 156px; flex-shrink: 0; position: relative; border-bottom: 1px solid #cbd5e1;
+      background: #bae6fd; transition: height 0.22s ease, min-height 0.22s ease; overflow: hidden;
     }
-    .map-box.collapsed {
-      height: 38px; min-height: 38px;
-      background: linear-gradient(90deg, #e0f2fe 0%, #f0f9ff 100%);
-      display: flex; align-items: center; padding: 0 10px;
+    /* 地圖放大模式：地圖變大清楚，下方只顯示 1 個地點 */
+    .map-box.expanded {
+      height: 62%; min-height: 300px;
     }
-    .map-box.collapsed #map {
-      opacity: 0; pointer-events: none;
+    /* 地圖縮小模式：地圖變小，下方顯示多個地點 */
+    .map-box.shrunk {
+      height: 18%; min-height: 124px;
     }
-    .map-collapsed-info {
-      display: none; align-items: center; gap: 6px;
-      font-size: 12px; font-weight: 800; color: #0369a1;
-      padding-right: 92px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+    #map { width: 100%; height: 100%; }
+    .map-ctrl-group {
+      position: absolute; top: 8px; right: 8px; z-index: 800;
+      display: flex; align-items: center; gap: 5px;
     }
-    .map-box.collapsed .map-collapsed-info {
-      display: flex;
-    }
-    #map { width: 100%; height: 100%; transition: opacity 0.16s ease; }
     .map-float-btn {
-      position: relative;
       background: rgba(255,255,255,0.95); border: 1px solid #cbd5e1; border-radius: 14px;
       padding: 4px 10px; font-size: 12px; font-weight: 800; color: #0f172a; cursor: pointer;
-      box-shadow: 0 2px 6px rgba(15,23,42,0.14);
+      box-shadow: 0 2px 6px rgba(15,23,42,0.16);
     }
-    .map-box.collapsed .map-float-btn {
+    .map-float-btn.active-mode {
       background: #0284c7; border-color: #0284c7; color: #fff;
     }
     .pick-banner {
@@ -196,6 +191,17 @@
     .list-box {
       flex: 1; overflow-y: auto; padding: 8px 10px 24px;
       background: #f8fafc; -webkit-overflow-scrolling: touch;
+    }
+    .single-stop-hint {
+      display: flex; align-items: center; justify-content: space-between; gap: 8px;
+      background: #e0f2fe; border: 1px solid #bae6fd; color: #0369a1;
+      border-radius: 8px; padding: 6px 10px; margin-bottom: 8px;
+      font-size: 12px; font-weight: 800;
+    }
+    .single-stop-hint-btn {
+      background: #0284c7; color: #fff; border: none; border-radius: 6px;
+      padding: 3px 8px; font-size: 11.5px; font-weight: 800; cursor: pointer;
+      white-space: nowrap;
     }
     .plan-switch-bar {
       display: flex; gap: 6px; margin-bottom: 8px; background: #e2e8f0; padding: 3px; border-radius: 9px;
@@ -560,16 +566,17 @@
     /* ===== 2頭身 Q 版可愛風男女雙載動態標記 ===== */
     .chibi-rider-wrap {
       position: relative;
-      display: flex;
+      display: inline-flex;
       align-items: center;
       pointer-events: auto;
+      transform: translateX(0);
     }
     .chibi-stage {
       position: relative;
-      width: 98px;
-      height: 80px;
+      width: 84px;
+      height: 68px;
       flex-shrink: 0;
-      filter: drop-shadow(0 6px 8px rgba(15, 23, 42, 0.28));
+      filter: drop-shadow(0 5px 6px rgba(15, 23, 42, 0.28));
       animation: chibi-scooter-bob 1.15s ease-in-out infinite;
     }
     .chibi-stage svg {
@@ -605,7 +612,7 @@
     }
     @keyframes chibi-scooter-bob {
       0%, 100% { transform: translateY(0px) rotate(-1deg); }
-      50% { transform: translateY(-3.5px) rotate(1deg); }
+      50% { transform: translateY(-3px) rotate(1deg); }
     }
     @keyframes chibi-shadow-pulse {
       0%, 100% { transform: scaleX(1); opacity: 0.26; }
@@ -629,13 +636,13 @@
     }
 
     .chibi-label {
-      margin-left: 4px;
+      margin-left: 2px;
       background: linear-gradient(135deg, #0f172a 0%, #1e293b 100%);
       color: #fff;
-      font-size: 12px;
+      font-size: 11.5px;
       font-weight: 800;
-      padding: 4px 9px;
-      border-radius: 12px;
+      padding: 3px 8px;
+      border-radius: 10px;
       white-space: nowrap;
       box-shadow: 0 3px 8px rgba(15, 23, 42, 0.32);
       border: 1.5px solid rgba(255, 255, 255, 0.22);
@@ -701,10 +708,10 @@
 
     <div class="map-schedule-wrap" id="mapScheduleWrap">
       <div class="map-box" id="mapBox">
-        <div class="map-collapsed-info" id="mapCollapsedInfo">🗺️ 地圖已收合</div>
         <div id="map"></div>
-        <div style="position:absolute; top:8px; right:8px; z-index:800; display:flex; align-items:center;" id="mapCtrlWrap">
-          <button class="map-float-btn" id="toggleMapCollapseBtn">🔼 收合地圖</button>
+        <div class="map-ctrl-group" id="mapCtrlWrap">
+          <button class="map-float-btn" id="expandMapBtn">🔍 放大地圖</button>
+          <button class="map-float-btn" id="shrinkMapBtn">🔽 縮小地圖</button>
         </div>
         <div class="pick-banner" id="pickBanner">📍 請點擊地圖設定此站位置</div>
       </div>
@@ -765,7 +772,7 @@
   <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" crossorigin=""></script>
   <script>
     const EDIT_PIN = "3701";
-    const STORAGE_KEY = "xlq_17_trip_v25";
+    const STORAGE_KEY = "xlq_17_trip_v26";
     const VOTER_NAME_KEY = "xlq_17_voter_name";
     const VOTER_DEVICE_KEY = "xlq_17_voter_device_id";
     const MAX_NAV_SLOTS = 3;
@@ -1135,7 +1142,7 @@
     const DEFAULT_DATA = {
       activeView: "day1",
       day3Plan: "A",
-      mapCollapsed: false,
+      mapSizeMode: "normal", // "normal" | "expanded" | "shrunk"
       currentIndex: { day1: 0, day2: 0, day3A: 0, day3B: 0 },
       collapsedStops: { day1: [], day2: [], day3A: [], day3B: [] },
       notes: [
@@ -1748,7 +1755,9 @@
 
     function normalizeState(rawObj) {
       const merged = Object.assign({}, DEFAULT_DATA, rawObj || {});
-      merged.mapCollapsed = Boolean(merged.mapCollapsed);
+      if (!["normal", "expanded", "shrunk"].includes(merged.mapSizeMode)) {
+        merged.mapSizeMode = "normal";
+      }
       merged.collapsedStops = Object.assign({ day1: [], day2: [], day3A: [], day3B: [] }, (rawObj && rawObj.collapsedStops) || {});
       ["day1", "day2", "day3A", "day3B"].forEach(k => {
         if (Array.isArray(merged[k])) {
@@ -1832,34 +1841,23 @@
       return null;
     }
 
-    function applyMapCollapseUI() {
+    function applyMapSizeModeUI() {
       const box = document.getElementById("mapBox");
-      const btn = document.getElementById("toggleMapCollapseBtn");
-      const ctrlWrap = document.getElementById("mapCtrlWrap");
-      const infoEl = document.getElementById("mapCollapsedInfo");
-      if (!box || !btn) return;
+      const expandBtn = document.getElementById("expandMapBtn");
+      const shrinkBtn = document.getElementById("shrinkMapBtn");
+      if (!box) return;
 
-      const isCol = Boolean(state.mapCollapsed);
-      box.classList.toggle("collapsed", isCol);
-      btn.textContent = isCol ? "🔽 展開地圖" : "🔼 收合地圖";
+      const mode = state.mapSizeMode || "normal";
+      box.classList.toggle("expanded", mode === "expanded");
+      box.classList.toggle("shrunk", mode === "shrunk");
 
-      if (ctrlWrap) {
-        if (isCol) {
-          ctrlWrap.style.top = "50%";
-          ctrlWrap.style.transform = "translateY(-50%)";
-        } else {
-          ctrlWrap.style.top = "8px";
-          ctrlWrap.style.transform = "none";
-        }
+      if (expandBtn) {
+        expandBtn.classList.toggle("active-mode", mode === "expanded");
+        expandBtn.textContent = mode === "expanded" ? "🗺️ 已放大" : "🔍 放大地圖";
       }
-
-      if (infoEl) {
-        const key = getActiveScheduleKey();
-        const list = (key && state[key]) || [];
-        const liveIdx = Math.min((key && state.currentIndex[key]) || 0, Math.max(0, list.length - 1));
-        const curStop = list[liveIdx];
-        const shortName = curStop ? curStop.title.replace(/^\d+\.\s*/, "") : "路線地圖";
-        infoEl.textContent = `🗺️ 地圖已收合｜目前：${shortName}`;
+      if (shrinkBtn) {
+        shrinkBtn.classList.toggle("active-mode", mode === "shrunk");
+        shrinkBtn.textContent = mode === "shrunk" ? "🗺️ 已縮小" : "🔽 縮小地圖";
       }
     }
 
@@ -1922,7 +1920,7 @@
       landmarks.forEach(lm => {
         L.marker([lm.lat, lm.lng], {
           interactive: false,
-          icon: L.divIcon({ className: "island-text-label", html: lm.text, iconSize: [60, 16] })
+          icon: L.divIcon({ className: "island-text-label", html: lm.text, iconSize: [60, 16], iconAnchor: [30, 8] })
         }).addTo(map);
       });
 
@@ -1946,31 +1944,26 @@
         document.getElementById("pickBanner").classList.remove("show");
         showToast("已更新站點地圖位置（按「✅ 完成」同步）");
         renderAll();
+        focusStopOnMap(targetItem);
       });
     }
 
-    function focusStopOnMap(stop, expandIfCollapsed = true) {
+    function focusStopOnMap(stop) {
       if (!stop || !map) return;
       const lat = Number(stop.lat);
       const lng = Number(stop.lng);
       if (!Number.isFinite(lat) || !Number.isFinite(lng)) return;
 
-      if (expandIfCollapsed && state.mapCollapsed) {
-        state.mapCollapsed = false;
-        saveLocalDraftOnly();
-        applyMapCollapseUI();
-      }
-
-      const targetZoom = Math.max(map.getZoom() || 14, 15);
+      const targetZoom = Math.max(map.getZoom() || 15, 15);
       map.invalidateSize({ animate: false });
       map.setView([lat, lng], targetZoom, { animate: true });
 
       setTimeout(() => {
-        if (map && !state.mapCollapsed) {
+        if (map) {
           map.invalidateSize({ animate: false });
-          map.setView([lat, lng], Math.max(map.getZoom() || 14, 15), { animate: false });
+          map.setView([lat, lng], Math.max(map.getZoom() || 15, 15), { animate: false });
         }
-      }, 220);
+      }, 240);
     }
 
     function updatePreviewBanner() {
@@ -1995,7 +1988,7 @@
     }
 
     function renderMap() {
-      applyMapCollapseUI();
+      applyMapSizeModeUI();
       if (!map) return;
       routeLayer.clearLayers();
       markersLayer.clearLayers();
@@ -2031,11 +2024,12 @@
               <div class="chibi-label">${labelPrefix}${shortTitle}</div>
             </div>
           `;
+          // 84x68 stage 內，機車車輪底部中心約在 (40, 56)，以此作為地理座標錨點
           const riderIcon = L.divIcon({
             className: "",
             html: riderHtml,
-            iconSize: [260, 80],
-            iconAnchor: [48, 62]
+            iconSize: [240, 68],
+            iconAnchor: [40, 56]
           });
           L.marker([lat, lng], { icon: riderIcon, zIndexOffset: 1000 })
             .addTo(markersLayer)
@@ -2082,7 +2076,7 @@
         state.currentIndex[key] = idx;
         saveState(true, `已同步全團進度：第 ${idx + 1} 站（${cleanName}）`);
         renderAll();
-        focusStopOnMap(targetStop, true);
+        focusStopOnMap(targetStop);
       } else {
         const liveIdx = Math.min(state.currentIndex[key] || 0, Math.max(0, list.length - 1));
         if (idx === liveIdx) {
@@ -2093,7 +2087,7 @@
           showToast(`👀 本機預覽第 ${idx + 1} 站（不影響全團）`);
         }
         renderAll();
-        focusStopOnMap(targetStop, true);
+        focusStopOnMap(targetStop);
       }
     }
 
@@ -2105,7 +2099,7 @@
       const list = state[key] || [];
       const liveIdx = Math.min(state.currentIndex[key] || 0, Math.max(0, list.length - 1));
       if (list[liveIdx]) {
-        focusStopOnMap(list[liveIdx], !state.mapCollapsed);
+        focusStopOnMap(list[liveIdx]);
       }
       const activeEl = document.getElementById("activeStopCard");
       if (activeEl) activeEl.scrollIntoView({ behavior: "smooth", block: "nearest" });
@@ -2174,9 +2168,33 @@
       const pvIdx = (!isUnlocked && previewIndexMap[key] !== null && list[previewIndexMap[key]])
         ? previewIndexMap[key]
         : null;
+      const focusIdx = pvIdx !== null ? pvIdx : liveIdx;
+      const isExpandedMap = !isEditing && state.mapSizeMode === "expanded";
+
+      if (isExpandedMap && list.length > 0) {
+        const hintBar = document.createElement("div");
+        hintBar.className = "single-stop-hint";
+        const hintTxt = document.createElement("span");
+        hintTxt.textContent = `🔍 地圖放大中｜下方顯示目前站點（第 ${focusIdx + 1} / ${list.length} 站）`;
+        const showAllBtn = document.createElement("button");
+        showAllBtn.type = "button";
+        showAllBtn.className = "single-stop-hint-btn";
+        showAllBtn.textContent = "顯示全部";
+        showAllBtn.addEventListener("click", () => {
+          state.mapSizeMode = "normal";
+          saveLocalDraftOnly();
+          renderAll();
+          setTimeout(() => { if (map) map.invalidateSize({ animate: false }); }, 240);
+        });
+        hintBar.appendChild(hintTxt);
+        hintBar.appendChild(showAllBtn);
+        container.appendChild(hintBar);
+      }
 
       list.forEach((item, idx) => {
-        if (item.phase) {
+        if (isExpandedMap && idx !== focusIdx) return;
+
+        if (!isExpandedMap && item.phase) {
           const div = document.createElement("div");
           div.className = "phase-divider";
           div.textContent = item.phase;
@@ -2434,14 +2452,10 @@
           pinBtn.className = "mini-btn pin";
           pinBtn.textContent = pickingIndex === idx ? "🎯 點擊上方地圖..." : "📍 地圖設位置";
           pinBtn.addEventListener("click", () => {
-            if (state.mapCollapsed) {
-              state.mapCollapsed = false;
-              applyMapCollapseUI();
-              setTimeout(() => { if (map) map.invalidateSize(); }, 220);
-            }
             pickingIndex = idx;
             document.getElementById("pickBanner").classList.add("show");
             renderScheduleList();
+            if (map) setTimeout(() => map.invalidateSize({ animate: false }), 100);
           });
 
           const upBtn = document.createElement("button");
@@ -3046,7 +3060,7 @@
       if (isSchedule) {
         renderScheduleList();
         renderMap();
-        if (!state.mapCollapsed && map) {
+        if (map) {
           setTimeout(() => {
             map.invalidateSize({ animate: false });
           }, 60);
@@ -3071,9 +3085,9 @@
       document.getElementById("navDropdown").classList.remove("open");
       renderAll();
       const key = getActiveScheduleKey();
-      if (key && state[key] && state[key].length && !state.mapCollapsed) {
+      if (key && state[key] && state[key].length) {
         const idx = Math.min(state.currentIndex[key] || 0, state[key].length - 1);
-        setTimeout(() => focusStopOnMap(state[key][idx], false), 100);
+        setTimeout(() => focusStopOnMap(state[key][idx]), 100);
       }
       const activeQuickTab = document.querySelector(`.quick-tab[data-view="${viewName}"]`);
       if (activeQuickTab) {
@@ -3087,28 +3101,36 @@
       });
     });
 
-    document.getElementById("toggleMapCollapseBtn").addEventListener("click", () => {
-      state.mapCollapsed = !state.mapCollapsed;
-      if (state.mapCollapsed && pickingIndex !== null) {
-        pickingIndex = null;
-        document.getElementById("pickBanner").classList.remove("show");
-      }
+    /* 放大地圖：地圖變大清楚，下方只顯示 1 個地點 */
+    document.getElementById("expandMapBtn").addEventListener("click", () => {
+      state.mapSizeMode = state.mapSizeMode === "expanded" ? "normal" : "expanded";
       saveLocalDraftOnly();
-      applyMapCollapseUI();
-      if (!state.mapCollapsed) {
-        const key = getActiveScheduleKey();
-        const list = (key && state[key]) || [];
-        const liveIdx = Math.min((key && state.currentIndex[key]) || 0, Math.max(0, list.length - 1));
-        const targetStop = list[liveIdx];
-        setTimeout(() => {
-          if (map) {
-            map.invalidateSize({ animate: false });
-            if (targetStop) {
-              focusStopOnMap(targetStop, false);
-            }
-          }
-        }, 220);
-      }
+      renderAll();
+      const key = getActiveScheduleKey();
+      const list = (key && state[key]) || [];
+      const idx = Math.min((key && state.currentIndex[key]) || 0, Math.max(0, list.length - 1));
+      setTimeout(() => {
+        if (map) {
+          map.invalidateSize({ animate: false });
+          if (list[idx]) focusStopOnMap(list[idx]);
+        }
+      }, 240);
+    });
+
+    /* 縮小地圖：地圖變小，下方顯示多個地點 */
+    document.getElementById("shrinkMapBtn").addEventListener("click", () => {
+      state.mapSizeMode = state.mapSizeMode === "shrunk" ? "normal" : "shrunk";
+      saveLocalDraftOnly();
+      renderAll();
+      const key = getActiveScheduleKey();
+      const list = (key && state[key]) || [];
+      const idx = Math.min((key && state.currentIndex[key]) || 0, Math.max(0, list.length - 1));
+      setTimeout(() => {
+        if (map) {
+          map.invalidateSize({ animate: false });
+          if (list[idx]) focusStopOnMap(list[idx]);
+        }
+      }, 240);
     });
 
     document.getElementById("nextStopBtn").addEventListener("click", () => {
@@ -3123,7 +3145,7 @@
         const cleanName = list[nextIdx].title.replace(/^\d+\.\s*/, "");
         saveState(true, `已同步全團進度：第 ${nextIdx + 1} 站（${cleanName}）`);
         renderAll();
-        focusStopOnMap(list[nextIdx], true);
+        focusStopOnMap(list[nextIdx]);
         const activeEl = document.getElementById("activeStopCard");
         if (activeEl) activeEl.scrollIntoView({ behavior: "smooth", block: "nearest" });
       }, "「下一站 ➔」僅限管理者操作，請輸入密碼");
@@ -3271,7 +3293,7 @@
         document.documentElement.scrollTop = 0;
         document.body.scrollTop = 0;
       } catch (e) {}
-      if (map && !state.mapCollapsed) {
+      if (map) {
         setTimeout(() => {
           map.invalidateSize({ animate: false });
         }, 100);
@@ -3300,7 +3322,7 @@
 
     window.addEventListener("pageshow", resetViewportAndLayout);
     window.addEventListener("resize", () => {
-      if (map && !state.mapCollapsed) {
+      if (map) {
         clearTimeout(window._resizeMapTimer);
         window._resizeMapTimer = setTimeout(() => map.invalidateSize({ animate: false }), 120);
       }
@@ -3364,10 +3386,10 @@
             const remoteData = snap.data();
             const remoteState = JSON.parse(remoteData.payload);
             const currentViewKeep = state.activeView;
-            const localMapCollapsed = state.mapCollapsed;
+            const localMapSizeMode = state.mapSizeMode;
             state = normalizeState(Object.assign({}, state, remoteState, {
               activeView: currentViewKeep,
-              mapCollapsed: localMapCollapsed
+              mapSizeMode: localMapSizeMode
             }));
             localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
             if (statusEl) statusEl.textContent = formatSyncTime(remoteData.updatedAt);
