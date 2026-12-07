@@ -123,8 +123,8 @@
     }
     .map-schedule-wrap { flex: 1; display: flex; flex-direction: column; min-height: 0; overflow: hidden; }
     .map-box {
-      height: 24%; min-height: 148px; flex-shrink: 0; position: relative; border-bottom: 1px solid #cbd5e1;
-      background: #bae6fd; transition: height 0.22s ease, min-height 0.22s ease; overflow: hidden;
+      height: 28%; min-height: 175px; flex-shrink: 0; position: relative; border-bottom: 1px solid #cbd5e1;
+      background: #bae6fd; transition: height 0.2s ease, min-height 0.2s ease; overflow: hidden;
     }
     .map-box.collapsed {
       height: 38px; min-height: 38px;
@@ -142,7 +142,7 @@
     .map-box.collapsed .map-collapsed-info {
       display: flex;
     }
-    #map { width: 100%; height: 100%; transition: opacity 0.18s ease; }
+    #map { width: 100%; height: 100%; transition: opacity 0.16s ease; }
     .map-float-btn {
       position: relative;
       background: rgba(255,255,255,0.95); border: 1px solid #cbd5e1; border-radius: 14px;
@@ -703,7 +703,7 @@
       <div class="map-box" id="mapBox">
         <div class="map-collapsed-info" id="mapCollapsedInfo">🗺️ 地圖已收合</div>
         <div id="map"></div>
-        <div style="position:absolute; top:50%; right:8px; transform:translateY(-50%); z-index:800; display:flex; align-items:center;" id="mapCtrlWrap">
+        <div style="position:absolute; top:8px; right:8px; z-index:800; display:flex; align-items:center;" id="mapCtrlWrap">
           <button class="map-float-btn" id="toggleMapCollapseBtn">🔼 收合地圖</button>
         </div>
         <div class="pick-banner" id="pickBanner">📍 請點擊地圖設定此站位置</div>
@@ -765,7 +765,7 @@
   <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" crossorigin=""></script>
   <script>
     const EDIT_PIN = "3701";
-    const STORAGE_KEY = "xlq_17_trip_v24";
+    const STORAGE_KEY = "xlq_17_trip_v25";
     const VOTER_NAME_KEY = "xlq_17_voter_name";
     const VOTER_DEVICE_KEY = "xlq_17_voter_device_id";
     const MAX_NAV_SLOTS = 3;
@@ -1949,9 +1949,28 @@
       });
     }
 
-    function fitIslandView() {
-      if (!map) return;
-      map.fitBounds([[22.321, 120.358], [22.357, 120.391]], { padding: [12, 12] });
+    function focusStopOnMap(stop, expandIfCollapsed = true) {
+      if (!stop || !map) return;
+      const lat = Number(stop.lat);
+      const lng = Number(stop.lng);
+      if (!Number.isFinite(lat) || !Number.isFinite(lng)) return;
+
+      if (expandIfCollapsed && state.mapCollapsed) {
+        state.mapCollapsed = false;
+        saveLocalDraftOnly();
+        applyMapCollapseUI();
+      }
+
+      const targetZoom = Math.max(map.getZoom() || 14, 15);
+      map.invalidateSize({ animate: false });
+      map.setView([lat, lng], targetZoom, { animate: true });
+
+      setTimeout(() => {
+        if (map && !state.mapCollapsed) {
+          map.invalidateSize({ animate: false });
+          map.setView([lat, lng], Math.max(map.getZoom() || 14, 15), { animate: false });
+        }
+      }, 220);
     }
 
     function updatePreviewBanner() {
@@ -1990,7 +2009,7 @@
       const displayIdx = pvIdx !== null ? pvIdx : liveIdx;
       const isPreviewing = pvIdx !== null && pvIdx !== liveIdx;
 
-      const coords = list.map(s => [s.lat, s.lng]);
+      const coords = list.map(s => [Number(s.lat), Number(s.lng)]).filter(c => Number.isFinite(c[0]) && Number.isFinite(c[1]));
       if (coords.length > 1) {
         L.polyline(coords, { color: "#64748b", weight: 3, dashArray: "6,6", opacity: 0.8 }).addTo(routeLayer);
         if (liveIdx > 0) {
@@ -1999,6 +2018,10 @@
       }
 
       list.forEach((stop, idx) => {
+        const lat = Number(stop.lat);
+        const lng = Number(stop.lng);
+        if (!Number.isFinite(lat) || !Number.isFinite(lng)) return;
+
         if (idx === displayIdx) {
           const shortTitle = stop.title.replace(/^\d+\.\s*/, "");
           const labelPrefix = isPreviewing ? "👀 預覽：" : "";
@@ -2014,7 +2037,7 @@
             iconSize: [260, 80],
             iconAnchor: [48, 62]
           });
-          L.marker([stop.lat, stop.lng], { icon: riderIcon, zIndexOffset: 1000 })
+          L.marker([lat, lng], { icon: riderIcon, zIndexOffset: 1000 })
             .addTo(markersLayer)
             .on("click", () => handleStopSelect(idx));
         } else {
@@ -2026,7 +2049,7 @@
             iconSize: [26, 26],
             iconAnchor: [13, 13]
           });
-          L.marker([stop.lat, stop.lng], { icon: pinIcon })
+          L.marker([lat, lng], { icon: pinIcon })
             .addTo(markersLayer)
             .on("click", () => handleStopSelect(idx));
         }
@@ -2050,15 +2073,16 @@
       const key = getActiveScheduleKey();
       if (!key) return;
       const list = state[key] || [];
-      if (!list[idx]) return;
-      const cleanName = list[idx].title.replace(/^\d+\.\s*/, "");
+      const targetStop = list[idx];
+      if (!targetStop) return;
+      const cleanName = targetStop.title.replace(/^\d+\.\s*/, "");
 
       if (isUnlocked) {
         previewIndexMap[key] = null;
         state.currentIndex[key] = idx;
         saveState(true, `已同步全團進度：第 ${idx + 1} 站（${cleanName}）`);
         renderAll();
-        if (map && !state.mapCollapsed) map.panTo([list[idx].lat, list[idx].lng], { animate: true });
+        focusStopOnMap(targetStop, true);
       } else {
         const liveIdx = Math.min(state.currentIndex[key] || 0, Math.max(0, list.length - 1));
         if (idx === liveIdx) {
@@ -2069,7 +2093,7 @@
           showToast(`👀 本機預覽第 ${idx + 1} 站（不影響全團）`);
         }
         renderAll();
-        if (map && !state.mapCollapsed) map.panTo([list[idx].lat, list[idx].lng], { animate: true });
+        focusStopOnMap(targetStop, true);
       }
     }
 
@@ -2080,8 +2104,8 @@
       renderAll();
       const list = state[key] || [];
       const liveIdx = Math.min(state.currentIndex[key] || 0, Math.max(0, list.length - 1));
-      if (map && !state.mapCollapsed && list[liveIdx]) {
-        map.panTo([list[liveIdx].lat, list[liveIdx].lng], { animate: true });
+      if (list[liveIdx]) {
+        focusStopOnMap(list[liveIdx], !state.mapCollapsed);
       }
       const activeEl = document.getElementById("activeStopCard");
       if (activeEl) activeEl.scrollIntoView({ behavior: "smooth", block: "nearest" });
@@ -2413,7 +2437,7 @@
             if (state.mapCollapsed) {
               state.mapCollapsed = false;
               applyMapCollapseUI();
-              setTimeout(() => { if (map) map.invalidateSize(); }, 230);
+              setTimeout(() => { if (map) map.invalidateSize(); }, 220);
             }
             pickingIndex = idx;
             document.getElementById("pickBanner").classList.add("show");
@@ -3022,8 +3046,10 @@
       if (isSchedule) {
         renderScheduleList();
         renderMap();
-        if (!state.mapCollapsed) {
-          setTimeout(() => { if (map) map.invalidateSize(); }, 50);
+        if (!state.mapCollapsed && map) {
+          setTimeout(() => {
+            map.invalidateSize({ animate: false });
+          }, 60);
         }
       } else {
         renderInfoPage();
@@ -3044,6 +3070,11 @@
       state.activeView = viewName;
       document.getElementById("navDropdown").classList.remove("open");
       renderAll();
+      const key = getActiveScheduleKey();
+      if (key && state[key] && state[key].length && !state.mapCollapsed) {
+        const idx = Math.min(state.currentIndex[key] || 0, state[key].length - 1);
+        setTimeout(() => focusStopOnMap(state[key][idx], false), 100);
+      }
       const activeQuickTab = document.querySelector(`.quick-tab[data-view="${viewName}"]`);
       if (activeQuickTab) {
         activeQuickTab.scrollIntoView({ behavior: "smooth", block: "nearest", inline: "center" });
@@ -3065,12 +3096,18 @@
       saveLocalDraftOnly();
       applyMapCollapseUI();
       if (!state.mapCollapsed) {
+        const key = getActiveScheduleKey();
+        const list = (key && state[key]) || [];
+        const liveIdx = Math.min((key && state.currentIndex[key]) || 0, Math.max(0, list.length - 1));
+        const targetStop = list[liveIdx];
         setTimeout(() => {
           if (map) {
-            map.invalidateSize();
-            fitIslandView();
+            map.invalidateSize({ animate: false });
+            if (targetStop) {
+              focusStopOnMap(targetStop, false);
+            }
           }
-        }, 230);
+        }, 220);
       }
     });
 
@@ -3086,9 +3123,7 @@
         const cleanName = list[nextIdx].title.replace(/^\d+\.\s*/, "");
         saveState(true, `已同步全團進度：第 ${nextIdx + 1} 站（${cleanName}）`);
         renderAll();
-        if (map && !state.mapCollapsed && list[nextIdx]) {
-          map.panTo([list[nextIdx].lat, list[nextIdx].lng], { animate: true });
-        }
+        focusStopOnMap(list[nextIdx], true);
         const activeEl = document.getElementById("activeStopCard");
         if (activeEl) activeEl.scrollIntoView({ behavior: "smooth", block: "nearest" });
       }, "「下一站 ➔」僅限管理者操作，請輸入密碼");
@@ -3238,7 +3273,7 @@
       } catch (e) {}
       if (map && !state.mapCollapsed) {
         setTimeout(() => {
-          map.invalidateSize();
+          map.invalidateSize({ animate: false });
         }, 100);
       }
     }
@@ -3267,7 +3302,7 @@
     window.addEventListener("resize", () => {
       if (map && !state.mapCollapsed) {
         clearTimeout(window._resizeMapTimer);
-        window._resizeMapTimer = setTimeout(() => map.invalidateSize(), 120);
+        window._resizeMapTimer = setTimeout(() => map.invalidateSize({ animate: false }), 120);
       }
     });
 
