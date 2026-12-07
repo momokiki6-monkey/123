@@ -193,31 +193,38 @@
     }
 
     /* ===== 環海小琉球小島地圖：一男一女雙載騎車 Q 版發光標記 ===== */
+    .tandem-leaflet-icon {
+      background: transparent !important;
+      border: none !important;
+    }
     .tandem-scooter-pin {
       position: relative;
-      width: 68px;
-      height: 68px;
+      width: 72px;
+      height: 72px;
       display: flex;
       align-items: center;
       justify-content: center;
     }
     .tandem-glow-halo {
       position: absolute;
-      width: 56px;
-      height: 56px;
+      width: 58px;
+      height: 58px;
       border-radius: 50%;
-      background: radial-gradient(circle, rgba(239, 68, 68, 0.68) 0%, rgba(249, 115, 22, 0.28) 58%, rgba(239, 68, 68, 0) 76%);
+      background: radial-gradient(circle, rgba(239, 68, 68, 0.72) 0%, rgba(249, 115, 22, 0.32) 58%, rgba(239, 68, 68, 0) 76%);
       border: 2.5px solid #ef4444;
       box-shadow: 0 0 16px rgba(239, 68, 68, 0.95), 0 0 28px rgba(220, 38, 38, 0.8);
       animation: tandemRedGlow 1.5s ease-out infinite;
       pointer-events: none;
     }
-    .tandem-svg-box {
+    .tandem-img {
       position: relative;
       z-index: 2;
-      width: 64px;
-      height: 64px;
-      filter: drop-shadow(0 3px 5px rgba(15, 23, 42, 0.45));
+      width: 68px !important;
+      height: 62px !important;
+      max-width: none !important;
+      display: block !important;
+      object-fit: contain;
+      filter: drop-shadow(0 3px 5px rgba(15, 23, 42, 0.48));
       animation: scooterBounce 0.9s ease-in-out infinite alternate;
     }
     @keyframes tandemRedGlow {
@@ -845,51 +852,47 @@
     const VOTER_DEVICE_KEY = "xlq_17_voter_device_id";
     const MAX_NAV_SLOTS = 3;
 
-    /* Q 版一男一女雙載騎機車圖示（1.8頭身比例、無眼鏡、發光定位光環） */
-    const TANDEM_SCOOTER_SVG = `
-      <svg viewBox="0 0 92 84" width="64" height="64" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-        <ellipse cx="46" cy="76" rx="30" ry="5" fill="rgba(15,23,42,0.32)"/>
-        <!-- 後座女生（1.8頭身可愛Q版、馬尾髮型、無眼鏡、雙手比YA） -->
-        <g>
-          <path d="M18 28 Q11 26 12 36 Q16 39 20 34 Z" fill="#451a03"/>
-          <rect x="20" y="42" width="14" height="14" rx="6" fill="#fb7185" stroke="#0f172a" stroke-width="2"/>
-          <path d="M17 44 L12 36 M32 43 L37 36" stroke="#fde68a" stroke-width="3.5" stroke-linecap="round"/>
-          <path d="M11 33 L10 29 M13 33 L15 29" stroke="#fde68a" stroke-width="2" stroke-linecap="round"/>
-          <circle cx="27" cy="27" r="12" fill="#fde68a" stroke="#0f172a" stroke-width="2"/>
-          <path d="M15 25 C16 14, 38 14, 39 25 C34 21, 21 21, 15 25 Z" fill="#451a03"/>
-          <path d="M14 24 C14 12, 40 12, 40 24 Z" fill="#f43f5e" stroke="#0f172a" stroke-width="2"/>
-          <circle cx="24" cy="27" r="1.6" fill="#0f172a"/>
-          <circle cx="32" cy="27" r="1.6" fill="#0f172a"/>
-          <circle cx="21" cy="30" r="2.2" fill="#fda4af" opacity="0.85"/>
-          <circle cx="35" cy="30" r="2.2" fill="#fda4af" opacity="0.85"/>
-          <path d="M26 31 Q28.5 34 31 31" stroke="#0f172a" stroke-width="1.8" fill="none" stroke-linecap="round"/>
-        </g>
-        <!-- 前座男生騎士（1.8頭身可愛Q版、短髮安全帽、無眼鏡、雙手握龍頭） -->
-        <g>
-          <rect x="44" y="40" width="16" height="16" rx="6" fill="#38bdf8" stroke="#0f172a" stroke-width="2"/>
-          <path d="M58 46 L68 47" stroke="#fde68a" stroke-width="4" stroke-linecap="round"/>
-          <circle cx="52" cy="24" r="13" fill="#fde68a" stroke="#0f172a" stroke-width="2"/>
-          <path d="M39 22 C40 10, 64 10, 65 22 C58 19, 45 19, 39 22 Z" fill="#1e293b"/>
-          <path d="M38 21 C38 8, 66 8, 66 21 Z" fill="#0284c7" stroke="#0f172a" stroke-width="2"/>
-          <path d="M59 17 L68 20 L60 22 Z" fill="#e0f2fe" stroke="#0f172a" stroke-width="1.4"/>
-          <circle cx="50" cy="25" r="1.7" fill="#0f172a"/>
-          <circle cx="58" cy="25" r="1.7" fill="#0f172a"/>
-          <circle cx="46" cy="28.5" r="2.2" fill="#fca5a5" opacity="0.75"/>
-          <path d="M52 29.5 Q54.5 32.5 57 29.5" stroke="#0f172a" stroke-width="1.8" fill="none" stroke-linecap="round"/>
-        </g>
-        <!-- Q 版海島小機車 -->
-        <g>
-          <circle cx="24" cy="67" r="8.5" fill="#1e293b" stroke="#0f172a" stroke-width="2"/>
-          <circle cx="24" cy="67" r="3.5" fill="#cbd5e1"/>
-          <circle cx="68" cy="67" r="8.5" fill="#1e293b" stroke="#0f172a" stroke-width="2"/>
-          <circle cx="68" cy="67" r="3.5" fill="#cbd5e1"/>
-          <path d="M16 56 L42 56 L47 63 L58 63 L62 45 L72 47 L75 63 L18 63 Z" fill="#f97316" stroke="#0f172a" stroke-width="2" stroke-linejoin="round"/>
-          <path d="M21 53 L43 53 L45 57 L20 57 Z" fill="#334155" stroke="#0f172a" stroke-width="1.6"/>
-          <circle cx="74" cy="49" r="3.5" fill="#fef08a" stroke="#0f172a" stroke-width="1.6"/>
-          <path d="M62 43 L67 39" stroke="#0f172a" stroke-width="2.5" stroke-linecap="round"/>
-        </g>
-      </svg>
-    `;
+    /* Q 版一男一女雙載騎機車圖示（1.8頭身比例、無眼鏡、以 data URI 圖片渲染確保全瀏覽器穩定顯示） */
+    const TANDEM_SCOOTER_SVG_RAW = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 92 84" width="92" height="84">
+      <ellipse cx="46" cy="76" rx="30" ry="5" fill="rgba(15,23,42,0.35)"/>
+      <g>
+        <path d="M18 28 Q11 26 12 36 Q16 39 20 34 Z" fill="#451a03"/>
+        <rect x="20" y="42" width="14" height="14" rx="6" fill="#fb7185" stroke="#0f172a" stroke-width="2.2"/>
+        <path d="M17 44 L12 36 M32 43 L37 36" stroke="#fde68a" stroke-width="3.6" stroke-linecap="round"/>
+        <path d="M11 33 L10 29 M13 33 L15 29" stroke="#fde68a" stroke-width="2.2" stroke-linecap="round"/>
+        <circle cx="27" cy="27" r="12" fill="#fde68a" stroke="#0f172a" stroke-width="2.2"/>
+        <path d="M15 25 C16 14, 38 14, 39 25 C34 21, 21 21, 15 25 Z" fill="#451a03"/>
+        <path d="M14 24 C14 12, 40 12, 40 24 Z" fill="#f43f5e" stroke="#0f172a" stroke-width="2.2"/>
+        <circle cx="24" cy="27" r="1.7" fill="#0f172a"/>
+        <circle cx="32" cy="27" r="1.7" fill="#0f172a"/>
+        <circle cx="21" cy="30" r="2.3" fill="#fda4af"/>
+        <circle cx="35" cy="30" r="2.3" fill="#fda4af"/>
+        <path d="M26 31 Q28.5 34 31 31" stroke="#0f172a" stroke-width="1.9" fill="none" stroke-linecap="round"/>
+      </g>
+      <g>
+        <rect x="44" y="40" width="16" height="16" rx="6" fill="#38bdf8" stroke="#0f172a" stroke-width="2.2"/>
+        <path d="M58 46 L68 47" stroke="#fde68a" stroke-width="4" stroke-linecap="round"/>
+        <circle cx="52" cy="24" r="13" fill="#fde68a" stroke="#0f172a" stroke-width="2.2"/>
+        <path d="M39 22 C40 10, 64 10, 65 22 C58 19, 45 19, 39 22 Z" fill="#1e293b"/>
+        <path d="M38 21 C38 8, 66 8, 66 21 Z" fill="#0284c7" stroke="#0f172a" stroke-width="2.2"/>
+        <path d="M59 17 L68 20 L60 22 Z" fill="#e0f2fe" stroke="#0f172a" stroke-width="1.5"/>
+        <circle cx="50" cy="25" r="1.8" fill="#0f172a"/>
+        <circle cx="58" cy="25" r="1.8" fill="#0f172a"/>
+        <circle cx="46" cy="28.5" r="2.3" fill="#fca5a5"/>
+        <path d="M52 29.5 Q54.5 32.5 57 29.5" stroke="#0f172a" stroke-width="1.9" fill="none" stroke-linecap="round"/>
+      </g>
+      <g>
+        <circle cx="24" cy="67" r="8.5" fill="#1e293b" stroke="#0f172a" stroke-width="2.2"/>
+        <circle cx="24" cy="67" r="3.5" fill="#cbd5e1"/>
+        <circle cx="68" cy="67" r="8.5" fill="#1e293b" stroke="#0f172a" stroke-width="2.2"/>
+        <circle cx="68" cy="67" r="3.5" fill="#cbd5e1"/>
+        <path d="M16 56 L42 56 L47 63 L58 63 L62 45 L72 47 L75 63 L18 63 Z" fill="#f97316" stroke="#0f172a" stroke-width="2.2" stroke-linejoin="round"/>
+        <path d="M21 53 L43 53 L45 57 L20 57 Z" fill="#334155" stroke="#0f172a" stroke-width="1.7"/>
+        <circle cx="74" cy="49" r="3.6" fill="#fef08a" stroke="#0f172a" stroke-width="1.7"/>
+        <path d="M62 43 L67 39" stroke="#0f172a" stroke-width="2.6" stroke-linecap="round"/>
+      </g>
+    </svg>`;
+    const TANDEM_SCOOTER_DATA_URI = "data:image/svg+xml;charset=UTF-8," + encodeURIComponent(TANDEM_SCOOTER_SVG_RAW);
 
     /* ===== 高對比雙排預設色票組 ===== */
     const CARD_BG_PRESETS = [
@@ -1932,10 +1935,10 @@
 
       if (Number.isFinite(curLat) && Number.isFinite(curLng)) {
         const tandemIcon = L.divIcon({
-          className: "",
-          html: `<div class="tandem-scooter-pin"><span class="tandem-glow-halo"></span><div class="tandem-svg-box">${TANDEM_SCOOTER_SVG}</div></div>`,
-          iconSize: [68, 68],
-          iconAnchor: [34, 48]
+          className: "tandem-leaflet-icon",
+          html: `<div class="tandem-scooter-pin"><span class="tandem-glow-halo"></span><img class="tandem-img" src="${TANDEM_SCOOTER_DATA_URI}" alt="一男一女雙載騎機車" /></div>`,
+          iconSize: [72, 72],
+          iconAnchor: [36, 52]
         });
 
         const marker = L.marker([curLat, curLng], {
@@ -1945,7 +1948,7 @@
 
         marker.bindTooltip(`${displayIdx + 1}. ${stop.title.replace(/^\d+\.\s*/, "")}`, {
           direction: "top",
-          offset: [0, -36]
+          offset: [0, -38]
         });
 
         if (curLat > 22.38 || curLng > 120.41) {
