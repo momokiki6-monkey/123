@@ -137,7 +137,8 @@
     .map-box.collapsed #navEmbedFrame,
     .map-box.collapsed #map,
     .map-box.collapsed .map-slot-switcher,
-    .map-box.collapsed .pick-banner {
+    .map-box.collapsed .pick-banner,
+    .map-box.collapsed .embed-glow-beacon {
       display: none !important;
     }
     .map-collapsed-bar {
@@ -158,6 +159,105 @@
     #navEmbedFrame {
       width: 100%; height: 100%; border: 0; display: block; background: #e0f2fe;
     }
+
+    /* ===== 單站內嵌地圖中央紅標發光脈衝光環（不阻擋滑鼠點擊） ===== */
+    .embed-glow-beacon {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      width: 58px;
+      height: 58px;
+      transform: translate(-50%, -62%);
+      pointer-events: none;
+      z-index: 650;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .embed-glow-ring {
+      position: absolute;
+      inset: 0;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(239, 68, 68, 0.58) 0%, rgba(239, 68, 68, 0.24) 55%, rgba(239, 68, 68, 0) 75%);
+      border: 2.5px solid rgba(239, 68, 68, 0.85);
+      box-shadow: 0 0 18px rgba(239, 68, 68, 0.9), 0 0 32px rgba(220, 38, 38, 0.65);
+      animation: glowBeaconPulse 1.65s ease-out infinite;
+    }
+    .embed-glow-ring.delay {
+      animation-delay: 0.8s;
+    }
+    @keyframes glowBeaconPulse {
+      0% {
+        transform: scale(0.55);
+        opacity: 0.95;
+      }
+      75% {
+        transform: scale(1.65);
+        opacity: 0.18;
+      }
+      100% {
+        transform: scale(1.85);
+        opacity: 0;
+      }
+    }
+
+    /* ===== 環海小琉球小島地圖：發光顯眼紅標樣式 ===== */
+    .glow-red-pin-wrap {
+      position: relative;
+      width: 44px;
+      height: 44px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .glow-red-halo {
+      position: absolute;
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(239, 68, 68, 0.72) 0%, rgba(239, 68, 68, 0.28) 60%, rgba(239, 68, 68, 0) 76%);
+      border: 2.5px solid #ef4444;
+      box-shadow: 0 0 16px #ef4444, 0 0 28px rgba(220, 38, 38, 0.95);
+      animation: islandRedGlow 1.45s ease-out infinite;
+      pointer-events: none;
+    }
+    .glow-red-core {
+      position: relative;
+      z-index: 2;
+      width: 30px;
+      height: 30px;
+      border-radius: 50% 50% 50% 0;
+      transform: rotate(-45deg);
+      background: linear-gradient(135deg, #ff3b30 0%, #dc2626 100%);
+      border: 2.5px solid #ffffff;
+      box-shadow: 0 0 14px rgba(239, 68, 68, 1), 0 3px 8px rgba(15, 23, 42, 0.45);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .glow-red-num {
+      transform: rotate(45deg);
+      color: #ffffff;
+      font-size: 12px;
+      font-weight: 900;
+      line-height: 1;
+      text-shadow: 0 1px 2px rgba(0, 0, 0, 0.55);
+    }
+    @keyframes islandRedGlow {
+      0% {
+        transform: scale(0.75);
+        opacity: 1;
+      }
+      75% {
+        transform: scale(1.75);
+        opacity: 0.2;
+      }
+      100% {
+        transform: scale(1.95);
+        opacity: 0;
+      }
+    }
+
     .map-slot-switcher {
       position: absolute; bottom: 8px; left: 8px; z-index: 800;
       display: flex; align-items: center; gap: 4px; flex-wrap: wrap;
@@ -174,15 +274,19 @@
     }
     .map-ctrl-group {
       position: absolute; top: 6px; right: 8px; z-index: 800;
-      display: flex; align-items: center; gap: 5px;
+      display: flex; align-items: center; gap: 4px; flex-wrap: wrap; justify-content: flex-end;
     }
     .map-float-btn {
       background: rgba(255,255,255,0.95); border: 1px solid #cbd5e1; border-radius: 14px;
-      padding: 4px 10px; font-size: 12px; font-weight: 800; color: #0f172a; cursor: pointer;
+      padding: 4px 9px; font-size: 11.5px; font-weight: 800; color: #0f172a; cursor: pointer;
       box-shadow: 0 2px 6px rgba(15,23,42,0.16);
+      white-space: nowrap;
     }
     .map-float-btn.active-mode {
       background: #0284c7; border-color: #0284c7; color: #fff;
+    }
+    .map-float-btn.island-active {
+      background: #0d9488; border-color: #0f766e; color: #fff;
     }
     .pick-banner {
       position: absolute; bottom: 8px; left: 50%; transform: translateX(-50%); z-index: 800;
@@ -592,7 +696,10 @@
     .num-pin {
       width: 26px; height: 26px; border-radius: 50%; background: #fff; border: 2.5px solid #0284c7;
       color: #0f172a; font-weight: 800; font-size: 12px; display: flex; align-items: center; justify-content: center;
-      box-shadow: 0 2px 5px rgba(0,0,0,0.25);
+      box-shadow: 0 2px 5px rgba(0,0,0,0.28);
+    }
+    .num-pin.done-pin {
+      background: #e2e8f0; border-color: #64748b; color: #475569;
     }
     .island-text-label {
       background: transparent; border: none; color: #0369a1; font-size: 11px; font-weight: 800;
@@ -655,10 +762,16 @@
         </div>
         <!-- 同步顯示與「導航按鈕」完全一致的地點地圖 -->
         <iframe id="navEmbedFrame" title="導航地點地圖" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
-        <!-- 僅在編輯模式「📍 地圖設位置」時顯示的選點地圖 -->
+        <!-- 單站內嵌地圖中央紅色發光脈衝光環 -->
+        <div class="embed-glow-beacon" id="embedGlowBeacon" aria-hidden="true">
+          <span class="embed-glow-ring"></span>
+          <span class="embed-glow-ring delay"></span>
+        </div>
+        <!-- 環海小琉球小島全覽地圖 & 編輯選點地圖 -->
         <div id="map" style="display:none;"></div>
         <div class="map-slot-switcher" id="mapSlotSwitcher"></div>
         <div class="map-ctrl-group" id="mapCtrlWrap">
+          <button class="map-float-btn" id="islandOverviewBtn" title="檢視環海小琉球小島全覽與所有標記點">🏝️ 環海小島</button>
           <button class="map-float-btn" id="expandMapBtn">🔍 放大地圖</button>
           <button class="map-float-btn" id="toggleCollapseMapBtn">⬆️ 收起</button>
         </div>
@@ -721,7 +834,7 @@
   <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" crossorigin=""></script>
   <script>
     const EDIT_PIN = "3701";
-    const STORAGE_KEY = "xlq_17_trip_v28";
+    const STORAGE_KEY = "xlq_17_trip_v29";
     const VOTER_NAME_KEY = "xlq_17_voter_name";
     const VOTER_DEVICE_KEY = "xlq_17_voter_device_id";
     const MAX_NAV_SLOTS = 3;
@@ -969,6 +1082,7 @@
       activeView: "day1",
       day3Plan: "A",
       mapSizeMode: "normal", // "normal" | "expanded" | "collapsed"
+      islandOverview: false,
       currentIndex: { day1: 0, day2: 0, day3A: 0, day3B: 0 },
       collapsedStops: { day1: [], day2: [], day3A: [], day3B: [] },
       notes: [
@@ -1589,6 +1703,7 @@
       if (!["normal", "expanded", "collapsed"].includes(merged.mapSizeMode)) {
         merged.mapSizeMode = "normal";
       }
+      merged.islandOverview = Boolean(merged.islandOverview);
       merged.collapsedStops = Object.assign({ day1: [], day2: [], day3A: [], day3B: [] }, (rawObj && rawObj.collapsedStops) || {});
       ["day1", "day2", "day3A", "day3B"].forEach(k => {
         if (Array.isArray(merged[k])) {
@@ -1694,6 +1809,7 @@
 
     function applyMapSizeModeUI() {
       const box = document.getElementById("mapBox");
+      const islandBtn = document.getElementById("islandOverviewBtn");
       const expandBtn = document.getElementById("expandMapBtn");
       const toggleCollapseBtn = document.getElementById("toggleCollapseMapBtn");
       if (!box) return;
@@ -1701,10 +1817,15 @@
       const mode = state.mapSizeMode || "normal";
       const isExpanded = mode === "expanded";
       const isCollapsed = mode === "collapsed";
+      const isIsland = Boolean(state.islandOverview);
 
       box.classList.toggle("expanded", isExpanded);
       box.classList.toggle("collapsed", isCollapsed);
 
+      if (islandBtn) {
+        islandBtn.classList.toggle("island-active", isIsland);
+        islandBtn.textContent = isIsland ? "📍 單站導航" : "🏝️ 環海小島";
+      }
       if (expandBtn) {
         expandBtn.classList.toggle("active-mode", isExpanded);
         expandBtn.textContent = isExpanded ? "🗺️ 已放大" : "🔍 放大地圖";
@@ -1715,7 +1836,7 @@
       }
     }
 
-    function ensurePickerMapInitialized() {
+    function ensureLeafletMapInitialized() {
       if (map) return;
       const islandBounds = [[22.321, 120.358], [22.357, 120.391]];
       map = L.map("map", { zoomControl: true, attributionControl: false }).fitBounds(islandBounds);
@@ -1744,6 +1865,84 @@
       });
     }
 
+    function renderIslandOverviewMarkers() {
+      ensureLeafletMapInitialized();
+      if (!markersLayer) return;
+      markersLayer.clearLayers();
+
+      const info = getCurrentDisplayStop();
+      if (!info) return;
+      const { list, liveIdx, displayIdx } = info;
+      const routePoints = [];
+
+      list.forEach((st, idx) => {
+        const lat = Number(st.lat);
+        const lng = Number(st.lng);
+        if (!Number.isFinite(lat) || !Number.isFinite(lng)) return;
+
+        const isActive = idx === displayIdx;
+        const isDone = idx < liveIdx;
+        const numText = String(idx + 1);
+        routePoints.push([lat, lng]);
+
+        let icon;
+        if (isActive) {
+          icon = L.divIcon({
+            className: "",
+            html: `<div class="glow-red-pin-wrap"><span class="glow-red-halo"></span><div class="glow-red-core"><span class="glow-red-num">${numText}</span></div></div>`,
+            iconSize: [44, 44],
+            iconAnchor: [22, 26]
+          });
+        } else {
+          icon = L.divIcon({
+            className: "",
+            html: `<div class="num-pin${isDone ? " done-pin" : ""}">${numText}</div>`,
+            iconSize: [26, 26],
+            iconAnchor: [13, 13]
+          });
+        }
+
+        const marker = L.marker([lat, lng], {
+          icon,
+          zIndexOffset: isActive ? 1000 : 100
+        }).addTo(markersLayer);
+
+        marker.bindTooltip(`${idx + 1}. ${st.title.replace(/^\d+\.\s*/, "")}`, {
+          direction: "top",
+          offset: [0, isActive ? -20 : -12]
+        });
+
+        marker.on("click", () => {
+          if (pickingIndex !== null) return;
+          handleStopSelect(idx);
+        });
+      });
+
+      if (routePoints.length > 1) {
+        L.polyline(routePoints, {
+          color: "#0284c7",
+          weight: 3,
+          opacity: 0.72,
+          dashArray: "6, 6"
+        }).addTo(markersLayer);
+      }
+
+      const islandBounds = L.latLngBounds([[22.320, 120.356], [22.358, 120.392]]);
+      const currentStop = list[displayIdx];
+      if (currentStop && Number.isFinite(Number(currentStop.lat)) && Number.isFinite(Number(currentStop.lng))) {
+        const curLat = Number(currentStop.lat);
+        const curLng = Number(currentStop.lng);
+        if (curLat > 22.38 || curLng > 120.41) {
+          islandBounds.extend([curLat, curLng]);
+        }
+      }
+
+      setTimeout(() => {
+        map.invalidateSize({ animate: false });
+        map.fitBounds(islandBounds, { padding: [22, 22], animate: false });
+      }, 60);
+    }
+
     function updatePreviewBanner() {
       const banner = document.getElementById("previewBanner");
       const textEl = document.getElementById("previewBannerText");
@@ -1770,14 +1969,17 @@
       if (state.mapSizeMode === "collapsed") return;
 
       const frame = document.getElementById("navEmbedFrame");
+      const beacon = document.getElementById("embedGlowBeacon");
       const leafletEl = document.getElementById("map");
       const slotSwitcher = document.getElementById("mapSlotSwitcher");
 
+      /* 編輯選點模式 */
       if (pickingIndex !== null) {
         if (frame) frame.style.display = "none";
+        if (beacon) beacon.style.display = "none";
         if (leafletEl) leafletEl.style.display = "block";
         if (slotSwitcher) slotSwitcher.innerHTML = "";
-        ensurePickerMapInitialized();
+        ensureLeafletMapInitialized();
         if (markersLayer) {
           markersLayer.clearLayers();
           const key = getActiveScheduleKey();
@@ -1785,7 +1987,13 @@
           if (item) {
             const lat = Number(item.lat) || 22.345;
             const lng = Number(item.lng) || 120.375;
-            L.marker([lat, lng]).addTo(markersLayer);
+            const pickIcon = L.divIcon({
+              className: "",
+              html: `<div class="glow-red-pin-wrap"><span class="glow-red-halo"></span><div class="glow-red-core"><span class="glow-red-num">${pickingIndex + 1}</span></div></div>`,
+              iconSize: [44, 44],
+              iconAnchor: [22, 26]
+            });
+            L.marker([lat, lng], { icon: pickIcon }).addTo(markersLayer);
             setTimeout(() => {
               map.invalidateSize({ animate: false });
               map.setView([lat, lng], 16, { animate: false });
@@ -1795,8 +2003,20 @@
         return;
       }
 
+      /* 環海小琉球小島全覽模式（保留所有原有標記點 + 目前位置發光紅標） */
+      if (state.islandOverview) {
+        if (frame) frame.style.display = "none";
+        if (beacon) beacon.style.display = "none";
+        if (leafletEl) leafletEl.style.display = "block";
+        if (slotSwitcher) slotSwitcher.innerHTML = "";
+        renderIslandOverviewMarkers();
+        return;
+      }
+
+      /* 預設單站 Google 導航地圖 + 發光紅標脈衝光暈 */
       if (leafletEl) leafletEl.style.display = "none";
       if (frame) frame.style.display = "block";
+      if (beacon) beacon.style.display = "flex";
 
       const info = getCurrentDisplayStop();
       if (!info || !info.stop) return;
@@ -2884,12 +3104,26 @@
       });
     });
 
+    /* 環海小琉球小島全覽切換按鈕 */
+    document.getElementById("islandOverviewBtn").addEventListener("click", () => {
+      if (state.mapSizeMode === "collapsed") {
+        state.mapSizeMode = "normal";
+      }
+      state.islandOverview = !state.islandOverview;
+      if (!state.islandOverview) {
+        lastEmbedUrl = "";
+      }
+      saveLocalDraftOnly();
+      renderAll();
+      showToast(state.islandOverview ? "🏝️ 已切換至環海小琉球全島地圖（保留所有標記點）" : "📍 已切回單站導航地圖");
+    });
+
     /* 放大地圖：呈現如照片大小的放大地圖，下方顯示目前站點 */
     document.getElementById("expandMapBtn").addEventListener("click", () => {
       state.mapSizeMode = state.mapSizeMode === "expanded" ? "normal" : "expanded";
       saveLocalDraftOnly();
       renderAll();
-      if (pickingIndex !== null && map) {
+      if ((pickingIndex !== null || state.islandOverview) && map) {
         setTimeout(() => map.invalidateSize({ animate: false }), 240);
       }
     });
@@ -3067,7 +3301,7 @@
         document.documentElement.scrollTop = 0;
         document.body.scrollTop = 0;
       } catch (e) {}
-      if (pickingIndex !== null && map) {
+      if ((pickingIndex !== null || state.islandOverview) && map) {
         setTimeout(() => {
           map.invalidateSize({ animate: false });
         }, 100);
@@ -3096,7 +3330,7 @@
 
     window.addEventListener("pageshow", resetViewportAndLayout);
     window.addEventListener("resize", () => {
-      if (pickingIndex !== null && map) {
+      if ((pickingIndex !== null || state.islandOverview) && map) {
         clearTimeout(window._resizeMapTimer);
         window._resizeMapTimer = setTimeout(() => map.invalidateSize({ animate: false }), 120);
       }
@@ -3160,9 +3394,11 @@
             const remoteState = JSON.parse(remoteData.payload);
             const currentViewKeep = state.activeView;
             const localMapSizeMode = state.mapSizeMode;
+            const localIslandOverview = state.islandOverview;
             state = normalizeState(Object.assign({}, state, remoteState, {
               activeView: currentViewKeep,
-              mapSizeMode: localMapSizeMode
+              mapSizeMode: localMapSizeMode,
+              islandOverview: localIslandOverview
             }));
             localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
             if (statusEl) statusEl.textContent = formatSyncTime(remoteData.updatedAt);
