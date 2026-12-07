@@ -17,30 +17,85 @@
       --text: #0f172a;
       --muted: #475569;
       --border: #cbd5e1;
+      --shell-bg: radial-gradient(circle at 50% 0%, #0c4a6e 0%, #082f49 58%, #041c2c 100%);
+      --page-bg: linear-gradient(180deg, #e8f2f9 0%, #eef6fb 40%, #f4f9fc 100%);
+      --tabbar-bg: #082f49;
     }
+
+    /* 版面風格 1：深海琉璃（預設） */
+    body[data-theme="ocean"] {
+      --primary: #0369a1;
+      --primary-dark: #0c4a6e;
+      --deep-navy: #082f49;
+      --accent: #f59e0b;
+      --accent-dark: #d97706;
+      --bg: #eef6fb;
+      --card: #ffffff;
+      --text: #0f172a;
+      --muted: #475569;
+      --border: #cbd5e1;
+      --shell-bg: radial-gradient(circle at 50% 0%, #0c4a6e 0%, #082f49 58%, #041c2c 100%);
+      --page-bg: linear-gradient(180deg, #e8f2f9 0%, #eef6fb 40%, #f4f9fc 100%);
+      --tabbar-bg: #082f49;
+    }
+
+    /* 版面風格 2：暖陽沙灘 */
+    body[data-theme="sunset"] {
+      --primary: #c2410c;
+      --primary-dark: #9a3412;
+      --deep-navy: #431407;
+      --accent: #f59e0b;
+      --accent-dark: #d97706;
+      --bg: #fdf6ec;
+      --card: #fffdf9;
+      --text: #291d14;
+      --muted: #6b5344;
+      --border: #e6ccb2;
+      --shell-bg: radial-gradient(circle at 50% 0%, #9a3412 0%, #431407 60%, #240a03 100%);
+      --page-bg: linear-gradient(180deg, #faebd7 0%, #fdf6ec 45%, #fffcf7 100%);
+      --tabbar-bg: #431407;
+    }
+
+    /* 版面風格 3：極簡晴空 */
+    body[data-theme="minimal"] {
+      --primary: #0284c7;
+      --primary-dark: #0369a1;
+      --deep-navy: #0f172a;
+      --accent: #0ea5e9;
+      --accent-dark: #0284c7;
+      --bg: #f8fafc;
+      --card: #ffffff;
+      --text: #0f172a;
+      --muted: #475569;
+      --border: #e2e8f0;
+      --shell-bg: linear-gradient(180deg, #e2e8f0 0%, #cbd5e1 100%);
+      --page-bg: linear-gradient(180deg, #f1f5f9 0%, #f8fafc 50%, #ffffff 100%);
+      --tabbar-bg: #0f172a;
+    }
+
     * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
     html, body {
       margin: 0; padding: 0; height: 100%; width: 100%;
       font-family: -apple-system, BlinkMacSystemFont, "Noto Sans TC", "Microsoft JhengHei", sans-serif;
-      background: radial-gradient(circle at 50% 0%, #0c4a6e 0%, #082f49 58%, #041c2c 100%);
+      background: var(--shell-bg);
       color: var(--text); overflow: hidden;
     }
     .app-shell {
       width: 100%; max-width: 520px; height: 100dvh;
       margin: 0 auto;
-      background: #eef6fb;
+      background: var(--bg);
       display: flex; flex-direction: column; position: relative;
       box-shadow: 0 0 40px rgba(4, 28, 44, 0.68);
     }
     .topbar {
       flex-shrink: 0;
-      background: linear-gradient(135deg, #0c4a6e 0%, #0369a1 100%);
+      background: linear-gradient(135deg, var(--primary-dark) 0%, var(--primary) 100%);
       color: #fff; display: flex; flex-direction: column;
-      z-index: 1000; border-bottom: 1px solid #082f49;
+      z-index: 1000; border-bottom: 1px solid var(--deep-navy);
     }
     .topbar-title-row {
       width: 100%; padding: 6px 10px 5px;
-      background: linear-gradient(90deg, #082f49 0%, #0c4a6e 100%);
+      background: linear-gradient(90deg, var(--deep-navy) 0%, var(--primary-dark) 100%);
       border-bottom: 1px solid rgba(255,255,255,0.14);
       display: flex; align-items: center; justify-content: space-between; gap: 6px;
     }
@@ -48,7 +103,25 @@
       font-size: 15px; font-weight: 900; letter-spacing: 0.5px;
       white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
       display: flex; align-items: center; gap: 6px;
-      color: #f8fafc;
+      color: #f8fafc; min-width: 0;
+    }
+    .topbar-status-group {
+      display: flex; align-items: center; gap: 5px; flex-shrink: 0;
+    }
+    .online-count-pill {
+      border: 1px solid rgba(255, 255, 255, 0.28);
+      background: rgba(255, 255, 255, 0.14);
+      color: #ffffff;
+      border-radius: 999px;
+      padding: 1px 7px;
+      font-size: 11px;
+      font-weight: 800;
+      cursor: pointer;
+      white-space: nowrap;
+      line-height: 1.35;
+    }
+    .online-count-pill:hover {
+      background: rgba(255, 255, 255, 0.24);
     }
     .sync-status-text {
       font-size: 11px; font-weight: 700; color: #fde68a; white-space: nowrap; flex-shrink: 0;
@@ -84,34 +157,34 @@
     .btn-edit.active { background: #16a34a; border-color: #16a34a; color: #fff; }
     .btn-next {
       background: linear-gradient(135deg, #fbbf24 0%, #f59e0b 100%);
-      color: #082f49; font-weight: 900;
+      color: var(--deep-navy); font-weight: 900;
       box-shadow: 0 1px 4px rgba(8, 47, 73, 0.35);
     }
 
     /* 快速分頁列 */
     .quick-tabs-bar {
       display: flex; align-items: center; gap: 5px;
-      padding: 6px 8px; background: #082f49;
+      padding: 6px 8px; background: var(--tabbar-bg);
       overflow-x: auto; scrollbar-width: none; -webkit-overflow-scrolling: touch;
       border-top: 1px solid rgba(255,255,255,0.1);
     }
     .quick-tabs-bar::-webkit-scrollbar { display: none; }
     .quick-tab {
-      flex-shrink: 0; border: 1px solid rgba(186, 230, 253, 0.24);
-      background: rgba(255,255,255,0.08); color: #bae6fd;
+      flex-shrink: 0; border: 1px solid rgba(255, 255, 255, 0.22);
+      background: rgba(255,255,255,0.09); color: #f1f5f9;
       font-size: 11.5px; font-weight: 800; padding: 4px 10px; border-radius: 999px;
       cursor: pointer; white-space: nowrap; transition: all 0.15s;
     }
     .quick-tab.active {
-      background: #f59e0b; color: #082f49; border-color: #fbbf24;
+      background: #f59e0b; color: #0f172a; border-color: #fbbf24;
       font-weight: 900;
       box-shadow: 0 1px 5px rgba(245, 158, 11, 0.4);
     }
 
     .nav-dropdown {
       position: absolute; top: 76px; left: 8px; width: 228px;
-      background: #ffffff; border-radius: 11px; box-shadow: 0 12px 28px rgba(8, 47, 73, 0.26);
-      border: 1px solid #cbd5e1; padding: 5px; z-index: 2000; display: none;
+      background: var(--card); border-radius: 11px; box-shadow: 0 12px 28px rgba(8, 47, 73, 0.26);
+      border: 1px solid var(--border); padding: 5px; z-index: 2000; display: none;
     }
     .nav-dropdown.open { display: block; }
     .nav-item {
@@ -119,25 +192,25 @@
       border-radius: 8px; font-size: 14px; font-weight: 700; color: var(--text);
       cursor: pointer; display: flex; align-items: center; justify-content: space-between;
     }
-    .nav-item:hover { background: #eef6fb; }
-    .nav-item.active { background: #e0f2fe; color: #0c4a6e; font-weight: 800; }
+    .nav-item:hover { background: var(--bg); }
+    .nav-item.active { background: #e0f2fe; color: var(--primary-dark); font-weight: 800; }
     .nav-item.share-menu-item { color: #b45309; font-weight: 800; }
     .nav-item.share-menu-item:hover { background: #fef3c7; }
-    .nav-divider { height: 1px; background: #e2e8f0; margin: 4px 6px; }
+    .nav-divider { height: 1px; background: var(--border); margin: 4px 6px; }
     .nav-item-inner { display: inline-flex; align-items: center; gap: 7px; }
     .cal-date-icon {
       display: inline-flex; flex-direction: column; align-items: center; justify-content: center;
       width: 20px; height: 20px; border-radius: 4px; overflow: hidden;
       border: 1px solid #cbd5e1; background: #fff; flex-shrink: 0; line-height: 1;
     }
-    .cal-date-top { width: 100%; height: 5px; background: #0c4a6e; display: block; }
+    .cal-date-top { width: 100%; height: 5px; background: var(--primary-dark); display: block; }
     .cal-date-num {
       flex: 1; display: flex; align-items: center; justify-content: center;
       font-size: 10.5px; font-weight: 900; color: #0f172a; letter-spacing: -0.5px;
     }
     .map-schedule-wrap { flex: 1; display: flex; flex-direction: column; min-height: 0; overflow: hidden; }
     .map-box {
-      height: 28%; min-height: 170px; flex-shrink: 0; position: relative; border-bottom: 1px solid #cbd5e1;
+      height: 28%; min-height: 170px; flex-shrink: 0; position: relative; border-bottom: 1px solid var(--border);
       background: #dbeafe; transition: height 0.22s ease, min-height 0.22s ease; overflow: hidden;
     }
     .map-box.expanded {
@@ -162,7 +235,7 @@
       justify-content: space-between;
       font-size: 12px;
       font-weight: 800;
-      color: #0c4a6e;
+      color: var(--primary-dark);
       background: linear-gradient(90deg, #dbeafe 0%, #eef6fb 100%);
     }
     .map-box.collapsed .map-collapsed-bar {
@@ -281,13 +354,13 @@
       max-width: calc(100% - 145px);
     }
     .map-slot-pill {
-      background: rgba(255,255,255,0.96); border: 1px solid #0c4a6e;
-      color: #0c4a6e; border-radius: 999px; padding: 3px 9px;
+      background: rgba(255,255,255,0.96); border: 1px solid var(--primary-dark);
+      color: var(--primary-dark); border-radius: 999px; padding: 3px 9px;
       font-size: 11px; font-weight: 800; cursor: pointer;
       box-shadow: 0 2px 5px rgba(15,23,42,0.22);
     }
     .map-slot-pill.active {
-      background: #0c4a6e; border-color: #0c4a6e; color: #fff;
+      background: var(--primary-dark); border-color: var(--primary-dark); color: #fff;
     }
     .map-ctrl-group {
       position: absolute; top: 6px; right: 8px; z-index: 800;
@@ -300,7 +373,7 @@
       white-space: nowrap;
     }
     .map-float-btn.active-mode {
-      background: #0c4a6e; border-color: #0c4a6e; color: #fff;
+      background: var(--primary-dark); border-color: var(--primary-dark); color: #fff;
     }
     .pick-banner {
       position: absolute; bottom: 8px; left: 50%; transform: translateX(-50%); z-index: 800;
@@ -316,11 +389,11 @@
       justify-content: space-between;
       gap: 8px;
       padding: 6px 10px;
-      background: #082f49;
+      background: var(--deep-navy);
       color: #f0f9ff;
       font-size: 12px;
       font-weight: 700;
-      border-bottom: 1px solid #0369a1;
+      border-bottom: 1px solid var(--primary);
       flex-shrink: 0;
     }
     .preview-banner.show { display: flex; }
@@ -343,10 +416,9 @@
       white-space: nowrap;
     }
 
-    /* 深海琉璃質感：乾淨淺霧藍底色，凸顯純白卡片與戶外高對比 */
     .list-box,
     .info-page {
-      background: linear-gradient(180deg, #e8f2f9 0%, #eef6fb 40%, #f4f9fc 100%);
+      background: var(--page-bg);
     }
 
     .list-box {
@@ -355,35 +427,35 @@
     }
     .single-stop-hint {
       display: flex; align-items: center; justify-content: space-between; gap: 8px;
-      background: #ffffff; border: 1px solid #cbd5e1; color: #0c4a6e;
+      background: var(--card); border: 1px solid var(--border); color: var(--primary-dark);
       border-radius: 8px; padding: 6px 10px; margin-bottom: 8px;
       font-size: 12px; font-weight: 800;
       box-shadow: 0 1px 3px rgba(8, 47, 73, 0.06);
     }
     .single-stop-hint-btn {
-      background: #0c4a6e; color: #fff; border: none; border-radius: 6px;
+      background: var(--primary-dark); color: #fff; border: none; border-radius: 6px;
       padding: 3px 8px; font-size: 11.5px; font-weight: 800; cursor: pointer;
       white-space: nowrap;
     }
     .plan-switch-bar {
       display: flex; gap: 6px; margin-bottom: 8px;
-      background: #dbeafe; padding: 3px; border-radius: 9px;
-      border: 1px solid #bfdbfe;
+      background: rgba(255,255,255,0.65); padding: 3px; border-radius: 9px;
+      border: 1px solid var(--border);
     }
     .plan-btn {
       flex: 1; padding: 6px 5px; border: none; border-radius: 7px; font-size: 12.5px; font-weight: 800;
-      cursor: pointer; background: transparent; color: #0c4a6e; letter-spacing: 0.15px;
+      cursor: pointer; background: transparent; color: var(--primary-dark); letter-spacing: 0.15px;
     }
-    .plan-btn.active { background: #0c4a6e; color: #ffffff; box-shadow: 0 1px 4px rgba(8, 47, 73, 0.22); }
+    .plan-btn.active { background: var(--primary-dark); color: #ffffff; box-shadow: 0 1px 4px rgba(8, 47, 73, 0.22); }
     .phase-divider {
-      background: linear-gradient(90deg, #dbeafe 0%, #eef6fb 100%);
-      color: #0c4a6e; font-size: 12.5px; font-weight: 800; letter-spacing: 0.2px;
-      padding: 5px 10px; border-radius: 7px; margin: 10px 0 6px; border-left: 4px solid #0c4a6e;
+      background: linear-gradient(90deg, rgba(3, 105, 161, 0.14) 0%, transparent 100%);
+      color: var(--primary-dark); font-size: 12.5px; font-weight: 800; letter-spacing: 0.2px;
+      padding: 5px 10px; border-radius: 7px; margin: 10px 0 6px; border-left: 4px solid var(--primary-dark);
     }
     .phase-divider:first-child { margin-top: 0; }
     .stop-card {
-      background: #ffffff; border-radius: 11px; padding: 10px 11px; margin-bottom: 8px;
-      border: 1px solid #d5e3ee; cursor: pointer; position: relative;
+      background: var(--card); border-radius: 11px; padding: 10px 11px; margin-bottom: 8px;
+      border: 1px solid var(--border); cursor: pointer; position: relative;
       box-shadow: 0 2px 6px rgba(8, 47, 73, 0.06);
       transition: border-color 0.15s, background 0.15s, box-shadow 0.15s, transform 0.15s;
     }
@@ -417,23 +489,35 @@
       color: #1e293b !important;
       border-top-color: rgba(3, 105, 161, 0.28);
     }
-    .stop-card.done-stop { border-color: #cbd5e1; background: #f8fafc; opacity: 0.78; }
+    .stop-card.done-stop { border-color: var(--border); background: var(--bg); opacity: 0.78; }
     .stop-card.collapsed { padding: 7px 11px; margin-bottom: 5px; }
-    .stop-card.collapsed .stop-title { font-size: 13.5px; color: #475569; }
+    .stop-card.collapsed .stop-title { font-size: 13.5px; color: var(--muted); }
     .collapse-btn {
       background: #f1f5f9; color: #334155; border: 1px solid #cbd5e1; border-radius: 6px;
       padding: 3px 7px; font-size: 11.5px; font-weight: 700; cursor: pointer; flex-shrink: 0;
     }
-    .collapse-btn.active { background: #0c4a6e; border-color: #0c4a6e; color: #fff; }
+    .collapse-btn.active { background: var(--primary-dark); border-color: var(--primary-dark); color: #fff; }
     .right-actions {
       display: flex; align-items: center; gap: 4px; flex-shrink: 0;
       flex-wrap: wrap; justify-content: flex-end; max-width: 165px;
     }
     .stop-top { display: flex; align-items: flex-start; justify-content: space-between; gap: 6px; }
     .stop-main { flex: 1; min-width: 0; }
+    .stop-body-split {
+      display: flex;
+      align-items: flex-start;
+      gap: 9px;
+      margin-top: 5px;
+      padding-top: 5px;
+      border-top: 1px dashed var(--border);
+    }
+    .stop-body-text {
+      flex: 1;
+      min-width: 0;
+    }
     .stop-meta { display: flex; flex-wrap: wrap; align-items: center; gap: 5px; margin-bottom: 4px; }
     .time-badge {
-      background: #082f49; color: #ffffff; font-size: 11.5px; font-weight: 700;
+      background: var(--deep-navy); color: #ffffff; font-size: 11.5px; font-weight: 700;
       padding: 1.5px 7px; border-radius: 5px; letter-spacing: 0.2px;
       font-variant-numeric: tabular-nums;
     }
@@ -461,36 +545,69 @@
     .group-a { background: #dbeafe; color: #1e40af; }
     .group-b { background: #d1fae5; color: #065f46; }
     .stop-title {
-      font-size: 14.5px; font-weight: 800; color: #0f172a; line-height: 1.35;
+      font-size: 14.5px; font-weight: 800; color: var(--text); line-height: 1.35;
       letter-spacing: 0.15px; word-break: break-word;
     }
-    .stop-photo-wrap {
-      position: relative;
-      margin-top: 7px;
+
+    /* 右側目的地照片顯示區 */
+    .stop-side-photo-wrap {
+      flex-shrink: 0;
+      width: 112px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 3px;
     }
-    .stop-photo {
-      width: 100%; max-height: 190px; object-fit: cover; border-radius: 8px; display: block;
-      border: 1px solid #cbd5e1; background: #e2e8f0; cursor: zoom-in;
+    .stop-side-photo {
+      width: 112px;
+      height: 82px;
+      object-fit: cover;
+      border-radius: 8px;
+      display: block;
+      border: 1px solid var(--border);
+      background: #e2e8f0;
+      cursor: zoom-in;
+      box-shadow: 0 1px 4px rgba(15, 23, 42, 0.12);
     }
-    .stop-photo.enlarged {
-      max-height: 360px;
+    .stop-side-photo.enlarged {
+      position: fixed;
+      inset: 12vh 6vw;
+      width: 88vw;
+      height: 76vh;
+      max-width: 480px;
+      margin: 0 auto;
       object-fit: contain;
-      background: #082f49;
+      background: rgba(8, 47, 73, 0.96);
+      z-index: 3500;
       cursor: zoom-out;
+      border-radius: 12px;
+      box-shadow: 0 18px 40px rgba(0, 0, 0, 0.55);
     }
-    .stop-photo-caption {
-      font-size: 11px; color: #475569; margin-top: 3px; font-weight: 700;
+    .stop-side-photo-tag {
+      font-size: 10.5px;
+      color: var(--muted);
+      font-weight: 700;
+      text-align: center;
+      line-height: 1.2;
     }
     .stop-photo-fallback {
-      padding: 8px 10px; border-radius: 7px; background: #f8fafc; border: 1px dashed #94a3b8;
-      color: #0c4a6e; font-size: 12px; margin-top: 6px; text-align: center;
+      width: 112px;
+      padding: 8px 6px;
+      border-radius: 7px;
+      background: #f8fafc;
+      border: 1px dashed #94a3b8;
+      color: var(--primary-dark);
+      font-size: 11px;
+      text-align: center;
+      flex-shrink: 0;
     }
+
     .photo-upload-bar {
       display: flex; align-items: center; gap: 6px; flex-wrap: wrap;
       background: #f0f9ff; border: 1px solid #bae6fd; border-radius: 8px; padding: 7px 8px;
     }
     .photo-pick-btn {
-      background: #0369a1; color: #fff; border: none; border-radius: 7px;
+      background: var(--primary); color: #fff; border: none; border-radius: 7px;
       padding: 6px 10px; font-size: 12.5px; font-weight: 800; cursor: pointer;
     }
     .photo-clear-btn {
@@ -498,16 +615,22 @@
       padding: 5px 8px; font-size: 12px; font-weight: 800; cursor: pointer;
     }
     .photo-preview-mini {
-      width: 44px; height: 44px; border-radius: 6px; object-fit: cover;
+      width: 48px; height: 48px; border-radius: 6px; object-fit: cover;
       border: 1px solid #94a3b8; flex-shrink: 0;
     }
+    .photo-limit-note {
+      width: 100%;
+      font-size: 11px;
+      font-weight: 700;
+      color: #0369a1;
+      line-height: 1.35;
+    }
     .stop-note {
-      font-size: 13px; color: #334155; margin-top: 5px; padding-top: 5px;
-      border-top: 1px dashed #cbd5e1; line-height: 1.5; letter-spacing: 0.1px;
+      font-size: 13px; color: var(--muted); line-height: 1.5; letter-spacing: 0.1px;
       white-space: pre-line; word-break: break-word;
     }
     .nav-go-btn {
-      background: #0369a1; color: #fff; border: none; border-radius: 7px;
+      background: var(--primary); color: #fff; border: none; border-radius: 7px;
       padding: 4px 8px; font-size: 11.5px; font-weight: 700; cursor: pointer; flex-shrink: 0;
       text-decoration: none; display: inline-block; max-width: 105px;
       overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
@@ -518,26 +641,82 @@
     .info-page { flex: 1; overflow-y: auto; padding: 12px 12px 28px; display: none; -webkit-overflow-scrolling: touch; }
     .info-page.active { display: block; }
     .info-card {
-      background: #ffffff; border-radius: 11px; padding: 12px 14px; margin-bottom: 10px;
-      border: 1px solid #d5e3ee; box-shadow: 0 2px 6px rgba(8, 47, 73, 0.06);
+      background: var(--card); border-radius: 11px; padding: 12px 14px; margin-bottom: 10px;
+      border: 1px solid var(--border); box-shadow: 0 2px 6px rgba(8, 47, 73, 0.06);
       transition: background 0.15s, border-color 0.15s;
     }
     .info-photo {
       width: 100%; border-radius: 9px; display: block; margin-bottom: 10px;
-      border: 1px solid #cbd5e1; background: #e2e8f0;
+      border: 1px solid var(--border); background: #e2e8f0;
     }
     .info-photo-fallback {
       padding: 10px 12px; border-radius: 8px; background: #f8fafc; border: 1px dashed #94a3b8;
-      color: #0c4a6e; font-size: 12.5px; margin-bottom: 10px; text-align: center;
+      color: var(--primary-dark); font-size: 12.5px; margin-bottom: 10px; text-align: center;
     }
     .info-time {
-      display: inline-block; background: #e0f2fe; color: #0c4a6e;
+      display: inline-block; background: #e0f2fe; color: var(--primary-dark);
       font-size: 12px; font-weight: 800; padding: 2px 8px; border-radius: 6px; margin-bottom: 6px;
     }
-    .info-title { font-size: 15.5px; font-weight: 800; color: #0f172a; line-height: 1.4; margin-bottom: 6px; }
+    .info-title { font-size: 15.5px; font-weight: 800; color: var(--text); line-height: 1.4; margin-bottom: 6px; }
     .info-body {
-      font-size: 13.5px; color: #334155; line-height: 1.6; letter-spacing: 0.15px;
-      padding-top: 6px; border-top: 1px dashed #cbd5e1; white-space: pre-line;
+      font-size: 13.5px; color: var(--muted); line-height: 1.6; letter-spacing: 0.15px;
+      padding-top: 6px; border-top: 1px dashed var(--border); white-space: pre-line;
+    }
+
+    /* 版面風格選擇卡片 */
+    .theme-option-card {
+      border: 2px solid var(--border);
+      border-radius: 12px;
+      padding: 12px;
+      margin-bottom: 10px;
+      background: #f8fafc;
+      cursor: pointer;
+      transition: border-color 0.15s, transform 0.12s, box-shadow 0.15s;
+    }
+    .theme-option-card:hover {
+      border-color: var(--primary);
+      transform: translateY(-1px);
+    }
+    .theme-option-card.selected {
+      border-color: var(--primary-dark);
+      background: #ffffff;
+      box-shadow: 0 4px 12px rgba(3, 105, 161, 0.16);
+    }
+    .theme-option-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 6px;
+    }
+    .theme-option-name {
+      font-size: 15px;
+      font-weight: 900;
+      color: #0f172a;
+    }
+    .theme-badge-active {
+      font-size: 11.5px;
+      font-weight: 800;
+      padding: 2px 8px;
+      border-radius: 999px;
+      background: var(--primary-dark);
+      color: #fff;
+    }
+    .theme-swatch-strip {
+      display: flex;
+      gap: 6px;
+      margin-bottom: 6px;
+    }
+    .theme-swatch-chip {
+      height: 22px;
+      flex: 1;
+      border-radius: 6px;
+      border: 1px solid rgba(15, 23, 42, 0.15);
+    }
+    .theme-option-desc {
+      font-size: 12.5px;
+      color: #475569;
+      line-height: 1.45;
     }
 
     /* 雙排預設色票快選器 */
@@ -585,7 +764,7 @@
     }
     .swatch-btn:hover { transform: scale(1.08); }
     .swatch-btn.selected {
-      box-shadow: 0 0 0 2px #fff, 0 0 0 4px #0c4a6e;
+      box-shadow: 0 0 0 2px #fff, 0 0 0 4px var(--primary-dark);
       transform: scale(1.08);
     }
     .swatch-btn.text-swatch {
@@ -598,11 +777,11 @@
       display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 6px;
     }
     .poll-total-badge {
-      font-size: 12px; font-weight: 800; color: #0c4a6e; background: #e0f2fe;
+      font-size: 12px; font-weight: 800; color: var(--primary-dark); background: #e0f2fe;
       padding: 2px 8px; border-radius: 999px; white-space: nowrap;
     }
     .poll-desc {
-      font-size: 13px; color: #475569; line-height: 1.5; margin-bottom: 8px; white-space: pre-line;
+      font-size: 13px; color: var(--muted); line-height: 1.5; margin-bottom: 8px; white-space: pre-line;
     }
     .voter-name-box {
       display: flex; align-items: center; gap: 8px;
@@ -610,35 +789,35 @@
       padding: 7px 10px; margin-bottom: 10px;
     }
     .voter-name-label {
-      font-size: 12.5px; font-weight: 800; color: #0c4a6e; white-space: nowrap;
+      font-size: 12.5px; font-weight: 800; color: var(--primary-dark); white-space: nowrap;
     }
     .voter-name-input {
       flex: 1; min-width: 0; border: 1px solid #94a3b8; border-radius: 7px;
       padding: 6px 9px; font-size: 14px; font-weight: 700; color: #0f172a; background: #fff;
     }
     .poll-status-hint {
-      font-size: 12px; font-weight: 700; color: #475569; margin-bottom: 8px;
+      font-size: 12px; font-weight: 700; color: var(--muted); margin-bottom: 8px;
     }
     .poll-opt-list { display: flex; flex-direction: column; gap: 7px; }
     .poll-opt-btn {
       width: 100%; text-align: left; background: #f8fafc; border: 1.5px solid #cbd5e1;
       border-radius: 10px; padding: 9px 11px; cursor: pointer; transition: border-color 0.15s, background 0.15s;
     }
-    .poll-opt-btn:hover { border-color: #0369a1; background: #f0f9ff; }
-    .poll-opt-btn.my-vote { border-color: #0369a1; background: #e0f2fe; box-shadow: 0 0 0 1px #0369a1; }
+    .poll-opt-btn:hover { border-color: var(--primary); background: #f0f9ff; }
+    .poll-opt-btn.my-vote { border-color: var(--primary); background: #e0f2fe; box-shadow: 0 0 0 1px var(--primary); }
     .poll-opt-btn.leading { border-color: #f59e0b; background: #fffbeb; }
     .poll-opt-btn.leading.my-vote { border-color: #d97706; background: #fef3c7; box-shadow: 0 0 0 1px #d97706; }
     .poll-opt-top {
       display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 5px;
     }
     .poll-opt-label { font-size: 14px; font-weight: 800; color: #0f172a; word-break: break-word; }
-    .poll-opt-stat { font-size: 12.5px; font-weight: 800; color: #0c4a6e; white-space: nowrap; }
+    .poll-opt-stat { font-size: 12.5px; font-weight: 800; color: var(--primary-dark); white-space: nowrap; }
     .poll-opt-btn.leading .poll-opt-stat { color: #b45309; }
     .poll-bar-track {
       width: 100%; height: 7px; border-radius: 999px; background: #e2e8f0; overflow: hidden; margin-bottom: 6px;
     }
     .poll-bar-fill {
-      height: 100%; background: #0369a1; border-radius: 999px; transition: width 0.25s ease;
+      height: 100%; background: var(--primary); border-radius: 999px; transition: width 0.25s ease;
     }
     .poll-opt-btn.leading .poll-bar-fill { background: #f59e0b; }
     .poll-voters-line {
@@ -653,7 +832,7 @@
     .poll-opt-edit-row .edit-input { flex: 1; padding: 6px 9px; font-size: 14px; }
     .edit-row { display: flex; flex-direction: column; gap: 6px; margin-top: 2px; }
     .edit-field-label {
-      font-size: 11.5px; font-weight: 800; color: #0c4a6e; margin-top: 2px;
+      font-size: 11.5px; font-weight: 800; color: var(--primary-dark); margin-top: 2px;
     }
     .edit-coord-hint {
       font-size: 11px; color: #64748b; line-height: 1.35;
@@ -675,7 +854,7 @@
     .nav-slot-badge {
       font-size: 11px;
       font-weight: 800;
-      color: #0c4a6e;
+      color: var(--primary-dark);
       background: #dbeafe;
       padding: 3px 6px;
       border-radius: 5px;
@@ -706,9 +885,9 @@
       align-self: flex-start;
       padding: 4px 9px;
       border-radius: 6px;
-      border: 1px dashed #0c4a6e;
+      border: 1px dashed var(--primary-dark);
       background: #fff;
-      color: #0c4a6e;
+      color: var(--primary-dark);
       font-size: 12px;
       font-weight: 800;
       cursor: pointer;
@@ -724,11 +903,11 @@
       font-size: 13px; font-weight: 700; cursor: pointer;
     }
     .mini-btn.pin { background: #fef3c7; border-color: #f59e0b; color: #92400e; }
-    .mini-btn.top-btn { background: #dbeafe; border-color: #0369a1; color: #0c4a6e; }
+    .mini-btn.top-btn { background: #dbeafe; border-color: #0369a1; color: var(--primary-dark); }
     .mini-btn.del { background: #fee2e2; border-color: #ef4444; color: #b91c1c; }
     .add-item-btn {
-      width: 100%; padding: 12px; border-radius: 12px; border: 2px dashed #0c4a6e;
-      background: #ffffff; color: #0c4a6e; font-size: 15px; font-weight: 800; cursor: pointer;
+      width: 100%; padding: 12px; border-radius: 12px; border: 2px dashed var(--primary-dark);
+      background: var(--card); color: var(--primary-dark); font-size: 15px; font-weight: 800; cursor: pointer;
       margin-top: 6px;
     }
     .reset-default-btn {
@@ -738,7 +917,7 @@
     }
     .toast {
       position: fixed; top: 96px; left: 50%; transform: translateX(-50%);
-      background: rgba(8, 47, 73, 0.95); color: #fff; padding: 8px 16px; border-radius: 20px;
+      background: rgba(15, 23, 42, 0.95); color: #fff; padding: 8px 16px; border-radius: 20px;
       font-size: 13px; font-weight: 700; z-index: 3000; opacity: 0; pointer-events: none;
       transition: opacity 0.2s; max-width: 90%; text-align: center;
       box-shadow: 0 4px 14px rgba(8, 47, 73, 0.35);
@@ -754,7 +933,7 @@
       width: 100%; max-width: 320px; background: #fff; border-radius: 16px; padding: 20px;
       box-shadow: 0 20px 40px rgba(0,0,0,0.3); text-align: center;
     }
-    .modal-title { font-size: 18px; font-weight: 800; margin-bottom: 6px; color: #082f49; }
+    .modal-title { font-size: 18px; font-weight: 800; margin-bottom: 6px; color: #0f172a; }
     .modal-desc { font-size: 14px; color: #475569; margin-bottom: 14px; line-height: 1.5; }
     .pin-input {
       width: 100%; padding: 11px; font-size: 20px; text-align: center; letter-spacing: 6px;
@@ -766,7 +945,7 @@
       flex: 1; padding: 10px; border-radius: 10px; border: none; font-size: 15px; font-weight: 800; cursor: pointer;
     }
     .modal-cancel { background: #e2e8f0; color: #334155; }
-    .modal-confirm { background: #0c4a6e; color: #fff; }
+    .modal-confirm { background: var(--primary-dark); color: #fff; }
     .modal-danger { background: #dc2626; color: #fff; }
     .share-url-box {
       width: 100%; padding: 9px 10px; font-size: 16px; color: #0f172a;
@@ -781,10 +960,10 @@
       text-decoration: none;
     }
     .share-line { background: #06c755; color: #fff; }
-    .share-copy { background: #0c4a6e; color: #fff; }
+    .share-copy { background: var(--primary-dark); color: #fff; }
   </style>
 </head>
-<body>
+<body data-theme="ocean">
   <div class="app-shell">
     <header class="topbar">
       <div class="topbar-title-row">
@@ -792,7 +971,10 @@
           <span class="sync-dot" id="syncDot" title="本機模式"></span>
           <span>趣小琉球Hi三天二夜（17人團）</span>
         </div>
-        <span class="sync-status-text" id="syncStatusText">本機模式</span>
+        <div class="topbar-status-group">
+          <button type="button" class="online-count-pill" id="onlineCountBtn" title="查看目前在線裝置詳情">👀 線上 1 人</button>
+          <span class="sync-status-text" id="syncStatusText">本機模式</span>
+        </div>
       </div>
       <div class="topbar-ctrl-row">
         <div class="topbar-left">
@@ -817,12 +999,14 @@
         <button class="quick-tab" data-view="pricing">🏍️ 價目</button>
         <button class="quick-tab" data-view="departure">🚄 出發</button>
         <button class="quick-tab" data-view="notes">📋 注意</button>
+        <button class="quick-tab" data-view="theme">🎨 版面</button>
       </nav>
     </header>
 
     <div class="nav-dropdown" id="navDropdown" role="menu">
       <button class="nav-item share-menu-item" id="shareBtn" type="button">📤 分享行程給朋友</button>
       <div class="nav-divider"></div>
+      <button class="nav-item" data-view="theme">🎨 版面風格選擇</button>
       <button class="nav-item" data-view="notes">📋 注意事項</button>
       <button class="nav-item" data-view="stay">🏠 住宿尾款與房型</button>
       <button class="nav-item" data-view="pricing">🏍️ 租車與水上活動價目</button>
@@ -920,6 +1104,90 @@
     const VOTER_NAME_KEY = "xlq_17_voter_name";
     const VOTER_DEVICE_KEY = "xlq_17_voter_device_id";
     const MAX_NAV_SLOTS = 3;
+    const MAX_PHOTO_BYTES = 200 * 1024; // 單張照片壓縮後上限 200 KB
+
+    const THEME_PRESETS = [
+      {
+        id: "ocean",
+        name: "🌊 深海琉璃",
+        desc: "海洋藍與深海頂欄，戶外陽光下對比清晰、層次分明。",
+        colors: ["#082f49", "#0369a1", "#f59e0b", "#eef6fb"]
+      },
+      {
+        id: "sunset",
+        name: "🌅 暖陽沙灘",
+        desc: "暖米沙底色搭配珊瑚橘與焦糖棕，充滿海島度假暖意。",
+        colors: ["#431407", "#c2410c", "#f59e0b", "#fdf6ec"]
+      },
+      {
+        id: "minimal",
+        name: "☀️ 極簡晴空",
+        desc: "乾淨淺灰白底搭配天藍重點，清爽輕盈、閱讀負擔低。",
+        colors: ["#0f172a", "#0284c7", "#0ea5e9", "#f8fafc"]
+      }
+    ];
+
+    function applyThemePreset(themeId) {
+      const valid = THEME_PRESETS.some(t => t.id === themeId) ? themeId : "ocean";
+      document.body.setAttribute("data-theme", valid);
+      return valid;
+    }
+
+    function estimateDataUrlBytes(dataUrl) {
+      if (!dataUrl || typeof dataUrl !== "string") return 0;
+      const base64Part = dataUrl.split(",")[1] || "";
+      return Math.round((base64Part.length * 3) / 4);
+    }
+
+    function formatKb(bytes) {
+      return `${Math.max(1, Math.round(bytes / 1024))} KB`;
+    }
+
+    function compressImageFileWithinLimit(file, maxBytes = MAX_PHOTO_BYTES) {
+      return new Promise((resolve, reject) => {
+        const reader = new FileReader();
+        reader.onload = (ev) => {
+          const img = new Image();
+          img.onload = () => {
+            const sides = [640, 480, 360];
+            const qualities = [0.72, 0.58, 0.45];
+
+            for (const maxSide of sides) {
+              let w = img.width;
+              let h = img.height;
+              if (w > maxSide || h > maxSide) {
+                if (w >= h) {
+                  h = Math.round((h * maxSide) / w);
+                  w = maxSide;
+                } else {
+                  w = Math.round((w * maxSide) / h);
+                  h = maxSide;
+                }
+              }
+              const canvas = document.createElement("canvas");
+              canvas.width = Math.max(1, w);
+              canvas.height = Math.max(1, h);
+              const ctx = canvas.getContext("2d");
+              ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
+
+              for (const q of qualities) {
+                const url = canvas.toDataURL("image/jpeg", q);
+                const bytes = estimateDataUrlBytes(url);
+                if (bytes <= maxBytes) {
+                  resolve({ dataUrl: url, bytes });
+                  return;
+                }
+              }
+            }
+            reject(new Error("OVER_LIMIT"));
+          };
+          img.onerror = reject;
+          img.src = ev.target.result;
+        };
+        reader.onerror = reject;
+        reader.readAsDataURL(file);
+      });
+    }
 
     const CARD_BG_PRESETS = [
       { label: "預設白底", value: "", border: "", swatch: "#ffffff" },
@@ -1005,55 +1273,27 @@
       return panel;
     }
 
-    function compressImageFile(file, maxSide = 720, quality = 0.72) {
-      return new Promise((resolve, reject) => {
-        const reader = new FileReader();
-        reader.onload = (ev) => {
-          const img = new Image();
-          img.onload = () => {
-            let w = img.width;
-            let h = img.height;
-            if (w > maxSide || h > maxSide) {
-              if (w >= h) {
-                h = Math.round((h * maxSide) / w);
-                w = maxSide;
-              } else {
-                w = Math.round((w * maxSide) / h);
-                h = maxSide;
-              }
-            }
-            const canvas = document.createElement("canvas");
-            canvas.width = w;
-            canvas.height = h;
-            const ctx = canvas.getContext("2d");
-            ctx.drawImage(img, 0, 0, w, h);
-            resolve(canvas.toDataURL("image/jpeg", quality));
-          };
-          img.onerror = reject;
-          img.src = ev.target.result;
-        };
-        reader.onerror = reject;
-        reader.readAsDataURL(file);
-      });
-    }
-
     let pendingPhotoTarget = null;
     document.getElementById("stopPhotoFileInput").addEventListener("change", async (e) => {
       const file = e.target.files && e.target.files[0];
       e.target.value = "";
       if (!file || !pendingPhotoTarget) return;
       try {
-        showToast("⏳ 正在壓縮照片...");
-        const dataUrl = await compressImageFile(file, 720, 0.72);
+        showToast("⏳ 正在壓縮照片並檢查容量...");
+        const { dataUrl, bytes } = await compressImageFileWithinLimit(file, MAX_PHOTO_BYTES);
         const { key, idx } = pendingPhotoTarget;
         if (state[key] && state[key][idx]) {
           state[key][idx].image = dataUrl;
           saveLocalDraftOnly();
           renderScheduleList();
-          showToast("📷 已加入目的地照片（按「✅ 完成」同步）");
+          showToast(`📷 已加入照片（${formatKb(bytes)} / 上限 200 KB）`);
         }
       } catch (err) {
-        showToast("❌ 照片讀取失敗，請換一張再試");
+        if (err && err.message === "OVER_LIMIT") {
+          showToast("⚠️ 照片壓縮後仍超過 200 KB 上限，請換一張較簡潔的照片");
+        } else {
+          showToast("❌ 照片讀取失敗，請換一張再試");
+        }
       } finally {
         pendingPhotoTarget = null;
       }
@@ -1228,6 +1468,7 @@
     const DEFAULT_DATA = {
       activeView: "day1",
       day3Plan: "A",
+      themePreset: "ocean",
       mapSizeMode: "normal",
       currentIndex: { day1: 0, day2: 0, day3A: 0, day3B: 0 },
       collapsedStops: { day1: [], day2: [], day3A: [], day3B: [] },
@@ -1842,10 +2083,60 @@
     let activeNavSlotIdx = 0;
     let lastEmbedUrl = "";
     let previewIndexMap = { day1: null, day2: null, day3A: null, day3B: null };
+    let onlineViewersList = [];
     let map, markersLayer, routeLine;
+
+    const VIEW_SHORT_LABELS = {
+      theme: "版面",
+      notes: "注意",
+      stay: "住宿",
+      pricing: "價目",
+      poll: "投票",
+      departure: "出發",
+      day1: "Day1",
+      day2: "Day2",
+      day3: "Day3"
+    };
+
+    function getActiveViewers() {
+      const now = Date.now();
+      const myId = getVoterDeviceId();
+      const active = (onlineViewersList || [])
+        .filter(v => v && typeof v.lastSeen === "number" && (now - v.lastSeen) <= 60000)
+        .map(v => Object.assign({}, v, { isMe: v.id === myId }));
+      if (!active.some(v => v.isMe)) {
+        active.unshift({
+          id: myId,
+          isMe: true,
+          activeView: state.activeView,
+          lastSeen: now
+        });
+      }
+      return active;
+    }
+
+    function updateOnlineCountUI() {
+      const btn = document.getElementById("onlineCountBtn");
+      if (!btn) return;
+      const active = getActiveViewers();
+      btn.textContent = `👀 線上 ${active.length} 人`;
+    }
+
+    document.getElementById("onlineCountBtn").addEventListener("click", () => {
+      const active = getActiveViewers();
+      const summary = active
+        .slice(0, 6)
+        .map(v => `${v.isMe ? "本機" : "夥伴"}（${VIEW_SHORT_LABELS[v.activeView] || v.activeView || "行程"}）`)
+        .join("、");
+      const extra = active.length > 6 ? ` 等 ${active.length} 人` : "";
+      showToast(`👀 目前在線 ${active.length} 人：${summary}${extra}`);
+    });
+
+    setInterval(updateOnlineCountUI, 5000);
 
     function normalizeState(rawObj) {
       const merged = Object.assign({}, DEFAULT_DATA, rawObj || {});
+      if (!THEME_PRESETS.some(t => t.id === merged.themePreset)) merged.themePreset = "ocean";
       if (merged.mapSizeMode === "shrunk") merged.mapSizeMode = "normal";
       if (!["normal", "expanded", "collapsed"].includes(merged.mapSizeMode)) merged.mapSizeMode = "normal";
       merged.collapsedStops = Object.assign({ day1: [], day2: [], day3A: [], day3B: [] }, (rawObj && rawObj.collapsedStops) || {});
@@ -1923,7 +2214,7 @@
     function getActiveScheduleKey() {
       if (state.activeView === "day1") return "day1";
       if (state.activeView === "day2") return "day2";
-      if (state.activeView === "day3") state.day3Plan === "B" ? "day3B" : "day3A";
+      if (state.activeView === "day3") return state.day3Plan === "B" ? "day3B" : "day3A";
       return null;
     }
 
@@ -2239,6 +2530,7 @@
       document.getElementById("confirmResetModal").classList.remove("open");
       const keepView = state.activeView;
       state = normalizeState(Object.assign({}, JSON.parse(JSON.stringify(DEFAULT_DATA)), { activeView: keepView }));
+      applyThemePreset(state.themePreset);
       previewIndexMap = { day1: null, day2: null, day3A: null, day3B: null };
       activeNavSlotIdx = 0;
       lastEmbedUrl = "";
@@ -2388,38 +2680,54 @@
           if (item.textColor && !isLiveCurrent && !isPreviewCard) title.style.color = item.textColor;
           main.appendChild(title);
 
-          if (!isCollapsed && item.image) {
-            const photoWrap = document.createElement("div");
-            photoWrap.className = "stop-photo-wrap";
-            const img = document.createElement("img");
-            img.className = "stop-photo";
-            img.src = item.image;
-            img.alt = `${item.title || "目的地"}照片`;
-            img.loading = "lazy";
-            img.addEventListener("click", (e) => {
-              e.stopPropagation();
-              img.classList.toggle("enlarged");
-            });
-            img.onerror = () => {
-              const fb = document.createElement("div");
-              fb.className = "stop-photo-fallback";
-              fb.textContent = "🖼️ 目的地照片無法載入，請於編輯模式重新選取";
-              photoWrap.replaceWith(fb);
-            };
-            const cap = document.createElement("div");
-            cap.className = "stop-photo-caption";
-            cap.textContent = "📸 目的地外觀／辨識照片（點照片可放大／縮小）";
-            photoWrap.appendChild(img);
-            photoWrap.appendChild(cap);
-            main.appendChild(photoWrap);
-          }
+          const hasPhoto = !isCollapsed && Boolean(item.image);
+          const hasNote = !isCollapsed && Boolean(item.note);
 
-          if (!isCollapsed && item.note) {
-            const note = document.createElement("div");
-            note.className = "stop-note";
-            note.textContent = item.note;
-            if (item.textColor && !isLiveCurrent && !isPreviewCard) note.style.color = item.textColor;
-            main.appendChild(note);
+          if (hasPhoto || hasNote) {
+            const splitBox = document.createElement("div");
+            splitBox.className = "stop-body-split";
+
+            const textCol = document.createElement("div");
+            textCol.className = "stop-body-text";
+            if (hasNote) {
+              const note = document.createElement("div");
+              note.className = "stop-note";
+              note.textContent = item.note;
+              if (item.textColor && !isLiveCurrent && !isPreviewCard) note.style.color = item.textColor;
+              textCol.appendChild(note);
+            }
+            splitBox.appendChild(textCol);
+
+            if (hasPhoto) {
+              const photoCol = document.createElement("div");
+              photoCol.className = "stop-side-photo-wrap";
+
+              const img = document.createElement("img");
+              img.className = "stop-side-photo";
+              img.src = item.image;
+              img.alt = `${item.title || "目的地"}照片`;
+              img.loading = "lazy";
+              img.addEventListener("click", (e) => {
+                e.stopPropagation();
+                img.classList.toggle("enlarged");
+              });
+              img.onerror = () => {
+                const fb = document.createElement("div");
+                fb.className = "stop-photo-fallback";
+                fb.textContent = "🖼️ 照片載入失敗";
+                photoCol.replaceWith(fb);
+              };
+
+              const tag = document.createElement("div");
+              tag.className = "stop-side-photo-tag";
+              tag.textContent = "點圖放大";
+
+              photoCol.appendChild(img);
+              photoCol.appendChild(tag);
+              splitBox.appendChild(photoCol);
+            }
+
+            main.appendChild(splitBox);
           }
 
           const rightBox = document.createElement("div");
@@ -2587,6 +2895,16 @@
             photoBar.appendChild(clearPhotoBtn);
           }
 
+          const limitInfo = document.createElement("div");
+          limitInfo.className = "photo-limit-note";
+          if (item.image) {
+            const curBytes = estimateDataUrlBytes(item.image);
+            limitInfo.textContent = `容量上限：單張 200 KB（自動壓縮）｜目前照片約 ${formatKb(curBytes)}`;
+          } else {
+            limitInfo.textContent = "容量上限：單張 200 KB（系統會自動縮圖與壓縮 JPEG，超過上限會提醒更換）";
+          }
+          photoBar.appendChild(limitInfo);
+
           const noteIn = document.createElement("textarea");
           noteIn.className = "edit-textarea";
           noteIn.value = item.note || "";
@@ -2682,6 +3000,63 @@
       }
 
       container.scrollTop = prevScroll;
+    }
+
+    function renderThemePage(container) {
+      const introCard = document.createElement("div");
+      introCard.className = "info-card";
+      introCard.innerHTML = `
+        <div class="info-time">介面外觀設定</div>
+        <div class="info-title">選擇你喜歡的版面風格</div>
+        <div class="info-body">點選下方任一風格即可立即套用，並同步儲存設定。</div>
+      `;
+      container.appendChild(introCard);
+
+      const currentTheme = applyThemePreset(state.themePreset || "ocean");
+
+      THEME_PRESETS.forEach(preset => {
+        const isSel = preset.id === currentTheme;
+        const optCard = document.createElement("div");
+        optCard.className = "theme-option-card" + (isSel ? " selected" : "");
+        optCard.addEventListener("click", () => {
+          state.themePreset = applyThemePreset(preset.id);
+          saveState(true, `已切換為「${preset.name}」版面`);
+          renderInfoPage();
+        });
+
+        const top = document.createElement("div");
+        top.className = "theme-option-top";
+
+        const nameEl = document.createElement("div");
+        nameEl.className = "theme-option-name";
+        nameEl.textContent = preset.name;
+        top.appendChild(nameEl);
+
+        if (isSel) {
+          const badge = document.createElement("span");
+          badge.className = "theme-badge-active";
+          badge.textContent = "✓ 使用中";
+          top.appendChild(badge);
+        }
+
+        const strip = document.createElement("div");
+        strip.className = "theme-swatch-strip";
+        preset.colors.forEach(hex => {
+          const chip = document.createElement("div");
+          chip.className = "theme-swatch-chip";
+          chip.style.background = hex;
+          strip.appendChild(chip);
+        });
+
+        const descEl = document.createElement("div");
+        descEl.className = "theme-option-desc";
+        descEl.textContent = preset.desc;
+
+        optCard.appendChild(top);
+        optCard.appendChild(strip);
+        optCard.appendChild(descEl);
+        container.appendChild(optCard);
+      });
     }
 
     function handleCastVote(pollIdx, optIdx, voterNameInputEl) {
@@ -3041,6 +3416,11 @@
 
       container.innerHTML = "";
       const key = state.activeView;
+      if (key === "theme") {
+        renderThemePage(container);
+        container.scrollTop = prevScroll;
+        return;
+      }
       if (key === "poll") {
         renderPollPage(container);
         container.scrollTop = prevScroll;
@@ -3171,7 +3551,11 @@
     }
 
     function renderAll() {
+      applyThemePreset(state.themePreset);
+      updateOnlineCountUI();
+
       const labels = {
+        theme: "版面風格選擇",
         notes: "注意事項",
         stay: "住宿尾款與房型",
         pricing: "租車與水上活動價目",
@@ -3221,6 +3605,7 @@
       activeNavSlotIdx = 0;
       lastEmbedUrl = "";
       document.getElementById("navDropdown").classList.remove("open");
+      if (window._heartbeatPresence) window._heartbeatPresence();
       renderAll();
       const activeQuickTab = document.querySelector(`.quick-tab[data-view="${viewName}"]`);
       if (activeQuickTab) {
@@ -3319,6 +3704,7 @@
     });
 
     window.addEventListener("beforeunload", (e) => {
+      if (window._leavePresence) window._leavePresence();
       if (isEditing) {
         e.preventDefault();
         e.returnValue = "";
@@ -3441,7 +3827,14 @@
     });
 
     document.addEventListener("visibilitychange", () => {
-      if (!document.hidden) resetViewportAndLayout();
+      if (!document.hidden) {
+        resetViewportAndLayout();
+        if (window._heartbeatPresence) window._heartbeatPresence();
+      }
+    });
+
+    window.addEventListener("pagehide", () => {
+      if (window._leavePresence) window._leavePresence();
     });
 
     window.addEventListener("pageshow", resetViewportAndLayout);
@@ -3457,7 +3850,7 @@
 
   <script type="module">
     import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
-    import { getFirestore, doc, onSnapshot, setDoc } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+    import { getFirestore, doc, onSnapshot, setDoc, collection, deleteDoc } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
 
     const firebaseConfig = {
       projectId: "project-4310350545072047895",
@@ -3476,7 +3869,51 @@
       const app = initializeApp(firebaseConfig);
       const db = getFirestore(app);
       const tripDocRef = doc(db, "trips", "xiaoliuqiu-15-group-v10");
+      const viewersColRef = collection(tripDocRef, "viewers");
+      const myViewerId = getVoterDeviceId();
+      const myViewerDocRef = doc(viewersColRef, myViewerId);
       let ignoreNextSnapshot = false;
+
+      window._heartbeatPresence = async () => {
+        try {
+          await setDoc(myViewerDocRef, {
+            id: myViewerId,
+            activeView: state.activeView || "day1",
+            lastSeen: Date.now()
+          }, { merge: true });
+        } catch (err) {
+          console.warn("Presence heartbeat skipped:", err);
+        }
+      };
+
+      window._leavePresence = () => {
+        try {
+          deleteDoc(myViewerDocRef).catch(() => {});
+        } catch (e) {}
+      };
+
+      onSnapshot(viewersColRef, (snap) => {
+        const list = [];
+        snap.forEach((d) => {
+          const data = d.data() || {};
+          list.push({
+            id: d.id,
+            activeView: data.activeView || "day1",
+            lastSeen: Number(data.lastSeen) || 0
+          });
+        });
+        onlineViewersList = list;
+        updateOnlineCountUI();
+      }, (err) => {
+        console.warn("Presence listener skipped:", err);
+      });
+
+      window._heartbeatPresence();
+      setInterval(() => {
+        if (!document.hidden && window._heartbeatPresence) {
+          window._heartbeatPresence();
+        }
+      }, 25000);
 
       window._syncToFirebase = async (latestState) => {
         try {
