@@ -219,6 +219,63 @@
       color: #ffffff;
       border-color: #fde047;
     }
+    .edit-order-wrap {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      flex-shrink: 0;
+    }
+    .edit-order-input {
+      width: 50px;
+      padding: 2px 4px;
+      border: 1.5px solid #fbbf24;
+      border-radius: 7px;
+      background: #fffbeb;
+      color: #0f172a;
+      font-size: 13px;
+      font-weight: 900;
+      text-align: center;
+    }
+    .edit-order-apply-btn {
+      padding: 2px 7px;
+      border: 1px solid #f59e0b;
+      border-radius: 7px;
+      background: #fbbf24;
+      color: #0f172a;
+      font-size: 11px;
+      font-weight: 900;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+    .edit-sort-toolbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      background: var(--card);
+      border: 1.5px solid var(--title-chip-border);
+      border-radius: 10px;
+      padding: 8px 10px;
+      margin: 6px 0 8px;
+    }
+    .edit-sort-hint {
+      font-size: 12px;
+      font-weight: 800;
+      color: var(--muted);
+      line-height: 1.35;
+    }
+    .edit-sort-btn {
+      flex-shrink: 0;
+      padding: 6px 11px;
+      border-radius: 8px;
+      border: 1px solid #f59e0b;
+      background: linear-gradient(135deg, #fbbf24 0%, #f59e0b 100%);
+      color: #0f172a;
+      font-size: 12.5px;
+      font-weight: 900;
+      cursor: pointer;
+      white-space: nowrap;
+    }
     .edit-card-sub {
       font-size: 11px;
       font-weight: 700;
@@ -1912,6 +1969,7 @@
         if (Array.isArray(merged[k])) {
           merged[k] = merged[k].map((st, idx) => {
             const o = Object.assign({ navQuery: "", titleFont: "", titleAlign: "left", photoBgStyle: "warm", activeCoordSlot: 0 }, st || {});
+            delete o._editOrderNum;
             ensureNavLinks(o);
             ensureCoordSlots(o);
             resolveStopCoords(o, k, idx);
@@ -2361,11 +2419,128 @@
       renderAll();
     }
 
+    function syncTitleLeadingNumber(item, newNumber) {
+      if (!item || typeof item.title !== "string") return;
+      if (/^\d+\.\s*/.test(item.title)) {
+        item.title = item.title.replace(/^\d+\.\s*/, `${newNumber}. `);
+      }
+    }
+
+    function applyOrderedListWithTracking(list, key, orderedEntries) {
+      const curItem = list[state.currentIndex[key] || 0] || null;
+      const pvIdx = previewIndexMap[key];
+      const pvItem = (pvIdx !== null && pvIdx !== undefined) ? list[pvIdx] : null;
+      const selIdx = selectedCardIndexMap[key];
+      const selItem = (selIdx !== null && selIdx !== undefined) ? list[selIdx] : null;
+      const pickItem = (pickingIndex !== null && pickingIndex !== undefined) ? list[pickingIndex] : null;
+
+      orderedEntries.forEach((entry, newIdx) => {
+        delete entry.item._editOrderNum;
+        syncTitleLeadingNumber(entry.item, newIdx + 1);
+        list[newIdx] = entry.item;
+      });
+
+      if (curItem) {
+        const foundCur = list.indexOf(curItem);
+        state.currentIndex[key] = foundCur >= 0 ? foundCur : 0;
+      }
+      if (pvItem) {
+        const foundPv = list.indexOf(pvItem);
+        previewIndexMap[key] = foundPv >= 0 ? foundPv : null;
+      }
+      if (selItem) {
+        const foundSel = list.indexOf(selItem);
+        selectedCardIndexMap[key] = foundSel >= 0 ? foundSel : null;
+      }
+      if (pickItem) {
+        const foundPick = list.indexOf(pickItem);
+        pickingIndex = foundPick >= 0 ? foundPick : null;
+      }
+    }
+
+    function moveScheduleStopToNumber(list, key, fromIdx, targetNumberRaw) {
+      if (!Array.isArray(list) || !list.length) return;
+      const parsed = parseInt(String(targetNumberRaw).trim(), 10);
+      if (!Number.isFinite(parsed)) {
+        showToast("⚠️ 請輸入有效的號碼（1 ～ " + list.length + "）");
+        renderScheduleList();
+        return;
+      }
+      const clampedNum = Math.max(1, Math.min(list.length, parsed));
+      const toIdx = clampedNum - 1;
+      delete list[fromIdx]._editOrderNum;
+      if (toIdx === fromIdx) {
+        renderScheduleList();
+        return;
+      }
+
+      const curItem = list[state.currentIndex[key] || 0] || null;
+      const pvIdx = previewIndexMap[key];
+      const pvItem = (pvIdx !== null && pvIdx !== undefined) ? list[pvIdx] : null;
+      const selIdx = selectedCardIndexMap[key];
+      const selItem = (selIdx !== null && selIdx !== undefined) ? list[selIdx] : null;
+      const pickItem = (pickingIndex !== null && pickingIndex !== undefined) ? list[pickingIndex] : null;
+
+      const [moved] = list.splice(fromIdx, 1);
+      list.splice(toIdx, 0, moved);
+
+      list.forEach((st, i) => {
+        delete st._editOrderNum;
+        syncTitleLeadingNumber(st, i + 1);
+      });
+
+      if (curItem) {
+        const foundCur = list.indexOf(curItem);
+        state.currentIndex[key] = foundCur >= 0 ? foundCur : 0;
+      }
+      if (pvItem) {
+        const foundPv = list.indexOf(pvItem);
+        previewIndexMap[key] = foundPv >= 0 ? foundPv : null;
+      }
+      if (selItem) {
+        const foundSel = list.indexOf(selItem);
+        selectedCardIndexMap[key] = foundSel >= 0 ? foundSel : null;
+      }
+      if (pickItem) {
+        const foundPick = list.indexOf(pickItem);
+        pickingIndex = foundPick >= 0 ? foundPick : null;
+      }
+
+      saveLocalDraftOnly();
+      renderScheduleList();
+      renderMap();
+      showToast(`🔢 已將地點卡移至 #${clampedNum} 並更新排序`);
+    }
+
+    function sortScheduleStopsByEditedNumbers(list, key) {
+      if (!Array.isArray(list) || !list.length) return;
+      const entries = list.map((item, origIdx) => {
+        const raw = item._editOrderNum !== undefined ? item._editOrderNum : (origIdx + 1);
+        const num = Number(raw);
+        const validNum = Number.isFinite(num) ? num : (origIdx + 1);
+        return { item, origIdx, sortNum: validNum };
+      });
+      entries.sort((a, b) => {
+        if (a.sortNum !== b.sortNum) return a.sortNum - b.sortNum;
+        return a.origIdx - b.origIdx;
+      });
+      applyOrderedListWithTracking(list, key, entries);
+      saveLocalDraftOnly();
+      renderScheduleList();
+      renderMap();
+      showToast(`🔢 已依照號碼 #1 ～ #${list.length} 重新排列完成`);
+    }
+
     function moveScheduleStop(list, key, fromIdx, toIdx) {
       if (!Array.isArray(list) || toIdx < 0 || toIdx >= list.length) return;
       const temp = list[fromIdx];
       list[fromIdx] = list[toIdx];
       list[toIdx] = temp;
+
+      delete list[fromIdx]._editOrderNum;
+      delete list[toIdx]._editOrderNum;
+      syncTitleLeadingNumber(list[fromIdx], fromIdx + 1);
+      syncTitleLeadingNumber(list[toIdx], toIdx + 1);
 
       if (state.currentIndex[key] === fromIdx) state.currentIndex[key] = toIdx;
       else if (state.currentIndex[key] === toIdx) state.currentIndex[key] = fromIdx;
@@ -2477,7 +2652,24 @@
       const selRaw = selectedCardIndexMap[key];
       const litIdx = (selRaw !== null && selRaw !== undefined && list[selRaw]) ? selRaw : (pvIdx !== null ? pvIdx : curIdx);
 
-      if (isEditing) container.appendChild(createEditAppearancePanel(() => renderScheduleList()));
+      if (isEditing) {
+        container.appendChild(createEditAppearancePanel(() => renderScheduleList()));
+        if (list.length > 0) {
+          const sortBar = document.createElement("div");
+          sortBar.className = "edit-sort-toolbar";
+          const sortHint = document.createElement("div");
+          sortHint.className = "edit-sort-hint";
+          sortHint.textContent = `🔢 可修改每張地點卡號碼（#1 ～ #${list.length}），輸入後按 Enter 或點右側按鈕依號碼排序`;
+          const sortBtn = document.createElement("button");
+          sortBtn.type = "button";
+          sortBtn.className = "edit-sort-btn";
+          sortBtn.textContent = "🔢 依號碼排序";
+          sortBtn.addEventListener("click", () => sortScheduleStopsByEditedNumbers(list, key));
+          sortBar.appendChild(sortHint);
+          sortBar.appendChild(sortBtn);
+          container.appendChild(sortBar);
+        }
+      }
 
       if (state.activeView === "day3") {
         const bar = document.createElement("div"); bar.className = "plan-switch-bar";
@@ -2562,13 +2754,52 @@
 
           const cardHeader = document.createElement("div");
           cardHeader.className = "edit-card-header";
+
+          const orderWrap = document.createElement("div");
+          orderWrap.className = "edit-order-wrap";
+
           const badge = document.createElement("span");
           badge.className = "edit-card-badge" + (isCur ? " cur-badge" : "");
-          badge.textContent = isCur ? `📍 地點卡 #${idx + 1}（目前時間點）` : `📍 地點卡 #${idx + 1}`;
+          badge.textContent = isCur ? "📍 目前 # " : "📍 地點卡 #";
+
+          const numInput = document.createElement("input");
+          numInput.type = "number";
+          numInput.inputMode = "numeric";
+          numInput.min = "1";
+          numInput.max = String(list.length);
+          numInput.step = "1";
+          numInput.className = "edit-order-input";
+          numInput.value = item._editOrderNum !== undefined ? String(item._editOrderNum) : String(idx + 1);
+          numInput.title = `輸入 1 ～ ${list.length} 調整此地點卡順序`;
+          numInput.addEventListener("click", (e) => e.stopPropagation());
+          numInput.addEventListener("input", () => {
+            item._editOrderNum = numInput.value;
+          });
+          numInput.addEventListener("keydown", (e) => {
+            if (e.key === "Enter") {
+              e.preventDefault();
+              moveScheduleStopToNumber(list, key, idx, numInput.value);
+            }
+          });
+
+          const applyNumBtn = document.createElement("button");
+          applyNumBtn.type = "button";
+          applyNumBtn.className = "edit-order-apply-btn";
+          applyNumBtn.textContent = "排位";
+          applyNumBtn.title = "立即移動到此號碼位置";
+          applyNumBtn.addEventListener("click", (e) => {
+            e.stopPropagation();
+            moveScheduleStopToNumber(list, key, idx, numInput.value);
+          });
+
+          orderWrap.appendChild(badge);
+          orderWrap.appendChild(numInput);
+          orderWrap.appendChild(applyNumBtn);
+
           const subHint = document.createElement("span");
           subHint.className = "edit-card-sub";
           subHint.textContent = `${item.time || "未設時間"} · ${(item.title || "未命名地點").replace(/^\d+\.\s*/, "")}`;
-          cardHeader.appendChild(badge);
+          cardHeader.appendChild(orderWrap);
           cardHeader.appendChild(subHint);
           card.appendChild(cardHeader);
 
@@ -3187,6 +3418,10 @@
 
     document.getElementById("editToggleBtn").addEventListener("click", () => {
       if (isEditing) {
+        const activeK = getActiveScheduleKey();
+        if (activeK && Array.isArray(state[activeK]) && state[activeK].some(it => it._editOrderNum !== undefined)) {
+          sortScheduleStopsByEditedNumbers(state[activeK], activeK);
+        }
         isEditing = false; isAppearanceOpen = false; editSnapshot = null; pickingIndex = null;
         document.getElementById("pickBanner").classList.remove("show");
         saveState(true, "已儲存編輯內容並同步至雲端"); renderAll(); return;
