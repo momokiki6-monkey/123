@@ -176,7 +176,56 @@
     }
     body.fullscreen-editing .list-box,
     body.fullscreen-editing .info-page {
-      padding: 10px 12px 36px;
+      padding: 12px 12px 44px;
+    }
+
+    /* 編輯模式：讓每張地點卡擁有清楚獨立的區塊外框與分隔 */
+    body.fullscreen-editing .stop-card.editing-stop-card {
+      background: var(--card);
+      border: 2px solid var(--title-chip-border);
+      border-radius: 14px;
+      padding: 11px 12px 12px;
+      margin: 10px 0 14px;
+      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.32), inset 0 0 0 1px rgba(255, 255, 255, 0.08);
+      opacity: 1;
+    }
+    body.fullscreen-editing .stop-card.editing-stop-card.current {
+      border: 2.5px solid #fbbf24;
+      box-shadow: 0 0 0 2px rgba(251, 191, 36, 0.25), 0 8px 20px rgba(0, 0, 0, 0.38);
+    }
+    .edit-card-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding-bottom: 7px;
+      margin-bottom: 2px;
+      border-bottom: 1.5px dashed rgba(255, 255, 255, 0.18);
+    }
+    .edit-card-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      background: var(--title-chip-bg);
+      color: var(--title-text);
+      border: 1px solid var(--title-chip-border);
+      border-radius: 999px;
+      padding: 2px 9px;
+      font-size: 12px;
+      font-weight: 900;
+    }
+    .edit-card-badge.cur-badge {
+      background: #dc2626;
+      color: #ffffff;
+      border-color: #fde047;
+    }
+    .edit-card-sub {
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--muted);
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
     }
 
     .ext-browser-bar {
@@ -590,7 +639,7 @@
     .coord-slot-chip {
       border: 1px solid rgba(255, 255, 255, 0.45); background: rgba(15, 23, 42, 0.78); color: #f8fafc;
       border-radius: 6px; padding: 2px 6px; font-size: 9.5px; font-weight: 800; cursor: pointer;
-      white-space: nowrap; max-width: 96px; overflow: hidden; text-overflow: ellipsis;
+      white-space: nowrap; max-width: 96px; overflow: hidden; text-overflow: ellipsis; flex-shrink: 0;
     }
     .coord-slot-chip.active { background: #fbbf24; color: #0f172a; border-color: #ffffff; font-weight: 900; }
     .map-coord-chips-overlay {
@@ -646,8 +695,8 @@
     .mrt-row.is-selected .mrt-node { transform: scale(1.22); background: #fbbf24; border-color: #ffffff; box-shadow: 0 0 10px 3px rgba(251, 191, 36, 0.9); }
 
     .stop-card {
-      flex: 1; min-width: 0; background: var(--card); border-radius: 8px; padding: 4px 8px;
-      margin: 2px 0; border: 1px solid var(--border); cursor: pointer; position: relative;
+      flex: 1; min-width: 0; background: var(--card); border-radius: 8px; padding: 6px 8px;
+      margin: 3px 0; border: 1px solid var(--border); cursor: pointer; position: relative;
       box-shadow: 0 1px 2px rgba(0, 0, 0, 0.12); transition: border-color 0.15s ease, box-shadow 0.15s ease;
     }
     .stop-card.done-stop { border-color: var(--border); background: var(--done-bg); opacity: 0.85; }
@@ -830,13 +879,13 @@
     .poll-opt-edit-row { display: flex; align-items: center; gap: 6px; margin-top: 6px; }
     .poll-opt-edit-row .edit-input { flex: 1; padding: 6px 9px; font-size: 14px; }
 
-    .edit-row { display: flex; flex-direction: column; gap: 6px; margin-top: 2px; }
+    .edit-row { display: flex; flex-direction: column; gap: 7px; margin-top: 4px; }
     .nav-slots-box { background: #f1f5f9; border: 1px solid #cbd5e1; border-radius: 8px; padding: 7px 8px; display: flex; flex-direction: column; gap: 6px; }
-    .nav-slot-row { display: flex; align-items: center; gap: 5px; flex-wrap: nowrap; }
-    .nav-slot-label-in { width: 64px; padding: 6px 6px; border: 1.5px solid #94a3b8; border-radius: 7px; font-size: 12px; background: #fff; color: #0f172a; flex-shrink: 0; }
-    .nav-slot-query-in { flex: 1; min-width: 0; padding: 6px 8px; border: 1.5px solid #94a3b8; border-radius: 7px; font-size: 13px; background: #fff; color: #0f172a; }
+    .nav-slot-row { display: flex; align-items: center; gap: 5px; flex-wrap: wrap; background: #ffffff; border: 1px solid #e2e8f0; border-radius: 7px; padding: 5px 6px; }
+    .nav-slot-label-in { width: 58px; padding: 5px 6px; border: 1.5px solid #94a3b8; border-radius: 7px; font-size: 12px; background: #fff; color: #0f172a; flex-shrink: 0; }
+    .nav-slot-query-in { flex: 1 1 130px; min-width: 110px; padding: 5px 8px; border: 1.5px solid #94a3b8; border-radius: 7px; font-size: 13px; background: #fff; color: #0f172a; }
     .geocode-lookup-btn {
-      padding: 6px 8px; border-radius: 7px; border: 1px solid #0284c7; background: #e0f2fe;
+      padding: 5px 8px; border-radius: 7px; border: 1px solid #0284c7; background: #e0f2fe;
       color: #0369a1; font-size: 11.5px; font-weight: 800; cursor: pointer; white-space: nowrap; flex-shrink: 0;
     }
     .coord-status-bar {
@@ -852,6 +901,7 @@
     .edit-textarea { min-height: 64px; resize: vertical; }
     .edit-actions { display: flex; gap: 6px; margin-top: 4px; flex-wrap: wrap; }
     .mini-btn { padding: 6px 10px; border-radius: 7px; border: 1px solid #cbd5e1; background: #f1f5f9; font-size: 12.5px; font-weight: 700; cursor: pointer; color: #0f172a; }
+    .mini-btn:disabled { cursor: not-allowed; opacity: 0.45; }
     .mini-btn.pin { background: #fef3c7; border-color: #f59e0b; color: #92400e; }
     .mini-btn.gps { background: #e0f2fe; border-color: #0284c7; color: #0369a1; }
     .mini-btn.del { background: #fee2e2; border-color: #ef4444; color: #b91c1c; }
@@ -1019,7 +1069,7 @@
   <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" crossorigin=""></script>
   <script>
     const EDIT_PIN = "3701";
-    const STORAGE_KEY = "xlq_17_trip_v47";
+    const STORAGE_KEY = "xlq_17_trip_v48";
     const VOTER_NAME_KEY = "xlq_17_voter_name";
     const VOTER_DEVICE_KEY = "xlq_17_voter_device_id";
     const MAX_NAV_SLOTS = 5;
@@ -1162,7 +1212,7 @@
       { id: "", label: "跟隨全站", css: "" },
       { id: "sans", label: "黑體", css: '-apple-system, BlinkMacSystemFont, "Noto Sans TC", "Microsoft JhengHei", sans-serif' },
       { id: "serif", label: "明宋體", css: '"Noto Serif TC", "PMingLiU", Georgia, serif' },
-      { id: "rounded", label: "圓體", css: '"cwTeXYen", "Noto Sans TC", "Microsoft JhengHei", sans-serif' },
+      { id: "rounded", label: "圓體", css: '"cwTeXYen", "Noto Sans TC", "PingFang TC", sans-serif' },
       { id: "mono", label: "等寬", css: 'ui-monospace, "Cascadia Mono", monospace' }
     ];
 
@@ -1391,10 +1441,15 @@
 
       const googleSearchUrl = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(q)}`;
       const cleanedZip = q.replace(/^\d{3,6}\s*/, "").trim();
+
       const withoutHouseNum = cleanedZip
-        .replace(/\d+號.*$/, "")
+        .replace(/\d+(?:-\d+)?號.*$/, "")
         .replace(/之\d+.*$/, "")
         .replace(/\d+巷.*$/, "")
+        .trim();
+
+      const areaCore = withoutHouseNum
+        .replace(/屏東縣|琉球鄉|小琉球|杉福村|肚仔坪路/g, "")
         .trim();
 
       const rawCandidates = [
@@ -1403,13 +1458,21 @@
         withoutHouseNum
       ];
 
-      const ctxHasLiuqiu = /小琉球|琉球/.test(`${q} ${stopContextTitle}`);
-      if (ctxHasLiuqiu && !/琉球鄉|小琉球/.test(cleanedZip)) {
+      const ctxHasLiuqiu = /小琉球|琉球|杉福|肚仔坪/.test(`${q} ${stopContextTitle}`);
+      if (ctxHasLiuqiu) {
         rawCandidates.push(`屏東縣琉球鄉 ${cleanedZip}`);
         rawCandidates.push(`小琉球 ${cleanedZip}`);
         if (withoutHouseNum) {
           rawCandidates.push(`屏東縣琉球鄉 ${withoutHouseNum}`);
           rawCandidates.push(`小琉球 ${withoutHouseNum}`);
+        }
+        if (/肚仔坪/.test(`${q} ${stopContextTitle}`)) {
+          rawCandidates.push("屏東縣琉球鄉肚仔坪");
+          rawCandidates.push("小琉球肚仔坪");
+          rawCandidates.push("屏東縣琉球鄉杉福漁港");
+        }
+        if (areaCore) {
+          rawCandidates.push(`小琉球 ${areaCore}`);
         }
       } else if (!/台灣|臺灣|縣|市|區|鄉|鎮/.test(cleanedZip)) {
         rawCandidates.push(`${cleanedZip} 台灣`);
@@ -1530,7 +1593,7 @@
       const hasCoords = isValidTaiwanCoord(nLat, nLng);
       const inIslandBox = hasCoords && (nLat >= 22.305 && nLat <= 22.385 && nLng >= 120.33 && nLng <= 120.42);
       const isTaiwanMainlandName = /東港|左營|高雄|屏東|桃園|台中|台北|新北|台南|高鐵|華僑市場/.test(titleText);
-      const isLiuqiuName = /小琉球|琉球|白沙尾|白沙港|花瓶岩|美人洞|蛤板灣|厚石|杉福|望海亭|小蝌蚪|謐之境|海找冰|相思麵|梨小龍|寶哥|澎坊|禾豐|龍蝦洞|紅番石|白燈塔|老榕樹/.test(titleText);
+      const isLiuqiuName = /小琉球|琉球|白沙尾|白沙港|花瓶岩|美人洞|蛤板灣|厚石|杉福|肚仔坪|望海亭|小蝌蚪|謐之境|海找冰|相思麵|梨小龍|寶哥|澎坊|禾豐|龍蝦洞|紅番石|白燈塔|老榕樹/.test(titleText);
 
       if (hasCoords) {
         if (inIslandBox) return true;
@@ -1761,7 +1824,7 @@
         { phase: "行前準備與抵島接洽（10:00 – 11:30）", time: "10:00", group: "", title: "1. 【東港】電話預訂小蝌蚪起司餅（14:00 取）", image: "", navQuery: "東港碼頭", navLinks: [{ label: "導航", query: "東港碼頭" }], note: "撥打電話預訂小蝌蚪起司餅，預約下午 14:00 取貨。", lat: 22.4682, lng: 120.4472, titleFont: "", titleAlign: "left" },
         { phase: "", time: "11:00－11:30", group: "", title: "2. 抵達白沙尾觀光港：接洽車行與民宿", image: "", navQuery: "白沙尾觀光港", navLinks: [{ label: "導航", query: "白沙尾觀光港" }], note: "與車行接洽載行李、領取機車共 9 台，並向民宿確認水上活動與晚餐訂位。", lat: 22.3522, lng: 120.3818, titleFont: "", titleAlign: "left" },
         { phase: "第一階段：全員共同行動（12:00 – 14:15）", time: "12:00－12:45", group: "", title: "3. 小琉球香村滷味麵食館", image: "", navQuery: "小琉球香村滷味麵食館", navLinks: [{ label: "導航", query: "小琉球香村滷味麵食館" }], note: "午餐時間（45分鐘），12:45 準時出發。", lat: 22.3456, lng: 120.3782, titleFont: "", titleAlign: "left" },
-        { phase: "", time: "12:50－13:10", group: "", title: "4. 杉福生態廊道 ＆ 福祿壽囍鯛魚燒", image: "", navQuery: "杉福生態廊道", navLinks: [{ label: "導航", query: "杉福生態廊道" }], note: "外帶鯛魚燒、生態廊道拍照（停留約20分鐘）。", lat: 22.3418, lng: 120.3632, titleFont: "", titleAlign: "left" },
+        { phase: "", time: "12:50－13:10", group: "", title: "4. 杉福生態廊道（肚仔坪路61-5號）", image: "", navQuery: "屏東縣琉球鄉杉福村肚仔坪路61-5號", navLinks: [{ label: "導航", query: "屏東縣琉球鄉杉福村肚仔坪路61-5號" }], coordSlots: [{ label: "座標1", query: "屏東縣琉球鄉杉福村肚仔坪路61-5號", lat: 22.3418, lng: 120.3632 }], activeCoordSlot: 0, note: "地址：屏東縣琉球鄉杉福村肚仔坪路61-5號；外帶鯛魚燒、生態廊道拍照（停留約20分鐘）。", lat: 22.3418, lng: 120.3632, titleFont: "", titleAlign: "left" },
         { phase: "", time: "13:10－13:25", group: "", title: "5. 回「謐之境」民宿放行李＆換裝", image: "", navQuery: "小琉球謐之境", navLinks: [{ label: "導航", query: "小琉球謐之境" }], note: "12位獨木舟夥伴優先換裝、全員上廁所拿證件。", lat: 22.3396, lng: 120.3665, titleFont: "", titleAlign: "left" },
         { phase: "", time: "13:30－13:50", group: "", title: "6. 美人沙灘 ＆ 望海亭", image: "", navQuery: "小琉球望海亭", navLinks: [{ label: "導航", query: "小琉球望海亭" }], note: "找海龜拍照，13:50 準時離開。", lat: 22.3492, lng: 120.3698, titleFont: "", titleAlign: "left" },
         { phase: "", time: "14:00－14:15", group: "", title: "7. 小蝌蚪起司餅（14:00 取餐）", image: "", navQuery: "小蝌蚪起司餅", navLinks: [{ label: "導航", query: "小琉球起司餅" }], note: "領取預訂的小蝌蚪起司餅，隨後前往水上活動集合點。", lat: 22.3508, lng: 120.3806, titleFont: "", titleAlign: "left" },
@@ -2298,6 +2361,30 @@
       renderAll();
     }
 
+    function moveScheduleStop(list, key, fromIdx, toIdx) {
+      if (!Array.isArray(list) || toIdx < 0 || toIdx >= list.length) return;
+      const temp = list[fromIdx];
+      list[fromIdx] = list[toIdx];
+      list[toIdx] = temp;
+
+      if (state.currentIndex[key] === fromIdx) state.currentIndex[key] = toIdx;
+      else if (state.currentIndex[key] === toIdx) state.currentIndex[key] = fromIdx;
+
+      if (previewIndexMap[key] === fromIdx) previewIndexMap[key] = toIdx;
+      else if (previewIndexMap[key] === toIdx) previewIndexMap[key] = fromIdx;
+
+      if (selectedCardIndexMap[key] === fromIdx) selectedCardIndexMap[key] = toIdx;
+      else if (selectedCardIndexMap[key] === toIdx) selectedCardIndexMap[key] = fromIdx;
+
+      if (pickingIndex === fromIdx) pickingIndex = toIdx;
+      else if (pickingIndex === toIdx) pickingIndex = fromIdx;
+
+      saveLocalDraftOnly();
+      renderScheduleList();
+      renderMap();
+      showToast(toIdx < fromIdx ? "⬆️ 已將地點卡往上移動" : "⬇️ 已將地點卡往下移動");
+    }
+
     function createBackupAndResetControls() {
       const wrap = document.createElement("div");
       const bar = document.createElement("div"); bar.className = "backup-bar";
@@ -2471,12 +2558,26 @@
           container.appendChild(mrtRow);
         } else {
           const card = document.createElement("div");
-          card.className = "stop-card" + (isCur ? " current" : "");
+          card.className = "stop-card editing-stop-card" + (isCur ? " current" : "");
+
+          const cardHeader = document.createElement("div");
+          cardHeader.className = "edit-card-header";
+          const badge = document.createElement("span");
+          badge.className = "edit-card-badge" + (isCur ? " cur-badge" : "");
+          badge.textContent = isCur ? `📍 地點卡 #${idx + 1}（目前時間點）` : `📍 地點卡 #${idx + 1}`;
+          const subHint = document.createElement("span");
+          subHint.className = "edit-card-sub";
+          subHint.textContent = `${item.time || "未設時間"} · ${(item.title || "未命名地點").replace(/^\d+\.\s*/, "")}`;
+          cardHeader.appendChild(badge);
+          cardHeader.appendChild(subHint);
+          card.appendChild(cardHeader);
+
           const editRow = document.createElement("div"); editRow.className = "edit-row";
 
           const timeIn = document.createElement("input"); timeIn.className = "edit-input"; timeIn.value = item.time || ""; timeIn.placeholder = "時間";
           timeIn.addEventListener("input", () => {
             item.time = timeIn.value;
+            subHint.textContent = `${item.time || "未設時間"} · ${(item.title || "未命名地點").replace(/^\d+\.\s*/, "")}`;
             saveLocalDraftOnly();
             renderRightCallPanel();
           });
@@ -2484,6 +2585,7 @@
           const titleIn = document.createElement("input"); titleIn.className = "edit-input"; titleIn.value = item.title || ""; titleIn.placeholder = "目的地名稱";
           titleIn.addEventListener("input", () => {
             item.title = titleIn.value;
+            subHint.textContent = `${item.time || "未設時間"} · ${(item.title || "未命名地點").replace(/^\d+\.\s*/, "")}`;
             saveLocalDraftOnly();
             renderRightCallPanel();
           });
@@ -2510,23 +2612,25 @@
             addSlotBtn.type = "button";
             addSlotBtn.className = "geocode-lookup-btn";
             addSlotBtn.textContent = `＋ 新增座標（最多${MAX_NAV_SLOTS}個）`;
-            addSlotBtn.addEventListener("click", () => {
-              if (coordSlots.length >= MAX_NAV_SLOTS) {
+            addSlotBtn.addEventListener("click", (e) => {
+              e.stopPropagation();
+              const freshSlots = ensureCoordSlots(item);
+              if (freshSlots.length >= MAX_NAV_SLOTS) {
                 showToast(`最多只能新增 ${MAX_NAV_SLOTS} 組座標`);
                 return;
               }
-              const nextNum = coordSlots.length + 1;
-              coordSlots.push({
+              const nextNum = freshSlots.length + 1;
+              freshSlots.push({
                 label: `座標${nextNum}`,
                 query: "",
                 lat: null,
                 lng: null
               });
-              item.activeCoordSlot = coordSlots.length - 1;
+              item.activeCoordSlot = freshSlots.length - 1;
               saveLocalDraftOnly();
               renderScheduleList();
               renderMap();
-              showToast(`已新增「座標${nextNum}」，請輸入地址或地名並按🔍 Google查`);
+              showToast(`已新增「座標${nextNum}」（${freshSlots.length}/${MAX_NAV_SLOTS} 組）`);
             });
             slotHeader.appendChild(addSlotBtn);
           }
@@ -2543,7 +2647,8 @@
             selRadioBtn.className = "coord-slot-chip" + (sIdx === item.activeCoordSlot ? " active" : "");
             selRadioBtn.textContent = sIdx === item.activeCoordSlot ? "顯示中" : "設顯示";
             selRadioBtn.title = "切換此座標顯示在上方地圖";
-            selRadioBtn.addEventListener("click", () => {
+            selRadioBtn.addEventListener("click", (e) => {
+              e.stopPropagation();
               item.activeCoordSlot = sIdx;
               syncActiveCoordSlotToStop(item);
               saveLocalDraftOnly();
@@ -2616,7 +2721,8 @@
             lookupBtn.type = "button";
             lookupBtn.className = "geocode-lookup-btn";
             lookupBtn.textContent = "🔍 Google查";
-            lookupBtn.addEventListener("click", async () => {
+            lookupBtn.addEventListener("click", async (e) => {
+              e.stopPropagation();
               item.activeCoordSlot = sIdx;
               await geocodeStopAddress(item, qIn.value, coordStatus, false, sIdx);
             });
@@ -2630,21 +2736,24 @@
               const delSlotBtn = document.createElement("button");
               delSlotBtn.type = "button";
               delSlotBtn.className = "mini-btn del";
-              delSlotBtn.style.padding = "4px 6px";
-              delSlotBtn.textContent = "✕";
-              delSlotBtn.title = "刪除此座標";
-              delSlotBtn.addEventListener("click", () => {
-                coordSlots.splice(sIdx, 1);
-                coordSlots.forEach((sl, rIdx) => {
-                  if (/^座標\d+$/.test(sl.label || "")) sl.label = `座標${rIdx + 1}`;
+              delSlotBtn.style.padding = "4px 7px";
+              delSlotBtn.textContent = "✕ 刪除";
+              delSlotBtn.title = "刪除此組座標";
+              delSlotBtn.addEventListener("click", (e) => {
+                e.stopPropagation();
+                const freshSlots = ensureCoordSlots(item);
+                freshSlots.splice(sIdx, 1);
+                freshSlots.forEach((sl, rIdx) => {
+                  if (/^座標\d+$/.test((sl.label || "").trim())) sl.label = `座標${rIdx + 1}`;
                 });
-                if (item.activeCoordSlot >= coordSlots.length) {
-                  item.activeCoordSlot = Math.max(0, coordSlots.length - 1);
+                if (item.activeCoordSlot >= freshSlots.length) {
+                  item.activeCoordSlot = Math.max(0, freshSlots.length - 1);
                 }
                 syncActiveCoordSlotToStop(item);
                 saveLocalDraftOnly();
                 renderScheduleList();
                 renderMap();
+                showToast("已刪除座標組");
               });
               sRow.appendChild(delSlotBtn);
             }
@@ -2692,25 +2801,66 @@
 
           const acts = document.createElement("div"); acts.className = "edit-actions";
 
+          const moveUpBtn = document.createElement("button");
+          moveUpBtn.type = "button";
+          moveUpBtn.className = "mini-btn";
+          moveUpBtn.textContent = "⬆️ 上移";
+          moveUpBtn.disabled = idx === 0;
+          moveUpBtn.addEventListener("click", (e) => {
+            e.stopPropagation();
+            if (idx > 0) moveScheduleStop(list, key, idx, idx - 1);
+          });
+
+          const moveDownBtn = document.createElement("button");
+          moveDownBtn.type = "button";
+          moveDownBtn.className = "mini-btn";
+          moveDownBtn.textContent = "⬇️ 下移";
+          moveDownBtn.disabled = idx === list.length - 1;
+          moveDownBtn.addEventListener("click", (e) => {
+            e.stopPropagation();
+            if (idx < list.length - 1) moveScheduleStop(list, key, idx, idx + 1);
+          });
+
           const gpsFillBtn = document.createElement("button");
           gpsFillBtn.type = "button";
           gpsFillBtn.className = "mini-btn gps";
           gpsFillBtn.textContent = "📡 填入目前座標";
-          gpsFillBtn.addEventListener("click", () => {
+          gpsFillBtn.addEventListener("click", (e) => {
+            e.stopPropagation();
             fillCurrentGpsIntoStop(item, activeQueryInput, coordStatus);
           });
 
           const pinBtn = document.createElement("button"); pinBtn.type = "button"; pinBtn.className = "mini-btn pin";
           pinBtn.textContent = pickingIndex === idx ? "🎯 點擊上方地圖..." : "📍 地圖設位置";
-          pinBtn.addEventListener("click", () => {
+          pinBtn.addEventListener("click", (e) => {
+            e.stopPropagation();
             pickingIndex = pickingIndex === idx ? null : idx;
             document.getElementById("pickBanner").classList.toggle("show", pickingIndex !== null);
             renderScheduleList(); renderMap();
           });
 
           const delBtn = document.createElement("button"); delBtn.type = "button"; delBtn.className = "mini-btn del"; delBtn.textContent = "🗑️ 刪除";
-          delBtn.addEventListener("click", () => { list.splice(idx, 1); saveLocalDraftOnly(); renderScheduleList(); renderMap(); });
+          delBtn.addEventListener("click", (e) => {
+            e.stopPropagation();
+            list.splice(idx, 1);
+            if (pickingIndex === idx) {
+              pickingIndex = null;
+              document.getElementById("pickBanner").classList.remove("show");
+            } else if (pickingIndex !== null && pickingIndex > idx) {
+              pickingIndex -= 1;
+            }
+            const maxIdx = Math.max(0, list.length - 1);
+            if ((state.currentIndex[key] || 0) > maxIdx) state.currentIndex[key] = maxIdx;
+            previewIndexMap[key] = null;
+            selectedCardIndexMap[key] = null;
+            saveLocalDraftOnly();
+            renderScheduleList();
+            renderMap();
+            showToast("已刪除行程站點");
+          });
 
+          acts.appendChild(moveUpBtn);
+          acts.appendChild(moveDownBtn);
           acts.appendChild(gpsFillBtn);
           acts.appendChild(pinBtn);
           acts.appendChild(delBtn);
@@ -2733,6 +2883,7 @@
         addBtn.addEventListener("click", () => {
           list.push({ phase: "", time: "待定", group: "", title: "新目的地", image: "", photoBgStyle: "warm", navQuery: "", navLinks: [{ label: "導航", query: "" }], coordSlots: [{ label: "座標1", query: "", lat: 22.3522, lng: 120.3818 }], activeCoordSlot: 0, note: "", lat: 22.3522, lng: 120.3818, titleFont: "", titleAlign: "left" });
           saveLocalDraftOnly(); renderScheduleList(); renderMap();
+          showToast("已新增地點卡，可使用「⬆️ 上移」調整順序");
         });
         container.appendChild(addBtn);
         container.appendChild(createBackupAndResetControls());
@@ -3189,16 +3340,13 @@
           if (ignoreNextSnapshot) { ignoreNextSnapshot = false; return; }
           if (!isEditing) {
             const remote = JSON.parse(data.payload);
-            state = normalizeState(Object.assign({}, remote, {
-              activeView: state.activeView
-            }));
-            localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
-            renderAll();
+            state = normalizeState(Object.assign({}, remote, { activeView: state.activeView }));
+            saveLocalDraftOnly(); renderAll();
           }
         } else {
           document.getElementById("syncStatusText").textContent = "雲端已連線";
         }
-      }, () => { document.getElementById("syncStatusText").textContent = "本機模式"; });
+      });
     } catch (e) {}
   </script>
 </body>
