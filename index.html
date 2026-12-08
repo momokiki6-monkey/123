@@ -477,6 +477,12 @@
       padding: 9px 10px; border-radius: 8px; background: rgba(255,255,255,0.05);
       border: 1px solid var(--border); margin-bottom: 8px;
     }
+    .contact-edit-card {
+      padding: 10px; border-radius: 9px; background: rgba(255,255,255,0.06);
+      border: 1px solid var(--border); margin-bottom: 8px; display: flex; flex-direction: column; gap: 6px;
+    }
+    .contact-edit-top { display: flex; align-items: center; justify-content: space-between; gap: 6px; }
+    .contact-edit-label { font-size: 12px; font-weight: 900; color: var(--title-text); }
     .contact-info { min-width: 0; flex: 1; }
     .contact-name { font-size: 14px; font-weight: 900; color: var(--title-text); }
     .contact-sub { font-size: 12.5px; color: var(--muted); margin-top: 2px; word-break: break-word; }
@@ -1636,30 +1642,48 @@
       cCard.innerHTML = `<div class="info-time">快速聯絡</div><div class="info-title">📞 緊急與重要聯絡資訊</div>`;
       const contacts = state.contacts || [];
       contacts.forEach((ct, cIdx) => {
-        const row = document.createElement("div"); row.className = "contact-row";
-        row.innerHTML = `<div class="contact-info"><div class="contact-name">${ct.name}</div><div class="contact-sub">${ct.role || ""}${ct.phone ? "｜" + ct.phone : ""}${ct.note ? "（" + ct.note + "）" : ""}</div></div><div class="contact-actions"></div>`;
-        const acts = row.querySelector(".contact-actions");
-        if (ct.phone) {
-          const cleanTel = String(ct.phone).replace(/[^+\d]/g, "");
-          if (cleanTel) {
-            const tel = document.createElement("a"); tel.className = "action-chip-btn"; tel.href = `tel:${cleanTel}`; tel.textContent = "📞 撥打";
-            acts.appendChild(tel);
+        if (!isEditing) {
+          const row = document.createElement("div"); row.className = "contact-row";
+          row.innerHTML = `<div class="contact-info"><div class="contact-name">${ct.name}</div><div class="contact-sub">${ct.role || ""}${ct.phone ? "｜" + ct.phone : ""}${ct.note ? "（" + ct.note + "）" : ""}</div></div><div class="contact-actions"></div>`;
+          const acts = row.querySelector(".contact-actions");
+          if (ct.phone) {
+            const cleanTel = String(ct.phone).replace(/[^+\d]/g, "");
+            if (cleanTel) {
+              const tel = document.createElement("a"); tel.className = "action-chip-btn"; tel.href = `tel:${cleanTel}`; tel.textContent = "📞 撥打";
+              acts.appendChild(tel);
+            }
           }
-        }
-        const cp = document.createElement("button"); cp.type = "button"; cp.className = "action-chip-btn secondary"; cp.textContent = "複製";
-        cp.addEventListener("click", () => {
-          const txt = `${ct.name} ${ct.phone || ""} ${ct.note || ""}`.trim();
-          if (navigator.clipboard) navigator.clipboard.writeText(txt).catch(() => {});
-          showToast(`已複製：${ct.name}`);
-        });
-        acts.appendChild(cp);
-
-        if (isEditing) {
-          const delC = document.createElement("button"); delC.type = "button"; delC.className = "mini-btn del"; delC.style.padding = "4px 7px"; delC.textContent = "✕";
+          const cp = document.createElement("button"); cp.type = "button"; cp.className = "action-chip-btn secondary"; cp.textContent = "複製";
+          cp.addEventListener("click", () => {
+            const txt = `${ct.name} ${ct.phone || ""} ${ct.note || ""}`.trim();
+            if (navigator.clipboard) navigator.clipboard.writeText(txt).catch(() => {});
+            showToast(`已複製：${ct.name}`);
+          });
+          acts.appendChild(cp);
+          cCard.appendChild(row);
+        } else {
+          const editCard = document.createElement("div"); editCard.className = "contact-edit-card";
+          const topBar = document.createElement("div"); topBar.className = "contact-edit-top";
+          const lbl = document.createElement("span"); lbl.className = "contact-edit-label"; lbl.textContent = `✏️ 編輯聯絡項目 #${cIdx + 1}`;
+          const delC = document.createElement("button"); delC.type = "button"; delC.className = "mini-btn del"; delC.style.padding = "3px 8px"; delC.textContent = "✕ 刪除";
           delC.addEventListener("click", () => { contacts.splice(cIdx, 1); saveLocalDraftOnly(); renderInfoPage(); });
-          acts.appendChild(delC);
+          topBar.appendChild(lbl); topBar.appendChild(delC);
+
+          const nIn = document.createElement("input"); nIn.className = "edit-input"; nIn.value = ct.name || ""; nIn.placeholder = "聯絡單位／姓名";
+          nIn.addEventListener("input", () => { ct.name = nIn.value; saveLocalDraftOnly(); });
+
+          const rIn = document.createElement("input"); rIn.className = "edit-input"; rIn.value = ct.role || ""; rIn.placeholder = "類別／說明";
+          rIn.addEventListener("input", () => { ct.role = rIn.value; saveLocalDraftOnly(); });
+
+          const pIn = document.createElement("input"); pIn.className = "edit-input"; pIn.type = "tel"; pIn.value = ct.phone || ""; pIn.placeholder = "電話號碼";
+          pIn.addEventListener("input", () => { ct.phone = pIn.value; saveLocalDraftOnly(); });
+
+          const noteIn = document.createElement("input"); noteIn.className = "edit-input"; noteIn.value = ct.note || ""; noteIn.placeholder = "補充備註（選填）";
+          noteIn.addEventListener("input", () => { ct.note = noteIn.value; saveLocalDraftOnly(); });
+
+          editCard.appendChild(topBar); editCard.appendChild(nIn); editCard.appendChild(rIn); editCard.appendChild(pIn); editCard.appendChild(noteIn);
+          cCard.appendChild(editCard);
         }
-        cCard.appendChild(row);
       });
 
       if (isEditing) {
