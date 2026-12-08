@@ -246,13 +246,13 @@
 
     .map-schedule-wrap { flex: 1; display: flex; flex-direction: column; min-height: 0; overflow: hidden; }
 
-    /* 整合地圖卡＋預覽時間點卡＋當前時間點卡尺寸（略拉長，下方約顯示 6 個地點卡） */
+    /* 上半部：地圖卡（左 42%）＋ 預覽與當前時間卡（右 58%） */
     .map-call-split-row {
       flex-shrink: 0;
-      height: 296px;
-      min-height: 296px;
+      height: 304px;
+      min-height: 304px;
       display: grid;
-      grid-template-columns: 45% 55%;
+      grid-template-columns: 42% 58%;
       border-bottom: 1.5px solid var(--border);
       background: var(--bg);
       overflow: hidden;
@@ -363,7 +363,7 @@
     }
     .pick-banner.show { display: block; }
 
-    /* 右側面板：整合「預覽時間點卡（上）」＋「當前時間卡（下，照片在上方、文字與下站時間在下方）」 */
+    /* 右側面板：預覽時間點卡（上）＋ 當前時間卡（下，清楚分層與完整字體排序顯示） */
     .right-call-panel {
       height: 100%;
       padding: 6px;
@@ -381,10 +381,10 @@
       border: 1.5px solid #0284c7;
       border-left: 4px solid #0369a1;
       border-radius: 8px;
-      padding: 5px 7px;
+      padding: 5px 8px;
       display: flex;
       flex-direction: column;
-      gap: 2px;
+      gap: 3px;
       cursor: pointer;
     }
     .preview-mini-card.empty {
@@ -405,49 +405,123 @@
     .preview-mini-badge {
       background: #0369a1;
       color: #ffffff;
-      padding: 1px 5px;
+      padding: 1px 6px;
       border-radius: 999px;
-      font-size: 9.5px;
+      font-size: 10px;
       white-space: nowrap;
+      font-variant-numeric: tabular-nums;
     }
     .preview-mini-clear {
       border: none;
-      background: rgba(8, 47, 73, 0.14);
+      background: rgba(8, 47, 73, 0.16);
       color: #082f49;
       border-radius: 999px;
-      padding: 0 5px;
-      font-size: 9.5px;
+      padding: 1px 6px;
+      font-size: 10px;
       font-weight: 900;
       cursor: pointer;
+      flex-shrink: 0;
     }
     .preview-mini-title {
       font-size: 11.5px;
       font-weight: 900;
-      line-height: 1.25;
-      white-space: nowrap;
-      overflow: hidden;
-      text-overflow: ellipsis;
+      line-height: 1.3;
+      white-space: normal;
+      word-break: break-word;
+      overflow-wrap: anywhere;
     }
 
+    /* 重新排版的「當前時間卡」：1.狀態與時間列 -> 2.當前地點主標題 -> 3.照片(若有) -> 4.下一站完整預告 */
     .key-call-banner {
       flex: 1;
       min-height: 0;
-      background: linear-gradient(135deg, #fef08a 0%, #fde047 100%);
+      background: linear-gradient(160deg, #fffbeb 0%, #fef08a 48%, #fde047 100%);
       color: #451a03;
       border: 1.5px solid #d97706;
-      border-left: 4px solid #dc2626;
-      border-radius: 9px;
-      padding: 6px 7px;
+      border-left: 5px solid #dc2626;
+      border-radius: 10px;
+      padding: 7px 8px;
       display: flex;
       flex-direction: column;
       justify-content: space-between;
-      gap: 4px;
+      gap: 6px;
       cursor: pointer;
-      overflow: hidden;
+      overflow-y: auto;
+      scrollbar-width: thin;
+      box-shadow: 0 3px 10px rgba(0, 0, 0, 0.22);
+    }
+
+    /* 1. 頂部狀態列：左側「當前時間 + 站序」、右側「時段膠囊」 */
+    .key-call-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 4px;
+      flex-wrap: wrap;
+      padding-bottom: 5px;
+      border-bottom: 1px dashed rgba(180, 83, 9, 0.35);
+      flex-shrink: 0;
+    }
+    .key-call-status-group {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+    }
+    .key-call-tag {
+      background: #dc2626;
+      color: #ffffff;
+      font-size: 10.5px;
+      font-weight: 900;
+      padding: 2px 7px;
+      border-radius: 999px;
+      letter-spacing: 0.3px;
+      white-space: nowrap;
+    }
+    .key-call-step {
+      background: rgba(180, 83, 9, 0.14);
+      color: #78350f;
+      border: 1px solid rgba(180, 83, 9, 0.3);
+      font-size: 10px;
+      font-weight: 900;
+      padding: 1px 6px;
+      border-radius: 999px;
+      font-variant-numeric: tabular-nums;
+      white-space: nowrap;
+    }
+    .key-call-time {
+      background: #451a03;
+      color: #fef08a;
+      font-size: 11px;
+      font-weight: 900;
+      padding: 2px 7px;
+      border-radius: 6px;
+      font-variant-numeric: tabular-nums;
+      white-space: nowrap;
+      box-shadow: 0 1px 2px rgba(0, 0, 0, 0.18);
+    }
+
+    /* 2. 中間核心區塊：當前地點主標題（完整顯示不截斷）＋ 照片 */
+    .key-call-body {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      gap: 5px;
+      min-height: 0;
+    }
+    .key-call-main {
+      font-size: 13.5px;
+      font-weight: 900;
+      color: #290e02;
+      line-height: 1.38;
+      letter-spacing: 0.2px;
+      white-space: normal;
+      word-break: break-word;
+      overflow-wrap: anywhere;
     }
     .key-call-photo-top {
       width: 100%;
-      height: 68px;
+      height: 54px;
       flex-shrink: 0;
       object-fit: cover;
       border-radius: 6px;
@@ -456,58 +530,37 @@
       display: block;
       cursor: zoom-in;
     }
-    .key-call-top {
+
+    /* 3. 底部下一站預告框：時間與站名分層完整排列 */
+    .key-call-next-box {
+      flex-shrink: 0;
+      background: rgba(255, 255, 255, 0.86);
+      border: 1px solid rgba(180, 83, 9, 0.42);
+      border-left: 3.5px solid #d97706;
+      border-radius: 7px;
+      padding: 4px 7px;
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+    .key-call-next-header {
       display: flex;
       align-items: center;
       justify-content: space-between;
       gap: 4px;
-      flex-wrap: wrap;
-    }
-    .key-call-tag {
-      background: #dc2626;
-      color: #ffffff;
-      font-size: 9.5px;
-      font-weight: 900;
-      padding: 1px 6px;
-      border-radius: 999px;
-      white-space: nowrap;
-    }
-    .key-call-time {
-      background: #451a03;
-      color: #fef08a;
       font-size: 10.5px;
       font-weight: 900;
-      padding: 1px 6px;
-      border-radius: 5px;
+      color: #9a3412;
       font-variant-numeric: tabular-nums;
-      white-space: nowrap;
     }
-    .key-call-next-time {
-      display: flex;
-      align-items: center;
-      gap: 4px;
-      background: rgba(255, 255, 255, 0.72);
-      border: 1px solid rgba(180, 83, 9, 0.35);
-      color: #78350f;
-      border-radius: 6px;
-      padding: 2px 6px;
-      font-size: 10px;
+    .key-call-next-title {
+      font-size: 11.5px;
       font-weight: 800;
-      line-height: 1.2;
-      white-space: nowrap;
-      overflow: hidden;
-      text-overflow: ellipsis;
-    }
-    .key-call-main {
-      font-size: 12.5px;
-      font-weight: 900;
       color: #451a03;
       line-height: 1.3;
-      display: -webkit-box;
-      -webkit-line-clamp: 3;
-      -webkit-box-orient: vertical;
-      overflow: hidden;
+      white-space: normal;
       word-break: break-word;
+      overflow-wrap: anywhere;
     }
 
     .list-box, .info-page {
@@ -518,7 +571,6 @@
       background-size: 175px 175px, 100% 100%;
       background-attachment: local, scroll;
     }
-    /* 精簡垂直間距與卡片高度，讓下方約可顯示 6 張地點卡 */
     .list-box { flex: 1; overflow-y: auto; padding: 6px 10px 18px; -webkit-overflow-scrolling: touch; }
 
     .plan-switch-bar { display: flex; gap: 6px; margin-bottom: 6px; background: var(--card); padding: 4px; border-radius: 9px; border: 1px solid var(--border); }
@@ -1348,7 +1400,7 @@
       packingItems: DEFAULT_PACKING_ITEMS.slice(),
       contacts: DEFAULT_CONTACTS.slice(),
       notes: [
-        { time: "行前必備", title: "證件、現金與個人裝備", body: "1. 務必攜帶身分證／健保卡（搭船、水上活動報到、免稅店結帳與碼頭提貨皆需查驗）。\n2. 部分餐飲與水上活動加購建議備妥現金。\n3. 戲水衣物、防曬用品、換洗衣物與個人常備藥品請依個人需求準備。", bgColor: "", borderColor: "", textColor: "" },
+        { time: "行前必備", title: "證件、現金與個人裝備", body: "1. 務必攜帶身分證／健保卡（搭船、水上活動報到、免稅店提貨皆需查驗）。\n2. 部分餐飲與水上活動加購建議備妥現金。\n3. 戲水衣物、防曬用品、換洗衣物與個人常備藥品請依個人需求準備。", bgColor: "", borderColor: "", textColor: "" },
         { time: "分組與集合", title: "17人分組與時間控管", body: "1. 行程中部分時段將依人數與項目分組進行，集合與報到請務必提前抵達。\n2. 第3天前往澎坊免稅店結帳，請務必於開船前 1 小時完成，並留足還車、取行李與提貨時間。", bgColor: "", borderColor: "", textColor: "" },
         { time: "安全與環保", title: "海上活動安全與生態維護", body: "1. 參與玻璃船、獨木舟、深潛或浮潛時，請全程聽從教練指示並穿戴救生裝備。\n2. 觀察海龜與潮間帶生態時請保持距離、不觸碰、不餵食。", bgColor: "", borderColor: "", textColor: "" }
       ],
@@ -1623,22 +1675,49 @@
       }
       panel.appendChild(pvCard);
 
-      /* 2. 當前時間卡（照片上方、當前時間＋下個地點時間＋標題下方） */
+      /* 2. 當前時間卡（清楚分層：狀態＋站序＋時間 -> 當前地點主標題 -> 照片 -> 下一站預告框） */
       const curStop = info.curStop;
       const curTime = curStop.time || "待定";
       const curTitle = curStop.title.replace(/^\d+\.\s*/, "");
       const curNote = (curStop.note || "").trim();
       const curPhoto = curStop.image || "";
-      const nextTimeText = info.curNextStop
-        ? `⏭️ 下站時間：${info.curNextStop.time || "待定"}（${info.curNextStop.title.replace(/^\d+\.\s*/, "")}）`
-        : "⏭️ 下站時間：已是本日最後一站";
+      const stepText = `第 ${info.curIdx + 1}/${info.list.length} 站`;
+
+      const nextStopTime = info.curNextStop ? (info.curNextStop.time || "待定") : "";
+      const nextStopTitle = info.curNextStop
+        ? info.curNextStop.title.replace(/^\d+\.\s*/, "")
+        : "已是本日最後一站";
+      const nextDetailLine = info.curNextStop
+        ? `⏭️ 下一站（${nextStopTime}）：${nextStopTitle}`
+        : "⏭️ 下一站：已是本日最後一站";
 
       const banner = document.createElement("div");
       banner.className = "key-call-banner";
       banner.title = "點擊查看詳細內容與放大圖片";
       banner.addEventListener("click", () => {
-        openLightbox(curPhoto, `${curTime}｜${curTitle}`, `${nextTimeText}\n${curNote || "無額外內容細項"}`);
+        openLightbox(curPhoto, `${curTime}｜${curTitle}`, `${nextDetailLine}\n${curNote || "無額外內容細項"}`);
       });
+
+      /* 第1層：狀態與時間列 */
+      const topRow = document.createElement("div");
+      topRow.className = "key-call-top";
+      topRow.innerHTML = `
+        <div class="key-call-status-group">
+          <span class="key-call-tag">📍 當前時間</span>
+          <span class="key-call-step">${stepText}</span>
+        </div>
+        <span class="key-call-time">⏰ ${curTime}</span>
+      `;
+      banner.appendChild(topRow);
+
+      /* 第2層：當前地點完整標題與照片 */
+      const bodyWrap = document.createElement("div");
+      bodyWrap.className = "key-call-body";
+
+      const mainTitle = document.createElement("div");
+      mainTitle.className = "key-call-main";
+      mainTitle.textContent = curTitle;
+      bodyWrap.appendChild(mainTitle);
 
       if (curPhoto) {
         const img = document.createElement("img");
@@ -1648,25 +1727,29 @@
         img.loading = "lazy";
         img.addEventListener("click", (e) => {
           e.stopPropagation();
-          openLightbox(curPhoto, `${curTime}｜${curTitle}`, `${nextTimeText}\n${curNote}`);
+          openLightbox(curPhoto, `${curTime}｜${curTitle}`, `${nextDetailLine}\n${curNote}`);
         });
-        banner.appendChild(img);
+        bodyWrap.appendChild(img);
       }
+      banner.appendChild(bodyWrap);
 
-      const topRow = document.createElement("div");
-      topRow.className = "key-call-top";
-      topRow.innerHTML = `<span class="key-call-tag">📍 當前時間</span><span class="key-call-time">⏰ ${curTime}</span>`;
-      banner.appendChild(topRow);
+      /* 第3層：下一站完整預告區塊 */
+      const nextBox = document.createElement("div");
+      nextBox.className = "key-call-next-box";
 
-      const nextTimeRow = document.createElement("div");
-      nextTimeRow.className = "key-call-next-time";
-      nextTimeRow.textContent = nextTimeText;
-      banner.appendChild(nextTimeRow);
+      const nextHeader = document.createElement("div");
+      nextHeader.className = "key-call-next-header";
+      nextHeader.innerHTML = info.curNextStop
+        ? `<span>⏭️ 下一站</span><span>${nextStopTime}</span>`
+        : `<span>⏭️ 行程進度</span><span>最終站</span>`;
 
-      const mainTitle = document.createElement("div");
-      mainTitle.className = "key-call-main";
-      mainTitle.textContent = curTitle;
-      banner.appendChild(mainTitle);
+      const nextTitleEl = document.createElement("div");
+      nextTitleEl.className = "key-call-next-title";
+      nextTitleEl.textContent = nextStopTitle;
+
+      nextBox.appendChild(nextHeader);
+      nextBox.appendChild(nextTitleEl);
+      banner.appendChild(nextBox);
 
       panel.appendChild(banner);
     }
@@ -1987,7 +2070,6 @@
           mrtRow.appendChild(card);
           container.appendChild(mrtRow);
         } else {
-          /* 編輯模式：修改時不重建 DOM，避免小鍵盤跳開 */
           const card = document.createElement("div");
           card.className = "stop-card" + (isCur ? " current" : "");
           const editRow = document.createElement("div"); editRow.className = "edit-row";
