@@ -545,7 +545,6 @@
       white-space: nowrap;
     }
 
-
     .key-call-body {
       flex: 1;
       display: flex;
@@ -565,7 +564,6 @@
       overflow-wrap: anywhere;
     }
 
-    /* 照片比例修改：16:10 比例，完整顯示主體不壓扁＋多款照片背景風格 */
     .key-call-photo-frame {
       width: 100%;
       aspect-ratio: 16 / 10;
@@ -581,119 +579,37 @@
       cursor: zoom-in;
       transition: background 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
     }
-    .key-call-photo-frame.photo-bg-warm {
-      background: linear-gradient(135deg, #fef3c7 0%, #fde68a 100%);
-      border-color: #d97706;
-    }
-    .key-call-photo-frame.photo-bg-ocean {
-      background: linear-gradient(135deg, #e0f2fe 0%, #bae6fd 100%);
-      border-color: #0284c7;
-      box-shadow: inset 0 0 0 1px rgba(2, 132, 199, 0.25);
-    }
-    .key-call-photo-frame.photo-bg-mint {
-      background: linear-gradient(135deg, #ccfbf1 0%, #99f6e4 100%);
-      border-color: #0d9488;
-      box-shadow: inset 0 0 0 1px rgba(13, 148, 136, 0.25);
-    }
-    .key-call-photo-frame.photo-bg-sunset {
-      background: linear-gradient(135deg, #ffedd5 0%, #fed7aa 100%);
-      border-color: #ea580c;
-      box-shadow: inset 0 0 0 1px rgba(234, 88, 12, 0.25);
-    }
-    .key-call-photo-frame.photo-bg-night {
-      background: linear-gradient(135deg, #0f172a 0%, #1e293b 100%);
-      border-color: #fbbf24;
-      box-shadow: inset 0 0 0 1px rgba(251, 191, 36, 0.35);
-    }
-    .key-call-photo-top {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      object-position: center;
-      display: block;
-    }
-    .coord-switcher-bar {
-      display: flex;
-      align-items: center;
-      gap: 4px;
-      flex-wrap: wrap;
-      margin-bottom: 4px;
-      z-index: 810;
-    }
+    .key-call-photo-frame.photo-bg-warm { background: linear-gradient(135deg, #fef3c7 0%, #fde68a 100%); border-color: #d97706; }
+    .key-call-photo-frame.photo-bg-ocean { background: linear-gradient(135deg, #e0f2fe 0%, #bae6fd 100%); border-color: #0284c7; box-shadow: inset 0 0 0 1px rgba(2, 132, 199, 0.25); }
+    .key-call-photo-frame.photo-bg-mint { background: linear-gradient(135deg, #ccfbf1 0%, #99f6e4 100%); border-color: #0d9488; box-shadow: inset 0 0 0 1px rgba(13, 148, 136, 0.25); }
+    .key-call-photo-frame.photo-bg-sunset { background: linear-gradient(135deg, #ffedd5 0%, #fed7aa 100%); border-color: #ea580c; box-shadow: inset 0 0 0 1px rgba(234, 88, 12, 0.25); }
+    .key-call-photo-frame.photo-bg-night { background: linear-gradient(135deg, #0f172a 0%, #1e293b 100%); border-color: #fbbf24; box-shadow: inset 0 0 0 1px rgba(251, 191, 36, 0.35); }
+    .key-call-photo-top { width: 100%; height: 100%; object-fit: cover; object-position: center; display: block; }
+
+    .coord-switcher-bar { display: flex; align-items: center; gap: 4px; flex-wrap: wrap; margin-bottom: 4px; z-index: 810; }
     .coord-slot-chip {
-      border: 1px solid rgba(255, 255, 255, 0.45);
-      background: rgba(15, 23, 42, 0.78);
-      color: #f8fafc;
-      border-radius: 6px;
-      padding: 2px 6px;
-      font-size: 9.5px;
-      font-weight: 800;
-      cursor: pointer;
-      white-space: nowrap;
-      max-width: 96px;
-      overflow: hidden;
-      text-overflow: ellipsis;
+      border: 1px solid rgba(255, 255, 255, 0.45); background: rgba(15, 23, 42, 0.78); color: #f8fafc;
+      border-radius: 6px; padding: 2px 6px; font-size: 9.5px; font-weight: 800; cursor: pointer;
+      white-space: nowrap; max-width: 96px; overflow: hidden; text-overflow: ellipsis;
     }
-    .coord-slot-chip.active {
-      background: #fbbf24;
-      color: #0f172a;
-      border-color: #ffffff;
-      font-weight: 900;
-    }
+    .coord-slot-chip.active { background: #fbbf24; color: #0f172a; border-color: #ffffff; font-weight: 900; }
     .map-coord-chips-overlay {
-      position: absolute;
-      top: 34px;
-      left: 6px;
-      right: 6px;
-      z-index: 815;
-      display: flex;
-      align-items: center;
-      gap: 3px;
-      flex-wrap: nowrap;
-      overflow-x: auto;
-      scrollbar-width: none;
+      position: absolute; top: 34px; left: 6px; right: 6px; z-index: 815;
+      display: flex; align-items: center; gap: 3px; flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none;
     }
     .map-coord-chips-overlay::-webkit-scrollbar { display: none; }
 
-    /* 下一站時間比對條 */
     .next-stop-compare-box {
-      flex-shrink: 0;
-      background: rgba(255, 255, 255, 0.72);
-      border: 1px solid rgba(180, 83, 9, 0.35);
-      border-radius: 6px;
-      padding: 3px 6px;
-      font-size: 10px;
-      line-height: 1.3;
-      color: #451a03;
-      display: flex;
-      flex-direction: column;
-      gap: 1.5px;
+      flex-shrink: 0; background: rgba(255, 255, 255, 0.72); border: 1px solid rgba(180, 83, 9, 0.35);
+      border-radius: 6px; padding: 3px 6px; font-size: 10px; line-height: 1.3; color: #451a03;
+      display: flex; flex-direction: column; gap: 1.5px;
     }
-    .next-stop-compare-row {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 4px;
-      font-weight: 800;
-    }
-    .next-cmp-badge {
-      padding: 0.5px 5px;
-      border-radius: 999px;
-      font-size: 9px;
-      font-weight: 900;
-      white-space: nowrap;
-    }
+    .next-stop-compare-row { display: flex; align-items: center; justify-content: space-between; gap: 4px; font-weight: 800; }
+    .next-cmp-badge { padding: 0.5px 5px; border-radius: 999px; font-size: 9px; font-weight: 900; white-space: nowrap; }
     .next-cmp-badge.soon { background: #dcfce7; color: #166534; border: 1px solid #86efac; }
     .next-cmp-badge.overdue { background: #fee2e2; color: #991b1b; border: 1px solid #fca5a5; }
     .next-cmp-badge.neutral { background: #e0f2fe; color: #075985; border: 1px solid #7dd3fc; }
-    .next-stop-name-line {
-      font-size: 9.5px;
-      font-weight: 700;
-      color: #78350f;
-      white-space: nowrap;
-      overflow: hidden;
-      text-overflow: ellipsis;
-    }
+    .next-stop-name-line { font-size: 9.5px; font-weight: 700; color: #78350f; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 
     .list-box, .info-page {
       background-color: var(--bg);
@@ -714,113 +630,36 @@
     }
     .phase-divider:first-child { margin-top: 0; }
 
-    .mrt-row {
-      position: relative;
-      display: flex;
-      align-items: stretch;
-      gap: 7px;
-      min-height: 38px;
-    }
-    .mrt-rail-col {
-      position: relative;
-      width: 18px;
-      flex-shrink: 0;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-    }
-    .mrt-rail-col::before {
-      content: "";
-      position: absolute;
-      top: 0;
-      bottom: 50%;
-      left: 50%;
-      width: 3px;
-      transform: translateX(-50%);
-      background: var(--title-chip-border);
-      opacity: 0.55;
-    }
-    .mrt-rail-col::after {
-      content: "";
-      position: absolute;
-      top: 50%;
-      bottom: 0;
-      left: 50%;
-      width: 3px;
-      transform: translateX(-50%);
-      background: var(--title-chip-border);
-      opacity: 0.55;
-    }
-    .mrt-row.first-in-list .mrt-rail-col::before,
-    .mrt-row.after-phase .mrt-rail-col::before {
-      display: none;
-    }
-    .mrt-row.last-in-list .mrt-rail-col::after,
-    .mrt-row.before-phase .mrt-rail-col::after {
-      display: none;
-    }
+    .mrt-row { position: relative; display: flex; align-items: stretch; gap: 7px; min-height: 38px; }
+    .mrt-rail-col { position: relative; width: 18px; flex-shrink: 0; display: flex; align-items: center; justify-content: center; }
+    .mrt-rail-col::before { content: ""; position: absolute; top: 0; bottom: 50%; left: 50%; width: 3px; transform: translateX(-50%); background: var(--title-chip-border); opacity: 0.55; }
+    .mrt-rail-col::after { content: ""; position: absolute; top: 50%; bottom: 0; left: 50%; width: 3px; transform: translateX(-50%); background: var(--title-chip-border); opacity: 0.55; }
+    .mrt-row.first-in-list .mrt-rail-col::before, .mrt-row.after-phase .mrt-rail-col::before { display: none; }
+    .mrt-row.last-in-list .mrt-rail-col::after, .mrt-row.before-phase .mrt-rail-col::after { display: none; }
 
     .mrt-node {
-      position: relative;
-      z-index: 2;
-      width: 13px;
-      height: 13px;
-      border-radius: 50%;
-      background: var(--card);
-      border: 3px solid var(--title-chip-border);
+      position: relative; z-index: 2; width: 13px; height: 13px; border-radius: 50%;
+      background: var(--card); border: 3px solid var(--title-chip-border);
       transition: transform 0.15s ease, background-color 0.15s ease, box-shadow 0.15s ease;
     }
-    .mrt-row.is-current .mrt-node {
-      background: #dc2626;
-      border-color: #fde047;
-      box-shadow: 0 0 0 3px rgba(220, 38, 38, 0.35);
-    }
-    .mrt-row.is-selected .mrt-node {
-      transform: scale(1.22);
-      background: #fbbf24;
-      border-color: #ffffff;
-      box-shadow: 0 0 10px 3px rgba(251, 191, 36, 0.9);
-    }
+    .mrt-row.is-current .mrt-node { background: #dc2626; border-color: #fde047; box-shadow: 0 0 0 3px rgba(220, 38, 38, 0.35); }
+    .mrt-row.is-selected .mrt-node { transform: scale(1.22); background: #fbbf24; border-color: #ffffff; box-shadow: 0 0 10px 3px rgba(251, 191, 36, 0.9); }
 
     .stop-card {
-      flex: 1;
-      min-width: 0;
-      background: var(--card);
-      border-radius: 8px;
-      padding: 4px 8px;
-      margin: 2px 0;
-      border: 1px solid var(--border);
-      cursor: pointer;
-      position: relative;
-      box-shadow: 0 1px 2px rgba(0, 0, 0, 0.12);
-      transition: border-color 0.15s ease, box-shadow 0.15s ease;
+      flex: 1; min-width: 0; background: var(--card); border-radius: 8px; padding: 4px 8px;
+      margin: 2px 0; border: 1px solid var(--border); cursor: pointer; position: relative;
+      box-shadow: 0 1px 2px rgba(0, 0, 0, 0.12); transition: border-color 0.15s ease, box-shadow 0.15s ease;
     }
-    .stop-card.done-stop {
-      border-color: var(--border);
-      background: var(--done-bg);
-      opacity: 0.85;
-    }
-    .stop-card.current {
-      border: 1.5px solid #f59e0b;
-      border-left: 5px solid #dc2626;
-      opacity: 1;
-    }
+    .stop-card.done-stop { border-color: var(--border); background: var(--done-bg); opacity: 0.85; }
+    .stop-card.current { border: 1.5px solid #f59e0b; border-left: 5px solid #dc2626; opacity: 1; }
     .stop-card.selected-lit {
-      border: 2px solid #fbbf24 !important;
-      border-left: 5px solid #f59e0b !important;
+      border: 2px solid #fbbf24 !important; border-left: 5px solid #f59e0b !important;
       background: linear-gradient(135deg, #fffbeb 0%, #fef08a 100%) !important;
       box-shadow: 0 0 14px rgba(251, 191, 36, 0.65), 0 2px 8px rgba(217, 119, 6, 0.35) !important;
       opacity: 1 !important;
     }
-    .stop-card.selected-lit .stop-title-box {
-      background: rgba(255, 255, 255, 0.85) !important;
-      border-color: #d97706 !important;
-      border-left: 4px solid #dc2626 !important;
-    }
-    .stop-card.selected-lit .stop-title {
-      color: #451a03 !important;
-      font-weight: 900;
-    }
+    .stop-card.selected-lit .stop-title-box { background: rgba(255, 255, 255, 0.85) !important; border-color: #d97706 !important; border-left: 4px solid #dc2626 !important; }
+    .stop-card.selected-lit .stop-title { color: #451a03 !important; font-weight: 900; }
 
     .stop-top { display: flex; align-items: center; justify-content: space-between; gap: 6px; }
     .stop-main { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 2px; }
@@ -831,52 +670,17 @@
       border-left: 3.5px solid var(--title-chip-border); border-radius: 6px; padding: 3px 7px;
     }
     .stop-title { font-size: 13px; font-weight: 800; color: var(--title-text); line-height: 1.28; word-break: break-word; flex: 1; }
-    .stop-lit-badge {
-      display: none; flex-shrink: 0;
-      background: #dc2626; color: #ffffff; font-size: 9.5px; font-weight: 900;
-      padding: 1px 6px; border-radius: 999px;
-    }
+    .stop-lit-badge { display: none; flex-shrink: 0; background: #dc2626; color: #ffffff; font-size: 9.5px; font-weight: 900; padding: 1px 6px; border-radius: 999px; }
     .stop-card.selected-lit .stop-lit-badge { display: inline-block; }
 
     .stop-card.done-stop .stop-title-box { background: var(--done-title-bg); border-color: var(--border); border-left-color: #64748b; }
     .stop-card.done-stop .stop-title { color: var(--done-title-text); }
 
-    .title-style-panel {
-      background: #f8fafc;
-      border: 1px solid #cbd5e1;
-      border-radius: 8px;
-      padding: 7px 9px;
-      display: flex;
-      flex-direction: column;
-      gap: 6px;
-    }
-    .title-style-row {
-      display: flex;
-      align-items: center;
-      gap: 5px;
-      flex-wrap: wrap;
-    }
-    .title-style-label {
-      font-size: 11.5px;
-      font-weight: 800;
-      color: #475569;
-      min-width: 56px;
-    }
-    .style-chip-btn {
-      border: 1px solid #cbd5e1;
-      background: #ffffff;
-      color: #0f172a;
-      border-radius: 6px;
-      padding: 3px 8px;
-      font-size: 11.5px;
-      font-weight: 800;
-      cursor: pointer;
-    }
-    .style-chip-btn.active {
-      background: #0284c7;
-      border-color: #0369a1;
-      color: #ffffff;
-    }
+    .title-style-panel { background: #f8fafc; border: 1px solid #cbd5e1; border-radius: 8px; padding: 7px 9px; display: flex; flex-direction: column; gap: 6px; }
+    .title-style-row { display: flex; align-items: center; gap: 5px; flex-wrap: wrap; }
+    .title-style-label { font-size: 11.5px; font-weight: 800; color: #475569; min-width: 56px; }
+    .style-chip-btn { border: 1px solid #cbd5e1; background: #ffffff; color: #0f172a; border-radius: 6px; padding: 3px 8px; font-size: 11.5px; font-weight: 800; cursor: pointer; }
+    .style-chip-btn.active { background: #0284c7; border-color: #0369a1; color: #ffffff; }
 
     .lightbox-backdrop {
       position: fixed; inset: 0; background: rgba(2, 6, 23, 0.92); z-index: 3600;
@@ -896,10 +700,7 @@
       font-size: 13.5px; line-height: 1.6; white-space: pre-line; text-align: left;
     }
     .lightbox-detail:empty { display: none; }
-    .lightbox-close-btn {
-      background: #fbbf24; color: #0f172a; border: none; border-radius: 999px;
-      padding: 8px 20px; font-size: 14px; font-weight: 900; cursor: pointer;
-    }
+    .lightbox-close-btn { background: #fbbf24; color: #0f172a; border: none; border-radius: 999px; padding: 8px 20px; font-size: 14px; font-weight: 900; cursor: pointer; }
 
     .photo-upload-bar {
       display: flex; align-items: center; gap: 6px; flex-wrap: wrap;
@@ -1031,8 +832,8 @@
 
     .edit-row { display: flex; flex-direction: column; gap: 6px; margin-top: 2px; }
     .nav-slots-box { background: #f1f5f9; border: 1px solid #cbd5e1; border-radius: 8px; padding: 7px 8px; display: flex; flex-direction: column; gap: 6px; }
-    .nav-slot-row { display: flex; align-items: center; gap: 5px; }
-    .nav-slot-label-in { width: 68px; padding: 6px 6px; border: 1.5px solid #94a3b8; border-radius: 7px; font-size: 12.5px; background: #fff; color: #0f172a; flex-shrink: 0; }
+    .nav-slot-row { display: flex; align-items: center; gap: 5px; flex-wrap: nowrap; }
+    .nav-slot-label-in { width: 64px; padding: 6px 6px; border: 1.5px solid #94a3b8; border-radius: 7px; font-size: 12px; background: #fff; color: #0f172a; flex-shrink: 0; }
     .nav-slot-query-in { flex: 1; min-width: 0; padding: 6px 8px; border: 1.5px solid #94a3b8; border-radius: 7px; font-size: 13px; background: #fff; color: #0f172a; }
     .geocode-lookup-btn {
       padding: 6px 8px; border-radius: 7px; border: 1px solid #0284c7; background: #e0f2fe;
@@ -1041,7 +842,7 @@
     .coord-status-bar {
       display: flex; align-items: center; justify-content: space-between; gap: 6px;
       font-size: 11.5px; font-weight: 700; color: #334155; background: #e2e8f0;
-      padding: 4px 8px; border-radius: 6px; flex-wrap: wrap;
+      padding: 5px 8px; border-radius: 6px; flex-wrap: wrap; line-height: 1.35;
     }
     .coord-status-bar.geocoding { background: #fef3c7; color: #92400e; }
     .coord-status-bar.ok { background: #dcfce7; color: #166534; }
@@ -1237,23 +1038,45 @@
       return found ? found.className : "photo-bg-warm";
     }
 
+    function isValidTaiwanCoord(lat, lng) {
+      const nLat = Number(lat);
+      const nLng = Number(lng);
+      return Number.isFinite(nLat) && Number.isFinite(nLng) &&
+        nLat >= 21.75 && nLat <= 25.45 &&
+        nLng >= 119.25 && nLng <= 122.15;
+    }
+
     function ensureCoordSlots(item) {
       if (!item || typeof item !== "object") return [];
       if (!Array.isArray(item.coordSlots) || item.coordSlots.length === 0) {
         const baseLat = Number(item.lat);
         const baseLng = Number(item.lng);
-        const hasBase = Number.isFinite(baseLat) && Number.isFinite(baseLng) && Math.abs(baseLat) > 0.1;
+        const hasBase = isValidTaiwanCoord(baseLat, baseLng);
         const primaryQuery = (item.navQuery || (Array.isArray(item.navLinks) && item.navLinks[0] && item.navLinks[0].query) || (item.title || "").replace(/^\d+\.\s*/, "")).trim();
         item.coordSlots = [{
           label: "座標1",
           query: primaryQuery,
-          lat: hasBase ? baseLat : null,
-          lng: hasBase ? baseLng : null
+          lat: hasBase ? Number(baseLat.toFixed(5)) : null,
+          lng: hasBase ? Number(baseLng.toFixed(5)) : null
         }];
       }
       if (item.coordSlots.length > MAX_NAV_SLOTS) {
         item.coordSlots = item.coordSlots.slice(0, MAX_NAV_SLOTS);
       }
+      item.coordSlots = item.coordSlots.map((sl, i) => {
+        const obj = Object.assign({ label: `座標${i + 1}`, query: "", lat: null, lng: null }, sl || {});
+        if (!obj.label || !obj.label.trim()) obj.label = `座標${i + 1}`;
+        const nLat = Number(obj.lat);
+        const nLng = Number(obj.lng);
+        if (isValidTaiwanCoord(nLat, nLng)) {
+          obj.lat = Number(nLat.toFixed(5));
+          obj.lng = Number(nLng.toFixed(5));
+        } else {
+          obj.lat = null;
+          obj.lng = null;
+        }
+        return obj;
+      });
       if (typeof item.activeCoordSlot !== "number" || item.activeCoordSlot < 0 || item.activeCoordSlot >= item.coordSlots.length) {
         item.activeCoordSlot = 0;
       }
@@ -1264,11 +1087,11 @@
       const slots = ensureCoordSlots(item);
       const act = slots[item.activeCoordSlot] || slots[0];
       if (!act) return;
-      if (Number.isFinite(Number(act.lat)) && Number.isFinite(Number(act.lng))) {
-        item.lat = Number(act.lat);
-        item.lng = Number(act.lng);
+      if (isValidTaiwanCoord(act.lat, act.lng)) {
+        item.lat = Number(Number(act.lat).toFixed(5));
+        item.lng = Number(Number(act.lng).toFixed(5));
       }
-      if (act.query) {
+      if (typeof act.query === "string") {
         item.navQuery = act.query;
         ensureNavLinks(item)[0].query = act.query;
       }
@@ -1513,8 +1336,7 @@
     });
 
     function formatCoordText(lat, lng) {
-      const nLat = Number(lat), nLng = Number(lng);
-      return (Number.isFinite(nLat) && Number.isFinite(nLng)) ? `${nLat.toFixed(5)}, ${nLng.toFixed(5)}` : "";
+      return isValidTaiwanCoord(lat, lng) ? `${Number(lat).toFixed(5)}, ${Number(lng).toFixed(5)}` : "";
     }
     function ensureNavLinks(item) {
       if (!Array.isArray(item.navLinks) || item.navLinks.length === 0) {
@@ -1529,14 +1351,14 @@
       const atCoord = trimmed.match(/@\s*(-?\d+(?:\.\d+)?)\s*,\s*(-?\d+(?:\.\d+)?)/);
       if (atCoord) {
         const latVal = Number(atCoord[1]), lngVal = Number(atCoord[2]);
-        if (latVal >= -90 && latVal <= 90 && lngVal >= -180 && lngVal <= 180) {
+        if (isValidTaiwanCoord(latVal, lngVal)) {
           return { query: trimmed, lat: Number(latVal.toFixed(5)), lng: Number(lngVal.toFixed(5)) };
         }
       }
       const coordMatch = trimmed.match(/^\s*(-?\d+(?:\.\d+)?)\s*[,，\s]\s*(-?\d+(?:\.\d+)?)\s*$/);
       if (coordMatch) {
         const latVal = Number(coordMatch[1]), lngVal = Number(coordMatch[2]);
-        if (latVal >= -90 && latVal <= 90 && lngVal >= -180 && lngVal <= 180) {
+        if (isValidTaiwanCoord(latVal, lngVal)) {
           return { query: `${latVal.toFixed(5)}, ${lngVal.toFixed(5)}`, lat: Number(latVal.toFixed(5)), lng: Number(lngVal.toFixed(5)) };
         }
       }
@@ -1544,115 +1366,157 @@
     }
 
     const geocodeTimers = {};
-    async function lookupAddressCoords(queryText) {
-      const q = (queryText || "").trim();
+    async function queryNominatimCandidate(candidateQuery) {
+      const q = (candidateQuery || "").trim().replace(/\s+/g, " ");
       if (!q) return null;
-
-      const googleSearchUrl = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(q)}`;
-
-      // 1) Try Google Maps search / geocode JSON endpoints when reachable in browser
-      const googleEndpoints = [
-        `https://maps.googleapis.com/maps/api/geocode/json?address=${encodeURIComponent(q)}&region=tw&language=zh-TW`,
-        `https://www.google.com/maps/search/${encodeURIComponent(q)}/?hl=zh-TW`
-      ];
-      for (const gUrl of googleEndpoints) {
-        try {
-          const res = await fetch(gUrl, { mode: "cors" });
-          if (!res.ok) continue;
-          const txt = await res.text();
-          try {
-            const j = JSON.parse(txt);
-            const loc = j && j.results && j.results[0] && j.results[0].geometry && j.results[0].geometry.location;
-            if (loc && Number.isFinite(Number(loc.lat)) && Number.isFinite(Number(loc.lng))) {
-              return {
-                lat: Number(Number(loc.lat).toFixed(5)),
-                lng: Number(Number(loc.lng).toFixed(5)),
-                displayName: (j.results[0].formatted_address || q),
-                googleUrl: googleSearchUrl
-              };
-            }
-          } catch (_) {
-            const m = txt.match(/\[null,null,(-?\d+\.\d{3,}),(-?\d+\.\d{3,})\]/) || txt.match(/!3d(-?\d+\.\d{3,})!4d(-?\d+\.\d{3,})/);
-            if (m) {
-              const lat = Number(Number(m[1]).toFixed(5));
-              const lng = Number(Number(m[2]).toFixed(5));
-              if (lat >= 21 && lat <= 26 && lng >= 118 && lng <= 123) {
-                return { lat, lng, displayName: q, googleUrl: googleSearchUrl };
-              }
-            }
-          }
-        } catch (_) {}
-      }
-
-      // 2) Fallback geocoding lookup so coordinates resolve automatically when CORS blocks Google HTML
       try {
         const url = `https://nominatim.openstreetmap.org/search?format=json&limit=1&countrycodes=tw&q=${encodeURIComponent(q)}`;
         const res = await fetch(url, { headers: { "Accept-Language": "zh-TW" } });
+        if (!res.ok) return null;
         const data = await res.json();
         if (Array.isArray(data) && data.length > 0) {
           const lat = Number(Number(data[0].lat).toFixed(5));
           const lng = Number(Number(data[0].lon).toFixed(5));
-          if (Number.isFinite(lat) && Number.isFinite(lng)) {
-            return { lat, lng, displayName: data[0].display_name || q, googleUrl: googleSearchUrl };
+          if (isValidTaiwanCoord(lat, lng)) {
+            return { lat, lng, displayName: data[0].display_name || q };
           }
         }
       } catch (e) {}
+      return null;
+    }
+
+    async function lookupAddressCoords(queryText, stopContextTitle = "") {
+      const q = (queryText || "").trim();
+      if (!q) return null;
+
+      const googleSearchUrl = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(q)}`;
+      const cleanedZip = q.replace(/^\d{3,6}\s*/, "").trim();
+      const withoutHouseNum = cleanedZip
+        .replace(/\d+號.*$/, "")
+        .replace(/之\d+.*$/, "")
+        .replace(/\d+巷.*$/, "")
+        .trim();
+
+      const rawCandidates = [
+        q,
+        cleanedZip,
+        withoutHouseNum
+      ];
+
+      const ctxHasLiuqiu = /小琉球|琉球/.test(`${q} ${stopContextTitle}`);
+      if (ctxHasLiuqiu && !/琉球鄉|小琉球/.test(cleanedZip)) {
+        rawCandidates.push(`屏東縣琉球鄉 ${cleanedZip}`);
+        rawCandidates.push(`小琉球 ${cleanedZip}`);
+        if (withoutHouseNum) {
+          rawCandidates.push(`屏東縣琉球鄉 ${withoutHouseNum}`);
+          rawCandidates.push(`小琉球 ${withoutHouseNum}`);
+        }
+      } else if (!/台灣|臺灣|縣|市|區|鄉|鎮/.test(cleanedZip)) {
+        rawCandidates.push(`${cleanedZip} 台灣`);
+        if (withoutHouseNum) rawCandidates.push(`${withoutHouseNum} 台灣`);
+      }
+
+      const candidates = [...new Set(rawCandidates.map(s => (s || "").trim()).filter(Boolean))];
+
+      for (const cand of candidates) {
+        const hit = await queryNominatimCandidate(cand);
+        if (hit) {
+          return {
+            lat: hit.lat,
+            lng: hit.lng,
+            displayName: hit.displayName,
+            googleUrl: googleSearchUrl
+          };
+        }
+      }
+
       return { lat: null, lng: null, displayName: q, googleUrl: googleSearchUrl };
     }
 
+    function updateCoordStatusBar(statusEl, item, slotIdx, stateType, htmlOrText, isHtml = false) {
+      if (!statusEl) return;
+      const slots = ensureCoordSlots(item);
+      const sl = slots[slotIdx] || slots[0];
+      const slotName = (sl && sl.label) || `座標${slotIdx + 1}`;
+      const coordStr = formatCoordText(sl && sl.lat, sl && sl.lng) || "尚未設定";
+      statusEl.className = `coord-status-bar ${stateType || ""}`;
+      if (isHtml) {
+        statusEl.innerHTML = htmlOrText;
+      } else {
+        statusEl.textContent = htmlOrText || `📌 目前顯示（${slotName}）：${coordStr}`;
+      }
+    }
+
     async function geocodeStopAddress(item, rawQuery, statusEl, silent = false, slotIdx = null) {
-      const trimmed = (rawQuery || "").trim();
-      if (!trimmed) return false;
       const slots = ensureCoordSlots(item);
       const targetSlotIdx = (typeof slotIdx === "number" && slots[slotIdx]) ? slotIdx : item.activeCoordSlot;
+      const targetSlot = slots[targetSlotIdx];
+      const trimmed = ((rawQuery !== undefined && rawQuery !== null ? rawQuery : (targetSlot && targetSlot.query)) || "").trim();
+      if (!trimmed) {
+        if (!silent) showToast("請先輸入地名、地址或經緯度");
+        return false;
+      }
 
       const parsed = parseNavQueryInput(trimmed);
       if (parsed.lat !== null && parsed.lng !== null) {
-        slots[targetSlotIdx].lat = parsed.lat;
-        slots[targetSlotIdx].lng = parsed.lng;
-        slots[targetSlotIdx].query = parsed.query;
+        targetSlot.lat = parsed.lat;
+        targetSlot.lng = parsed.lng;
+        targetSlot.query = parsed.query;
         if (targetSlotIdx === item.activeCoordSlot) {
-          item.lat = parsed.lat;
-          item.lng = parsed.lng;
-          item.navQuery = parsed.query;
+          syncActiveCoordSlotToStop(item);
         }
         saveLocalDraftOnly();
-        if (statusEl) {
-          statusEl.className = "coord-status-bar ok";
-          statusEl.textContent = `✅ 已套用座標（${slots[targetSlotIdx].label || "座標" + (targetSlotIdx + 1)}）：${parsed.lat}, ${parsed.lng}`;
-        }
+        updateCoordStatusBar(
+          statusEl,
+          item,
+          targetSlotIdx,
+          "ok",
+          `✅ 已套用（${targetSlot.label || "座標" + (targetSlotIdx + 1)}）：${parsed.lat}, ${parsed.lng}`
+        );
+        if (!silent) showToast(`✅ 已套用座標：${parsed.lat}, ${parsed.lng}`);
         renderMap();
         return true;
       }
 
-      if (statusEl) {
-        statusEl.className = "coord-status-bar geocoding";
-        statusEl.textContent = `⏳ 正在透過 Google 查找「${trimmed}」的座標...`;
-      }
-      const found = await lookupAddressCoords(trimmed);
-      if (found && Number.isFinite(found.lat) && Number.isFinite(found.lng)) {
-        slots[targetSlotIdx].lat = found.lat;
-        slots[targetSlotIdx].lng = found.lng;
-        slots[targetSlotIdx].query = trimmed;
+      updateCoordStatusBar(
+        statusEl,
+        item,
+        targetSlotIdx,
+        "geocoding",
+        `⏳ 正在查找（${targetSlot.label || "座標" + (targetSlotIdx + 1)}）「${trimmed}」的座標...`
+      );
+
+      const found = await lookupAddressCoords(trimmed, item.title || "");
+      if (found && isValidTaiwanCoord(found.lat, found.lng)) {
+        targetSlot.lat = found.lat;
+        targetSlot.lng = found.lng;
+        targetSlot.query = trimmed;
         if (targetSlotIdx === item.activeCoordSlot) {
-          item.lat = found.lat;
-          item.lng = found.lng;
-          item.navQuery = trimmed;
+          syncActiveCoordSlotToStop(item);
         }
         saveLocalDraftOnly();
-        if (statusEl) {
-          statusEl.className = "coord-status-bar ok";
-          statusEl.innerHTML = `✅ Google 查得座標：${found.lat}, ${found.lng} · <a href="${found.googleUrl}" target="_blank" rel="noopener" style="color:#0369a1;font-weight:900;">在 Google 地圖開啟 ↗</a>`;
-        }
-        if (!silent) showToast(`✅ 已查得座標：${found.lat}, ${found.lng}`);
+        updateCoordStatusBar(
+          statusEl,
+          item,
+          targetSlotIdx,
+          "ok",
+          `✅ 已查得（${targetSlot.label || "座標" + (targetSlotIdx + 1)}）：${found.lat}, ${found.lng} · <a href="${found.googleUrl}" target="_blank" rel="noopener" style="color:#0369a1;font-weight:900;">Google 地圖 ↗</a>`,
+          true
+        );
+        if (!silent) showToast(`✅ ${targetSlot.label || "座標" + (targetSlotIdx + 1)} 已查得：${found.lat}, ${found.lng}`);
         renderMap();
         return true;
       } else {
         const gUrl = (found && found.googleUrl) || `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(trimmed)}`;
-        if (statusEl) {
-          statusEl.className = "coord-status-bar err";
-          statusEl.innerHTML = `⚠️ 未直接回傳經緯度（目前：${formatCoordText(slots[targetSlotIdx].lat, slots[targetSlotIdx].lng) || "未設定"}）· <a href="${gUrl}" target="_blank" rel="noopener" style="color:#b91c1c;font-weight:900;">開啟 Google 搜尋查看座標 ↗</a>`;
-        }
+        const curSlotCoord = formatCoordText(targetSlot.lat, targetSlot.lng) || "尚未設定";
+        updateCoordStatusBar(
+          statusEl,
+          item,
+          targetSlotIdx,
+          "err",
+          `⚠️ 查無精準座標（${targetSlot.label || "座標" + (targetSlotIdx + 1)}目前：${curSlotCoord}）· <a href="${gUrl}" target="_blank" rel="noopener" style="color:#b91c1c;font-weight:900;">開啟 Google 搜尋 ↗</a>`,
+          true
+        );
         if (!silent) {
           window.open(gUrl, "_blank", "noopener");
           showToast("已開啟 Google 搜尋，可複製座標貼回或用「📡 填入目前座標」");
@@ -1661,42 +1525,9 @@
       }
     }
 
-    function applyNavSlotInput(item, slotIdx, rawInput, statusEl) {
-      const links = ensureNavLinks(item);
-      if (!links[slotIdx]) return;
-      const parsed = parseNavQueryInput(rawInput);
-      links[slotIdx].query = parsed.query;
-      if (slotIdx === 0) {
-        item.navQuery = parsed.query;
-        const slots = ensureCoordSlots(item);
-        if (slots[0]) {
-          slots[0].query = parsed.query;
-          if (parsed.lat !== null && parsed.lng !== null) {
-            slots[0].lat = parsed.lat;
-            slots[0].lng = parsed.lng;
-          }
-        }
-        if (parsed.lat !== null && parsed.lng !== null) {
-          item.lat = parsed.lat;
-          item.lng = parsed.lng;
-          if (statusEl) {
-            statusEl.className = "coord-status-bar ok";
-            statusEl.textContent = `✅ 目前綁定座標：${parsed.lat}, ${parsed.lng}`;
-          }
-        } else if (parsed.query.length >= 2) {
-          const timerKey = String(item.title || "") + "_" + String(slotIdx);
-          clearTimeout(geocodeTimers[timerKey]);
-          geocodeTimers[timerKey] = setTimeout(() => {
-            geocodeStopAddress(item, parsed.query, statusEl, true, 0);
-          }, 800);
-        }
-      }
-    }
-
-    /* 判斷是否位於小琉球本島與周邊海域範圍 */
     function isLiuqiuLocation(lat, lng, titleText = "") {
       const nLat = Number(lat), nLng = Number(lng);
-      const hasCoords = Number.isFinite(nLat) && Number.isFinite(nLng);
+      const hasCoords = isValidTaiwanCoord(nLat, nLng);
       const inIslandBox = hasCoords && (nLat >= 22.305 && nLat <= 22.385 && nLng >= 120.33 && nLng <= 120.42);
       const isTaiwanMainlandName = /東港|左營|高雄|屏東|桃園|台中|台北|新北|台南|高鐵|華僑市場/.test(titleText);
       const isLiuqiuName = /小琉球|琉球|白沙尾|白沙港|花瓶岩|美人洞|蛤板灣|厚石|杉福|望海亭|小蝌蚪|謐之境|海找冰|相思麵|梨小龍|寶哥|澎坊|禾豐|龍蝦洞|紅番石|白燈塔|老榕樹/.test(titleText);
@@ -1709,7 +1540,6 @@
       return false;
     }
 
-    /* 解析時間字串（支援 "12:00"、"12:00－12:45"、"08:30-10:30"、"20:00 後" 等） */
     function parseTimeRangeMinutes(timeStr) {
       if (!timeStr || typeof timeStr !== "string") return null;
       const matches = [...timeStr.matchAll(/(\d{1,2})\s*[:：]\s*(\d{2})/g)];
@@ -1727,13 +1557,6 @@
         }
       }
       return { startMin, endMin };
-    }
-
-    function formatMinutesToClock(totalMin) {
-      const norm = ((totalMin % (24 * 60)) + (24 * 60)) % (24 * 60);
-      const h = String(Math.floor(norm / 60)).padStart(2, "0");
-      const m = String(norm % 60).padStart(2, "0");
-      return `${h}:${m}`;
     }
 
     function buildNextStopComparison(list, curIdx, curStop) {
@@ -1801,11 +1624,14 @@
     }
 
     function getDestinationParam(stop) {
-      const dLat = Number(stop.lat), dLng = Number(stop.lng);
-      if (Number.isFinite(dLat) && Number.isFinite(dLng)) {
+      const slots = ensureCoordSlots(stop);
+      const act = slots[stop.activeCoordSlot] || slots[0];
+      const dLat = Number(act && act.lat !== null ? act.lat : stop.lat);
+      const dLng = Number(act && act.lng !== null ? act.lng : stop.lng);
+      if (isValidTaiwanCoord(dLat, dLng)) {
         return `${dLat},${dLng}`;
       }
-      return (stop.navQuery || "").trim() || stop.title || "";
+      return (act && act.query) || (stop.navQuery || "").trim() || stop.title || "";
     }
 
     function openGoogleMotorbikeNavigation(destStop) {
@@ -1839,35 +1665,36 @@
         showToast("此裝置不支援 GPS 定位");
         return;
       }
-      if (statusEl) {
-        statusEl.className = "coord-status-bar geocoding";
-        statusEl.textContent = "📡 正在抓取目前 GPS 座標...";
-      }
+      const slots = ensureCoordSlots(item);
+      const targetSlotIdx = item.activeCoordSlot || 0;
+      const targetSlot = slots[targetSlotIdx] || slots[0];
+
+      updateCoordStatusBar(statusEl, item, targetSlotIdx, "geocoding", "📡 正在抓取目前 GPS 座標...");
       showToast("📡 正在抓取目前位置座標...");
       navigator.geolocation.getCurrentPosition(
         (pos) => {
           const lat = Number(pos.coords.latitude.toFixed(5));
           const lng = Number(pos.coords.longitude.toFixed(5));
           const coordStr = `${lat}, ${lng}`;
-          item.lat = lat;
-          item.lng = lng;
-          item.navQuery = coordStr;
-          ensureNavLinks(item)[0].query = coordStr;
+          targetSlot.lat = lat;
+          targetSlot.lng = lng;
+          targetSlot.query = coordStr;
+          syncActiveCoordSlotToStop(item);
           if (qIn) qIn.value = coordStr;
           saveLocalDraftOnly();
-          if (statusEl) {
-            statusEl.className = "coord-status-bar ok";
-            statusEl.textContent = `✅ 已填入目前座標：${coordStr}`;
-          }
+          updateCoordStatusBar(
+            statusEl,
+            item,
+            targetSlotIdx,
+            "ok",
+            `✅ 已填入（${targetSlot.label || "座標" + (targetSlotIdx + 1)}）：${coordStr}`
+          );
           showToast(`✅ 已填入目前座標：${coordStr}`);
           renderMap();
         },
         (err) => {
           const msg = (err && err.code === 1) ? "請開啟瀏覽器定位權限" : "定位失敗，請移至空曠處再試";
-          if (statusEl) {
-            statusEl.className = "coord-status-bar err";
-            statusEl.textContent = `❌ ${msg}`;
-          }
+          updateCoordStatusBar(statusEl, item, targetSlotIdx, "err", `❌ ${msg}`);
           showToast(`❌ ${msg}`);
         },
         { enableHighAccuracy: true, timeout: 12000, maximumAge: 0 }
@@ -2091,13 +1918,13 @@
       if (actSlot) {
         const sLat = parseFloat(actSlot.lat);
         const sLng = parseFloat(actSlot.lng);
-        if (Number.isFinite(sLat) && Number.isFinite(sLng) && Math.abs(sLat) > 0.1 && Math.abs(sLng) > 0.1) {
+        if (isValidTaiwanCoord(sLat, sLng)) {
           stop.lat = sLat;
           stop.lng = sLng;
           return { lat: sLat, lng: sLng };
         }
         const pSlot = parseNavQueryInput(actSlot.query);
-        if (pSlot.lat !== null && pSlot.lng !== null && Math.abs(pSlot.lat) > 0.1 && Math.abs(pSlot.lng) > 0.1) {
+        if (pSlot.lat !== null && pSlot.lng !== null && isValidTaiwanCoord(pSlot.lat, pSlot.lng)) {
           actSlot.lat = pSlot.lat;
           actSlot.lng = pSlot.lng;
           stop.lat = pSlot.lat;
@@ -2107,7 +1934,7 @@
       }
       const rawLat = parseFloat(stop.lat);
       const rawLng = parseFloat(stop.lng);
-      if (Number.isFinite(rawLat) && Number.isFinite(rawLng) && Math.abs(rawLat) > 0.1 && Math.abs(rawLng) > 0.1) {
+      if (isValidTaiwanCoord(rawLat, rawLng)) {
         return { lat: rawLat, lng: rawLng };
       }
       const qCandidates = [
@@ -2116,7 +1943,7 @@
       ];
       for (const q of qCandidates) {
         const parsed = parseNavQueryInput(q);
-        if (parsed.lat !== null && parsed.lng !== null && Math.abs(parsed.lat) > 0.1 && Math.abs(parsed.lng) > 0.1) {
+        if (parsed.lat !== null && parsed.lng !== null && isValidTaiwanCoord(parsed.lat, parsed.lng)) {
           stop.lat = parsed.lat;
           stop.lng = parsed.lng;
           return { lat: parsed.lat, lng: parsed.lng };
@@ -2125,7 +1952,7 @@
       const cleanTitle = (stop.title || "").replace(/^\d+\.\s*/, "").trim();
       const defList = (scheduleKey && Array.isArray(DEFAULT_DATA[scheduleKey])) ? DEFAULT_DATA[scheduleKey] : [];
       const matchedDef = defList.find(d => (d.title || "").replace(/^\d+\.\s*/, "").trim() === cleanTitle) || defList[stopIdx];
-      if (matchedDef && Number.isFinite(matchedDef.lat) && Number.isFinite(matchedDef.lng)) {
+      if (matchedDef && isValidTaiwanCoord(matchedDef.lat, matchedDef.lng)) {
         stop.lat = matchedDef.lat;
         stop.lng = matchedDef.lng;
         return { lat: matchedDef.lat, lng: matchedDef.lng };
@@ -2145,7 +1972,16 @@
         if (!key) return;
         const targetItem = state[key][pickingIndex];
         const latVal = Number(e.latlng.lat.toFixed(5)), lngVal = Number(e.latlng.lng.toFixed(5));
-        targetItem.lat = latVal; targetItem.lng = lngVal; targetItem.navQuery = `${latVal}, ${lngVal}`;
+        const slots = ensureCoordSlots(targetItem);
+        const slotIdx = targetItem.activeCoordSlot || 0;
+        if (slots[slotIdx]) {
+          slots[slotIdx].lat = latVal;
+          slots[slotIdx].lng = lngVal;
+          slots[slotIdx].query = `${latVal}, ${lngVal}`;
+        }
+        targetItem.lat = latVal;
+        targetItem.lng = lngVal;
+        targetItem.navQuery = `${latVal}, ${lngVal}`;
         ensureNavLinks(targetItem)[0].query = `${latVal}, ${lngVal}`;
         pickingIndex = null;
         saveLocalDraftOnly();
@@ -2282,24 +2118,13 @@
       markersLayer.clearLayers();
 
       if (isLiuqiu) {
-        /* 環繞整座小琉球小島的環海光圈與海面邊界線 */
         L.circle(LIUQIU_ISLAND_CENTER, {
-          radius: 3200,
-          color: "#0ea5e9",
-          weight: 1.5,
-          dashArray: "4 4",
-          fillColor: "#0284c7",
-          fillOpacity: 0.12,
-          interactive: false
+          radius: 3200, color: "#0ea5e9", weight: 1.5, dashArray: "4 4",
+          fillColor: "#0284c7", fillOpacity: 0.12, interactive: false
         }).addTo(markersLayer);
         L.circle(LIUQIU_ISLAND_CENTER, {
-          radius: 2450,
-          color: "#2dd4bf",
-          weight: 2.5,
-          dashArray: "6 4",
-          fillColor: "#14b8a6",
-          fillOpacity: 0.14,
-          interactive: false
+          radius: 2450, color: "#2dd4bf", weight: 2.5, dashArray: "6 4",
+          fillColor: "#14b8a6", fillOpacity: 0.14, interactive: false
         }).addTo(markersLayer);
       }
 
@@ -2316,58 +2141,35 @@
 
       if (!isLiuqiu && Number.isFinite(lat) && Number.isFinite(lng)) {
         L.circle([lat, lng], {
-          radius: 950,
-          color: "#38bdf8",
-          weight: 2,
-          dashArray: "5 5",
-          fillColor: "#0284c7",
-          fillOpacity: 0.14,
-          interactive: false
+          radius: 950, color: "#38bdf8", weight: 2, dashArray: "5 5",
+          fillColor: "#0284c7", fillOpacity: 0.14, interactive: false
         }).addTo(markersLayer);
       }
 
-      /* 連線：當前站 ➔ 下一站 */
       if (Number.isFinite(lat) && Number.isFinite(lng) && hasValidNext && !sameCoords) {
         L.polyline([[lat, lng], [nLat, nLng]], {
-          color: "#fbbf24",
-          weight: 3,
-          opacity: 0.92,
-          dashArray: "5 5",
-          interactive: false
+          color: "#fbbf24", weight: 3, opacity: 0.92, dashArray: "5 5", interactive: false
         }).addTo(markersLayer);
       }
 
-      /* 標記 1：下一站（藍色圖釘＋座標圓點，若與當前同點則微幅偏移避免重疊） */
       if (hasValidNext) {
         const dispNextLat = sameCoords ? nLat - 0.0009 : nLat;
         const dispNextLng = sameCoords ? nLng + 0.0009 : nLng;
         L.circleMarker([dispNextLat, dispNextLng], {
-          radius: 4.5,
-          color: "#ffffff",
-          weight: 1.5,
-          fillColor: "#0284c7",
-          fillOpacity: 1,
-          interactive: false
+          radius: 4.5, color: "#ffffff", weight: 1.5, fillColor: "#0284c7", fillOpacity: 1, interactive: false
         }).addTo(markersLayer);
 
         const nextPinIcon = L.divIcon({
           className: "stop-div-icon",
           html: `<div class="next-pin-wrap"><div class="next-pin-label">下站｜${nextTitle}</div><div class="next-pin-core"><span class="next-pin-txt">下</span></div></div>`,
-          iconSize: [150, 50],
-          iconAnchor: [75, 50]
+          iconSize: [150, 50], iconAnchor: [75, 50]
         });
         L.marker([dispNextLat, dispNextLng], { icon: nextPinIcon, interactive: false, zIndexOffset: 900 }).addTo(markersLayer);
       }
 
-      /* 標記 2：當前站 / 點選預覽站（紅色圖釘＋座標圓點，置頂最清晰） */
       if (Number.isFinite(lat) && Number.isFinite(lng)) {
         L.circleMarker([lat, lng], {
-          radius: 5,
-          color: "#fef08a",
-          weight: 2,
-          fillColor: "#dc2626",
-          fillOpacity: 1,
-          interactive: false
+          radius: 5, color: "#fef08a", weight: 2, fillColor: "#dc2626", fillOpacity: 1, interactive: false
         }).addTo(markersLayer);
 
         const tagPrefix = isPreviewing ? "預覽" : "當前";
@@ -2375,8 +2177,7 @@
         const curPinIcon = L.divIcon({
           className: "stop-div-icon",
           html: `<div class="cur-pin-wrap"><div class="cur-pin-label">${tagPrefix}｜${curTitle}</div><div class="cur-pin-core"><span class="cur-pin-txt">${coreChar}</span></div></div>`,
-          iconSize: [150, 50],
-          iconAnchor: [75, 50]
+          iconSize: [150, 50], iconAnchor: [75, 50]
         });
         L.marker([lat, lng], { icon: curPinIcon, interactive: false, zIndexOffset: 1000 }).addTo(markersLayer);
       }
@@ -2395,7 +2196,7 @@
           const bounds = L.latLngBounds([[lat, lng], [nextCoords.lat, nextCoords.lng]]);
           map.fitBounds(bounds, { padding: [28, 28], maxZoom: 13, animate: false });
         } else {
-          map.setView([lat, lng], 13, { animate: false });
+          map.setView([lat, lng], 14, { animate: false });
         }
       }
     }
@@ -2417,6 +2218,7 @@
       const activeIdx = pickingIndex !== null ? pickingIndex : info.mapTargetIdx;
       const targetStop = info.list[activeIdx] || info.mapTargetStop;
       const coordSlots = ensureCoordSlots(targetStop);
+      const actSlot = coordSlots[targetStop.activeCoordSlot] || coordSlots[0];
 
       if (chipsOverlay) {
         chipsOverlay.innerHTML = "";
@@ -2444,7 +2246,8 @@
       const nextCoords = nextStop ? resolveStopCoords(nextStop, info.key, activeIdx + 1) : null;
 
       const stopTitle = targetStop.title.replace(/^\d+\.\s*/, "");
-      const isLiuqiu = isLiuqiuLocation(curCoords.lat, curCoords.lng, `${stopTitle} ${targetStop.navQuery || ""}`);
+      const slotQueryText = (actSlot && actSlot.query) || targetStop.navQuery || "";
+      const isLiuqiu = isLiuqiuLocation(curCoords.lat, curCoords.lng, `${stopTitle} ${slotQueryText}`);
 
       if (gmapsBtn) {
         gmapsBtn.onclick = (e) => {
@@ -2689,7 +2492,8 @@
           coordStatus.className = "coord-status-bar";
           const coordSlots = ensureCoordSlots(item);
           const curSlot = coordSlots[item.activeCoordSlot] || coordSlots[0];
-          coordStatus.textContent = `📌 目前顯示（${curSlot.label || "座標1"}）：${formatCoordText(curSlot.lat || item.lat, curSlot.lng || item.lng) || "尚未設定"}`;
+          const initCoordText = formatCoordText(curSlot.lat, curSlot.lng) || formatCoordText(item.lat, item.lng) || "尚未設定";
+          coordStatus.textContent = `📌 目前顯示（${curSlot.label || "座標1"}）：${initCoordText}`;
 
           const coordBox = document.createElement("div");
           coordBox.className = "nav-slots-box";
@@ -2698,31 +2502,37 @@
           slotHeader.style.cssText = "display:flex;align-items:center;justify-content:space-between;gap:6px;flex-wrap:wrap;";
           const slotTitle = document.createElement("span");
           slotTitle.style.cssText = "font-size:11.5px;font-weight:900;color:#0f172a;";
-          slotTitle.textContent = `🗺️ 站點座標組（${coordSlots.length}/5 組，可切換地圖顯示）`;
+          slotTitle.textContent = `🗺️ 站點座標組（${coordSlots.length}/${MAX_NAV_SLOTS} 組，可切換地圖顯示）`;
           slotHeader.appendChild(slotTitle);
 
           if (coordSlots.length < MAX_NAV_SLOTS) {
             const addSlotBtn = document.createElement("button");
             addSlotBtn.type = "button";
             addSlotBtn.className = "geocode-lookup-btn";
-            addSlotBtn.textContent = "＋ 新增座標（最多5個）";
+            addSlotBtn.textContent = `＋ 新增座標（最多${MAX_NAV_SLOTS}個）`;
             addSlotBtn.addEventListener("click", () => {
+              if (coordSlots.length >= MAX_NAV_SLOTS) {
+                showToast(`最多只能新增 ${MAX_NAV_SLOTS} 組座標`);
+                return;
+              }
+              const nextNum = coordSlots.length + 1;
               coordSlots.push({
-                label: `座標${coordSlots.length + 1}`,
+                label: `座標${nextNum}`,
                 query: "",
-                lat: item.lat || null,
-                lng: item.lng || null
+                lat: null,
+                lng: null
               });
               item.activeCoordSlot = coordSlots.length - 1;
               saveLocalDraftOnly();
               renderScheduleList();
               renderMap();
+              showToast(`已新增「座標${nextNum}」，請輸入地址或地名並按🔍 Google查`);
             });
             slotHeader.appendChild(addSlotBtn);
           }
           coordBox.appendChild(slotHeader);
 
-          let primaryQueryInput = null;
+          let activeQueryInput = null;
 
           coordSlots.forEach((slot, sIdx) => {
             const sRow = document.createElement("div");
@@ -2748,14 +2558,17 @@
             lblIn.addEventListener("input", () => {
               slot.label = lblIn.value;
               saveLocalDraftOnly();
-              if (sIdx === item.activeCoordSlot) renderMap();
+              if (sIdx === item.activeCoordSlot) {
+                updateCoordStatusBar(coordStatus, item, sIdx, slot.lat ? "ok" : "");
+                renderMap();
+              }
             });
 
             const qIn = document.createElement("input");
             qIn.className = "nav-slot-query-in";
             qIn.value = slot.query || formatCoordText(slot.lat, slot.lng) || "";
-            qIn.placeholder = "輸入地址、店名或經緯度（Google 查找）";
-            if (sIdx === item.activeCoordSlot) primaryQueryInput = qIn;
+            qIn.placeholder = `輸入第 ${sIdx + 1} 組地址、地名或經緯度`;
+            if (sIdx === item.activeCoordSlot) activeQueryInput = qIn;
 
             qIn.addEventListener("input", () => {
               const parsed = parseNavQueryInput(qIn.value);
@@ -2770,23 +2583,42 @@
                 if (parsed.lat !== null && parsed.lng !== null) {
                   item.lat = parsed.lat;
                   item.lng = parsed.lng;
-                  coordStatus.className = "coord-status-bar ok";
-                  coordStatus.textContent = `✅ 目前顯示（${slot.label || "座標" + (sIdx + 1)}）：${parsed.lat}, ${parsed.lng}`;
+                  updateCoordStatusBar(
+                    coordStatus,
+                    item,
+                    sIdx,
+                    "ok",
+                    `✅ 目前顯示（${slot.label || "座標" + (sIdx + 1)}）：${parsed.lat}, ${parsed.lng}`
+                  );
+                } else {
+                  const timerKey = `${key}_${idx}_slot_${sIdx}`;
+                  clearTimeout(geocodeTimers[timerKey]);
+                  if (parsed.query.length >= 2) {
+                    geocodeTimers[timerKey] = setTimeout(() => {
+                      geocodeStopAddress(item, parsed.query, coordStatus, true, sIdx);
+                    }, 750);
+                  }
                 }
               }
               saveLocalDraftOnly();
               if (sIdx === item.activeCoordSlot) renderMap();
             });
 
+            qIn.addEventListener("keydown", (e) => {
+              if (e.key === "Enter") {
+                e.preventDefault();
+                item.activeCoordSlot = sIdx;
+                geocodeStopAddress(item, qIn.value, coordStatus, false, sIdx);
+              }
+            });
+
             const lookupBtn = document.createElement("button");
             lookupBtn.type = "button";
             lookupBtn.className = "geocode-lookup-btn";
             lookupBtn.textContent = "🔍 Google查";
-            lookupBtn.addEventListener("click", () => {
-              if (sIdx !== item.activeCoordSlot) {
-                item.activeCoordSlot = sIdx;
-              }
-              geocodeStopAddress(item, qIn.value, coordStatus, false, sIdx);
+            lookupBtn.addEventListener("click", async () => {
+              item.activeCoordSlot = sIdx;
+              await geocodeStopAddress(item, qIn.value, coordStatus, false, sIdx);
             });
 
             sRow.appendChild(selRadioBtn);
@@ -2803,6 +2635,9 @@
               delSlotBtn.title = "刪除此座標";
               delSlotBtn.addEventListener("click", () => {
                 coordSlots.splice(sIdx, 1);
+                coordSlots.forEach((sl, rIdx) => {
+                  if (/^座標\d+$/.test(sl.label || "")) sl.label = `座標${rIdx + 1}`;
+                });
                 if (item.activeCoordSlot >= coordSlots.length) {
                   item.activeCoordSlot = Math.max(0, coordSlots.length - 1);
                 }
@@ -2862,7 +2697,7 @@
           gpsFillBtn.className = "mini-btn gps";
           gpsFillBtn.textContent = "📡 填入目前座標";
           gpsFillBtn.addEventListener("click", () => {
-            fillCurrentGpsIntoStop(item, primaryQueryInput, coordStatus);
+            fillCurrentGpsIntoStop(item, activeQueryInput, coordStatus);
           });
 
           const pinBtn = document.createElement("button"); pinBtn.type = "button"; pinBtn.className = "mini-btn pin";
@@ -3262,7 +3097,6 @@
     });
     document.getElementById("shareCloseBtn").addEventListener("click", () => document.getElementById("shareModal").classList.remove("open"));
 
-    /* 每 30 秒刷新一次「下一站時間比對」 */
     setInterval(() => {
       if (["day1", "day2", "day3"].includes(state.activeView)) {
         renderRightCallPanel();
