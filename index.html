@@ -290,7 +290,7 @@
       overflow: hidden;
     }
 
-    /* 全螢幕直接 Google 機車導航模式 */
+    /* 全螢幕即時機車導航模式 */
     .map-box.fullscreen-nav {
       position: fixed;
       top: 0;
@@ -324,6 +324,7 @@
       align-items: center;
       gap: 6px;
       min-width: 0;
+      flex-wrap: wrap;
     }
     .fs-nav-mode-badge {
       pointer-events: auto;
@@ -346,11 +347,11 @@
       color: #ffffff;
       border: 1.5px solid #bae6fd;
       border-radius: 999px;
-      padding: 6px 10px;
-      font-size: 11.5px;
+      padding: 6px 11px;
+      font-size: 12px;
       font-weight: 900;
       cursor: pointer;
-      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.4);
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.45);
       white-space: nowrap;
     }
     .fs-nav-shrink-btn {
@@ -368,6 +369,7 @@
       align-items: center;
       gap: 4px;
       white-space: nowrap;
+      flex-shrink: 0;
     }
     .map-box.fullscreen-nav .map-quick-icon-btn {
       display: none;
@@ -381,6 +383,38 @@
       font-size: 12.5px;
       border: 1.5px solid #38bdf8;
       box-shadow: 0 6px 20px rgba(0, 0, 0, 0.55);
+      flex-direction: column;
+      align-items: stretch;
+      gap: 8px;
+    }
+    .route-pill-bottom-actions {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .gmaps-direct-btn {
+      flex: 1;
+      text-align: center;
+      text-decoration: none;
+      background: linear-gradient(135deg, #22c55e 0%, #16a34a 100%);
+      color: #ffffff;
+      border: 1px solid #bbf7d0;
+      border-radius: 8px;
+      padding: 7px 10px;
+      font-size: 12px;
+      font-weight: 900;
+      white-space: nowrap;
+    }
+    .fit-route-btn {
+      background: rgba(255, 255, 255, 0.16);
+      color: #fde68a;
+      border: 1px solid rgba(253, 230, 138, 0.55);
+      border-radius: 8px;
+      padding: 7px 10px;
+      font-size: 12px;
+      font-weight: 900;
+      cursor: pointer;
+      white-space: nowrap;
     }
 
     #map { width: 100%; height: 100%; }
@@ -427,10 +461,39 @@
       100% { transform: scale(1.85); opacity: 0; }
     }
 
-    .user-loc-pin {
-      width: 20px; height: 20px; border-radius: 50%; background: #2563eb; border: 3px solid #ffffff;
-      box-shadow: 0 0 0 4px rgba(37, 99, 235, 0.38), 0 2px 6px rgba(15, 23, 42, 0.45);
+    .user-loc-wrap {
+      position: relative;
+      width: 38px;
+      height: 38px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
     }
+    .user-loc-pulse {
+      position: absolute;
+      width: 38px;
+      height: 38px;
+      border-radius: 50%;
+      background: rgba(37, 99, 235, 0.35);
+      border: 2px solid #3b82f6;
+      animation: userBluePulse 1.5s ease-out infinite;
+    }
+    .user-loc-pin {
+      position: relative;
+      z-index: 2;
+      width: 20px;
+      height: 20px;
+      border-radius: 50%;
+      background: #2563eb;
+      border: 3px solid #ffffff;
+      box-shadow: 0 2px 8px rgba(15, 23, 42, 0.55);
+    }
+    @keyframes userBluePulse {
+      0% { transform: scale(0.65); opacity: 1; }
+      80% { transform: scale(1.75); opacity: 0.15; }
+      100% { transform: scale(1.9); opacity: 0; }
+    }
+
     .glow-red-pin-wrap { position: relative; width: 38px; height: 38px; display: flex; align-items: center; justify-content: center; }
     .glow-red-halo {
       position: absolute; width: 38px; height: 38px; border-radius: 50%;
@@ -444,12 +507,6 @@
     }
     .glow-red-num { transform: rotate(45deg); color: #ffffff; font-size: 10px; font-weight: 900; line-height: 1; }
 
-    .next-stop-pin {
-      width: 22px; height: 22px; border-radius: 50%;
-      background: #f59e0b; border: 2px solid #ffffff; color: #451a03;
-      font-size: 10px; font-weight: 900; display: flex; align-items: center; justify-content: center;
-      box-shadow: 0 2px 6px rgba(15, 23, 42, 0.45);
-    }
     @keyframes islandRedGlow {
       0% { transform: scale(0.75); opacity: 1; }
       75% { transform: scale(1.75); opacity: 0.2; }
@@ -1130,13 +1187,13 @@
         <div class="map-box" id="mapBox">
           <div class="fs-nav-topbar" id="fsNavTopbar">
             <div class="fs-nav-left-group">
-              <span class="fs-nav-mode-badge">🛵 Google 機車導航中</span>
-              <button type="button" class="fs-relocate-btn" id="relocateNowBtn">📍 重新定位</button>
+              <span class="fs-nav-mode-badge">🛵 機車路線導航中</span>
+              <button type="button" class="fs-relocate-btn" id="relocateNowBtn">📍 我的位置</button>
             </div>
             <button type="button" class="fs-nav-shrink-btn" id="shrinkNavBtn">✕ 離開導航</button>
           </div>
-          <button type="button" class="map-quick-icon-btn" id="dualLocBtn" title="直接進入全螢幕 Google 機車導航" aria-label="直接開始機車導航">🎯</button>
-          <iframe id="navEmbedFrame" title="Google 地圖導航" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+          <button type="button" class="map-quick-icon-btn" id="dualLocBtn" title="直接進入我＋目的地即時導航" aria-label="直接開始機車導航">🎯</button>
+          <iframe id="navEmbedFrame" title="地圖預覽" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
           <div class="embed-glow-beacon" id="embedGlowBeacon" aria-hidden="true">
             <span class="embed-glow-ring"></span>
             <span class="embed-glow-ring delay"></span>
@@ -1144,8 +1201,12 @@
           <div id="map" style="display:none;"></div>
           <div class="route-info-pill" id="routeInfoPill">
             <div class="route-info-lines">
-              <span id="routeDistText">🛵 正在定位並開啟 Google 機車導航...</span>
+              <span id="routeDistText">🛵 正在定位並規劃機車路線...</span>
               <span class="route-next-line" id="routeNextText"></span>
+            </div>
+            <div class="route-pill-bottom-actions">
+              <button type="button" class="fit-route-btn" id="fitFullRouteBtn">🗺️ 全覽路線</button>
+              <a class="gmaps-direct-btn" id="openGoogleNavDirectBtn" target="_blank" rel="noopener">🧭 Google 語音導航</a>
             </div>
           </div>
           <div class="map-slot-switcher" id="mapSlotSwitcher"></div>
@@ -1482,7 +1543,6 @@
       return { query: trimmed, lat: null, lng: null };
     }
 
-    // 自動地址查座標（OpenStreetMap Nominatim 地理編碼）
     const geocodeTimers = {};
     async function lookupAddressCoords(queryText) {
       const q = (queryText || "").trim();
@@ -1574,18 +1634,15 @@
       return `https://maps.google.com/maps?q=${encodeURIComponent(embedQuery)}&t=m&z=16&output=embed&hl=zh-TW`;
     }
 
-    // 全螢幕直接 Google 機車路線導航 URL（起點：目前 GPS，終點：目的地座標/地址）
-    function buildFullscreenGoogleNavUrl(userPos, stop) {
-      const dLat = Number(stop.lat);
-      const dLng = Number(stop.lng);
+    function buildGoogleMapsAppDirUrl(userPos, stop) {
+      const dLat = Number(stop.lat), dLng = Number(stop.lng);
       const destParam = (Number.isFinite(dLat) && Number.isFinite(dLng))
         ? `${dLat},${dLng}`
         : ((stop.navQuery || "").trim() || stop.title);
-      if (userPos && Number.isFinite(userPos.lat) && Number.isFinite(userPos.lng)) {
-        const origParam = `${userPos.lat},${userPos.lng}`;
-        return `https://maps.google.com/maps?saddr=${encodeURIComponent(origParam)}&daddr=${encodeURIComponent(destParam)}&dirflg=d&output=embed&hl=zh-TW`;
-      }
-      return `https://maps.google.com/maps?daddr=${encodeURIComponent(destParam)}&dirflg=d&output=embed&hl=zh-TW`;
+      const origParam = (userPos && Number.isFinite(userPos.lat) && Number.isFinite(userPos.lng))
+        ? `&origin=${encodeURIComponent(`${userPos.lat},${userPos.lng}`)}`
+        : "";
+      return `https://www.google.com/maps/dir/?api=1${origParam}&destination=${encodeURIComponent(destParam)}&travelmode=motorcycling&dir_action=navigate`;
     }
 
     function haversineMeters(lat1, lng1, lat2, lng2) {
@@ -1620,7 +1677,7 @@
       packingItems: DEFAULT_PACKING_ITEMS.slice(),
       contacts: DEFAULT_CONTACTS.slice(),
       notes: [
-        { time: "行前必備", title: "證件、現金與個人裝備", body: "1. 務必攜帶身分證／健保卡（搭船、水上活動報到、免稅店提貨皆需查驗）。\n2. 部分餐飲與水上活動加購建議備妥現金。\n3. 戲水衣物、防曬用品、換洗衣物與個人常備藥品請依個人需求準備。", bgColor: "", borderColor: "", textColor: "" },
+        { time: "行前必備", title: "證件、現金與個人裝備", body: "1. 務必攜帶身分證／健保卡（搭船、水上活動報到、免稅店提貨必備）。\n2. 部分餐飲與水上活動加購建議備妥現金。\n3. 戲水衣物、防曬用品、換洗衣物與個人常備藥品請依個人需求準備。", bgColor: "", borderColor: "", textColor: "" },
         { time: "分組與集合", title: "17人分組與時間控管", body: "1. 行程中部分時段將依人數與項目分組進行，集合與報到請務必提前抵達。\n2. 第3天前往澎坊免稅店結帳，請務必於開船前 1 小時完成，並留足還車、取行李與提貨時間。", bgColor: "", borderColor: "", textColor: "" },
         { time: "安全與環保", title: "海上活動安全與生態維護", body: "1. 參與玻璃船、獨木舟、深潛或浮潛時，請全程聽從教練指示並穿戴救生裝備。\n2. 觀察海龜與潮間帶生態時請保持距離、不觸碰、不餵食。", bgColor: "", borderColor: "", textColor: "" }
       ],
@@ -1710,15 +1767,17 @@
     let pendingAction = null;
     let pickingIndex = null;
     let dualLocActive = false;
+    let followMyLoc = true;
     let userCoords = null;
     let locStatusText = "定位中...";
     let watchId = null;
     let activeNavSlotIdx = 0;
     let lastEmbedUrl = "";
+    let lastRouteKey = "";
     let previewIndexMap = { day1: null, day2: null, day3A: null, day3B: null };
     let selectedCardIndexMap = { day1: null, day2: null, day3A: null, day3B: null };
     let onlineViewersList = [];
-    let map, markersLayer;
+    let map, markersLayer, routeLayer, userMarker = null, destMarker = null;
 
     const VIEW_SHORT_LABELS = {
       notes: "注意", stay: "住宿", pricing: "價目", poll: "投票",
@@ -1815,9 +1874,16 @@
 
     function ensureLeafletMapInitialized() {
       if (map) return;
-      map = L.map("map", { zoomControl: false, attributionControl: false }).fitBounds([[22.321, 120.358], [22.357, 120.391]]);
-      L.tileLayer("https://server.arcgisonline.com/ArcGIS/rest/services/World_Street_Map/MapServer/tile/{z}/{y}/{x}", { maxZoom: 18 }).addTo(map);
+      map = L.map("map", { zoomControl: false, attributionControl: false }).setView([22.345, 120.375], 15);
+      L.tileLayer("https://server.arcgisonline.com/ArcGIS/rest/services/World_Street_Map/MapServer/tile/{z}/{y}/{x}", { maxZoom: 19 }).addTo(map);
+      routeLayer = L.layerGroup().addTo(map);
       markersLayer = L.layerGroup().addTo(map);
+
+      // 若使用者手動拖動地圖，暫停自動置中；按「📍 我的位置」即可重新鎖定鏡頭跟隨
+      map.on("dragstart", () => {
+        if (dualLocActive) followMyLoc = false;
+      });
+
       map.on("click", (e) => {
         if (pickingIndex === null) return;
         const key = getActiveScheduleKey();
@@ -1826,7 +1892,7 @@
         const latVal = Number(e.latlng.lat.toFixed(5)), lngVal = Number(e.latlng.lng.toFixed(5));
         targetItem.lat = latVal; targetItem.lng = lngVal; targetItem.navQuery = `${latVal}, ${lngVal}`;
         ensureNavLinks(targetItem)[0].query = `${latVal}, ${lngVal}`;
-        pickingIndex = null; activeNavSlotIdx = 0; lastEmbedUrl = "";
+        pickingIndex = null; activeNavSlotIdx = 0; lastEmbedUrl = ""; lastRouteKey = "";
         saveLocalDraftOnly();
         document.getElementById("pickBanner").classList.remove("show");
         showToast("已更新站點位置（按「✅ 完成」同步）");
@@ -1834,14 +1900,74 @@
       });
     }
 
-    function triggerDirectLocation(forceToast = false) {
+    // 呼叫 OSRM 取得真實道路機車／行車轉彎路線
+    async function drawRoadRoute(uLat, uLng, dLat, dLng, cleanDestTitle) {
+      const routeKey = `${uLat.toFixed(4)},${uLng.toFixed(4)}->${dLat.toFixed(4)},${dLng.toFixed(4)}`;
+      if (routeKey === lastRouteKey) return;
+      lastRouteKey = routeKey;
+
+      routeLayer.clearLayers();
+      // 先畫虛線預覽，避免等待 API 時空白
+      const fallbackLine = L.polyline([[uLat, uLng], [dLat, dLng]], {
+        color: "#0284c7", weight: 5, opacity: 0.75, dashArray: "8, 8"
+      }).addTo(routeLayer);
+
+      try {
+        const url = `https://router.project-osrm.org/route/v1/driving/${uLng},${uLat};${dLng},${dLat}?overview=full&geometries=geojson`;
+        const res = await fetch(url);
+        const data = await res.json();
+        if (data && data.code === "Ok" && data.routes && data.routes.length > 0) {
+          const r = data.routes[0];
+          const coords = r.geometry.coordinates.map(c => [c[1], c[0]]);
+          routeLayer.clearLayers();
+          // 外框白邊＋內部亮藍路線，清楚好辨識
+          L.polyline(coords, { color: "#ffffff", weight: 9, opacity: 0.9 }).addTo(routeLayer);
+          L.polyline(coords, { color: "#0284c7", weight: 6, opacity: 0.98 }).addTo(routeLayer);
+          const roadDistM = Number(r.distance) || haversineMeters(uLat, uLng, dLat, dLng);
+          document.getElementById("routeDistText").textContent = `🛵 機車導航：${formatDistance(roadDistM)}（${formatScooterMinutes(roadDistM)}）`;
+          document.getElementById("routeNextText").textContent = `目的地：${cleanDestTitle}`;
+          return;
+        }
+      } catch (e) {}
+
+      const directM = haversineMeters(uLat, uLng, dLat, dLng);
+      document.getElementById("routeDistText").textContent = `🛵 導航距離：${formatDistance(directM)}（${formatScooterMinutes(directM)}）`;
+      document.getElementById("routeNextText").textContent = `目的地：${cleanDestTitle}`;
+    }
+
+    function centerOnUserLocation(zoomLevel = 17, showMsg = false) {
+      if (!userCoords) return false;
+      followMyLoc = true;
+      ensureLeafletMapInitialized();
+      map.invalidateSize({ animate: false });
+      map.setView([userCoords.lat, userCoords.lng], zoomLevel, { animate: true });
+      if (showMsg) showToast("📍 已將畫面移動到你的目前位置");
+      return true;
+    }
+
+    function fitFullNavigationRoute() {
+      const info = getScheduleSelectionInfo();
+      if (!info || !info.mapTargetStop) return;
+      const dLat = Number(info.mapTargetStop.lat), dLng = Number(info.mapTargetStop.lng);
+      ensureLeafletMapInitialized();
+      followMyLoc = false;
+      if (userCoords && Number.isFinite(dLat) && Number.isFinite(dLng)) {
+        const bounds = L.latLngBounds([[userCoords.lat, userCoords.lng], [dLat, dLng]]);
+        map.fitBounds(bounds, { padding: [70, 95], maxZoom: 16, animate: true });
+      } else if (Number.isFinite(dLat) && Number.isFinite(dLng)) {
+        map.setView([dLat, dLng], 16, { animate: true });
+      }
+    }
+
+    function triggerDirectLocation(forceCenter = true) {
       if (!navigator.geolocation) {
         locStatusText = "裝置不支援定位";
-        if (forceToast) showToast("此裝置不支援定位");
+        showToast("此裝置不支援定位");
         if (dualLocActive && pickingIndex === null) renderMap();
         return;
       }
       locStatusText = "正在定位...";
+      if (forceCenter) followMyLoc = true;
       if (dualLocActive && pickingIndex === null) renderMap();
 
       if (watchId !== null && navigator.geolocation.clearWatch) {
@@ -1853,13 +1979,14 @@
         (pos) => {
           userCoords = { lat: Number(pos.coords.latitude.toFixed(5)), lng: Number(pos.coords.longitude.toFixed(5)) };
           locStatusText = "已定位";
-          lastEmbedUrl = "";
-          if (forceToast) showToast("📍 已重新定位並更新 Google 機車導航");
-          if (dualLocActive && pickingIndex === null) renderMap();
+          if (dualLocActive && pickingIndex === null) {
+            renderMap();
+            if (forceCenter) centerOnUserLocation(17, false);
+          }
         },
         (err) => {
           locStatusText = (err && err.code === 1) ? "請允許定位權限" : "定位逾時";
-          if (forceToast) showToast(err && err.code === 1 ? "請開啟瀏覽器定位權限" : "暫時無法取得定位，可再按一次重新定位");
+          showToast(err && err.code === 1 ? "請開啟瀏覽器定位權限" : "暫時無法取得定位，可再按一次「📍 我的位置」");
           if (dualLocActive && pickingIndex === null) renderMap();
         },
         { enableHighAccuracy: true, timeout: 12000, maximumAge: 0 }
@@ -1870,12 +1997,13 @@
           (pos) => {
             const newLat = Number(pos.coords.latitude.toFixed(5));
             const newLng = Number(pos.coords.longitude.toFixed(5));
-            const movedEnough = !userCoords || haversineMeters(userCoords.lat, userCoords.lng, newLat, newLng) >= 25;
             userCoords = { lat: newLat, lng: newLng };
-            locStatusText = "即時追蹤中";
-            if (movedEnough && dualLocActive && pickingIndex === null) {
-              lastEmbedUrl = "";
+            locStatusText = "即時導航中";
+            if (dualLocActive && pickingIndex === null) {
               renderMap();
+              if (followMyLoc && map) {
+                map.panTo([newLat, newLng], { animate: true });
+              }
             }
           },
           () => {},
@@ -2060,9 +2188,10 @@
       const frame = document.getElementById("navEmbedFrame"), beacon = document.getElementById("embedGlowBeacon");
       const leafletEl = document.getElementById("map"), slotSwitcher = document.getElementById("mapSlotSwitcher"), routePill = document.getElementById("routeInfoPill");
       const routeNextEl = document.getElementById("routeNextText");
+      const directAppBtn = document.getElementById("openGoogleNavDirectBtn");
       const info = getScheduleSelectionInfo();
 
-      // 編輯模式下的「點擊地圖設位置」使用 Leaflet 選點
+      // 編輯模式下的「點擊地圖設位置」
       if (pickingIndex !== null) {
         if (frame) frame.style.display = "none";
         if (beacon) beacon.style.display = "none";
@@ -2070,13 +2199,12 @@
         if (slotSwitcher) slotSwitcher.innerHTML = "";
         if (routePill) routePill.classList.remove("show");
         ensureLeafletMapInitialized();
+        routeLayer.clearLayers();
         markersLayer.clearLayers();
 
         const targetItem = info && info.list[pickingIndex];
-        const boundsPoints = [];
         if (targetItem) {
           const dLat = Number(targetItem.lat) || 22.345, dLng = Number(targetItem.lng) || 120.375;
-          boundsPoints.push([dLat, dLng]);
           const destIcon = L.divIcon({
             className: "",
             html: `<div class="glow-red-pin-wrap"><span class="glow-red-halo"></span><div class="glow-red-core"><span class="glow-red-num">${pickingIndex + 1}</span></div></div>`,
@@ -2084,48 +2212,77 @@
             iconAnchor: [19, 22]
           });
           L.marker([dLat, dLng], { icon: destIcon }).addTo(markersLayer);
+          setTimeout(() => {
+            map.invalidateSize({ animate: false });
+            map.setView([dLat, dLng], 16, { animate: false });
+          }, 70);
         }
-        setTimeout(() => {
-          map.invalidateSize({ animate: false });
-          if (boundsPoints.length === 1) map.setView(boundsPoints[0], 16, { animate: false });
-        }, 70);
         return;
       }
 
-      // 全螢幕直接 Google 機車路線導航模式
+      // 全螢幕即時導航模式（點取「🎯 我＋目的地」後直接作用，即時鎖定個人藍點與路線）
       if (isFullscreenNav) {
-        if (leafletEl) leafletEl.style.display = "none";
+        if (frame) frame.style.display = "none";
         if (beacon) beacon.style.display = "none";
         if (slotSwitcher) slotSwitcher.innerHTML = "";
-        if (frame) frame.style.display = "block";
+        if (leafletEl) leafletEl.style.display = "block";
         if (!info || !info.mapTargetStop) return;
+
+        ensureLeafletMapInitialized();
+        markersLayer.clearLayers();
 
         const stop = info.mapTargetStop;
         const cleanDestTitle = stop.title.replace(/^\d+\.\s*/, "");
         const dLat = Number(stop.lat), dLng = Number(stop.lng);
 
-        const navUrl = buildFullscreenGoogleNavUrl(userCoords, stop);
-        if (frame && navUrl !== lastEmbedUrl) {
-          lastEmbedUrl = navUrl;
-          frame.src = navUrl;
+        if (directAppBtn) {
+          directAppBtn.href = buildGoogleMapsAppDirUrl(userCoords, stop);
+        }
+
+        // 目的地紅點標記
+        if (Number.isFinite(dLat) && Number.isFinite(dLng)) {
+          const destIcon = L.divIcon({
+            className: "",
+            html: `<div class="glow-red-pin-wrap"><span class="glow-red-halo"></span><div class="glow-red-core"><span class="glow-red-num">終</span></div></div>`,
+            iconSize: [38, 38],
+            iconAnchor: [19, 22]
+          });
+          destMarker = L.marker([dLat, dLng], { icon: destIcon }).addTo(markersLayer);
+        }
+
+        // 我的即時位置藍點標記
+        if (userCoords) {
+          const userIcon = L.divIcon({
+            className: "",
+            html: `<div class="user-loc-wrap"><span class="user-loc-pulse"></span><div class="user-loc-pin"></div></div>`,
+            iconSize: [38, 38],
+            iconAnchor: [19, 19]
+          });
+          userMarker = L.marker([userCoords.lat, userCoords.lng], { icon: userIcon }).addTo(markersLayer);
         }
 
         if (routePill) {
           routePill.classList.add("show");
           if (userCoords && Number.isFinite(dLat) && Number.isFinite(dLng)) {
-            const distM = haversineMeters(userCoords.lat, userCoords.lng, dLat, dLng);
-            document.getElementById("routeDistText").textContent = `🛵 機車導航：${formatDistance(distM)}（${formatScooterMinutes(distM)}）`;
+            drawRoadRoute(userCoords.lat, userCoords.lng, dLat, dLng, cleanDestTitle);
           } else {
-            document.getElementById("routeDistText").textContent = `🛵 ${locStatusText}｜Google 機車路線已啟動`;
-          }
-          if (routeNextEl) {
-            routeNextEl.textContent = `目的地：${cleanDestTitle}`;
+            document.getElementById("routeDistText").textContent = `🛵 ${locStatusText}...`;
+            if (routeNextEl) routeNextEl.textContent = `目的地：${cleanDestTitle}`;
           }
         }
+
+        setTimeout(() => {
+          map.invalidateSize({ animate: false });
+          if (userCoords && followMyLoc) {
+            map.setView([userCoords.lat, userCoords.lng], Math.max(map.getZoom() || 16, 16), { animate: false });
+          } else if (Number.isFinite(dLat) && Number.isFinite(dLng) && !userCoords) {
+            map.setView([dLat, dLng], 16, { animate: false });
+          }
+        }, 60);
         return;
       }
 
-      // 一般預覽地圖模式
+      // 一般半螢幕預覽地圖模式
       if (routePill) routePill.classList.remove("show");
       if (leafletEl) leafletEl.style.display = "none";
       if (frame) frame.style.display = "block";
@@ -2170,6 +2327,7 @@
       const cleanName = targetStop.title.replace(/^\d+\.\s*/, "");
       activeNavSlotIdx = 0;
       lastEmbedUrl = "";
+      lastRouteKey = "";
 
       selectedCardIndexMap[key] = idx;
 
@@ -2215,7 +2373,7 @@
       reader.onload = (ev) => {
         try {
           state = normalizeState(Object.assign({}, JSON.parse(ev.target.result), { activeView: state.activeView }));
-          lastEmbedUrl = ""; saveState(true, "已匯入 JSON 備份並同步"); renderAll();
+          lastEmbedUrl = ""; lastRouteKey = ""; saveState(true, "已匯入 JSON 備份並同步"); renderAll();
         } catch (err) { showToast("❌ JSON 格式無效"); }
       };
       reader.readAsText(file);
@@ -2227,7 +2385,7 @@
       state = normalizeState(Object.assign({}, JSON.parse(JSON.stringify(DEFAULT_DATA)), { activeView: state.activeView }));
       previewIndexMap = { day1: null, day2: null, day3A: null, day3B: null };
       selectedCardIndexMap = { day1: null, day2: null, day3A: null, day3B: null };
-      activeNavSlotIdx = 0; lastEmbedUrl = "";
+      activeNavSlotIdx = 0; lastEmbedUrl = ""; lastRouteKey = "";
       saveState(true, "↺ 已恢復預設行程並同步"); renderAll();
     });
 
@@ -2285,7 +2443,7 @@
         ["A", "B"].forEach(plan => {
           const b = document.createElement("button"); b.className = "plan-btn" + (state.day3Plan === plan ? " active" : "");
           b.textContent = plan === "A" ? "🅰️ 方案A（東港午餐）" : "🅱️ 方案B（小琉球午餐）";
-          b.addEventListener("click", () => { state.day3Plan = plan; activeNavSlotIdx = 0; lastEmbedUrl = ""; saveState(true, `已切換至 Day3 方案${plan}`); renderAll(); });
+          b.addEventListener("click", () => { state.day3Plan = plan; activeNavSlotIdx = 0; lastEmbedUrl = ""; lastRouteKey = ""; saveState(true, `已切換至 Day3 方案${plan}`); renderAll(); });
           bar.appendChild(b);
         });
         container.appendChild(bar);
@@ -2395,7 +2553,7 @@
             qIn.addEventListener("input", () => {
               applyNavSlotInput(item, sIdx, qIn.value, sIdx === 0 ? coordStatus : null);
               saveLocalDraftOnly();
-              if (sIdx === 0) { lastEmbedUrl = ""; renderMap(); }
+              if (sIdx === 0) { lastEmbedUrl = ""; lastRouteKey = ""; renderMap(); }
             });
 
             sRow.appendChild(lblIn);
@@ -2753,7 +2911,7 @@
 
     function switchView(viewName) {
       if (!viewName) return;
-      state.activeView = viewName; activeNavSlotIdx = 0; lastEmbedUrl = "";
+      state.activeView = viewName; activeNavSlotIdx = 0; lastEmbedUrl = ""; lastRouteKey = "";
       document.getElementById("navDropdown").classList.remove("open");
       if (window._heartbeatPresence) window._heartbeatPresence();
       renderAll();
@@ -2762,37 +2920,49 @@
     }
     document.querySelectorAll(".nav-item[data-view], .quick-tab[data-view]").forEach(btn => btn.addEventListener("click", () => switchView(btn.dataset.view)));
 
-    // 點擊 🎯 直接進入全螢幕 Google 機車導航模式，無需多餘設定
+    // 點取「🎯 我＋目的地」直接進入即時路線導航，畫面自動移到目前位置
     document.getElementById("dualLocBtn").addEventListener("click", () => {
       dualLocActive = true;
+      followMyLoc = true;
       pickingIndex = null;
-      lastEmbedUrl = "";
+      lastRouteKey = "";
       document.getElementById("pickBanner").classList.remove("show");
-      triggerDirectLocation(false);
+      triggerDirectLocation(true);
       renderAll();
     });
 
+    // 點取「📍 我的位置」直接將地圖鏡頭移到目前位置並重新鎖定跟隨
     document.getElementById("relocateNowBtn").addEventListener("click", () => {
+      followMyLoc = true;
+      lastRouteKey = "";
+      if (userCoords) {
+        centerOnUserLocation(17, true);
+      }
       triggerDirectLocation(true);
     });
 
-    // 全螢幕導航頂部「✕ 離開導航」按鈕直接返回原網頁
+    document.getElementById("fitFullRouteBtn").addEventListener("click", () => {
+      fitFullNavigationRoute();
+    });
+
+    // 點取「✕ 離開導航」直接回到之前行程頁面
     document.getElementById("shrinkNavBtn").addEventListener("click", () => {
       dualLocActive = false;
       pickingIndex = null;
       lastEmbedUrl = "";
+      lastRouteKey = "";
       if (watchId !== null && navigator.geolocation && navigator.geolocation.clearWatch) {
         navigator.geolocation.clearWatch(watchId);
         watchId = null;
       }
-      showToast("已離開導航並返回原網頁");
+      showToast("已離開導航，回到原行程頁面");
       renderAll();
     });
 
     function stepStop(delta) {
       const key = getActiveScheduleKey(); if (!key) return;
       const list = state[key] || []; if (!list.length) return;
-      previewIndexMap[key] = null; activeNavSlotIdx = 0; lastEmbedUrl = "";
+      previewIndexMap[key] = null; activeNavSlotIdx = 0; lastEmbedUrl = ""; lastRouteKey = "";
       const cur = state.currentIndex[key] || 0;
       const next = (cur + delta + list.length) % list.length;
       state.currentIndex[key] = next;
@@ -2804,7 +2974,7 @@
 
     document.getElementById("editToggleBtn").addEventListener("click", () => {
       if (isEditing) {
-        isEditing = false; isAppearanceOpen = false; editSnapshot = null; pickingIndex = null; lastEmbedUrl = "";
+        isEditing = false; isAppearanceOpen = false; editSnapshot = null; pickingIndex = null; lastEmbedUrl = ""; lastRouteKey = "";
         document.getElementById("pickBanner").classList.remove("show");
         saveState(true, "已儲存編輯內容並同步至雲端"); renderAll(); return;
       }
@@ -2821,7 +2991,7 @@
     document.getElementById("cancelEditBtn").addEventListener("click", () => {
       if (!isEditing) return;
       if (editSnapshot) { state = normalizeState(Object.assign({}, editSnapshot, { activeView: state.activeView })); saveLocalDraftOnly(); }
-      editSnapshot = null; isEditing = false; isAppearanceOpen = false; pickingIndex = null; lastEmbedUrl = "";
+      editSnapshot = null; isEditing = false; isAppearanceOpen = false; pickingIndex = null; lastEmbedUrl = ""; lastRouteKey = "";
       document.getElementById("pickBanner").classList.remove("show");
       showToast("↩️ 已放棄修改並復原"); renderAll();
     });
@@ -2956,7 +3126,7 @@
               activeView: state.activeView
             }));
             localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
-            lastEmbedUrl = ""; renderAll();
+            lastEmbedUrl = ""; lastRouteKey = ""; renderAll();
           }
         } else {
           document.getElementById("syncStatusText").textContent = "雲端已連線";
