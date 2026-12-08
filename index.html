@@ -347,7 +347,7 @@
     }
     .list-box { flex: 1; overflow-y: auto; padding: 0 10px 24px; -webkit-overflow-scrolling: touch; }
 
-    /* 固定滑動不會跑掉的顯眼「關鍵集合時間點」（含跟團站點內容細項與圖片） */
+    /* 固定滑動不會跑掉的顯眼「關鍵集合時間點」（含跟團站點內容細項、圖片與 AB 雙進行中） */
     .sticky-call-wrap {
       position: sticky; top: 0; z-index: 25;
       padding: 8px 0 6px;
@@ -387,6 +387,39 @@
       font-size: 15px; font-weight: 900; color: #451a03;
       line-height: 1.35; word-break: break-word;
     }
+    .ab-active-dual-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 6px;
+      margin-top: 2px;
+    }
+    .ab-active-box {
+      border-radius: 8px;
+      padding: 6px 8px;
+      font-size: 12px;
+      line-height: 1.35;
+      font-weight: 800;
+    }
+    .ab-active-box.group-a-box {
+      background: #dbeafe;
+      border: 1.5px solid #2563eb;
+      color: #1e3a8a;
+    }
+    .ab-active-box.group-b-box {
+      background: #d1fae5;
+      border: 1.5px solid #059669;
+      color: #064e3b;
+    }
+    .ab-active-badge {
+      display: inline-block;
+      font-size: 10.5px;
+      font-weight: 900;
+      padding: 1px 6px;
+      border-radius: 999px;
+      margin-bottom: 2px;
+    }
+    .group-a-box .ab-active-badge { background: #1d4ed8; color: #ffffff; }
+    .group-b-box .ab-active-badge { background: #047857; color: #ffffff; }
     .key-call-detail {
       font-size: 13px; font-weight: 700; color: #78350f;
       line-height: 1.48; white-space: pre-line; word-break: break-word;
@@ -431,40 +464,46 @@
     }
     .phase-divider:first-child { margin-top: 0; }
 
-    /* 精簡版行程地點卡（僅保留目的地名稱） */
+    /* 精簡字體、無展開縮小按鈕、選擇地點卡片低調區分不搶目前站點色差 */
     .stop-card {
-      background: var(--card); border-radius: 10px; padding: 7px 10px; margin-bottom: 6px;
-      border: 1px solid var(--border); cursor: pointer; position: relative; box-shadow: 0 1px 4px rgba(0, 0, 0, 0.12);
+      background: var(--card); border-radius: 9px; padding: 6px 9px; margin-bottom: 5px;
+      border: 1px solid var(--border); cursor: pointer; position: relative; box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
     }
     .stop-card.current {
       border: 2px solid #f59e0b !important; border-left: 6px solid #d97706 !important;
       background: linear-gradient(135deg, #fffbeb 0%, #fef3c7 100%) !important; opacity: 1 !important;
     }
     .stop-card.previewing {
-      border: 2px solid #38bdf8 !important; border-left: 6px solid #0284c7 !important;
-      background: linear-gradient(135deg, #f0f9ff 0%, #e0f2fe 100%) !important; opacity: 1 !important;
+      border: 1.5px solid #94a3b8 !important; border-left: 4px solid #64748b !important;
+      background: rgba(148, 163, 184, 0.16) !important; opacity: 1 !important;
     }
     .stop-card.done-stop { border-color: var(--border); background: var(--done-bg); opacity: 0.85; }
-    .stop-card.collapsed { padding: 5px 10px; margin-bottom: 5px; }
-    .collapse-btn { background: #f1f5f9; color: #1e293b; border: 1px solid #94a3b8; border-radius: 6px; padding: 3px 7px; font-size: 11px; font-weight: 800; cursor: pointer; }
-    .collapse-btn.active { background: #fbbf24; border-color: #f59e0b; color: #0f172a; }
-    .right-actions { display: flex; align-items: center; gap: 4px; flex-shrink: 0; }
     .stop-top { display: flex; align-items: center; justify-content: space-between; gap: 6px; }
-    .stop-main { flex: 1; min-width: 0; }
+    .stop-main { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 3px; }
 
     .stop-title-box {
       display: block; background: var(--title-chip-bg); border: 1px solid var(--title-chip-border);
-      border-left: 4px solid var(--title-chip-border); border-radius: 7px; padding: 5px 8px;
+      border-left: 3.5px solid var(--title-chip-border); border-radius: 6px; padding: 4px 8px;
     }
-    .stop-title { font-size: 15px; font-weight: 900; color: var(--title-text); line-height: 1.35; word-break: break-word; }
+    .stop-title { font-size: 13.5px; font-weight: 800; color: var(--title-text); line-height: 1.32; word-break: break-word; }
     .stop-card.current .stop-title-box { background: linear-gradient(90deg, #fde68a 0%, #fef3c7 100%) !important; border-color: #f59e0b !important; border-left: 4px solid #b45309 !important; }
-    .stop-card.current .stop-title { color: #451a03 !important; }
-    .stop-card.previewing .stop-title-box { background: linear-gradient(90deg, #bae6fd 0%, #e0f2fe 100%) !important; border-color: #0284c7 !important; border-left: 4px solid #0369a1 !important; }
-    .stop-card.previewing .stop-title { color: #082f49 !important; }
+    .stop-card.current .stop-title { color: #451a03 !important; font-weight: 900; }
+    .stop-card.previewing .stop-title-box { background: rgba(100, 116, 139, 0.14) !important; border-color: #94a3b8 !important; border-left: 3.5px solid #64748b !important; }
+    .stop-card.previewing .stop-title { color: var(--text) !important; font-weight: 800; }
     .stop-card.done-stop .stop-title-box { background: var(--done-title-bg); border-color: var(--border); border-left-color: #64748b; }
     .stop-card.done-stop .stop-title { color: var(--done-title-text); }
-    .stop-card.collapsed .stop-title-box { padding: 3px 7px; }
-    .stop-card.collapsed .stop-title { font-size: 13.5px; }
+
+    .ab-dual-tag-row {
+      display: flex; align-items: center; gap: 5px; flex-wrap: wrap;
+    }
+    .ab-tag-a {
+      font-size: 11px; font-weight: 800; padding: 1.5px 7px; border-radius: 999px;
+      background: #dbeafe; color: #1e40af; border: 1px solid #93c5fd;
+    }
+    .ab-tag-b {
+      font-size: 11px; font-weight: 800; padding: 1.5px 7px; border-radius: 999px;
+      background: #d1fae5; color: #065f46; border: 1px solid #6ee7b7;
+    }
 
     .lightbox-backdrop {
       position: fixed; inset: 0; background: rgba(2, 6, 23, 0.9); z-index: 3600;
@@ -800,7 +839,7 @@
   <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" crossorigin=""></script>
   <script>
     const EDIT_PIN = "3701";
-    const STORAGE_KEY = "xlq_17_trip_v39";
+    const STORAGE_KEY = "xlq_17_trip_v40";
     const VOTER_NAME_KEY = "xlq_17_voter_name";
     const VOTER_DEVICE_KEY = "xlq_17_voter_device_id";
     const MAX_NAV_SLOTS = 3;
@@ -1043,7 +1082,6 @@
       fontPreset: "sans_tc",
       mapSizeMode: "normal",
       currentIndex: { day1: 0, day2: 0, day3A: 0, day3B: 0 },
-      collapsedStops: { day1: [], day2: [], day3A: [], day3B: [] },
       packingItems: DEFAULT_PACKING_ITEMS.slice(),
       contacts: DEFAULT_CONTACTS.slice(),
       notes: [
@@ -1177,7 +1215,6 @@
       if (!THEME_PRESETS.some(t => t.id === merged.themePreset)) merged.themePreset = "dark_turtle";
       if (!FONT_PRESETS.some(f => f.id === merged.fontPreset)) merged.fontPreset = "sans_tc";
       if (!["normal", "expanded", "collapsed"].includes(merged.mapSizeMode)) merged.mapSizeMode = "normal";
-      merged.collapsedStops = Object.assign({ day1: [], day2: [], day3A: [], day3B: [] }, (rawObj && rawObj.collapsedStops) || {});
       ["day1", "day2", "day3A", "day3B"].forEach(k => {
         if (Array.isArray(merged[k])) {
           merged[k] = merged[k].map(st => { const o = Object.assign({ navQuery: "" }, st || {}); ensureNavLinks(o); return o; });
@@ -1230,6 +1267,19 @@
       const pvIdx = (!isUnlocked && previewIndexMap[key] !== null && list[previewIndexMap[key]]) ? previewIndexMap[key] : null;
       const displayIdx = pvIdx !== null ? pvIdx : liveIdx;
       return { key, list, liveIdx, pvIdx, displayIdx, stop: list[displayIdx] };
+    }
+
+    function getAbDualRunningInfo(list, liveIdx) {
+      const liveStop = list[liveIdx];
+      if (!liveStop) return null;
+      if (liveStop.group === "AB") {
+        const clean = liveStop.title.replace(/^\d+\.\s*/, "");
+        return {
+          aLabel: `A組進行中：${clean}`,
+          bLabel: `B組進行中：${clean}`
+        };
+      }
+      return null;
     }
 
     function applyMapSizeModeUI() {
@@ -1397,7 +1447,7 @@
       } else {
         const liveIdx = Math.min(state.currentIndex[key] || 0, Math.max(0, (state[key].length || 1) - 1));
         previewIndexMap[key] = idx === liveIdx ? null : idx;
-        showToast(idx === liveIdx ? `目前跟團位置：${cleanName}` : `👀 預覽選取：${cleanName}`);
+        showToast(idx === liveIdx ? `目前跟團位置：${cleanName}` : `預覽選取：${cleanName}`);
         renderAll();
       }
     }
@@ -1487,7 +1537,6 @@
       return box;
     }
 
-    /* 固定滑動不會跑掉、只顯示跟團位置、顯眼、帶入站點內容細項與圖片 */
     function createStickyCallPoint(list, liveIdx) {
       const wrap = document.createElement("div");
       wrap.className = "sticky-call-wrap";
@@ -1500,6 +1549,7 @@
       const liveTitle = liveStop ? liveStop.title.replace(/^\d+\.\s*/, "") : "尚未設定跟團位置";
       const liveNote = (liveStop && liveStop.note) ? liveStop.note.trim() : "";
       const livePhoto = (liveStop && liveStop.image) ? liveStop.image : "";
+      const abDual = getAbDualRunningInfo(list, liveIdx);
 
       const headRow = document.createElement("div");
       headRow.className = "key-call-head-row";
@@ -1536,6 +1586,22 @@
       }
 
       banner.appendChild(headRow);
+
+      if (abDual) {
+        const dualRow = document.createElement("div");
+        dualRow.className = "ab-active-dual-row";
+        dualRow.innerHTML = `
+          <div class="ab-active-box group-a-box">
+            <span class="ab-active-badge">🚤 A組進行中</span>
+            <div>${abDual.aLabel}</div>
+          </div>
+          <div class="ab-active-box group-b-box">
+            <span class="ab-active-badge">🛶 B組進行中</span>
+            <div>${abDual.bLabel}</div>
+          </div>
+        `;
+        banner.appendChild(dualRow);
+      }
 
       if (liveNote) {
         const detailEl = document.createElement("div");
@@ -1623,10 +1689,11 @@
         if (!isExpandedMap && item.phase) {
           const div = document.createElement("div"); div.className = "phase-divider"; div.textContent = item.phase; container.appendChild(div);
         }
-        const isCollapsed = (state.collapsedStops[key] || []).includes(idx);
-        const isLiveCurrent = idx === liveIdx, isPreviewCard = pvIdx !== null && idx === pvIdx && pvIdx !== liveIdx, isDone = idx < liveIdx;
+        const isLiveCurrent = idx === liveIdx;
+        const isPreviewCard = pvIdx !== null && idx === pvIdx && pvIdx !== liveIdx;
+        const isDone = idx < liveIdx;
         const card = document.createElement("div");
-        card.className = "stop-card" + (isLiveCurrent ? " current" : "") + (isPreviewCard ? " previewing" : "") + (isDone && !isPreviewCard ? " done-stop" : "") + (isCollapsed ? " collapsed" : "");
+        card.className = "stop-card" + (isLiveCurrent ? " current" : "") + (isPreviewCard ? " previewing" : "") + (isDone && !isPreviewCard ? " done-stop" : "");
         if (isLiveCurrent) card.id = "activeStopCard";
         if (item.bgColor && !isLiveCurrent && !isPreviewCard) { card.style.background = item.bgColor; if (item.borderColor) card.style.borderColor = item.borderColor; }
 
@@ -1638,19 +1705,18 @@
           const titleBox = document.createElement("div"); titleBox.className = "stop-title-box";
           const title = document.createElement("div"); title.className = "stop-title"; title.textContent = item.title || "";
           if (item.textColor && !isLiveCurrent && !isPreviewCard) title.style.color = item.textColor;
-          titleBox.appendChild(title); main.appendChild(titleBox);
+          titleBox.appendChild(title);
+          main.appendChild(titleBox);
 
-          const rightBox = document.createElement("div"); rightBox.className = "right-actions";
-          const shrinkBtn = document.createElement("button"); shrinkBtn.type = "button";
-          shrinkBtn.className = "collapse-btn" + (isCollapsed ? " active" : ""); shrinkBtn.textContent = isCollapsed ? "展開" : "縮小";
-          shrinkBtn.addEventListener("click", (e) => {
-            e.stopPropagation();
-            const arr = state.collapsedStops[key] || [];
-            const pos = arr.indexOf(idx);
-            if (pos >= 0) arr.splice(pos, 1); else arr.push(idx);
-            state.collapsedStops[key] = arr; saveLocalDraftOnly(); renderAll();
-          });
-          rightBox.appendChild(shrinkBtn); top.appendChild(main); top.appendChild(rightBox); card.appendChild(top);
+          if (isLiveCurrent && item.group === "AB") {
+            const dualTags = document.createElement("div");
+            dualTags.className = "ab-dual-tag-row";
+            dualTags.innerHTML = `<span class="ab-tag-a">🚤 A組進行中</span><span class="ab-tag-b">🛶 B組進行中</span>`;
+            main.appendChild(dualTags);
+          }
+
+          top.appendChild(main);
+          card.appendChild(top);
         } else {
           const editRow = document.createElement("div"); editRow.className = "edit-row";
           const timeIn = document.createElement("input"); timeIn.className = "edit-input"; timeIn.value = item.time || ""; timeIn.placeholder = "時間";
@@ -1659,7 +1725,7 @@
           titleIn.addEventListener("input", () => { item.title = titleIn.value; saveLocalDraftOnly(); renderScheduleList(); });
 
           const grpSel = document.createElement("select"); grpSel.className = "edit-input";
-          [["", "分組：全員／不分組"], ["A", "分組：🚤 A組"], ["B", "分組：🛶 B組"], ["AB", "分組：🚤🛶 A＋B組"]].forEach(([val, txt]) => {
+          [["", "分組：全員／不分組"], ["A", "分組：🚤 A組"], ["B", "分組：🛶 B組"], ["AB", "分組：🚤🛶 A＋B組進行中"]].forEach(([val, txt]) => {
             const o = document.createElement("option"); o.value = val; o.textContent = txt;
             if ((item.group || "") === val) o.selected = true;
             grpSel.appendChild(o);
@@ -2173,8 +2239,7 @@
             const remote = JSON.parse(data.payload);
             state = normalizeState(Object.assign({}, remote, {
               activeView: state.activeView,
-              mapSizeMode: state.mapSizeMode,
-              collapsedStops: state.collapsedStops
+              mapSizeMode: state.mapSizeMode
             }));
             localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
             lastEmbedUrl = ""; renderAll();
