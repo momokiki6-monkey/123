@@ -246,13 +246,13 @@
 
     .map-schedule-wrap { flex: 1; display: flex; flex-direction: column; min-height: 0; overflow: hidden; }
 
-    /* 地圖卡＋右側當前時間點卡 增長整合列 */
+    /* 地圖卡＋右側整合卡片列 */
     .map-call-split-row {
       flex-shrink: 0;
-      height: 236px;
-      min-height: 236px;
+      height: 224px;
+      min-height: 224px;
       display: grid;
-      grid-template-columns: 47% 53%;
+      grid-template-columns: 46% 54%;
       border-bottom: 1px solid var(--border);
       background: var(--bg);
       overflow: hidden;
@@ -269,19 +269,18 @@
     #map { width: 100%; height: 100%; }
     #navEmbedFrame { width: 100%; height: 100%; border: 0; display: block; background: #dbeafe; }
 
-    /* 地圖內精簡「我＋目的地」可點擊圖示 */
     .map-quick-icon-btn {
       position: absolute;
-      top: 7px;
-      right: 7px;
+      top: 6px;
+      right: 6px;
       z-index: 820;
-      width: 32px;
-      height: 32px;
+      width: 30px;
+      height: 30px;
       border-radius: 999px;
       border: 1.5px solid #0f172a;
       background: rgba(255, 255, 255, 0.96);
       color: #0f172a;
-      font-size: 15px;
+      font-size: 14px;
       line-height: 1;
       display: inline-flex;
       align-items: center;
@@ -329,7 +328,7 @@
     .glow-red-num { transform: rotate(45deg); color: #ffffff; font-size: 10px; font-weight: 900; line-height: 1; }
 
     .next-stop-pin {
-      width: 24px; height: 24px; border-radius: 50%;
+      width: 22px; height: 22px; border-radius: 50%;
       background: #f59e0b; border: 2px solid #ffffff; color: #451a03;
       font-size: 10px; font-weight: 900; display: flex; align-items: center; justify-content: center;
       box-shadow: 0 2px 6px rgba(15, 23, 42, 0.45);
@@ -341,97 +340,161 @@
     }
 
     .route-info-pill {
-      position: absolute; bottom: 6px; left: 6px; right: 6px; z-index: 810; display: none;
+      position: absolute; bottom: 5px; left: 5px; right: 5px; z-index: 810; display: none;
       align-items: center; justify-content: space-between; gap: 4px;
-      background: rgba(8, 47, 73, 0.95); color: #fff; padding: 4px 7px; border-radius: 10px; font-size: 10px; font-weight: 800;
+      background: rgba(8, 47, 73, 0.95); color: #fff; padding: 3px 6px; border-radius: 8px; font-size: 9.5px; font-weight: 800;
     }
     .route-info-pill.show { display: flex; }
-    .route-info-lines { display: flex; flex-direction: column; gap: 1px; min-width: 0; flex: 1; line-height: 1.25; }
+    .route-info-lines { display: flex; flex-direction: column; gap: 1px; min-width: 0; flex: 1; line-height: 1.2; }
     .route-next-line { color: #fde68a; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-    .route-gmaps-link { background: #fbbf24; color: #082f49; text-decoration: none; padding: 2px 6px; border-radius: 999px; font-size: 10px; font-weight: 900; white-space: nowrap; }
+    .route-gmaps-link { background: #fbbf24; color: #082f49; text-decoration: none; padding: 2px 6px; border-radius: 999px; font-size: 9.5px; font-weight: 900; white-space: nowrap; }
 
     .map-slot-switcher {
-      position: absolute; bottom: 6px; left: 6px; z-index: 800; display: flex; align-items: center; gap: 3px; flex-wrap: wrap;
+      position: absolute; bottom: 5px; left: 5px; z-index: 800; display: flex; align-items: center; gap: 3px; flex-wrap: wrap;
     }
     .map-slot-pill {
       background: rgba(255,255,255,0.96); border: 1px solid var(--primary-dark); color: #0f172a;
-      border-radius: 999px; padding: 2px 7px; font-size: 10.5px; font-weight: 800; cursor: pointer;
+      border-radius: 999px; padding: 2px 6px; font-size: 10px; font-weight: 800; cursor: pointer;
     }
     .map-slot-pill.active { background: #fbbf24; border-color: #f59e0b; color: #0f172a; }
     .pick-banner {
-      position: absolute; bottom: 6px; left: 6px; right: 6px; z-index: 800;
-      background: #dc2626; color: #fff; padding: 4px 8px; border-radius: 10px; font-size: 11px; font-weight: 700; display: none; text-align: center;
+      position: absolute; bottom: 5px; left: 5px; right: 5px; z-index: 800;
+      background: #dc2626; color: #fff; padding: 4px 7px; border-radius: 8px; font-size: 10.5px; font-weight: 700; display: none; text-align: center;
     }
     .pick-banner.show { display: block; }
 
-    /* 右側當前時間點卡區（配合地圖卡增長畫面，內容細項移至放大圖片檢視） */
+    /* 右側面板：整合「預覽時間點卡（上）」＋「精簡當前時間點卡（下，照片在上方、文字在下方）」 */
     .right-call-panel {
       height: 100%;
-      min-height: 236px;
-      padding: 8px;
+      min-height: 224px;
+      padding: 6px;
       background: var(--bg);
       display: flex;
       flex-direction: column;
+      gap: 5px;
+      overflow: hidden;
     }
+
+    /* 預覽時間點卡（精簡） */
+    .preview-mini-card {
+      flex-shrink: 0;
+      background: linear-gradient(135deg, #e0f2fe 0%, #bae6fd 100%);
+      color: #082f49;
+      border: 1.5px solid #0284c7;
+      border-left: 4px solid #0369a1;
+      border-radius: 8px;
+      padding: 5px 7px;
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+      cursor: pointer;
+    }
+    .preview-mini-card.empty {
+      background: rgba(255, 255, 255, 0.06);
+      color: var(--muted);
+      border: 1px dashed var(--border);
+      border-left-width: 1px;
+      cursor: default;
+    }
+    .preview-mini-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 4px;
+      font-size: 10px;
+      font-weight: 900;
+    }
+    .preview-mini-badge {
+      background: #0369a1;
+      color: #ffffff;
+      padding: 1px 5px;
+      border-radius: 999px;
+      font-size: 9.5px;
+      white-space: nowrap;
+    }
+    .preview-mini-clear {
+      border: none;
+      background: rgba(8, 47, 73, 0.14);
+      color: #082f49;
+      border-radius: 999px;
+      padding: 0 5px;
+      font-size: 9.5px;
+      font-weight: 900;
+      cursor: pointer;
+    }
+    .preview-mini-title {
+      font-size: 11.5px;
+      font-weight: 900;
+      line-height: 1.25;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    /* 精簡當前時間點卡：照片在上方，文字在下方 */
     .key-call-banner {
+      flex: 1;
+      min-height: 0;
       background: linear-gradient(135deg, #fef08a 0%, #fde047 100%);
       color: #451a03;
       border: 1.5px solid #d97706;
-      border-left: 5px solid #dc2626;
-      border-radius: 12px;
-      padding: 10px;
+      border-left: 4px solid #dc2626;
+      border-radius: 9px;
+      padding: 6px 7px;
       display: flex;
       flex-direction: column;
-      justify-content: space-between;
-      gap: 8px;
-      height: 100%;
+      justify-content: flex-start;
+      gap: 4px;
       cursor: pointer;
+      overflow: hidden;
     }
-    .key-call-head-row {
+    .key-call-photo-top {
+      width: 100%;
+      height: 58px;
+      flex-shrink: 0;
+      object-fit: cover;
+      border-radius: 6px;
+      border: 1px solid #b45309;
+      background: #fffbeb;
+      display: block;
+      cursor: zoom-in;
+    }
+    .key-call-top {
       display: flex;
-      align-items: flex-start;
+      align-items: center;
       justify-content: space-between;
-      gap: 8px;
+      gap: 4px;
+      flex-wrap: wrap;
     }
-    .key-call-content { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 6px; }
-    .key-call-top { display: flex; align-items: center; gap: 5px; flex-wrap: wrap; }
     .key-call-tag {
-      background: #dc2626; color: #ffffff; font-size: 10.5px; font-weight: 900;
-      padding: 2px 7px; border-radius: 999px; white-space: nowrap;
+      background: #dc2626;
+      color: #ffffff;
+      font-size: 9.5px;
+      font-weight: 900;
+      padding: 1px 6px;
+      border-radius: 999px;
+      white-space: nowrap;
     }
     .key-call-time {
-      background: #451a03; color: #fef08a; font-size: 12px; font-weight: 900;
-      padding: 2px 8px; border-radius: 6px; font-variant-numeric: tabular-nums; white-space: nowrap;
+      background: #451a03;
+      color: #fef08a;
+      font-size: 10.5px;
+      font-weight: 900;
+      padding: 1px 6px;
+      border-radius: 5px;
+      font-variant-numeric: tabular-nums;
+      white-space: nowrap;
     }
     .key-call-main {
-      font-size: 15px; font-weight: 900; color: #451a03;
-      line-height: 1.38; word-break: break-word;
-    }
-    .key-call-photo-box {
-      flex-shrink: 0; width: 64px; display: flex; flex-direction: column; align-items: center; gap: 2px;
-    }
-    .key-call-photo {
-      width: 64px; height: 50px; object-fit: cover; border-radius: 8px;
-      border: 1.5px solid #b45309; background: #fffbeb; cursor: zoom-in; display: block;
-    }
-    .key-call-photo-tip { font-size: 10px; font-weight: 800; color: #78350f; }
-
-    .key-call-footer-hint {
-      display: flex; align-items: center; justify-content: space-between; gap: 6px;
-      padding-top: 6px; border-top: 1px dashed rgba(180, 83, 9, 0.35);
-      font-size: 11px; font-weight: 800; color: #78350f;
-    }
-
-    .preview-banner {
-      display: none; align-items: center; justify-content: space-between; gap: 8px;
-      padding: 6px 10px; background: var(--deep-navy); color: #fef3c7; font-size: 12px; font-weight: 800;
-      border-bottom: 1px solid var(--accent); flex-shrink: 0;
-    }
-    .preview-banner.show { display: flex; }
-    .preview-banner-text { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-    .preview-return-btn {
-      flex-shrink: 0; background: #fbbf24; color: #0f172a; border: none; border-radius: 999px;
-      padding: 4px 10px; font-size: 11.5px; font-weight: 900; cursor: pointer;
+      font-size: 12.5px;
+      font-weight: 900;
+      color: #451a03;
+      line-height: 1.3;
+      display: -webkit-box;
+      -webkit-line-clamp: 3;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+      word-break: break-word;
     }
 
     .list-box, .info-page {
@@ -449,35 +512,136 @@
     .plan-btn.active { background: #fbbf24; color: #0f172a; }
     .phase-divider {
       background: var(--phase-bg); color: var(--phase-text); font-size: 12.5px; font-weight: 900;
-      padding: 5px 9px; border-radius: 7px; margin: 8px 0 5px; border-left: 4px solid var(--phase-border);
+      padding: 5px 9px; border-radius: 7px; margin: 8px 0 4px; border-left: 4px solid var(--phase-border);
     }
     .phase-divider:first-child { margin-top: 0; }
 
+    /* 捷運站點對點垂直線地點卡 */
+    .mrt-row {
+      position: relative;
+      display: flex;
+      align-items: stretch;
+      gap: 8px;
+      min-height: 44px;
+    }
+    .mrt-rail-col {
+      position: relative;
+      width: 20px;
+      flex-shrink: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .mrt-rail-col::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      bottom: 50%;
+      left: 50%;
+      width: 3px;
+      transform: translateX(-50%);
+      background: var(--title-chip-border);
+      opacity: 0.55;
+    }
+    .mrt-rail-col::after {
+      content: "";
+      position: absolute;
+      top: 50%;
+      bottom: 0;
+      left: 50%;
+      width: 3px;
+      transform: translateX(-50%);
+      background: var(--title-chip-border);
+      opacity: 0.55;
+    }
+    .mrt-row.first-in-list .mrt-rail-col::before,
+    .mrt-row.after-phase .mrt-rail-col::before {
+      display: none;
+    }
+    .mrt-row.last-in-list .mrt-rail-col::after,
+    .mrt-row.before-phase .mrt-rail-col::after {
+      display: none;
+    }
+
+    .mrt-node {
+      position: relative;
+      z-index: 2;
+      width: 14px;
+      height: 14px;
+      border-radius: 50%;
+      background: var(--card);
+      border: 3px solid var(--title-chip-border);
+      transition: transform 0.15s ease, background-color 0.15s ease, box-shadow 0.15s ease;
+    }
+    .mrt-row.is-current .mrt-node {
+      background: #dc2626;
+      border-color: #fde047;
+      box-shadow: 0 0 0 3px rgba(220, 38, 38, 0.35);
+    }
+    .mrt-row.is-selected .mrt-node {
+      transform: scale(1.25);
+      background: #fbbf24;
+      border-color: #ffffff;
+      box-shadow: 0 0 10px 3px rgba(251, 191, 36, 0.9);
+    }
+
     .stop-card {
-      background: var(--card); border-radius: 9px; padding: 6px 9px; margin-bottom: 5px;
-      border: 1px solid var(--border); cursor: pointer; position: relative; box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+      flex: 1;
+      min-width: 0;
+      background: var(--card);
+      border-radius: 9px;
+      padding: 6px 9px;
+      margin: 3px 0;
+      border: 1px solid var(--border);
+      cursor: pointer;
+      position: relative;
+      box-shadow: 0 1px 3px rgba(0, 0, 0, 0.12);
+      transition: border-color 0.15s ease, box-shadow 0.15s ease, transform 0.12s ease;
+    }
+    .stop-card.done-stop {
+      border-color: var(--border);
+      background: var(--done-bg);
+      opacity: 0.85;
     }
     .stop-card.current {
-      border: 2px solid #f59e0b !important; border-left: 6px solid #d97706 !important;
-      background: linear-gradient(135deg, #fffbeb 0%, #fef3c7 100%) !important; opacity: 1 !important;
+      border: 1.5px solid #f59e0b;
+      border-left: 5px solid #dc2626;
+      opacity: 1;
     }
-    .stop-card.previewing {
-      border: 1.5px solid #94a3b8 !important; border-left: 4px solid #64748b !important;
-      background: rgba(148, 163, 184, 0.16) !important; opacity: 1 !important;
+    /* 點擊地點卡亮燈代表目前選擇 */
+    .stop-card.selected-lit {
+      border: 2px solid #fbbf24 !important;
+      border-left: 5px solid #f59e0b !important;
+      background: linear-gradient(135deg, #fffbeb 0%, #fef08a 100%) !important;
+      box-shadow: 0 0 14px rgba(251, 191, 36, 0.65), 0 2px 8px rgba(217, 119, 6, 0.35) !important;
+      opacity: 1 !important;
     }
-    .stop-card.done-stop { border-color: var(--border); background: var(--done-bg); opacity: 0.85; }
+    .stop-card.selected-lit .stop-title-box {
+      background: rgba(255, 255, 255, 0.85) !important;
+      border-color: #d97706 !important;
+      border-left: 4px solid #dc2626 !important;
+    }
+    .stop-card.selected-lit .stop-title {
+      color: #451a03 !important;
+      font-weight: 900;
+    }
+
     .stop-top { display: flex; align-items: center; justify-content: space-between; gap: 6px; }
     .stop-main { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 3px; }
 
     .stop-title-box {
-      display: block; background: var(--title-chip-bg); border: 1px solid var(--title-chip-border);
+      display: flex; align-items: center; justify-content: space-between; gap: 6px;
+      background: var(--title-chip-bg); border: 1px solid var(--title-chip-border);
       border-left: 3.5px solid var(--title-chip-border); border-radius: 6px; padding: 4px 8px;
     }
-    .stop-title { font-size: 13.5px; font-weight: 800; color: var(--title-text); line-height: 1.32; word-break: break-word; }
-    .stop-card.current .stop-title-box { background: linear-gradient(90deg, #fde68a 0%, #fef3c7 100%) !important; border-color: #f59e0b !important; border-left: 4px solid #b45309 !important; }
-    .stop-card.current .stop-title { color: #451a03 !important; font-weight: 900; }
-    .stop-card.previewing .stop-title-box { background: rgba(100, 116, 139, 0.14) !important; border-color: #94a3b8 !important; border-left: 3.5px solid #64748b !important; }
-    .stop-card.previewing .stop-title { color: var(--text) !important; font-weight: 800; }
+    .stop-title { font-size: 13.5px; font-weight: 800; color: var(--title-text); line-height: 1.32; word-break: break-word; flex: 1; }
+    .stop-lit-badge {
+      display: none; flex-shrink: 0;
+      background: #dc2626; color: #ffffff; font-size: 10px; font-weight: 900;
+      padding: 1px 6px; border-radius: 999px;
+    }
+    .stop-card.selected-lit .stop-lit-badge { display: inline-block; }
+
     .stop-card.done-stop .stop-title-box { background: var(--done-title-bg); border-color: var(--border); border-left-color: #64748b; }
     .stop-card.done-stop .stop-title { color: var(--done-title-text); }
 
@@ -738,7 +902,7 @@
     <div class="map-schedule-wrap" id="mapScheduleWrap">
       <div class="map-call-split-row" id="mapCallSplitRow">
         <div class="map-box" id="mapBox">
-          <button type="button" class="map-quick-icon-btn" id="dualLocBtn" title="我＋當前時間點卡目的地" aria-label="我＋當前時間點卡目的地">🎯</button>
+          <button type="button" class="map-quick-icon-btn" id="dualLocBtn" title="我＋所選目的地" aria-label="我＋所選目的地">🎯</button>
           <iframe id="navEmbedFrame" title="導航地點地圖" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
           <div class="embed-glow-beacon" id="embedGlowBeacon" aria-hidden="true">
             <span class="embed-glow-ring"></span>
@@ -757,11 +921,6 @@
         </div>
 
         <div class="right-call-panel" id="rightCallPanel"></div>
-      </div>
-
-      <div class="preview-banner" id="previewBanner">
-        <span class="preview-banner-text" id="previewBannerText">👀 本機預覽中</span>
-        <button type="button" class="preview-return-btn" id="returnLiveBtn">回到全團進度</button>
       </div>
 
       <div class="list-box" id="scheduleListContainer"></div>
@@ -823,7 +982,7 @@
   <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" crossorigin=""></script>
   <script>
     const EDIT_PIN = "3701";
-    const STORAGE_KEY = "xlq_17_trip_v42";
+    const STORAGE_KEY = "xlq_17_trip_v43";
     const VOTER_NAME_KEY = "xlq_17_voter_name";
     const VOTER_DEVICE_KEY = "xlq_17_voter_device_id";
     const MAX_NAV_SLOTS = 3;
@@ -999,7 +1158,7 @@
         const { dataUrl, bytes } = await compressImageFileWithinLimit(file, MAX_PHOTO_BYTES);
         const { key, idx } = pendingPhotoTarget;
         if (state[key] && state[key][idx]) {
-          state[key][idx].image = dataUrl; saveLocalDraftOnly(); renderScheduleList();
+          state[key][idx].image = dataUrl; saveLocalDraftOnly(); renderScheduleList(); renderRightCallPanel();
           showToast(`📷 已加入照片（${formatKb(bytes)}）`);
         }
       } catch (err) { showToast(err && err.message === "OVER_LIMIT" ? "⚠️ 照片超過 200 KB 上限" : "❌ 照片讀取失敗"); }
@@ -1172,6 +1331,7 @@
     let activeNavSlotIdx = 0;
     let lastEmbedUrl = "";
     let previewIndexMap = { day1: null, day2: null, day3A: null, day3B: null };
+    let selectedCardIndexMap = { day1: null, day2: null, day3A: null, day3B: null };
     let onlineViewersList = [];
     let map, markersLayer, routeLine, nextStopLine;
 
@@ -1243,16 +1403,25 @@
       return null;
     }
 
-    /* 取得當前時間點卡（跟團目前站點）與下一個地點站點 */
-    function getCurrentTimeCardInfo() {
+    /* 取得原當前時間點卡、預覽時間點卡，以及地圖應聚焦的目標站點 */
+    function getScheduleSelectionInfo() {
       const key = getActiveScheduleKey();
       if (!key) return null;
       const list = state[key] || [];
       if (!list.length) return null;
-      const liveIdx = Math.min(state.currentIndex[key] || 0, Math.max(0, list.length - 1));
-      const curStop = list[liveIdx] || null;
-      const nextStop = (liveIdx + 1 < list.length) ? list[liveIdx + 1] : null;
-      return { key, list, liveIdx, curStop, nextStop };
+      const curIdx = Math.min(state.currentIndex[key] || 0, Math.max(0, list.length - 1));
+      const curStop = list[curIdx] || null;
+      const pvRaw = previewIndexMap[key];
+      const pvIdx = (pvRaw !== null && pvRaw !== undefined && list[pvRaw]) ? pvRaw : null;
+      const pvStop = pvIdx !== null ? list[pvIdx] : null;
+      const selRaw = selectedCardIndexMap[key];
+      const litIdx = (selRaw !== null && selRaw !== undefined && list[selRaw]) ? selRaw : (pvIdx !== null ? pvIdx : curIdx);
+
+      const mapTargetIdx = pvIdx !== null ? pvIdx : curIdx;
+      const mapTargetStop = list[mapTargetIdx] || curStop;
+      const nextStop = (mapTargetIdx + 1 < list.length) ? list[mapTargetIdx + 1] : null;
+
+      return { key, list, curIdx, curStop, pvIdx, pvStop, litIdx, mapTargetIdx, mapTargetStop, nextStop };
     }
 
     function ensureLeafletMapInitialized() {
@@ -1291,27 +1460,55 @@
       }
     }
 
-    function updatePreviewBanner() {
-      const banner = document.getElementById("previewBanner"), textEl = document.getElementById("previewBannerText");
-      const key = getActiveScheduleKey();
-      if (!banner || !key) { if (banner) banner.classList.remove("show"); return; }
-      const list = state[key] || [];
-      const liveIdx = Math.min(state.currentIndex[key] || 0, Math.max(0, list.length - 1));
-      const pvIdx = previewIndexMap[key];
-      if (!isUnlocked && pvIdx !== null && pvIdx !== liveIdx && list[pvIdx]) {
-        textEl.textContent = `👀 預覽第 ${pvIdx + 1} 站（目前時間點卡：${list[liveIdx].title.replace(/^\d+\.\s*/, "")}）`;
-        banner.classList.add("show");
-      } else banner.classList.remove("show");
-    }
-
-    /* 右側當前時間點卡：配合地圖卡增長畫面，內容細項移至放大圖片裡顯示 */
+    /* 右側整合面板：上方「預覽時間點卡」＋下方「精簡當前時間點卡（照片放上方、文字在下方）」 */
     function renderRightCallPanel() {
       const panel = document.getElementById("rightCallPanel");
       if (!panel) return;
       panel.innerHTML = "";
-      const info = getCurrentTimeCardInfo();
+      const info = getScheduleSelectionInfo();
       if (!info || !info.curStop) return;
 
+      /* 1. 預覽時間點卡（上方精簡） */
+      const pvCard = document.createElement("div");
+      if (info.pvStop) {
+        const pvTime = info.pvStop.time || "待定";
+        const pvTitle = info.pvStop.title.replace(/^\d+\.\s*/, "");
+        const pvNote = (info.pvStop.note || "").trim();
+        const pvPhoto = info.pvStop.image || "";
+        pvCard.className = "preview-mini-card";
+        pvCard.title = "點擊放大預覽內容，或按「回到現況」";
+        pvCard.addEventListener("click", () => openLightbox(pvPhoto, `預覽｜${pvTime}｜${pvTitle}`, pvNote || "無額外內容細項"));
+
+        const topBar = document.createElement("div");
+        topBar.className = "preview-mini-top";
+        topBar.innerHTML = `<span class="preview-mini-badge">👁️ 預覽 ${pvTime}</span>`;
+        const clearBtn = document.createElement("button");
+        clearBtn.type = "button";
+        clearBtn.className = "preview-mini-clear";
+        clearBtn.textContent = "✕ 清除";
+        clearBtn.addEventListener("click", (e) => {
+          e.stopPropagation();
+          previewIndexMap[info.key] = null;
+          selectedCardIndexMap[info.key] = info.curIdx;
+          activeNavSlotIdx = 0;
+          lastEmbedUrl = "";
+          renderAll();
+        });
+        topBar.appendChild(clearBtn);
+
+        const titleEl = document.createElement("div");
+        titleEl.className = "preview-mini-title";
+        titleEl.textContent = pvTitle;
+
+        pvCard.appendChild(topBar);
+        pvCard.appendChild(titleEl);
+      } else {
+        pvCard.className = "preview-mini-card empty";
+        pvCard.innerHTML = `<div class="preview-mini-top"><span>👁️ 預覽時間點卡</span></div><div class="preview-mini-title">點擊下方地點卡預覽</div>`;
+      }
+      panel.appendChild(pvCard);
+
+      /* 2. 原當前時間點卡：照片在上方，文字在下方，尺寸精簡 */
       const curStop = info.curStop;
       const curTime = curStop.time || "待定";
       const curTitle = curStop.title.replace(/^\d+\.\s*/, "");
@@ -1325,25 +1522,9 @@
         openLightbox(curPhoto, `${curTime}｜${curTitle}`, curNote || "無額外內容細項");
       });
 
-      const headRow = document.createElement("div");
-      headRow.className = "key-call-head-row";
-
-      const content = document.createElement("div");
-      content.className = "key-call-content";
-      content.innerHTML = `
-        <div class="key-call-top">
-          <span class="key-call-tag">📍 當前時間點</span>
-          <span class="key-call-time">⏰ ${curTime}</span>
-        </div>
-        <div class="key-call-main">${curTitle}</div>
-      `;
-      headRow.appendChild(content);
-
       if (curPhoto) {
-        const photoBox = document.createElement("div");
-        photoBox.className = "key-call-photo-box";
         const img = document.createElement("img");
-        img.className = "key-call-photo";
+        img.className = "key-call-photo-top";
         img.src = curPhoto;
         img.alt = curTitle;
         img.loading = "lazy";
@@ -1351,20 +1532,18 @@
           e.stopPropagation();
           openLightbox(curPhoto, `${curTime}｜${curTitle}`, curNote);
         });
-        const tip = document.createElement("span");
-        tip.className = "key-call-photo-tip";
-        tip.textContent = "🔍 放大";
-        photoBox.appendChild(img);
-        photoBox.appendChild(tip);
-        headRow.appendChild(photoBox);
+        banner.appendChild(img);
       }
 
-      banner.appendChild(headRow);
+      const topRow = document.createElement("div");
+      topRow.className = "key-call-top";
+      topRow.innerHTML = `<span class="key-call-tag">📍 當前時間點</span><span class="key-call-time">⏰ ${curTime}</span>`;
+      banner.appendChild(topRow);
 
-      const footerHint = document.createElement("div");
-      footerHint.className = "key-call-footer-hint";
-      footerHint.innerHTML = `<span>${curNote ? "📝 含內容細項" : "📌 當前站點"}</span><span>點擊放大查看 ▸</span>`;
-      banner.appendChild(footerHint);
+      const mainTitle = document.createElement("div");
+      mainTitle.className = "key-call-main";
+      mainTitle.textContent = curTitle;
+      banner.appendChild(mainTitle);
 
       panel.appendChild(banner);
     }
@@ -1377,9 +1556,9 @@
       const frame = document.getElementById("navEmbedFrame"), beacon = document.getElementById("embedGlowBeacon");
       const leafletEl = document.getElementById("map"), slotSwitcher = document.getElementById("mapSlotSwitcher"), routePill = document.getElementById("routeInfoPill");
       const routeNextEl = document.getElementById("routeNextText");
-      const info = getCurrentTimeCardInfo();
+      const info = getScheduleSelectionInfo();
 
-      /* 在標示目前時間點卡位置後，加上往下個地點位置指示與距離 */
+      /* 依照選擇「原當前時間點卡」或「新增預覽時間點卡」來做地圖變化 */
       if (pickingIndex !== null || dualLocActive) {
         if (frame) frame.style.display = "none";
         if (beacon) beacon.style.display = "none";
@@ -1391,10 +1570,10 @@
         if (nextStopLine) { map.removeLayer(nextStopLine); nextStopLine = null; }
 
         const boundsPoints = [];
-        const key = getActiveScheduleKey();
-        const targetItem = pickingIndex !== null && key && state[key] ? state[key][pickingIndex] : (info && info.curStop);
+        const targetItem = pickingIndex !== null && info && info.list[pickingIndex] ? info.list[pickingIndex] : (info && info.mapTargetStop);
         const nextStop = pickingIndex === null && info ? info.nextStop : null;
-        const pinLabel = pickingIndex !== null ? String(pickingIndex + 1) : "現";
+        const isPreviewMode = pickingIndex === null && info && info.pvIdx !== null;
+        const pinLabel = pickingIndex !== null ? String(pickingIndex + 1) : (isPreviewMode ? "預" : "現");
 
         if (targetItem) {
           const dLat = Number(targetItem.lat) || 22.345, dLng = Number(targetItem.lng) || 120.375;
@@ -1405,7 +1584,7 @@
             iconSize: [38, 38],
             iconAnchor: [19, 22]
           });
-          L.marker([dLat, dLng], { icon: destIcon }).addTo(markersLayer).bindPopup(`目前時間點：${targetItem.title}`);
+          L.marker([dLat, dLng], { icon: destIcon }).addTo(markersLayer).bindPopup(`${isPreviewMode ? "預覽點卡" : "當前時間點"}：${targetItem.title}`);
 
           let nextDistText = "已是最後一站";
           if (nextStop) {
@@ -1416,8 +1595,8 @@
             const nextIcon = L.divIcon({
               className: "",
               html: `<div class="next-stop-pin">下</div>`,
-              iconSize: [24, 24],
-              iconAnchor: [12, 12]
+              iconSize: [22, 22],
+              iconAnchor: [11, 11]
             });
             L.marker([nLat, nLng], { icon: nextIcon }).addTo(markersLayer).bindPopup(`下個地點：${nextStop.title}`);
             nextStopLine = L.polyline([[dLat, dLng], [nLat, nLng]], { color: "#f59e0b", weight: 3, dashArray: "4,6" }).addTo(map);
@@ -1426,16 +1605,17 @@
 
           if (pickingIndex === null && dualLocActive) {
             const activeSlot = ensureNavLinks(targetItem)[activeNavSlotIdx] || null;
+            const targetTag = isPreviewMode ? "預覽點" : "當前點";
             if (userCoords) {
               boundsPoints.push([userCoords.lat, userCoords.lng]);
               L.marker([userCoords.lat, userCoords.lng], { icon: L.divIcon({ className: "", html: `<div class="user-loc-pin"></div>`, iconSize: [18, 18], iconAnchor: [9, 9] }) }).addTo(markersLayer).bindPopup("我的位置");
               routeLine = L.polyline([[userCoords.lat, userCoords.lng], [dLat, dLng]], { color: "#0c4a6e", weight: 3, dashArray: "6,6" }).addTo(map);
-              document.getElementById("routeDistText").textContent = `我 ➜ 當前點：${formatDistance(haversineMeters(userCoords.lat, userCoords.lng, dLat, dLng))}`;
+              document.getElementById("routeDistText").textContent = `我 ➜ ${targetTag}：${formatDistance(haversineMeters(userCoords.lat, userCoords.lng, dLat, dLng))}`;
               if (routeNextEl) routeNextEl.textContent = nextDistText;
               document.getElementById("routeGmapsLink").href = buildGoogleRouteUrl(userCoords, targetItem, activeSlot);
               routePill.classList.add("show");
             } else {
-              document.getElementById("routeDistText").textContent = "我 ➜ 當前點：定位中...";
+              document.getElementById("routeDistText").textContent = `我 ➜ ${targetTag}：定位中...`;
               if (routeNextEl) routeNextEl.textContent = nextDistText;
               document.getElementById("routeGmapsLink").href = buildGoogleRouteUrl(null, targetItem, activeSlot);
               routePill.classList.add("show");
@@ -1457,8 +1637,8 @@
       if (leafletEl) leafletEl.style.display = "none";
       if (frame) frame.style.display = "block";
       if (beacon) beacon.style.display = "flex";
-      if (!info || !info.curStop) return;
-      const stop = info.curStop;
+      if (!info || !info.mapTargetStop) return;
+      const stop = info.mapTargetStop;
       const validSlots = ensureNavLinks(stop).filter((slot, sIdx) => sIdx === 0 || (slot.query || "").trim() !== "");
       if (activeNavSlotIdx >= validSlots.length) activeNavSlotIdx = 0;
       const activeSlot = validSlots[activeNavSlotIdx] || validSlots[0];
@@ -1488,30 +1668,30 @@
       setTimeout(() => document.getElementById("pinInput").focus(), 60);
     }
 
+    /* 點擊標題地點後呈現預覽時間點卡在上方，並亮燈代表目前選擇；管理者也可同步更新或預覽 */
     function handleStopSelect(idx) {
       const key = getActiveScheduleKey();
       if (!key) return;
-      const targetStop = (state[key] || [])[idx];
+      const list = state[key] || [];
+      const targetStop = list[idx];
       if (!targetStop) return;
       const cleanName = targetStop.title.replace(/^\d+\.\s*/, "");
       activeNavSlotIdx = 0;
-      if (isUnlocked) {
-        previewIndexMap[key] = null; state.currentIndex[key] = idx;
-        saveState(true, `目前時間點卡：${cleanName}`); renderAll();
-      } else {
-        const liveIdx = Math.min(state.currentIndex[key] || 0, Math.max(0, (state[key].length || 1) - 1));
-        previewIndexMap[key] = idx === liveIdx ? null : idx;
-        showToast(idx === liveIdx ? `目前時間點卡：${cleanName}` : `預覽選取：${cleanName}`);
-        renderAll();
-      }
-    }
+      lastEmbedUrl = "";
 
-    document.getElementById("returnLiveBtn").addEventListener("click", () => {
-      const key = getActiveScheduleKey();
-      if (!key) return;
-      previewIndexMap[key] = null; activeNavSlotIdx = 0; renderAll();
-      showToast("已回到目前時間點卡");
-    });
+      selectedCardIndexMap[key] = idx;
+
+      if (isUnlocked) {
+        state.currentIndex[key] = idx;
+        previewIndexMap[key] = null;
+        saveState(true, `已更新並選擇：${cleanName}`);
+      } else {
+        const curIdx = Math.min(state.currentIndex[key] || 0, Math.max(0, list.length - 1));
+        previewIndexMap[key] = idx === curIdx ? null : idx;
+        showToast(idx === curIdx ? `回到原當前時間點卡：${cleanName}` : `預覽點卡：${cleanName}`);
+      }
+      renderAll();
+    }
 
     function createBackupAndResetControls() {
       const wrap = document.createElement("div");
@@ -1554,6 +1734,7 @@
       document.getElementById("confirmResetModal").classList.remove("open");
       state = normalizeState(Object.assign({}, JSON.parse(JSON.stringify(DEFAULT_DATA)), { activeView: state.activeView }));
       previewIndexMap = { day1: null, day2: null, day3A: null, day3B: null };
+      selectedCardIndexMap = { day1: null, day2: null, day3A: null, day3B: null };
       activeNavSlotIdx = 0; lastEmbedUrl = "";
       saveState(true, "↺ 已恢復預設行程並同步"); renderAll();
     });
@@ -1597,11 +1778,13 @@
       container.innerHTML = "";
       const key = getActiveScheduleKey();
       if (!key) return;
-      updatePreviewBanner();
 
       const list = state[key] || [];
-      const liveIdx = Math.min(state.currentIndex[key] || 0, Math.max(0, list.length - 1));
-      const pvIdx = (!isUnlocked && previewIndexMap[key] !== null && list[previewIndexMap[key]]) ? previewIndexMap[key] : null;
+      const curIdx = Math.min(state.currentIndex[key] || 0, Math.max(0, list.length - 1));
+      const pvRaw = previewIndexMap[key];
+      const pvIdx = (pvRaw !== null && pvRaw !== undefined && list[pvRaw]) ? pvRaw : null;
+      const selRaw = selectedCardIndexMap[key];
+      const litIdx = (selRaw !== null && selRaw !== undefined && list[selRaw]) ? selRaw : (pvIdx !== null ? pvIdx : curIdx);
 
       if (isEditing) container.appendChild(createEditAppearancePanel(() => renderScheduleList()));
 
@@ -1617,31 +1800,71 @@
       }
 
       list.forEach((item, idx) => {
-        if (item.phase) {
+        const hasPhaseAbove = Boolean(item.phase);
+        const nextItem = list[idx + 1];
+        const hasPhaseBelow = Boolean(nextItem && nextItem.phase);
+
+        if (hasPhaseAbove) {
           const div = document.createElement("div"); div.className = "phase-divider"; div.textContent = item.phase; container.appendChild(div);
         }
-        const isLiveCurrent = idx === liveIdx;
-        const isPreviewCard = pvIdx !== null && idx === pvIdx && pvIdx !== liveIdx;
-        const isDone = idx < liveIdx;
-        const card = document.createElement("div");
-        card.className = "stop-card" + (isLiveCurrent ? " current" : "") + (isPreviewCard ? " previewing" : "") + (isDone && !isPreviewCard ? " done-stop" : "");
-        if (isLiveCurrent) card.id = "activeStopCard";
-        if (item.bgColor && !isLiveCurrent && !isPreviewCard) { card.style.background = item.bgColor; if (item.borderColor) card.style.borderColor = item.borderColor; }
+
+        const isCur = idx === curIdx;
+        const isLit = idx === litIdx;
+        const isDone = idx < curIdx;
 
         if (!isEditing) {
+          const mrtRow = document.createElement("div");
+          mrtRow.className = "mrt-row" +
+            (idx === 0 ? " first-in-list" : "") +
+            (idx === list.length - 1 ? " last-in-list" : "") +
+            (hasPhaseAbove ? " after-phase" : "") +
+            (hasPhaseBelow ? " before-phase" : "") +
+            (isCur ? " is-current" : "") +
+            (isLit ? " is-selected" : "");
+
+          const railCol = document.createElement("div");
+          railCol.className = "mrt-rail-col";
+          const node = document.createElement("span");
+          node.className = "mrt-node";
+          railCol.appendChild(node);
+
+          const card = document.createElement("div");
+          card.className = "stop-card" +
+            (isCur ? " current" : "") +
+            (isLit ? " selected-lit" : "") +
+            (isDone && !isLit ? " done-stop" : "");
+          if (isCur) card.id = "activeStopCard";
+          if (item.bgColor && !isLit) {
+            card.style.background = item.bgColor;
+            if (item.borderColor) card.style.borderColor = item.borderColor;
+          }
+
           card.addEventListener("click", () => handleStopSelect(idx));
+
           const top = document.createElement("div"); top.className = "stop-top";
           const main = document.createElement("div"); main.className = "stop-main";
 
           const titleBox = document.createElement("div"); titleBox.className = "stop-title-box";
           const title = document.createElement("div"); title.className = "stop-title"; title.textContent = item.title || "";
-          if (item.textColor && !isLiveCurrent && !isPreviewCard) title.style.color = item.textColor;
+          if (item.textColor && !isLit) title.style.color = item.textColor;
+
+          const litBadge = document.createElement("span");
+          litBadge.className = "stop-lit-badge";
+          litBadge.textContent = "目前選擇";
+
           titleBox.appendChild(title);
+          titleBox.appendChild(litBadge);
           main.appendChild(titleBox);
 
           top.appendChild(main);
           card.appendChild(top);
+
+          mrtRow.appendChild(railCol);
+          mrtRow.appendChild(card);
+          container.appendChild(mrtRow);
         } else {
+          const card = document.createElement("div");
+          card.className = "stop-card" + (isCur ? " current" : "");
           const editRow = document.createElement("div"); editRow.className = "edit-row";
           const timeIn = document.createElement("input"); timeIn.className = "edit-input"; timeIn.value = item.time || ""; timeIn.placeholder = "時間";
           timeIn.addEventListener("input", () => { item.time = timeIn.value; saveLocalDraftOnly(); renderScheduleList(); renderRightCallPanel(); });
@@ -1689,8 +1912,8 @@
           editRow.appendChild(navBox); editRow.appendChild(photoBar); editRow.appendChild(noteIn);
           editRow.appendChild(buildColorPickerPanel(item, () => renderScheduleList()));
           editRow.appendChild(acts); card.appendChild(editRow);
+          container.appendChild(card);
         }
-        container.appendChild(card);
       });
 
       if (isEditing) {
@@ -1982,21 +2205,21 @@
     }
     document.querySelectorAll(".nav-item[data-view], .quick-tab[data-view]").forEach(btn => btn.addEventListener("click", () => switchView(btn.dataset.view)));
 
-    /* 我＋目的地按鈕：以當前時間點卡位置去引導 */
     document.getElementById("dualLocBtn").addEventListener("click", () => {
       dualLocActive = !dualLocActive; pickingIndex = null; document.getElementById("pickBanner").classList.remove("show");
       if (dualLocActive) startUserLocationTracking();
-      showToast(dualLocActive ? "🎯 已開啟「我＋當前時間點卡目的地」定位" : "已關閉「我＋目的地」定位");
+      showToast(dualLocActive ? "🎯 已開啟「我＋所選目的地」定位" : "已關閉「我＋目的地」定位");
       renderAll();
     });
 
     function stepStop(delta) {
       const key = getActiveScheduleKey(); if (!key) return;
       const list = state[key] || []; if (!list.length) return;
-      previewIndexMap[key] = null; activeNavSlotIdx = 0;
+      previewIndexMap[key] = null; activeNavSlotIdx = 0; lastEmbedUrl = "";
       const cur = state.currentIndex[key] || 0;
       const next = (cur + delta + list.length) % list.length;
       state.currentIndex[key] = next;
+      selectedCardIndexMap[key] = next;
       saveState(true, `目前時間點卡：${list[next].title.replace(/^\d+\.\s*/, "")}`); renderAll();
     }
     document.getElementById("prevStopBtn").addEventListener("click", () => requireAdmin(() => stepStop(-1), "「⬅ 上一站」僅限管理者操作"));
@@ -2008,7 +2231,11 @@
         document.getElementById("pickBanner").classList.remove("show");
         saveState(true, "已儲存編輯內容並同步至雲端"); renderAll(); return;
       }
-      requireAdmin(() => { editSnapshot = JSON.parse(JSON.stringify(state)); isEditing = true; previewIndexMap = { day1: null, day2: null, day3A: null, day3B: null }; showToast("已進入編輯模式"); renderAll(); }, "請輸入管理者密碼以編輯");
+      requireAdmin(() => {
+        editSnapshot = JSON.parse(JSON.stringify(state)); isEditing = true;
+        previewIndexMap = { day1: null, day2: null, day3A: null, day3B: null };
+        showToast("已進入編輯模式"); renderAll();
+      }, "請輸入管理者密碼以編輯");
     });
 
     document.getElementById("cancelEditBtn").addEventListener("click", () => {
