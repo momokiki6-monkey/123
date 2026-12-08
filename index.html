@@ -168,8 +168,8 @@
     body.fullscreen-editing .map-call-split-row.picking-map-active {
       display: grid !important;
       grid-template-columns: 1fr !important;
-      height: 52dvh !important;
-      min-height: 52dvh !important;
+      height: 46dvh !important;
+      min-height: 46dvh !important;
     }
     body.fullscreen-editing .map-call-split-row.picking-map-active .right-call-panel {
       display: none !important;
@@ -270,12 +270,13 @@
 
     .map-schedule-wrap { flex: 1; display: flex; flex-direction: column; min-height: 0; overflow: hidden; }
 
+    /* 縮短整合高度 */
     .map-call-split-row {
       flex-shrink: 0;
-      height: 312px;
-      min-height: 312px;
+      height: 252px;
+      min-height: 252px;
       display: grid;
-      grid-template-columns: 44% 56%;
+      grid-template-columns: 45% 55%;
       border-bottom: 1.5px solid var(--border);
       background: var(--bg);
       overflow: hidden;
@@ -286,44 +287,49 @@
       width: 100%;
       position: relative;
       border-right: 1px solid var(--border);
-      background: #1e293b;
+      background: #0c4a6e;
       overflow: hidden;
+      transition: border-color 0.2s ease, box-shadow 0.2s ease;
+    }
+    /* 小琉球環海模式 vs 台灣環海模式 */
+    .map-box.island-mode-liuqiu {
+      border-right: 2px solid #2dd4bf;
+      box-shadow: inset 0 0 0 2px rgba(45, 212, 191, 0.35);
+    }
+    .map-box.island-mode-taiwan {
+      border-right: 2px solid #38bdf8;
+      box-shadow: inset 0 0 0 2px rgba(56, 189, 248, 0.35);
     }
 
     #map { width: 100%; height: 100%; }
 
-    .map-leg-banner {
+    .map-coast-badge {
       position: absolute;
       top: 6px;
       left: 6px;
       right: 6px;
       z-index: 820;
-      background: rgba(8, 47, 73, 0.94);
-      color: #ffffff;
-      border: 1px solid rgba(56, 189, 248, 0.7);
-      border-radius: 8px;
-      padding: 5px 7px;
-      font-size: 11px;
+      border-radius: 7px;
+      padding: 4px 7px;
+      font-size: 10.5px;
       font-weight: 900;
-      line-height: 1.32;
-      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.35);
+      line-height: 1.25;
+      text-align: center;
+      box-shadow: 0 2px 7px rgba(0, 0, 0, 0.35);
       pointer-events: none;
-    }
-    .map-leg-metric {
-      color: #fde047;
-      font-size: 11.5px;
-      font-variant-numeric: tabular-nums;
-      display: block;
-      margin-top: 1px;
-    }
-    .map-leg-sub {
-      color: #bae6fd;
-      font-size: 10px;
-      font-weight: 800;
-      display: block;
       white-space: nowrap;
       overflow: hidden;
       text-overflow: ellipsis;
+    }
+    .map-coast-badge.liuqiu {
+      background: rgba(4, 47, 46, 0.92);
+      color: #99f6e4;
+      border: 1px solid #2dd4bf;
+    }
+    .map-coast-badge.taiwan {
+      background: rgba(8, 47, 73, 0.92);
+      color: #bae6fd;
+      border: 1px solid #38bdf8;
     }
 
     .map-bottom-nav-bar {
@@ -344,30 +350,45 @@
       color: #ffffff;
       border: 1px solid #bbf7d0;
       border-radius: 8px;
-      padding: 6px 8px;
-      font-size: 11.5px;
+      padding: 5px 7px;
+      font-size: 11px;
       font-weight: 900;
       box-shadow: 0 3px 10px rgba(0, 0, 0, 0.4);
       white-space: nowrap;
+      cursor: pointer;
     }
 
-    .cur-pin-wrap { position: relative; width: 32px; height: 32px; display: flex; align-items: center; justify-content: center; }
+    .cur-pin-wrap {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      transform: translate(-50%, -100%);
+      pointer-events: none;
+    }
+    .cur-pin-label {
+      background: rgba(15, 23, 42, 0.94);
+      color: #fef08a;
+      border: 1.5px solid #fbbf24;
+      border-radius: 6px;
+      padding: 2px 6px;
+      font-size: 10px;
+      font-weight: 900;
+      line-height: 1.2;
+      max-width: 138px;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.45);
+      margin-bottom: 2px;
+    }
     .cur-pin-core {
-      width: 24px; height: 24px; border-radius: 50% 50% 50% 0; transform: rotate(-45deg);
+      width: 22px; height: 22px; border-radius: 50% 50% 50% 0; transform: rotate(-45deg);
       background: #dc2626; border: 2px solid #ffffff;
       display: flex; align-items: center; justify-content: center;
       box-shadow: 0 2px 6px rgba(0,0,0,0.45);
     }
-    .cur-pin-txt { transform: rotate(45deg); color: #ffffff; font-size: 10px; font-weight: 900; line-height: 1; }
-
-    .next-pin-wrap { position: relative; width: 32px; height: 32px; display: flex; align-items: center; justify-content: center; }
-    .next-pin-core {
-      width: 24px; height: 24px; border-radius: 50% 50% 50% 0; transform: rotate(-45deg);
-      background: #0284c7; border: 2px solid #ffffff;
-      display: flex; align-items: center; justify-content: center;
-      box-shadow: 0 2px 6px rgba(0,0,0,0.45);
-    }
-    .next-pin-txt { transform: rotate(45deg); color: #ffffff; font-size: 10px; font-weight: 900; line-height: 1; }
+    .cur-pin-txt { transform: rotate(45deg); color: #ffffff; font-size: 9.5px; font-weight: 900; line-height: 1; }
 
     .pick-banner {
       position: absolute; bottom: 8px; left: 8px; right: 8px; z-index: 840;
@@ -377,11 +398,11 @@
 
     .right-call-panel {
       height: 100%;
-      padding: 6px;
+      padding: 5px;
       background: var(--bg);
       display: flex;
       flex-direction: column;
-      gap: 6px;
+      gap: 4px;
       overflow: hidden;
     }
 
@@ -391,11 +412,11 @@
       color: #082f49;
       border: 1.5px solid #0284c7;
       border-left: 4px solid #0369a1;
-      border-radius: 8px;
-      padding: 5px 8px;
+      border-radius: 7px;
+      padding: 4px 7px;
       display: flex;
       flex-direction: column;
-      gap: 3px;
+      gap: 2px;
       cursor: pointer;
     }
     .preview-mini-card.empty {
@@ -410,36 +431,35 @@
       align-items: center;
       justify-content: space-between;
       gap: 4px;
-      font-size: 10px;
+      font-size: 9.5px;
       font-weight: 900;
     }
     .preview-mini-badge {
       background: #0369a1;
       color: #ffffff;
-      padding: 1px 6px;
+      padding: 1px 5px;
       border-radius: 999px;
-      font-size: 10px;
+      font-size: 9.5px;
       white-space: nowrap;
-      font-variant-numeric: tabular-nums;
     }
     .preview-mini-clear {
       border: none;
       background: rgba(8, 47, 73, 0.16);
       color: #082f49;
       border-radius: 999px;
-      padding: 1px 6px;
-      font-size: 10px;
+      padding: 1px 5px;
+      font-size: 9.5px;
       font-weight: 900;
       cursor: pointer;
       flex-shrink: 0;
     }
     .preview-mini-title {
-      font-size: 11.5px;
+      font-size: 11px;
       font-weight: 900;
-      line-height: 1.3;
-      white-space: normal;
-      word-break: break-word;
-      overflow-wrap: anywhere;
+      line-height: 1.25;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
     }
 
     .key-call-banner {
@@ -449,16 +469,16 @@
       color: #451a03;
       border: 1.5px solid #d97706;
       border-left: 5px solid #dc2626;
-      border-radius: 10px;
-      padding: 7px 8px;
+      border-radius: 9px;
+      padding: 6px 8px;
       display: flex;
       flex-direction: column;
-      justify-content: space-between;
-      gap: 6px;
+      justify-content: flex-start;
+      gap: 5px;
       cursor: pointer;
       overflow-y: auto;
       scrollbar-width: thin;
-      box-shadow: 0 3px 10px rgba(0, 0, 0, 0.22);
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.2);
     }
 
     .key-call-top {
@@ -467,7 +487,7 @@
       justify-content: space-between;
       gap: 4px;
       flex-wrap: wrap;
-      padding-bottom: 5px;
+      padding-bottom: 4px;
       border-bottom: 1px dashed rgba(180, 83, 9, 0.35);
       flex-shrink: 0;
     }
@@ -479,20 +499,20 @@
     .key-call-tag {
       background: #dc2626;
       color: #ffffff;
-      font-size: 10.5px;
+      font-size: 10px;
       font-weight: 900;
-      padding: 2px 7px;
+      padding: 1.5px 6px;
       border-radius: 999px;
-      letter-spacing: 0.3px;
+      letter-spacing: 0.2px;
       white-space: nowrap;
     }
     .key-call-step {
       background: rgba(180, 83, 9, 0.14);
       color: #78350f;
       border: 1px solid rgba(180, 83, 9, 0.3);
-      font-size: 10px;
+      font-size: 9.5px;
       font-weight: 900;
-      padding: 1px 6px;
+      padding: 1px 5px;
       border-radius: 999px;
       font-variant-numeric: tabular-nums;
       white-space: nowrap;
@@ -500,13 +520,12 @@
     .key-call-time {
       background: #451a03;
       color: #fef08a;
-      font-size: 11px;
+      font-size: 10.5px;
       font-weight: 900;
-      padding: 2px 7px;
+      padding: 1.5px 6px;
       border-radius: 6px;
       font-variant-numeric: tabular-nums;
       white-space: nowrap;
-      box-shadow: 0 1px 2px rgba(0, 0, 0, 0.18);
     }
 
     .key-call-body {
@@ -521,7 +540,7 @@
       font-size: 13.5px;
       font-weight: 900;
       color: #290e02;
-      line-height: 1.38;
+      line-height: 1.35;
       letter-spacing: 0.2px;
       white-space: normal;
       word-break: break-word;
@@ -529,7 +548,7 @@
     }
     .key-call-photo-top {
       width: 100%;
-      height: 50px;
+      height: 46px;
       flex-shrink: 0;
       object-fit: cover;
       border-radius: 6px;
@@ -537,50 +556,6 @@
       background: #fffbeb;
       display: block;
       cursor: zoom-in;
-    }
-
-    .key-call-next-box {
-      flex-shrink: 0;
-      background: rgba(255, 255, 255, 0.88);
-      border: 1px solid rgba(180, 83, 9, 0.42);
-      border-left: 3.5px solid #d97706;
-      border-radius: 7px;
-      padding: 4px 7px;
-      display: flex;
-      flex-direction: column;
-      gap: 2px;
-    }
-    .key-call-next-header {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 4px;
-      font-size: 10.5px;
-      font-weight: 900;
-      color: #9a3412;
-      font-variant-numeric: tabular-nums;
-    }
-    .key-call-next-title {
-      font-size: 11.5px;
-      font-weight: 800;
-      color: #451a03;
-      line-height: 1.3;
-      white-space: normal;
-      word-break: break-word;
-      overflow-wrap: anywhere;
-    }
-    .key-call-nav-link {
-      margin-top: 3px;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      text-decoration: none;
-      background: #0f766e;
-      color: #ffffff;
-      border-radius: 6px;
-      padding: 4px 8px;
-      font-size: 11px;
-      font-weight: 900;
     }
 
     .list-box, .info-page {
@@ -1036,14 +1011,11 @@
 
     <div class="map-schedule-wrap" id="mapScheduleWrap">
       <div class="map-call-split-row" id="mapCallSplitRow">
-        <div class="map-box" id="mapBox">
-          <div class="map-leg-banner" id="mapLegBanner">
-            <span class="map-leg-metric" id="mapLegMetric">🛵 計算中...</span>
-            <span class="map-leg-sub" id="mapLegSub">當前 ➔ 下一站</span>
-          </div>
+        <div class="map-box island-mode-liuqiu" id="mapBox">
+          <div class="map-coast-badge liuqiu" id="mapCoastBadge">🏝️ 小琉球環海模式</div>
           <div id="map"></div>
           <div class="map-bottom-nav-bar">
-            <a class="gmaps-open-btn" id="openGoogleNavBtn" target="_blank" rel="noopener">🧭 開啟 Google 導航</a>
+            <button type="button" class="gmaps-open-btn" id="openGoogleNavBtn">🧭 開啟 Google 導航</button>
           </div>
           <div class="pick-banner" id="pickBanner">📍 點擊地圖設位置</div>
         </div>
@@ -1110,7 +1082,7 @@
   <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" crossorigin=""></script>
   <script>
     const EDIT_PIN = "3701";
-    const STORAGE_KEY = "xlq_17_trip_v45";
+    const STORAGE_KEY = "xlq_17_trip_v46";
     const VOTER_NAME_KEY = "xlq_17_voter_name";
     const VOTER_DEVICE_KEY = "xlq_17_voter_device_id";
     const MAX_NAV_SLOTS = 3;
@@ -1426,7 +1398,6 @@
           statusEl.textContent = `✅ 已自動查得座標：${found.lat}, ${found.lng}`;
         }
         if (!silent) showToast(`✅ 已自動查得座標：${found.lat}, ${found.lng}`);
-        lastLegKey = "";
         renderMap();
         return true;
       } else {
@@ -1463,33 +1434,47 @@
       }
     }
 
-    function buildGoogleMapsNavUrl(fromStop, toStop) {
-      const targetStop = toStop || fromStop;
-      const dLat = Number(targetStop.lat), dLng = Number(targetStop.lng);
-      const destParam = (Number.isFinite(dLat) && Number.isFinite(dLng))
-        ? `${dLat},${dLng}`
-        : ((targetStop.navQuery || "").trim() || targetStop.title);
-      let origParam = "";
-      if (fromStop && toStop) {
-        const fLat = Number(fromStop.lat), fLng = Number(fromStop.lng);
-        const origVal = (Number.isFinite(fLat) && Number.isFinite(fLng))
-          ? `${fLat},${fLng}`
-          : ((fromStop.navQuery || "").trim() || fromStop.title);
-        if (origVal) origParam = `&origin=${encodeURIComponent(origVal)}`;
+    /* 判斷是否位於小琉球本島範圍 */
+    function isLiuqiuLocation(lat, lng, titleText = "") {
+      const nLat = Number(lat), nLng = Number(lng);
+      if (Number.isFinite(nLat) && Number.isFinite(nLng)) {
+        return nLat >= 22.31 && nLat <= 22.375 && nLng >= 120.34 && nLng <= 120.41;
       }
-      return `https://www.google.com/maps/dir/?api=1${origParam}&destination=${encodeURIComponent(destParam)}&travelmode=motorcycling&dir_action=navigate`;
+      return /小琉球|白沙尾|花瓶岩|美人洞|蛤板灣|厚石|杉福|望海亭|小蝌蚪|謐之境/.test(titleText);
     }
 
-    function haversineMeters(lat1, lng1, lat2, lng2) {
-      const R = 6371000, toRad = d => (d * Math.PI) / 180;
-      const a = Math.sin(toRad(lat2 - lat1) / 2) ** 2 + Math.cos(toRad(lat1)) * Math.cos(toRad(lat2)) * Math.sin(toRad(lng2 - lng1) / 2) ** 2;
-      return R * 2 * Math.atan2(Math.sqrt(a), Math.sqrt(1 - a));
+    function getDestinationParam(stop) {
+      const dLat = Number(stop.lat), dLng = Number(stop.lng);
+      if (Number.isFinite(dLat) && Number.isFinite(dLng)) {
+        return `${dLat},${dLng}`;
+      }
+      return (stop.navQuery || "").trim() || stop.title || "";
     }
-    function formatDistance(m) { return !Number.isFinite(m) ? "" : (m >= 1000 ? `${(m / 1000).toFixed(2)} km` : `${Math.round(m)} m`); }
-    function formatScooterMinutes(m) {
-      if (!Number.isFinite(m)) return "";
-      const mins = Math.max(1, Math.round((m / 1000) / 30 * 60));
-      return `約 ${mins} 分鐘`;
+
+    function openGoogleMotorbikeNavigation(destStop) {
+      if (!destStop) return;
+      const destParam = getDestinationParam(destStop);
+      const launchUrl = (originParam) => {
+        const origPart = originParam ? `&origin=${encodeURIComponent(originParam)}` : "";
+        const url = `https://www.google.com/maps/dir/?api=1${origPart}&destination=${encodeURIComponent(destParam)}&travelmode=motorcycling&dir_action=navigate`;
+        window.open(url, "_blank", "noopener");
+      };
+
+      if (navigator.geolocation) {
+        showToast("🧭 定位目前位置並開啟機車導航...");
+        navigator.geolocation.getCurrentPosition(
+          (pos) => {
+            const curCoord = `${pos.coords.latitude.toFixed(6)},${pos.coords.longitude.toFixed(6)}`;
+            launchUrl(curCoord);
+          },
+          () => {
+            launchUrl("");
+          },
+          { enableHighAccuracy: true, timeout: 3500, maximumAge: 10000 }
+        );
+      } else {
+        launchUrl("");
+      }
     }
 
     function fillCurrentGpsIntoStop(item, qIn, statusEl) {
@@ -1518,7 +1503,6 @@
             statusEl.textContent = `✅ 已填入目前座標：${coordStr}`;
           }
           showToast(`✅ 已填入目前座標：${coordStr}`);
-          lastLegKey = "";
           renderMap();
         },
         (err) => {
@@ -1596,7 +1580,7 @@
         { phase: "", time: "12:50－13:10", group: "", title: "4. 杉福生態廊道 ＆ 福祿壽囍鯛魚燒", image: "", navQuery: "杉福生態廊道", navLinks: [{ label: "導航", query: "杉福生態廊道" }], note: "外帶鯛魚燒、生態廊道拍照（停留約20分鐘）。", lat: 22.3418, lng: 120.3632, titleFont: "", titleAlign: "left" },
         { phase: "", time: "13:10－13:25", group: "", title: "5. 回「謐之境」民宿放行李＆換裝", image: "", navQuery: "小琉球謐之境", navLinks: [{ label: "導航", query: "小琉球謐之境" }], note: "12位獨木舟夥伴優先換裝、全員上廁所拿證件。", lat: 22.3396, lng: 120.3665, titleFont: "", titleAlign: "left" },
         { phase: "", time: "13:30－13:50", group: "", title: "6. 美人沙灘 ＆ 望海亭", image: "", navQuery: "小琉球望海亭", navLinks: [{ label: "導航", query: "小琉球望海亭" }], note: "找海龜拍照，13:50 準時離開。", lat: 22.3492, lng: 120.3698, titleFont: "", titleAlign: "left" },
-        { phase: "", time: "14:00－14:15", group: "", title: "7. 小蝌蚪起司餅（14:00 取餐）", image: "", navQuery: "小蝌蚪起司餅", navLinks: [{ label: "導航", query: "小蝌蚪起司餅" }], note: "領取預訂的小蝌蚪起司餅，隨後前往水上活動集合點。", lat: 22.3508, lng: 120.3806, titleFont: "", titleAlign: "left" },
+        { phase: "", time: "14:00－14:15", group: "", title: "7. 小蝌蚪起司餅（14:00 取餐）", image: "", navQuery: "小蝌蚪起司餅", navLinks: [{ label: "導航", query: "小琉球起司餅" }], note: "領取預訂的小蝌蚪起司餅，隨後前往水上活動集合點。", lat: 22.3508, lng: 120.3806, titleFont: "", titleAlign: "left" },
         { phase: "第二階段：14:15 水上活動兩批分流", time: "14:20－15:10", group: "A", title: "8. 🚤 A組：玻璃船（5人｜14:30航班）", image: "", navQuery: "白沙尾觀光港", navLinks: [{ label: "導航", query: "白沙尾觀光港" }], note: "14:20 白沙觀光碼頭 15 號攤位報到（必帶證件），14:30 出海。", lat: 22.3522, lng: 120.3818, titleFont: "", titleAlign: "left" },
         { phase: "", time: "14:30－16:30", group: "B", title: "9. 🛶 B組：獨木舟（12人｜15:00場次）", image: "", navQuery: "小琉球花瓶岩", navLinks: [{ label: "導航", query: "小琉球花瓶岩" }], note: "14:30 報到著裝，15:00 下水 ➔ 16:30 上岸。", lat: 22.3536, lng: 120.3842, titleFont: "", titleAlign: "left" },
         { phase: "", time: "15:15－16:45", group: "AB", title: "10. 🚤 A組花瓶岩／夯香魚／龍蝦洞／琉冰 ＆ 🛶 B組上岸會合", image: "", navQuery: "小琉球花瓶岩", navLinks: [{ label: "導航", query: "小琉球花瓶岩" }], note: "A組東岸吃喝拍照，B組 16:30 上岸後可同行或回民宿休息。", lat: 22.3554, lng: 120.3812, titleFont: "", titleAlign: "left" },
@@ -1642,11 +1626,10 @@
     let isUnlocked = false;
     let pendingAction = null;
     let pickingIndex = null;
-    let lastLegKey = "";
     let previewIndexMap = { day1: null, day2: null, day3A: null, day3B: null };
     let selectedCardIndexMap = { day1: null, day2: null, day3A: null, day3B: null };
     let onlineViewersList = [];
-    let map, markersLayer, routeLayer;
+    let map, markersLayer;
 
     const VIEW_SHORT_LABELS = {
       notes: "注意", stay: "住宿", pricing: "價目", poll: "投票",
@@ -1727,7 +1710,6 @@
       if (!list.length) return null;
       const curIdx = Math.min(state.currentIndex[key] || 0, Math.max(0, list.length - 1));
       const curStop = list[curIdx] || null;
-      const curNextStop = (curIdx + 1 < list.length) ? list[curIdx + 1] : null;
       const pvRaw = previewIndexMap[key];
       const pvIdx = (pvRaw !== null && pvRaw !== undefined && list[pvRaw]) ? pvRaw : null;
       const pvStop = pvIdx !== null ? list[pvIdx] : null;
@@ -1736,16 +1718,14 @@
 
       const mapTargetIdx = pvIdx !== null ? pvIdx : curIdx;
       const mapTargetStop = list[mapTargetIdx] || curStop;
-      const nextStop = (mapTargetIdx + 1 < list.length) ? list[mapTargetIdx + 1] : null;
 
-      return { key, list, curIdx, curStop, curNextStop, pvIdx, pvStop, litIdx, mapTargetIdx, mapTargetStop, nextStop };
+      return { key, list, curIdx, curStop, pvIdx, pvStop, litIdx, mapTargetIdx, mapTargetStop };
     }
 
     function ensureLeafletMapInitialized() {
       if (map) return;
       map = L.map("map", { zoomControl: false, attributionControl: false }).setView([22.345, 120.375], 15);
       L.tileLayer("https://server.arcgisonline.com/ArcGIS/rest/services/World_Street_Map/MapServer/tile/{z}/{y}/{x}", { maxZoom: 19 }).addTo(map);
-      routeLayer = L.layerGroup().addTo(map);
       markersLayer = L.layerGroup().addTo(map);
 
       map.on("click", (e) => {
@@ -1756,44 +1736,12 @@
         const latVal = Number(e.latlng.lat.toFixed(5)), lngVal = Number(e.latlng.lng.toFixed(5));
         targetItem.lat = latVal; targetItem.lng = lngVal; targetItem.navQuery = `${latVal}, ${lngVal}`;
         ensureNavLinks(targetItem)[0].query = `${latVal}, ${lngVal}`;
-        pickingIndex = null; lastLegKey = "";
+        pickingIndex = null;
         saveLocalDraftOnly();
         document.getElementById("pickBanner").classList.remove("show");
         showToast("已更新站點位置（按「✅ 完成」同步）");
         renderAll();
       });
-    }
-
-    async function drawLegRoute(fLat, fLng, tLat, tLng, fromName, toName, legKey) {
-      const metricEl = document.getElementById("mapLegMetric");
-      const subEl = document.getElementById("mapLegSub");
-      const directM = haversineMeters(fLat, fLng, tLat, tLng);
-
-      if (metricEl) metricEl.textContent = `🛵 ${formatDistance(directM)}・${formatScooterMinutes(directM)}`;
-      if (subEl) subEl.textContent = `${fromName} ➔ ${toName}`;
-
-      if (legKey === lastLegKey) return;
-      lastLegKey = legKey;
-
-      routeLayer.clearLayers();
-      L.polyline([[fLat, fLng], [tLat, tLng]], {
-        color: "#0284c7", weight: 4, opacity: 0.75, dashArray: "6, 6"
-      }).addTo(routeLayer);
-
-      try {
-        const url = `https://router.project-osrm.org/route/v1/driving/${fLng},${fLat};${tLng},${tLat}?overview=full&geometries=geojson`;
-        const res = await fetch(url);
-        const data = await res.json();
-        if (data && data.code === "Ok" && data.routes && data.routes.length > 0) {
-          const r = data.routes[0];
-          const coords = r.geometry.coordinates.map(c => [c[1], c[0]]);
-          routeLayer.clearLayers();
-          L.polyline(coords, { color: "#ffffff", weight: 7, opacity: 0.9 }).addTo(routeLayer);
-          L.polyline(coords, { color: "#0284c7", weight: 4.5, opacity: 0.95 }).addTo(routeLayer);
-          const roadDistM = Number(r.distance) || directM;
-          if (metricEl) metricEl.textContent = `🛵 ${formatDistance(roadDistM)}・${formatScooterMinutes(roadDistM)}`;
-        }
-      } catch (e) {}
     }
 
     function renderRightCallPanel() {
@@ -1824,7 +1772,6 @@
           e.stopPropagation();
           previewIndexMap[info.key] = null;
           selectedCardIndexMap[info.key] = info.curIdx;
-          lastLegKey = "";
           renderAll();
         });
         topBar.appendChild(clearBtn);
@@ -1848,19 +1795,11 @@
       const curPhoto = curStop.image || "";
       const stepText = `第 ${info.curIdx + 1}/${info.list.length} 站`;
 
-      const nextStopTime = info.curNextStop ? (info.curNextStop.time || "待定") : "";
-      const nextStopTitle = info.curNextStop
-        ? info.curNextStop.title.replace(/^\d+\.\s*/, "")
-        : "已是本日最後一站";
-      const nextDetailLine = info.curNextStop
-        ? `⏭️ 下一站（${nextStopTime}）：${nextStopTitle}`
-        : "⏭️ 下一站：已是本日最後一站";
-
       const banner = document.createElement("div");
       banner.className = "key-call-banner";
       banner.title = "點擊查看詳細內容與放大圖片";
       banner.addEventListener("click", () => {
-        openLightbox(curPhoto, `${curTime}｜${curTitle}`, `${nextDetailLine}\n${curNote || "無額外內容細項"}`);
+        openLightbox(curPhoto, `${curTime}｜${curTitle}`, curNote || "無額外內容細項");
       });
 
       const topRow = document.createElement("div");
@@ -1890,38 +1829,11 @@
         img.loading = "lazy";
         img.addEventListener("click", (e) => {
           e.stopPropagation();
-          openLightbox(curPhoto, `${curTime}｜${curTitle}`, `${nextDetailLine}\n${curNote}`);
+          openLightbox(curPhoto, `${curTime}｜${curTitle}`, curNote);
         });
         bodyWrap.appendChild(img);
       }
       banner.appendChild(bodyWrap);
-
-      const nextBox = document.createElement("div");
-      nextBox.className = "key-call-next-box";
-
-      const nextHeader = document.createElement("div");
-      nextHeader.className = "key-call-next-header";
-      nextHeader.innerHTML = info.curNextStop
-        ? `<span>⏭️ 下一站</span><span>${nextStopTime}</span>`
-        : `<span>⏭️ 行程進度</span><span>最終站</span>`;
-
-      const nextTitleEl = document.createElement("div");
-      nextTitleEl.className = "key-call-next-title";
-      nextTitleEl.textContent = nextStopTitle;
-
-      nextBox.appendChild(nextHeader);
-      nextBox.appendChild(nextTitleEl);
-
-      const navLink = document.createElement("a");
-      navLink.className = "key-call-nav-link";
-      navLink.target = "_blank";
-      navLink.rel = "noopener";
-      navLink.href = buildGoogleMapsNavUrl(curStop, info.curNextStop);
-      navLink.textContent = info.curNextStop ? "🧭 開啟 Google 導航（往下一站）" : "🧭 開啟 Google 導航（目前站點）";
-      navLink.addEventListener("click", (e) => e.stopPropagation());
-      nextBox.appendChild(navLink);
-
-      banner.appendChild(nextBox);
       panel.appendChild(banner);
     }
 
@@ -1932,90 +1844,73 @@
       renderRightCallPanel();
 
       const info = getScheduleSelectionInfo();
-      const metricEl = document.getElementById("mapLegMetric");
-      const subEl = document.getElementById("mapLegSub");
+      const mapBoxEl = document.getElementById("mapBox");
+      const coastBadgeEl = document.getElementById("mapCoastBadge");
       const gmapsBtn = document.getElementById("openGoogleNavBtn");
 
       if (!info || !info.mapTargetStop) return;
       ensureLeafletMapInitialized();
       markersLayer.clearLayers();
 
-      const fromStop = info.mapTargetStop;
-      const toStop = info.nextStop;
-      const fromName = fromStop.title.replace(/^\d+\.\s*/, "");
-      const fLat = Number(fromStop.lat), fLng = Number(fromStop.lng);
+      const targetStop = info.mapTargetStop;
+      const stopTitle = targetStop.title.replace(/^\d+\.\s*/, "");
+      const lat = Number(targetStop.lat);
+      const lng = Number(targetStop.lng);
+      const isLiuqiu = isLiuqiuLocation(lat, lng, stopTitle);
+
+      if (mapBoxEl) {
+        mapBoxEl.classList.toggle("island-mode-liuqiu", isLiuqiu);
+        mapBoxEl.classList.toggle("island-mode-taiwan", !isLiuqiu);
+      }
+      if (coastBadgeEl) {
+        if (isLiuqiu) {
+          coastBadgeEl.className = "map-coast-badge liuqiu";
+          coastBadgeEl.textContent = "🏝️ 小琉球環海模式";
+        } else {
+          coastBadgeEl.className = "map-coast-badge taiwan";
+          coastBadgeEl.textContent = "🌊 台灣環海模式";
+        }
+      }
 
       if (gmapsBtn) {
-        gmapsBtn.href = buildGoogleMapsNavUrl(fromStop, toStop);
-        gmapsBtn.textContent = toStop ? "🧭 開啟 Google 導航" : "🧭 開啟 Google 導航";
+        gmapsBtn.onclick = (e) => {
+          e.preventDefault();
+          openGoogleMotorbikeNavigation(targetStop);
+        };
       }
 
       if (pickingIndex !== null) {
-        routeLayer.clearLayers();
-        const targetItem = info.list[pickingIndex];
-        if (targetItem) {
-          const pLat = Number(targetItem.lat) || 22.345, pLng = Number(targetItem.lng) || 120.375;
+        const pickItem = info.list[pickingIndex];
+        if (pickItem) {
+          const pLat = Number(pickItem.lat) || 22.345, pLng = Number(pickItem.lng) || 120.375;
+          const pTitle = pickItem.title.replace(/^\d+\.\s*/, "");
           const pinIcon = L.divIcon({
             className: "",
-            html: `<div class="cur-pin-wrap"><div class="cur-pin-core"><span class="cur-pin-txt">${pickingIndex + 1}</span></div></div>`,
-            iconSize: [32, 32],
-            iconAnchor: [16, 28]
+            html: `<div class="cur-pin-wrap"><div class="cur-pin-label">${pTitle}</div><div class="cur-pin-core"><span class="cur-pin-txt">${pickingIndex + 1}</span></div></div>`,
+            iconSize: [0, 0],
+            iconAnchor: [0, 0]
           });
-          L.marker([pLat, pLng], { icon: pinIcon }).addTo(markersLayer);
+          L.marker([pLat, pLng], { icon: pinIcon, interactive: false }).addTo(markersLayer);
           setTimeout(() => {
             map.invalidateSize({ animate: false });
-            map.setView([pLat, pLng], 16, { animate: false });
+            map.setView([pLat, pLng], isLiuqiuLocation(pLat, pLng, pTitle) ? 15 : 14, { animate: false });
           }, 70);
         }
         return;
       }
 
-      if (Number.isFinite(fLat) && Number.isFinite(fLng)) {
+      if (Number.isFinite(lat) && Number.isFinite(lng)) {
         const curIcon = L.divIcon({
           className: "",
-          html: `<div class="cur-pin-wrap"><div class="cur-pin-core"><span class="cur-pin-txt">現</span></div></div>`,
-          iconSize: [32, 32],
-          iconAnchor: [16, 28]
+          html: `<div class="cur-pin-wrap"><div class="cur-pin-label">${stopTitle}</div><div class="cur-pin-core"><span class="cur-pin-txt">現</span></div></div>`,
+          iconSize: [0, 0],
+          iconAnchor: [0, 0]
         });
-        L.marker([fLat, fLng], { icon: curIcon }).addTo(markersLayer);
-      }
-
-      if (toStop) {
-        const toName = toStop.title.replace(/^\d+\.\s*/, "");
-        const tLat = Number(toStop.lat), tLng = Number(toStop.lng);
-        if (Number.isFinite(tLat) && Number.isFinite(tLng)) {
-          const nextIcon = L.divIcon({
-            className: "",
-            html: `<div class="next-pin-wrap"><div class="next-pin-core"><span class="next-pin-txt">下</span></div></div>`,
-            iconSize: [32, 32],
-            iconAnchor: [16, 28]
-          });
-          L.marker([tLat, tLng], { icon: nextIcon }).addTo(markersLayer);
-        }
-
-        if (Number.isFinite(fLat) && Number.isFinite(fLng) && Number.isFinite(tLat) && Number.isFinite(tLng)) {
-          const legKey = `${fLat},${fLng}->${tLat},${tLng}`;
-          drawLegRoute(fLat, fLng, tLat, tLng, fromName, toName, legKey);
-          setTimeout(() => {
-            map.invalidateSize({ animate: false });
-            const bounds = L.latLngBounds([[fLat, fLng], [tLat, tLng]]);
-            map.fitBounds(bounds, { padding: [46, 36], maxZoom: 16, animate: false });
-          }, 60);
-        } else {
-          routeLayer.clearLayers();
-          if (metricEl) metricEl.textContent = `🛵 尚未設定完整座標`;
-          if (subEl) subEl.textContent = `${fromName} ➔ ${toName}`;
-        }
-      } else {
-        routeLayer.clearLayers();
-        if (metricEl) metricEl.textContent = `🏁 已是本日最後一站`;
-        if (subEl) subEl.textContent = fromName;
-        if (Number.isFinite(fLat) && Number.isFinite(fLng)) {
-          setTimeout(() => {
-            map.invalidateSize({ animate: false });
-            map.setView([fLat, fLng], 16, { animate: false });
-          }, 60);
-        }
+        L.marker([lat, lng], { icon: curIcon, interactive: false }).addTo(markersLayer);
+        setTimeout(() => {
+          map.invalidateSize({ animate: false });
+          map.setView([lat, lng], isLiuqiu ? 15 : 14, { animate: false });
+        }, 60);
       }
     }
 
@@ -2036,7 +1931,6 @@
       const targetStop = list[idx];
       if (!targetStop) return;
       const cleanName = targetStop.title.replace(/^\d+\.\s*/, "");
-      lastLegKey = "";
 
       selectedCardIndexMap[key] = idx;
 
@@ -2082,7 +1976,7 @@
       reader.onload = (ev) => {
         try {
           state = normalizeState(Object.assign({}, JSON.parse(ev.target.result), { activeView: state.activeView }));
-          lastLegKey = ""; saveState(true, "已匯入 JSON 備份並同步"); renderAll();
+          saveState(true, "已匯入 JSON 備份並同步"); renderAll();
         } catch (err) { showToast("❌ JSON 格式無效"); }
       };
       reader.readAsText(file);
@@ -2094,7 +1988,6 @@
       state = normalizeState(Object.assign({}, JSON.parse(JSON.stringify(DEFAULT_DATA)), { activeView: state.activeView }));
       previewIndexMap = { day1: null, day2: null, day3A: null, day3B: null };
       selectedCardIndexMap = { day1: null, day2: null, day3A: null, day3B: null };
-      lastLegKey = "";
       saveState(true, "↺ 已恢復預設行程並同步"); renderAll();
     });
 
@@ -2152,7 +2045,7 @@
         ["A", "B"].forEach(plan => {
           const b = document.createElement("button"); b.className = "plan-btn" + (state.day3Plan === plan ? " active" : "");
           b.textContent = plan === "A" ? "🅰️ 方案A（東港午餐）" : "🅱️ 方案B（小琉球午餐）";
-          b.addEventListener("click", () => { state.day3Plan = plan; lastLegKey = ""; saveState(true, `已切換至 Day3 方案${plan}`); renderAll(); });
+          b.addEventListener("click", () => { state.day3Plan = plan; saveState(true, `已切換至 Day3 方案${plan}`); renderAll(); });
           bar.appendChild(b);
         });
         container.appendChild(bar);
@@ -2262,7 +2155,7 @@
             qIn.addEventListener("input", () => {
               applyNavSlotInput(item, sIdx, qIn.value, sIdx === 0 ? coordStatus : null);
               saveLocalDraftOnly();
-              if (sIdx === 0) { lastLegKey = ""; renderMap(); }
+              if (sIdx === 0) { renderMap(); }
             });
 
             sRow.appendChild(lblIn);
@@ -2620,7 +2513,7 @@
 
     function switchView(viewName) {
       if (!viewName) return;
-      state.activeView = viewName; lastLegKey = "";
+      state.activeView = viewName;
       document.getElementById("navDropdown").classList.remove("open");
       if (window._heartbeatPresence) window._heartbeatPresence();
       renderAll();
@@ -2632,7 +2525,7 @@
     function stepStop(delta) {
       const key = getActiveScheduleKey(); if (!key) return;
       const list = state[key] || []; if (!list.length) return;
-      previewIndexMap[key] = null; lastLegKey = "";
+      previewIndexMap[key] = null;
       const cur = state.currentIndex[key] || 0;
       const next = (cur + delta + list.length) % list.length;
       state.currentIndex[key] = next;
@@ -2644,7 +2537,7 @@
 
     document.getElementById("editToggleBtn").addEventListener("click", () => {
       if (isEditing) {
-        isEditing = false; isAppearanceOpen = false; editSnapshot = null; pickingIndex = null; lastLegKey = "";
+        isEditing = false; isAppearanceOpen = false; editSnapshot = null; pickingIndex = null;
         document.getElementById("pickBanner").classList.remove("show");
         saveState(true, "已儲存編輯內容並同步至雲端"); renderAll(); return;
       }
@@ -2660,7 +2553,7 @@
     document.getElementById("cancelEditBtn").addEventListener("click", () => {
       if (!isEditing) return;
       if (editSnapshot) { state = normalizeState(Object.assign({}, editSnapshot, { activeView: state.activeView })); saveLocalDraftOnly(); }
-      editSnapshot = null; isEditing = false; isAppearanceOpen = false; pickingIndex = null; lastLegKey = "";
+      editSnapshot = null; isEditing = false; isAppearanceOpen = false; pickingIndex = null;
       document.getElementById("pickBanner").classList.remove("show");
       showToast("↩️ 已放棄修改並復原"); renderAll();
     });
@@ -2795,7 +2688,7 @@
               activeView: state.activeView
             }));
             localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
-            lastLegKey = ""; renderAll();
+            renderAll();
           }
         } else {
           document.getElementById("syncStatusText").textContent = "雲端已連線";
