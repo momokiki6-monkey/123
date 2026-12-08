@@ -290,7 +290,7 @@
       overflow: hidden;
     }
 
-    /* 全螢幕直接定位＋路線模式 */
+    /* 全螢幕直接 Google 機車導航模式 */
     .map-box.fullscreen-nav {
       position: fixed;
       top: 0;
@@ -302,6 +302,7 @@
       height: 100dvh;
       z-index: 3200;
       border-right: none;
+      background: #0f172a;
     }
     .fs-nav-topbar {
       display: none;
@@ -326,12 +327,12 @@
     }
     .fs-nav-mode-badge {
       pointer-events: auto;
-      background: rgba(4, 47, 46, 0.94);
+      background: rgba(4, 47, 46, 0.95);
       color: #fde68a;
       border: 1.5px solid #2dd4bf;
       border-radius: 999px;
-      padding: 6px 11px;
-      font-size: 12px;
+      padding: 6px 10px;
+      font-size: 11.5px;
       font-weight: 900;
       box-shadow: 0 4px 12px rgba(0, 0, 0, 0.45);
       display: inline-flex;
@@ -346,7 +347,7 @@
       border: 1.5px solid #bae6fd;
       border-radius: 999px;
       padding: 6px 10px;
-      font-size: 12px;
+      font-size: 11.5px;
       font-weight: 900;
       cursor: pointer;
       box-shadow: 0 4px 12px rgba(0, 0, 0, 0.4);
@@ -354,15 +355,15 @@
     }
     .fs-nav-shrink-btn {
       pointer-events: auto;
-      background: linear-gradient(135deg, #fbbf24 0%, #f59e0b 100%);
-      color: #082f49;
+      background: linear-gradient(135deg, #ef4444 0%, #dc2626 100%);
+      color: #ffffff;
       border: 1.5px solid #ffffff;
       border-radius: 999px;
       padding: 7px 13px;
       font-size: 12.5px;
       font-weight: 900;
       cursor: pointer;
-      box-shadow: 0 4px 14px rgba(0, 0, 0, 0.48);
+      box-shadow: 0 4px 14px rgba(0, 0, 0, 0.52);
       display: inline-flex;
       align-items: center;
       gap: 4px;
@@ -1010,13 +1011,27 @@
     .edit-row { display: flex; flex-direction: column; gap: 6px; margin-top: 2px; }
     .nav-slots-box { background: #f1f5f9; border: 1px solid #cbd5e1; border-radius: 8px; padding: 7px 8px; display: flex; flex-direction: column; gap: 6px; }
     .nav-slot-row { display: flex; align-items: center; gap: 5px; }
-    .nav-slot-label-in { width: 78px; padding: 6px 7px; border: 1.5px solid #94a3b8; border-radius: 7px; font-size: 13px; background: #fff; color: #0f172a; }
-    .nav-slot-query-in { flex: 1; min-width: 0; padding: 6px 8px; border: 1.5px solid #94a3b8; border-radius: 7px; font-size: 13.5px; background: #fff; color: #0f172a; }
+    .nav-slot-label-in { width: 68px; padding: 6px 6px; border: 1.5px solid #94a3b8; border-radius: 7px; font-size: 12.5px; background: #fff; color: #0f172a; flex-shrink: 0; }
+    .nav-slot-query-in { flex: 1; min-width: 0; padding: 6px 8px; border: 1.5px solid #94a3b8; border-radius: 7px; font-size: 13px; background: #fff; color: #0f172a; }
+    .geocode-lookup-btn {
+      padding: 6px 8px; border-radius: 7px; border: 1px solid #0284c7; background: #e0f2fe;
+      color: #0369a1; font-size: 11.5px; font-weight: 800; cursor: pointer; white-space: nowrap; flex-shrink: 0;
+    }
+    .coord-status-bar {
+      display: flex; align-items: center; justify-content: space-between; gap: 6px;
+      font-size: 11.5px; font-weight: 700; color: #334155; background: #e2e8f0;
+      padding: 4px 8px; border-radius: 6px; flex-wrap: wrap;
+    }
+    .coord-status-bar.geocoding { background: #fef3c7; color: #92400e; }
+    .coord-status-bar.ok { background: #dcfce7; color: #166534; }
+    .coord-status-bar.err { background: #fee2e2; color: #b91c1c; }
+
     .edit-input, .edit-textarea { width: 100%; padding: 8px 10px; border: 1.5px solid #94a3b8; border-radius: 8px; font-size: 15px; background: #fff; color: #0f172a; }
     .edit-textarea { min-height: 64px; resize: vertical; }
     .edit-actions { display: flex; gap: 6px; margin-top: 4px; flex-wrap: wrap; }
-    .mini-btn { padding: 6px 10px; border-radius: 7px; border: 1px solid #cbd5e1; background: #f1f5f9; font-size: 13px; font-weight: 700; cursor: pointer; color: #0f172a; }
+    .mini-btn { padding: 6px 10px; border-radius: 7px; border: 1px solid #cbd5e1; background: #f1f5f9; font-size: 12.5px; font-weight: 700; cursor: pointer; color: #0f172a; }
     .mini-btn.pin { background: #fef3c7; border-color: #f59e0b; color: #92400e; }
+    .mini-btn.gps { background: #e0f2fe; border-color: #0284c7; color: #0369a1; }
     .mini-btn.del { background: #fee2e2; border-color: #ef4444; color: #b91c1c; }
     .add-item-btn { width: 100%; padding: 12px; border-radius: 12px; border: 2px dashed var(--title-chip-border); background: var(--card); color: var(--title-text); font-size: 15px; font-weight: 800; cursor: pointer; margin-top: 6px; }
     .backup-bar { display: flex; gap: 8px; margin-top: 10px; }
@@ -1115,13 +1130,13 @@
         <div class="map-box" id="mapBox">
           <div class="fs-nav-topbar" id="fsNavTopbar">
             <div class="fs-nav-left-group">
-              <span class="fs-nav-mode-badge">🛵 機車路線導航中</span>
+              <span class="fs-nav-mode-badge">🛵 Google 機車導航中</span>
               <button type="button" class="fs-relocate-btn" id="relocateNowBtn">📍 重新定位</button>
             </div>
-            <button type="button" class="fs-nav-shrink-btn" id="shrinkNavBtn">🗗 縮小返回</button>
+            <button type="button" class="fs-nav-shrink-btn" id="shrinkNavBtn">✕ 離開導航</button>
           </div>
-          <button type="button" class="map-quick-icon-btn" id="dualLocBtn" title="直接定位並開啟全螢幕機車路線" aria-label="我＋所選目的地">🎯</button>
-          <iframe id="navEmbedFrame" title="導航地點地圖" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+          <button type="button" class="map-quick-icon-btn" id="dualLocBtn" title="直接進入全螢幕 Google 機車導航" aria-label="直接開始機車導航">🎯</button>
+          <iframe id="navEmbedFrame" title="Google 地圖導航" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
           <div class="embed-glow-beacon" id="embedGlowBeacon" aria-hidden="true">
             <span class="embed-glow-ring"></span>
             <span class="embed-glow-ring delay"></span>
@@ -1129,7 +1144,7 @@
           <div id="map" style="display:none;"></div>
           <div class="route-info-pill" id="routeInfoPill">
             <div class="route-info-lines">
-              <span id="routeDistText">🛵 正在定位並規劃機車路線...</span>
+              <span id="routeDistText">🛵 正在定位並開啟 Google 機車導航...</span>
               <span class="route-next-line" id="routeNextText"></span>
             </div>
           </div>
@@ -1199,7 +1214,7 @@
   <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" crossorigin=""></script>
   <script>
     const EDIT_PIN = "3701";
-    const STORAGE_KEY = "xlq_17_trip_v44";
+    const STORAGE_KEY = "xlq_17_trip_v45";
     const VOTER_NAME_KEY = "xlq_17_voter_name";
     const VOTER_DEVICE_KEY = "xlq_17_voter_device_id";
     const MAX_NAV_SLOTS = 3;
@@ -1466,21 +1481,113 @@
       }
       return { query: trimmed, lat: null, lng: null };
     }
-    function applyNavSlotInput(item, slotIdx, rawInput) {
+
+    // 自動地址查座標（OpenStreetMap Nominatim 地理編碼）
+    const geocodeTimers = {};
+    async function lookupAddressCoords(queryText) {
+      const q = (queryText || "").trim();
+      if (!q) return null;
+      try {
+        const url = `https://nominatim.openstreetmap.org/search?format=json&limit=1&countrycodes=tw&q=${encodeURIComponent(q)}`;
+        const res = await fetch(url, { headers: { "Accept-Language": "zh-TW" } });
+        const data = await res.json();
+        if (Array.isArray(data) && data.length > 0) {
+          const lat = Number(Number(data[0].lat).toFixed(5));
+          const lng = Number(Number(data[0].lon).toFixed(5));
+          if (Number.isFinite(lat) && Number.isFinite(lng)) {
+            return { lat, lng, displayName: data[0].display_name || q };
+          }
+        }
+      } catch (e) {}
+      return null;
+    }
+
+    async function geocodeStopAddress(item, rawQuery, statusEl, silent = false) {
+      const trimmed = (rawQuery || "").trim();
+      if (!trimmed) return false;
+      const parsed = parseNavQueryInput(trimmed);
+      if (parsed.lat !== null && parsed.lng !== null) {
+        item.lat = parsed.lat;
+        item.lng = parsed.lng;
+        saveLocalDraftOnly();
+        if (statusEl) {
+          statusEl.className = "coord-status-bar ok";
+          statusEl.textContent = `✅ 已套用座標：${parsed.lat}, ${parsed.lng}`;
+        }
+        return true;
+      }
+
+      if (statusEl) {
+        statusEl.className = "coord-status-bar geocoding";
+        statusEl.textContent = `⏳ 正在查詢「${trimmed}」的座標...`;
+      }
+      const found = await lookupAddressCoords(trimmed);
+      if (found) {
+        item.lat = found.lat;
+        item.lng = found.lng;
+        saveLocalDraftOnly();
+        if (statusEl) {
+          statusEl.className = "coord-status-bar ok";
+          statusEl.textContent = `✅ 已自動查得座標：${found.lat}, ${found.lng}`;
+        }
+        if (!silent) showToast(`✅ 已自動查得座標：${found.lat}, ${found.lng}`);
+        lastEmbedUrl = "";
+        renderMap();
+        return true;
+      } else {
+        if (statusEl) {
+          statusEl.className = "coord-status-bar err";
+          statusEl.textContent = `⚠️ 查無精確座標（目前座標：${formatCoordText(item.lat, item.lng)}），可改用「📡 填入目前座標」或「📍 地圖設位置」`;
+        }
+        if (!silent) showToast("⚠️ 查無精確地址座標，建議用「📡 填入目前座標」或「📍 地圖設位置」");
+        return false;
+      }
+    }
+
+    function applyNavSlotInput(item, slotIdx, rawInput, statusEl) {
       const links = ensureNavLinks(item);
       if (!links[slotIdx]) return;
       const parsed = parseNavQueryInput(rawInput);
       links[slotIdx].query = parsed.query;
       if (slotIdx === 0) {
         item.navQuery = parsed.query;
-        if (parsed.lat !== null && parsed.lng !== null) { item.lat = parsed.lat; item.lng = parsed.lng; }
+        if (parsed.lat !== null && parsed.lng !== null) {
+          item.lat = parsed.lat;
+          item.lng = parsed.lng;
+          if (statusEl) {
+            statusEl.className = "coord-status-bar ok";
+            statusEl.textContent = `✅ 目前綁定座標：${parsed.lat}, ${parsed.lng}`;
+          }
+        } else if (parsed.query.length >= 2) {
+          const timerKey = String(item.title || "") + "_" + String(slotIdx);
+          clearTimeout(geocodeTimers[timerKey]);
+          geocodeTimers[timerKey] = setTimeout(() => {
+            geocodeStopAddress(item, parsed.query, statusEl, true);
+          }, 800);
+        }
       }
     }
+
     function buildSlotEmbedMapUrl(slot, fallbackItem) {
       const rawQ = ((slot && slot.query) || "").trim();
       const embedQuery = rawQ || `${fallbackItem.lat},${fallbackItem.lng}`;
       return `https://maps.google.com/maps?q=${encodeURIComponent(embedQuery)}&t=m&z=16&output=embed&hl=zh-TW`;
     }
+
+    // 全螢幕直接 Google 機車路線導航 URL（起點：目前 GPS，終點：目的地座標/地址）
+    function buildFullscreenGoogleNavUrl(userPos, stop) {
+      const dLat = Number(stop.lat);
+      const dLng = Number(stop.lng);
+      const destParam = (Number.isFinite(dLat) && Number.isFinite(dLng))
+        ? `${dLat},${dLng}`
+        : ((stop.navQuery || "").trim() || stop.title);
+      if (userPos && Number.isFinite(userPos.lat) && Number.isFinite(userPos.lng)) {
+        const origParam = `${userPos.lat},${userPos.lng}`;
+        return `https://maps.google.com/maps?saddr=${encodeURIComponent(origParam)}&daddr=${encodeURIComponent(destParam)}&dirflg=d&output=embed&hl=zh-TW`;
+      }
+      return `https://maps.google.com/maps?daddr=${encodeURIComponent(destParam)}&dirflg=d&output=embed&hl=zh-TW`;
+    }
+
     function haversineMeters(lat1, lng1, lat2, lng2) {
       const R = 6371000, toRad = d => (d * Math.PI) / 180;
       const a = Math.sin(toRad(lat2 - lat1) / 2) ** 2 + Math.cos(toRad(lat1)) * Math.cos(toRad(lat2)) * Math.sin(toRad(lng2 - lng1) / 2) ** 2;
@@ -1608,13 +1715,10 @@
     let watchId = null;
     let activeNavSlotIdx = 0;
     let lastEmbedUrl = "";
-    let lastRouteCacheKey = "";
-    let cachedRouteGeometry = null;
-    let cachedRouteMeta = null;
     let previewIndexMap = { day1: null, day2: null, day3A: null, day3B: null };
     let selectedCardIndexMap = { day1: null, day2: null, day3A: null, day3B: null };
     let onlineViewersList = [];
-    let map, markersLayer, routeLine, nextStopLine;
+    let map, markersLayer;
 
     const VIEW_SHORT_LABELS = {
       notes: "注意", stay: "住宿", pricing: "價目", poll: "投票",
@@ -1678,7 +1782,7 @@
       const el = document.getElementById("toastMsg");
       el.textContent = msg; el.classList.add("show");
       clearTimeout(window._toastTimer);
-      window._toastTimer = setTimeout(() => el.classList.remove("show"), 1800);
+      window._toastTimer = setTimeout(() => el.classList.remove("show"), 2000);
     }
 
     function getActiveScheduleKey() {
@@ -1740,58 +1844,84 @@
       locStatusText = "正在定位...";
       if (dualLocActive && pickingIndex === null) renderMap();
 
+      if (watchId !== null && navigator.geolocation.clearWatch) {
+        navigator.geolocation.clearWatch(watchId);
+        watchId = null;
+      }
+
       navigator.geolocation.getCurrentPosition(
         (pos) => {
-          userCoords = { lat: pos.coords.latitude, lng: pos.coords.longitude };
+          userCoords = { lat: Number(pos.coords.latitude.toFixed(5)), lng: Number(pos.coords.longitude.toFixed(5)) };
           locStatusText = "已定位";
-          if (forceToast) showToast("📍 已更新目前位置並規劃路線");
+          lastEmbedUrl = "";
+          if (forceToast) showToast("📍 已重新定位並更新 Google 機車導航");
           if (dualLocActive && pickingIndex === null) renderMap();
         },
         (err) => {
-          locStatusText = (err && err.code === 1) ? "請允許定位權限" : "定位逾時，重試中";
+          locStatusText = (err && err.code === 1) ? "請允許定位權限" : "定位逾時";
           if (forceToast) showToast(err && err.code === 1 ? "請開啟瀏覽器定位權限" : "暫時無法取得定位，可再按一次重新定位");
           if (dualLocActive && pickingIndex === null) renderMap();
         },
-        { enableHighAccuracy: true, timeout: 10000, maximumAge: 0 }
+        { enableHighAccuracy: true, timeout: 12000, maximumAge: 0 }
       );
 
-      if (watchId === null && navigator.geolocation.watchPosition) {
+      if (navigator.geolocation.watchPosition) {
         watchId = navigator.geolocation.watchPosition(
           (pos) => {
-            userCoords = { lat: pos.coords.latitude, lng: pos.coords.longitude };
+            const newLat = Number(pos.coords.latitude.toFixed(5));
+            const newLng = Number(pos.coords.longitude.toFixed(5));
+            const movedEnough = !userCoords || haversineMeters(userCoords.lat, userCoords.lng, newLat, newLng) >= 25;
+            userCoords = { lat: newLat, lng: newLng };
             locStatusText = "即時追蹤中";
-            if (dualLocActive && pickingIndex === null) renderMap();
+            if (movedEnough && dualLocActive && pickingIndex === null) {
+              lastEmbedUrl = "";
+              renderMap();
+            }
           },
           () => {},
-          { enableHighAccuracy: true, maximumAge: 3000 }
+          { enableHighAccuracy: true, maximumAge: 0, timeout: 15000 }
         );
       }
     }
 
-    async function fetchScooterRoutePath(uLat, uLng, dLat, dLng) {
-      const cacheKey = `${uLat.toFixed(4)},${uLng.toFixed(4)}->${dLat.toFixed(4)},${dLng.toFixed(4)}`;
-      if (lastRouteCacheKey === cacheKey && cachedRouteGeometry) {
-        return { coords: cachedRouteGeometry, meta: cachedRouteMeta };
+    function fillCurrentGpsIntoStop(item, qIn, statusEl) {
+      if (!navigator.geolocation) {
+        showToast("此裝置不支援 GPS 定位");
+        return;
       }
-      try {
-        const url = `https://router.project-osrm.org/route/v1/driving/${uLng},${uLat};${dLng},${dLat}?overview=full&geometries=geojson`;
-        const res = await fetch(url);
-        const data = await res.json();
-        if (data && data.code === "Ok" && data.routes && data.routes[0]) {
-          const route = data.routes[0];
-          const latLngs = route.geometry.coordinates.map(c => [c[1], c[0]]);
-          const distM = Number(route.distance) || haversineMeters(uLat, uLng, dLat, dLng);
-          const meta = {
-            distText: formatDistance(distM),
-            timeText: formatScooterMinutes(distM)
-          };
-          lastRouteCacheKey = cacheKey;
-          cachedRouteGeometry = latLngs;
-          cachedRouteMeta = meta;
-          return { coords: latLngs, meta };
-        }
-      } catch (e) {}
-      return null;
+      if (statusEl) {
+        statusEl.className = "coord-status-bar geocoding";
+        statusEl.textContent = "📡 正在抓取目前 GPS 座標...";
+      }
+      showToast("📡 正在抓取目前位置座標...");
+      navigator.geolocation.getCurrentPosition(
+        (pos) => {
+          const lat = Number(pos.coords.latitude.toFixed(5));
+          const lng = Number(pos.coords.longitude.toFixed(5));
+          const coordStr = `${lat}, ${lng}`;
+          userCoords = { lat, lng };
+          item.lat = lat;
+          item.lng = lng;
+          item.navQuery = coordStr;
+          ensureNavLinks(item)[0].query = coordStr;
+          if (qIn) qIn.value = coordStr;
+          saveLocalDraftOnly();
+          if (statusEl) {
+            statusEl.className = "coord-status-bar ok";
+            statusEl.textContent = `✅ 已填入目前座標：${coordStr}`;
+          }
+          showToast(`✅ 已填入目前座標：${coordStr}`);
+        },
+        (err) => {
+          const msg = (err && err.code === 1) ? "請開啟瀏覽器定位權限" : "定位失敗，請移至空曠處再試";
+          if (statusEl) {
+            statusEl.className = "coord-status-bar err";
+            statusEl.textContent = `❌ ${msg}`;
+          }
+          showToast(`❌ ${msg}`);
+        },
+        { enableHighAccuracy: true, timeout: 12000, maximumAge: 0 }
+      );
     }
 
     function renderRightCallPanel() {
@@ -1932,95 +2062,70 @@
       const routeNextEl = document.getElementById("routeNextText");
       const info = getScheduleSelectionInfo();
 
-      if (pickingIndex !== null || dualLocActive) {
+      // 編輯模式下的「點擊地圖設位置」使用 Leaflet 選點
+      if (pickingIndex !== null) {
         if (frame) frame.style.display = "none";
         if (beacon) beacon.style.display = "none";
         if (leafletEl) leafletEl.style.display = "block";
         if (slotSwitcher) slotSwitcher.innerHTML = "";
+        if (routePill) routePill.classList.remove("show");
         ensureLeafletMapInitialized();
         markersLayer.clearLayers();
-        if (routeLine) { map.removeLayer(routeLine); routeLine = null; }
-        if (nextStopLine) { map.removeLayer(nextStopLine); nextStopLine = null; }
 
+        const targetItem = info && info.list[pickingIndex];
         const boundsPoints = [];
-        const targetItem = pickingIndex !== null && info && info.list[pickingIndex] ? info.list[pickingIndex] : (info && info.mapTargetStop);
-        const nextStop = pickingIndex === null && info ? info.nextStop : null;
-        const isPreviewMode = pickingIndex === null && info && info.pvIdx !== null;
-        const pinLabel = pickingIndex !== null ? String(pickingIndex + 1) : (isPreviewMode ? "預" : "現");
-
         if (targetItem) {
           const dLat = Number(targetItem.lat) || 22.345, dLng = Number(targetItem.lng) || 120.375;
-          const cleanDestTitle = targetItem.title.replace(/^\d+\.\s*/, "");
           boundsPoints.push([dLat, dLng]);
           const destIcon = L.divIcon({
             className: "",
-            html: `<div class="glow-red-pin-wrap"><span class="glow-red-halo"></span><div class="glow-red-core"><span class="glow-red-num">${pinLabel}</span></div></div>`,
+            html: `<div class="glow-red-pin-wrap"><span class="glow-red-halo"></span><div class="glow-red-core"><span class="glow-red-num">${pickingIndex + 1}</span></div></div>`,
             iconSize: [38, 38],
             iconAnchor: [19, 22]
           });
-          L.marker([dLat, dLng], { icon: destIcon }).addTo(markersLayer).bindPopup(`${isPreviewMode ? "預覽目的地" : "目的地"}：${targetItem.title}`);
-
-          let nextDistText = `前往目的地：${cleanDestTitle}`;
-          if (nextStop) {
-            const nLat = Number(nextStop.lat) || 22.345, nLng = Number(nextStop.lng) || 120.375;
-            const distToNext = haversineMeters(dLat, dLng, nLat, nLng);
-            const cleanNextTitle = nextStop.title.replace(/^\d+\.\s*/, "");
-            const nextIcon = L.divIcon({
-              className: "",
-              html: `<div class="next-stop-pin">下</div>`,
-              iconSize: [22, 22],
-              iconAnchor: [11, 11]
-            });
-            L.marker([nLat, nLng], { icon: nextIcon }).addTo(markersLayer).bindPopup(`下個地點：${nextStop.title}`);
-            nextStopLine = L.polyline([[dLat, dLng], [nLat, nLng]], { color: "#f59e0b", weight: 3, dashArray: "4,6" }).addTo(map);
-            nextDistText = `目的地：${cleanDestTitle}｜下站（${cleanNextTitle}）${formatDistance(distToNext)}`;
-          }
-
-          if (pickingIndex === null && dualLocActive) {
-            routePill.classList.add("show");
-
-            if (userCoords) {
-              boundsPoints.push([userCoords.lat, userCoords.lng]);
-              L.marker([userCoords.lat, userCoords.lng], {
-                icon: L.divIcon({ className: "", html: `<div class="user-loc-pin"></div>`, iconSize: [20, 20], iconAnchor: [10, 10] })
-              }).addTo(markersLayer).bindPopup(`📍 我的位置（${locStatusText}）`);
-
-              const directMeters = haversineMeters(userCoords.lat, userCoords.lng, dLat, dLng);
-              document.getElementById("routeDistText").textContent = `🛵 ${locStatusText}｜${formatDistance(directMeters)}（${formatScooterMinutes(directMeters)}）`;
-              if (routeNextEl) routeNextEl.textContent = nextDistText;
-
-              routeLine = L.polyline([[userCoords.lat, userCoords.lng], [dLat, dLng]], {
-                color: "#0284c7", weight: 5, opacity: 0.9
-              }).addTo(map);
-
-              fetchScooterRoutePath(userCoords.lat, userCoords.lng, dLat, dLng).then(res => {
-                if (!dualLocActive || pickingIndex !== null || !res || !res.coords) return;
-                if (routeLine) map.removeLayer(routeLine);
-                routeLine = L.polyline(res.coords, {
-                  color: "#0284c7", weight: 6, opacity: 0.95
-                }).addTo(map);
-                if (res.meta) {
-                  document.getElementById("routeDistText").textContent = `🛵 機車路線：${res.meta.distText}（${res.meta.timeText}）`;
-                }
-                map.fitBounds(routeLine.getBounds(), { padding: [55, 70], maxZoom: 17 });
-              });
-            } else {
-              document.getElementById("routeDistText").textContent = `📍 ${locStatusText} ➔ 目的地：${cleanDestTitle}`;
-              if (routeNextEl) routeNextEl.textContent = nextDistText;
-            }
-          } else {
-            routePill.classList.remove("show");
-          }
+          L.marker([dLat, dLng], { icon: destIcon }).addTo(markersLayer);
         }
-
         setTimeout(() => {
           map.invalidateSize({ animate: false });
-          if (boundsPoints.length >= 2) map.fitBounds(boundsPoints, { padding: isFullscreenNav ? [60, 85] : [22, 22], maxZoom: 17 });
-          else if (boundsPoints.length === 1) map.setView(boundsPoints[0], 16, { animate: false });
+          if (boundsPoints.length === 1) map.setView(boundsPoints[0], 16, { animate: false });
         }, 70);
         return;
       }
 
+      // 全螢幕直接 Google 機車路線導航模式
+      if (isFullscreenNav) {
+        if (leafletEl) leafletEl.style.display = "none";
+        if (beacon) beacon.style.display = "none";
+        if (slotSwitcher) slotSwitcher.innerHTML = "";
+        if (frame) frame.style.display = "block";
+        if (!info || !info.mapTargetStop) return;
+
+        const stop = info.mapTargetStop;
+        const cleanDestTitle = stop.title.replace(/^\d+\.\s*/, "");
+        const dLat = Number(stop.lat), dLng = Number(stop.lng);
+
+        const navUrl = buildFullscreenGoogleNavUrl(userCoords, stop);
+        if (frame && navUrl !== lastEmbedUrl) {
+          lastEmbedUrl = navUrl;
+          frame.src = navUrl;
+        }
+
+        if (routePill) {
+          routePill.classList.add("show");
+          if (userCoords && Number.isFinite(dLat) && Number.isFinite(dLng)) {
+            const distM = haversineMeters(userCoords.lat, userCoords.lng, dLat, dLng);
+            document.getElementById("routeDistText").textContent = `🛵 機車導航：${formatDistance(distM)}（${formatScooterMinutes(distM)}）`;
+          } else {
+            document.getElementById("routeDistText").textContent = `🛵 ${locStatusText}｜Google 機車路線已啟動`;
+          }
+          if (routeNextEl) {
+            routeNextEl.textContent = `目的地：${cleanDestTitle}`;
+          }
+        }
+        return;
+      }
+
+      // 一般預覽地圖模式
       if (routePill) routePill.classList.remove("show");
       if (leafletEl) leafletEl.style.display = "none";
       if (frame) frame.style.display = "block";
@@ -2271,20 +2376,43 @@
             renderRightCallPanel();
           });
 
+          const coordStatus = document.createElement("div");
+          coordStatus.className = "coord-status-bar";
+          coordStatus.textContent = `📌 目前綁定座標：${formatCoordText(item.lat, item.lng) || "尚未設定"}`;
+
           const navLinks = ensureNavLinks(item);
           const navBox = document.createElement("div"); navBox.className = "nav-slots-box";
+          let primaryQueryInput = null;
+
           navLinks.forEach((slot, sIdx) => {
             const sRow = document.createElement("div"); sRow.className = "nav-slot-row";
             const lblIn = document.createElement("input"); lblIn.className = "nav-slot-label-in"; lblIn.value = slot.label || "";
             lblIn.addEventListener("input", () => { slot.label = lblIn.value; saveLocalDraftOnly(); });
-            const qIn = document.createElement("input"); qIn.className = "nav-slot-query-in"; qIn.value = slot.query || ""; qIn.placeholder = "店名或經緯度";
+
+            const qIn = document.createElement("input"); qIn.className = "nav-slot-query-in"; qIn.value = slot.query || ""; qIn.placeholder = "輸入地址、店名或經緯度（自動查座標）";
+            if (sIdx === 0) primaryQueryInput = qIn;
+
             qIn.addEventListener("input", () => {
-              applyNavSlotInput(item, sIdx, qIn.value);
+              applyNavSlotInput(item, sIdx, qIn.value, sIdx === 0 ? coordStatus : null);
               saveLocalDraftOnly();
               if (sIdx === 0) { lastEmbedUrl = ""; renderMap(); }
             });
-            sRow.appendChild(lblIn); sRow.appendChild(qIn); navBox.appendChild(sRow);
+
+            sRow.appendChild(lblIn);
+            sRow.appendChild(qIn);
+
+            if (sIdx === 0) {
+              const lookupBtn = document.createElement("button");
+              lookupBtn.type = "button";
+              lookupBtn.className = "geocode-lookup-btn";
+              lookupBtn.textContent = "🔍 查座標";
+              lookupBtn.addEventListener("click", () => geocodeStopAddress(item, qIn.value, coordStatus, false));
+              sRow.appendChild(lookupBtn);
+            }
+
+            navBox.appendChild(sRow);
           });
+          navBox.appendChild(coordStatus);
 
           const photoBar = document.createElement("div"); photoBar.className = "photo-upload-bar";
           const pickBtn = document.createElement("button"); pickBtn.type = "button"; pickBtn.className = "photo-pick-btn";
@@ -2304,6 +2432,15 @@
           });
 
           const acts = document.createElement("div"); acts.className = "edit-actions";
+
+          const gpsFillBtn = document.createElement("button");
+          gpsFillBtn.type = "button";
+          gpsFillBtn.className = "mini-btn gps";
+          gpsFillBtn.textContent = "📡 填入目前座標";
+          gpsFillBtn.addEventListener("click", () => {
+            fillCurrentGpsIntoStop(item, primaryQueryInput, coordStatus);
+          });
+
           const pinBtn = document.createElement("button"); pinBtn.type = "button"; pinBtn.className = "mini-btn pin";
           pinBtn.textContent = pickingIndex === idx ? "🎯 點擊上方地圖..." : "📍 地圖設位置";
           pinBtn.addEventListener("click", () => {
@@ -2311,9 +2448,13 @@
             document.getElementById("pickBanner").classList.toggle("show", pickingIndex !== null);
             renderScheduleList(); renderMap();
           });
+
           const delBtn = document.createElement("button"); delBtn.type = "button"; delBtn.className = "mini-btn del"; delBtn.textContent = "🗑️ 刪除";
           delBtn.addEventListener("click", () => { list.splice(idx, 1); saveLocalDraftOnly(); renderScheduleList(); renderMap(); });
-          acts.appendChild(pinBtn); acts.appendChild(delBtn);
+
+          acts.appendChild(gpsFillBtn);
+          acts.appendChild(pinBtn);
+          acts.appendChild(delBtn);
 
           editRow.appendChild(timeIn);
           editRow.appendChild(titleIn);
@@ -2331,7 +2472,7 @@
       if (isEditing) {
         const addBtn = document.createElement("button"); addBtn.className = "add-item-btn"; addBtn.textContent = "＋ 新增行程站點";
         addBtn.addEventListener("click", () => {
-          list.push({ phase: "", time: "待定", group: "", title: "新目的地", image: "", navQuery: "小琉球白沙尾觀光港", navLinks: [{ label: "導航", query: "小琉球白沙尾觀光港" }], note: "", lat: 22.3522, lng: 120.3818, titleFont: "", titleAlign: "left" });
+          list.push({ phase: "", time: "待定", group: "", title: "新目的地", image: "", navQuery: "", navLinks: [{ label: "導航", query: "" }], note: "", lat: 22.3522, lng: 120.3818, titleFont: "", titleAlign: "left" });
           saveLocalDraftOnly(); renderScheduleList(); renderMap();
         });
         container.appendChild(addBtn);
@@ -2621,9 +2762,11 @@
     }
     document.querySelectorAll(".nav-item[data-view], .quick-tab[data-view]").forEach(btn => btn.addEventListener("click", () => switchView(btn.dataset.view)));
 
+    // 點擊 🎯 直接進入全螢幕 Google 機車導航模式，無需多餘設定
     document.getElementById("dualLocBtn").addEventListener("click", () => {
       dualLocActive = true;
       pickingIndex = null;
+      lastEmbedUrl = "";
       document.getElementById("pickBanner").classList.remove("show");
       triggerDirectLocation(false);
       renderAll();
@@ -2633,11 +2776,16 @@
       triggerDirectLocation(true);
     });
 
+    // 全螢幕導航頂部「✕ 離開導航」按鈕直接返回原網頁
     document.getElementById("shrinkNavBtn").addEventListener("click", () => {
       dualLocActive = false;
       pickingIndex = null;
       lastEmbedUrl = "";
-      showToast("🗗 已縮小導航並返回原頁面");
+      if (watchId !== null && navigator.geolocation && navigator.geolocation.clearWatch) {
+        navigator.geolocation.clearWatch(watchId);
+        watchId = null;
+      }
+      showToast("已離開導航並返回原網頁");
       renderAll();
     });
 
