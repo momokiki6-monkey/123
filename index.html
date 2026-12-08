@@ -457,29 +457,13 @@
     }
     .info-body { font-size: 14.5px; color: var(--muted); line-height: 1.65; padding-top: 6px; border-top: 1px dashed var(--border); white-space: pre-line; }
 
-    /* 打包清單（無勾選、排序呈現、編輯者新增項目） */
-    .checklist-toolbar {
-      display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap;
-      font-size: 13px; font-weight: 800; color: var(--title-text); margin-bottom: 10px;
-    }
-    .sort-mode-group { display: flex; align-items: center; gap: 5px; }
-    .sort-mode-btn {
-      border: 1px solid var(--border); background: var(--title-chip-bg); color: var(--title-text);
-      border-radius: 7px; padding: 4px 8px; font-size: 12px; font-weight: 800; cursor: pointer;
-    }
-    .sort-mode-btn.active { background: #fbbf24; color: #0f172a; border-color: #d97706; }
+    /* 打包清單（無勾選、無排序按鈕、編輯者新增項目） */
     .pack-list-item {
       display: flex; align-items: center; justify-content: space-between; gap: 8px;
       padding: 9px 11px; border-radius: 8px; background: rgba(255,255,255,0.05);
       border: 1px solid var(--border); margin-bottom: 7px;
     }
-    .pack-item-main { display: flex; align-items: baseline; gap: 8px; min-width: 0; flex: 1; }
-    .pack-item-order {
-      font-size: 12.5px; font-weight: 900; color: var(--phase-text);
-      min-width: 24px; text-align: right; flex-shrink: 0; font-variant-numeric: tabular-nums;
-    }
-    .pack-item-text { font-size: 14px; font-weight: 700; color: var(--text); word-break: break-word; line-height: 1.45; }
-    .pack-edit-controls { display: flex; align-items: center; gap: 4px; flex-shrink: 0; }
+    .pack-item-text { font-size: 14px; font-weight: 700; color: var(--text); word-break: break-word; line-height: 1.45; flex: 1; }
     .editor-add-box {
       background: rgba(255,255,255,0.06); border: 1.5px dashed var(--title-chip-border);
       border-radius: 10px; padding: 10px; margin-top: 10px; display: flex; flex-direction: column; gap: 7px;
@@ -502,26 +486,6 @@
       font-size: 12px; font-weight: 800; cursor: pointer; background: #fbbf24; color: #0f172a; white-space: nowrap;
     }
     .action-chip-btn.secondary { background: #e2e8f0; color: #0f172a; }
-
-    /* 分帳小工具 */
-    .split-form-grid { display: flex; flex-direction: column; gap: 8px; margin-top: 6px; }
-    .split-form-row { display: flex; gap: 6px; flex-wrap: wrap; }
-    .split-form-row > * { flex: 1; min-width: 110px; }
-    .member-chips { display: flex; flex-wrap: wrap; gap: 5px; margin: 6px 0; }
-    .member-chip {
-      border: 1px solid #94a3b8; background: #f8fafc; color: #0f172a;
-      border-radius: 999px; padding: 3px 9px; font-size: 12px; font-weight: 800; cursor: pointer;
-    }
-    .member-chip.selected { background: #fbbf24; border-color: #d97706; color: #0f172a; }
-    .expense-item { padding: 9px 10px; border-radius: 8px; background: rgba(255,255,255,0.05); border: 1px solid var(--border); margin-bottom: 8px; }
-    .expense-top { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
-    .expense-title { font-size: 14.5px; font-weight: 900; color: var(--title-text); }
-    .expense-amt { font-size: 14.5px; font-weight: 900; color: #fbbf24; white-space: nowrap; }
-    .expense-meta { font-size: 12.5px; color: var(--muted); margin-top: 3px; }
-    .balance-row { display: flex; align-items: center; justify-content: space-between; gap: 8px; padding: 6px 8px; border-bottom: 1px dashed var(--border); font-size: 13.5px; }
-    .balance-pos { color: #4ade80; font-weight: 900; }
-    .balance-neg { color: #fca5a5; font-weight: 900; }
-    .balance-zero { color: var(--muted); font-weight: 700; }
 
     /* 編輯模式面板與按鈕 */
     .edit-appearance-box { background: var(--card); border: 2px solid var(--accent); border-radius: 12px; padding: 10px 12px; margin-bottom: 12px; }
@@ -552,8 +516,6 @@
     .theme-option-top { display: flex; align-items: center; justify-content: space-between; gap: 5px; margin-bottom: 5px; flex-wrap: wrap; }
     .theme-option-name { font-size: 14px; font-weight: 900; color: #0f172a; }
     .theme-badge-active { font-size: 10.5px; font-weight: 900; padding: 2px 7px; border-radius: 999px; background: #d97706; color: #fff; }
-    .theme-swatch-strip { display: flex; gap: 4px; margin-bottom: 5px; }
-    .theme-swatch-chip { height: 15px; flex: 1; border-radius: 4px; border: 1px solid rgba(15, 23, 42, 0.22); }
     .theme-option-desc { font-size: 12px; color: #334155; line-height: 1.42; }
     .theme-art-preview { width: 54px; height: 54px; border-radius: 10px; border: 1px solid #94a3b8; flex-shrink: 0; display: flex; align-items: center; justify-content: center; }
 
@@ -675,7 +637,6 @@
         <button class="quick-tab" data-view="day2">3/20 Day2</button>
         <button class="quick-tab" data-view="day3">3/21 Day3</button>
         <button class="quick-tab" data-view="poll">🗳️ 投票</button>
-        <button class="quick-tab" data-view="split">💰 分帳</button>
         <button class="quick-tab" data-view="checklist">🎒 打包</button>
         <button class="quick-tab" data-view="stay">🏠 住宿</button>
         <button class="quick-tab" data-view="pricing">🏍️ 價目</button>
@@ -687,9 +648,8 @@
     <div class="nav-dropdown" id="navDropdown" role="menu">
       <button class="nav-item share-menu-item" id="shareBtn" type="button">📤 分享行程給朋友</button>
       <div class="nav-divider"></div>
-      <button class="nav-item" data-view="checklist">🎒 打包清單＆聯絡</button>
-      <button class="nav-item" data-view="split">💰 17人代墊分帳</button>
-      <button class="nav-item" data-view="notes">📋 注意事項</button>
+      <button class="nav-item" data-view="checklist">🎒 打包清單</button>
+      <button class="nav-item" data-view="notes">📋 注意事項＆聯絡</button>
       <button class="nav-item" data-view="stay">🏠 住宿尾款與房型</button>
       <button class="nav-item" data-view="pricing">🏍️ 租車與水上活動價目</button>
       <button class="nav-item" data-view="poll">🗳️ 活動投票</button>
@@ -787,17 +747,11 @@
   <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" crossorigin=""></script>
   <script>
     const EDIT_PIN = "3701";
-    const STORAGE_KEY = "xlq_17_trip_v35";
+    const STORAGE_KEY = "xlq_17_trip_v36";
     const VOTER_NAME_KEY = "xlq_17_voter_name";
     const VOTER_DEVICE_KEY = "xlq_17_voter_device_id";
     const MAX_NAV_SLOTS = 3;
     const MAX_PHOTO_BYTES = 200 * 1024;
-
-    const DEFAULT_MEMBERS = [
-      "季漾", "季漾男友", "勁仁", "至恩", "a朋友", "a朋友女兒",
-      "邱程", "邱程女友", "采緹", "b朋友", "b朋友女兒",
-      "至呈", "至呈太太", "宜臻", "淑秋", "雪玉", "孝親"
-    ];
 
     const DEFAULT_PACKING_ITEMS = [
       "身分證／健保卡（搭船、水上活動、免稅店提貨必備）",
@@ -1035,11 +989,8 @@
       themePreset: "dark_turtle",
       fontPreset: "sans_tc",
       mapSizeMode: "normal",
-      packingSortMode: "order",
       currentIndex: { day1: 0, day2: 0, day3A: 0, day3B: 0 },
       collapsedStops: { day1: [], day2: [], day3A: [], day3B: [] },
-      members: DEFAULT_MEMBERS.slice(),
-      expenses: [],
       packingItems: DEFAULT_PACKING_ITEMS.slice(),
       contacts: DEFAULT_CONTACTS.slice(),
       notes: [
@@ -1140,11 +1091,10 @@
     let previewIndexMap = { day1: null, day2: null, day3A: null, day3B: null };
     let onlineViewersList = [];
     let map, markersLayer, routeLine;
-    let selectedSplitMembers = DEFAULT_MEMBERS.slice();
 
     const VIEW_SHORT_LABELS = {
       notes: "注意", stay: "住宿", pricing: "價目", poll: "投票",
-      split: "分帳", checklist: "打包", departure: "出發", day1: "Day1", day2: "Day2", day3: "Day3"
+      checklist: "打包", departure: "出發", day1: "Day1", day2: "Day2", day3: "Day3"
     };
 
     function getActiveViewers() {
@@ -1168,22 +1118,19 @@
 
     function normalizeState(rawObj) {
       const merged = Object.assign({}, DEFAULT_DATA, rawObj || {});
-      const validViews = ["notes", "stay", "pricing", "poll", "split", "checklist", "departure", "day1", "day2", "day3"];
+      const validViews = ["notes", "stay", "pricing", "poll", "checklist", "departure", "day1", "day2", "day3"];
       if (!validViews.includes(merged.activeView)) merged.activeView = "day1";
       if (!THEME_PRESETS.some(t => t.id === merged.themePreset)) merged.themePreset = "dark_turtle";
       if (!FONT_PRESETS.some(f => f.id === merged.fontPreset)) merged.fontPreset = "sans_tc";
       if (!["normal", "expanded", "collapsed"].includes(merged.mapSizeMode)) merged.mapSizeMode = "normal";
-      if (!["order", "alpha"].includes(merged.packingSortMode)) merged.packingSortMode = "order";
       merged.collapsedStops = Object.assign({ day1: [], day2: [], day3A: [], day3B: [] }, (rawObj && rawObj.collapsedStops) || {});
       ["day1", "day2", "day3A", "day3B"].forEach(k => {
         if (Array.isArray(merged[k])) {
           merged[k] = merged[k].map(st => { const o = Object.assign({ navQuery: "" }, st || {}); ensureNavLinks(o); return o; });
         }
       });
-      if (!Array.isArray(merged.members) || merged.members.length === 0) merged.members = DEFAULT_MEMBERS.slice();
-      if (!Array.isArray(merged.expenses)) merged.expenses = [];
       if (!Array.isArray(merged.packingItems)) merged.packingItems = DEFAULT_PACKING_ITEMS.slice();
-      if (!Array.isArray(merged.contacts) || merged.contacts.length === 0) merged.contacts = DEFAULT_CONTACTS.slice();
+      if (!Array.isArray(merged.contacts)) merged.contacts = DEFAULT_CONTACTS.slice();
       if (!Array.isArray(merged.polls)) merged.polls = JSON.parse(JSON.stringify(DEFAULT_DATA.polls));
       return merged;
     }
@@ -1638,71 +1585,24 @@
       container.scrollTop = prevScroll;
     }
 
-    function renderChecklistAndContactsPage(container) {
+    function renderChecklistPage(container) {
       const card = document.createElement("div"); card.className = "info-card";
-      const rawItems = Array.isArray(state.packingItems) ? state.packingItems : [];
-      const sortMode = state.packingSortMode === "alpha" ? "alpha" : "order";
-      const indexedItems = rawItems.map((text, origIdx) => ({ text, origIdx }));
-      const displayItems = sortMode === "alpha"
-        ? indexedItems.slice().sort((a, b) => String(a.text).localeCompare(String(b.text), "zh-Hant"))
-        : indexedItems;
-
-      card.innerHTML = `<div class="info-time">行前清單</div><div class="info-title">🎒 行前打包清單（共 ${rawItems.length} 項）</div>`;
-
-      const toolbar = document.createElement("div"); toolbar.className = "checklist-toolbar";
-      const sortLabel = document.createElement("span");
-      sortLabel.textContent = sortMode === "alpha" ? "排序：筆畫／字母" : "排序：自訂順序";
-      const sortGroup = document.createElement("div"); sortGroup.className = "sort-mode-group";
-
-      const orderBtn = document.createElement("button"); orderBtn.type = "button";
-      orderBtn.className = "sort-mode-btn" + (sortMode === "order" ? " active" : "");
-      orderBtn.textContent = "🔢 順序";
-      orderBtn.addEventListener("click", () => { state.packingSortMode = "order"; saveLocalDraftOnly(); renderInfoPage(); });
-
-      const alphaBtn = document.createElement("button"); alphaBtn.type = "button";
-      alphaBtn.className = "sort-mode-btn" + (sortMode === "alpha" ? " active" : "");
-      alphaBtn.textContent = "🔤 排序";
-      alphaBtn.addEventListener("click", () => { state.packingSortMode = "alpha"; saveLocalDraftOnly(); renderInfoPage(); });
-
-      sortGroup.appendChild(orderBtn); sortGroup.appendChild(alphaBtn);
-      toolbar.appendChild(sortLabel); toolbar.appendChild(sortGroup);
-      card.appendChild(toolbar);
+      const items = Array.isArray(state.packingItems) ? state.packingItems : [];
+      card.innerHTML = `<div class="info-time">行前清單</div><div class="info-title">🎒 行前打包清單（共 ${items.length} 項）</div>`;
 
       const listEl = document.createElement("div");
-      if (displayItems.length === 0) {
+      if (items.length === 0) {
         listEl.innerHTML = `<div class="info-body">目前尚無打包項目</div>`;
       } else {
-        displayItems.forEach((entry, dispIdx) => {
+        items.forEach((text, idx) => {
           const row = document.createElement("div"); row.className = "pack-list-item";
-          row.innerHTML = `<div class="pack-item-main"><span class="pack-item-order">${dispIdx + 1}.</span><span class="pack-item-text">${entry.text}</span></div>`;
-
+          row.innerHTML = `<span class="pack-item-text">• ${text}</span>`;
           if (isEditing) {
-            const ctrls = document.createElement("div"); ctrls.className = "pack-edit-controls";
-            const upBtn = document.createElement("button"); upBtn.type = "button"; upBtn.className = "mini-btn"; upBtn.style.padding = "3px 7px"; upBtn.textContent = "↑";
-            upBtn.addEventListener("click", () => {
-              const i = entry.origIdx;
-              if (i > 0) {
-                [state.packingItems[i - 1], state.packingItems[i]] = [state.packingItems[i], state.packingItems[i - 1]];
-                saveLocalDraftOnly(); renderInfoPage();
-              }
-            });
-            const dnBtn = document.createElement("button"); dnBtn.type = "button"; dnBtn.className = "mini-btn"; dnBtn.style.padding = "3px 7px"; dnBtn.textContent = "↓";
-            dnBtn.addEventListener("click", () => {
-              const i = entry.origIdx;
-              if (i < state.packingItems.length - 1) {
-                [state.packingItems[i], state.packingItems[i + 1]] = [state.packingItems[i + 1], state.packingItems[i]];
-                saveLocalDraftOnly(); renderInfoPage();
-              }
-            });
-            const rmBtn = document.createElement("button"); rmBtn.type = "button"; rmBtn.className = "mini-btn del"; rmBtn.style.padding = "3px 7px"; rmBtn.textContent = "移除";
-            rmBtn.addEventListener("click", () => {
-              state.packingItems.splice(entry.origIdx, 1);
-              saveLocalDraftOnly(); renderInfoPage();
-            });
-            ctrls.appendChild(upBtn); ctrls.appendChild(dnBtn); ctrls.appendChild(rmBtn);
-            row.appendChild(ctrls);
+            const rmBtn = document.createElement("button"); rmBtn.type = "button"; rmBtn.className = "mini-btn del";
+            rmBtn.style.padding = "3px 8px"; rmBtn.textContent = "移除";
+            rmBtn.addEventListener("click", () => { items.splice(idx, 1); saveLocalDraftOnly(); renderInfoPage(); });
+            row.appendChild(rmBtn);
           }
-
           listEl.appendChild(row);
         });
       }
@@ -1712,8 +1612,8 @@
         const addBox = document.createElement("div"); addBox.className = "editor-add-box";
         addBox.innerHTML = `<div class="editor-add-title">✏️ 編輯者新增打包項目內容</div>`;
         const addBar = document.createElement("div"); addBar.className = "check-add-bar";
-        const inp = document.createElement("input"); inp.className = "edit-input"; inp.placeholder = "輸入打包項目內容（如：泳帽、防曬外套）";
-        const addBtn = document.createElement("button"); addBtn.type = "button"; addBtn.className = "mini-btn pin"; addBtn.textContent = "＋ 加入";
+        const inp = document.createElement("input"); inp.className = "edit-input"; inp.placeholder = "輸入打包項目內容";
+        const addBtn = document.createElement("button"); addBtn.type = "button"; addBtn.className = "mini-btn pin"; addBtn.textContent = "＋ 新增";
         const addItem = () => {
           const v = inp.value.trim();
           if (!v) { showToast("請輸入項目內容"); return; }
@@ -1729,8 +1629,9 @@
       }
 
       container.appendChild(card);
+    }
 
-      // 快速聯絡卡片
+    function appendQuickContactsSection(container) {
       const cCard = document.createElement("div"); cCard.className = "info-card";
       cCard.innerHTML = `<div class="info-time">快速聯絡</div><div class="info-title">📞 緊急與重要聯絡資訊</div>`;
       const contacts = state.contacts || [];
@@ -1767,17 +1668,12 @@
         const nIn = document.createElement("input"); nIn.className = "edit-input"; nIn.placeholder = "聯絡單位／姓名（如：小琉球機車行）";
         const rIn = document.createElement("input"); rIn.className = "edit-input"; rIn.placeholder = "類別／說明（如：取車與還車聯絡）";
         const pIn = document.createElement("input"); pIn.className = "edit-input"; pIn.type = "tel"; pIn.placeholder = "電話號碼（如：08-861xxxx 或 09xxxxxxxx）";
-        const noteIn = document.createElement("input"); noteIn.className = "edit-input"; noteIn.placeholder = "補充備註（選填，如：白沙尾碼頭取車）";
+        const noteIn = document.createElement("input"); noteIn.className = "edit-input"; noteIn.placeholder = "補充備註（選填）";
         const cAddBtn = document.createElement("button"); cAddBtn.type = "button"; cAddBtn.className = "mini-btn pin"; cAddBtn.textContent = "＋ 新增聯絡項目";
         cAddBtn.addEventListener("click", () => {
           const name = nIn.value.trim(), phone = pIn.value.trim();
           if (!name && !phone) { showToast("請至少輸入名稱或電話"); return; }
-          state.contacts.push({
-            name: name || "未命名聯絡人",
-            role: rIn.value.trim(),
-            phone,
-            note: noteIn.value.trim()
-          });
+          state.contacts.push({ name: name || "未命名聯絡人", role: rIn.value.trim(), phone, note: noteIn.value.trim() });
           saveLocalDraftOnly(); renderInfoPage();
           showToast("已新增聯絡項目（按「✅ 完成」同步全團）");
         });
@@ -1786,82 +1682,6 @@
       }
 
       container.appendChild(cCard);
-    }
-
-    function renderSplitPage(container) {
-      const members = state.members || DEFAULT_MEMBERS, expenses = state.expenses || [];
-      const paidMap = {}, owedMap = {};
-      members.forEach(m => { paidMap[m] = 0; owedMap[m] = 0; });
-      expenses.forEach(ex => {
-        const amt = Number(ex.amount) || 0, targets = Array.isArray(ex.targets) && ex.targets.length > 0 ? ex.targets : members;
-        if (paidMap[ex.payer] !== undefined) paidMap[ex.payer] += amt;
-        const share = targets.length > 0 ? amt / targets.length : 0;
-        targets.forEach(t => { if (owedMap[t] !== undefined) owedMap[t] += share; });
-      });
-
-      const addCard = document.createElement("div"); addCard.className = "info-card";
-      addCard.innerHTML = `<div class="info-time">17人團代墊</div><div class="info-title">💰 新增代墊支出</div>`;
-      const form = document.createElement("div"); form.className = "split-form-grid";
-      const titleIn = document.createElement("input"); titleIn.className = "edit-input"; titleIn.placeholder = "支出項目";
-      const amtIn = document.createElement("input"); amtIn.className = "edit-input"; amtIn.type = "number"; amtIn.placeholder = "金額（元）";
-      const payerSel = document.createElement("select"); payerSel.className = "edit-input";
-      members.forEach(m => { const op = document.createElement("option"); op.value = m; op.textContent = `付款人：${m}`; payerSel.appendChild(op); });
-      const row1 = document.createElement("div"); row1.className = "split-form-row"; row1.appendChild(amtIn); row1.appendChild(payerSel);
-
-      const chipBar = document.createElement("div"); chipBar.className = "member-chips";
-      const syncChips = () => {
-        chipBar.innerHTML = "";
-        const allBtn = document.createElement("button"); allBtn.type = "button"; allBtn.className = "member-chip";
-        allBtn.textContent = selectedSplitMembers.length === members.length ? "✓ 全選17人" : "全選17人";
-        allBtn.addEventListener("click", () => { selectedSplitMembers = selectedSplitMembers.length === members.length ? [] : members.slice(); syncChips(); });
-        chipBar.appendChild(allBtn);
-        members.forEach(m => {
-          const sel = selectedSplitMembers.includes(m);
-          const ch = document.createElement("button"); ch.type = "button"; ch.className = "member-chip" + (sel ? " selected" : ""); ch.textContent = m;
-          ch.addEventListener("click", () => { selectedSplitMembers = sel ? selectedSplitMembers.filter(x => x !== m) : [...selectedSplitMembers, m]; syncChips(); });
-          chipBar.appendChild(ch);
-        });
-      };
-      syncChips();
-
-      const subBtn = document.createElement("button"); subBtn.type = "button"; subBtn.className = "add-item-btn"; subBtn.style.marginTop = "2px"; subBtn.textContent = "＋ 儲存代墊紀錄並同步";
-      subBtn.addEventListener("click", () => {
-        const name = titleIn.value.trim(), amt = Number(amtIn.value);
-        if (!name || !Number.isFinite(amt) || amt <= 0) { showToast("請輸入有效項目與金額"); return; }
-        if (selectedSplitMembers.length === 0) { showToast("請至少選擇一位分攤成員"); return; }
-        state.expenses.unshift({ id: "exp_" + Date.now(), title: name, amount: Math.round(amt), payer: payerSel.value, targets: selectedSplitMembers.slice() });
-        saveState(true, `已新增代墊「${name}」$${Math.round(amt)}`); renderInfoPage();
-      });
-      form.appendChild(titleIn); form.appendChild(row1); form.appendChild(chipBar); form.appendChild(subBtn);
-      addCard.appendChild(form); container.appendChild(addCard);
-
-      const balCard = document.createElement("div"); balCard.className = "info-card";
-      balCard.innerHTML = `<div class="info-time">自動試算</div><div class="info-title">⚖️ 每人淨收付結算（正數＝應收，負數＝應付）</div>`;
-      members.forEach(m => {
-        const net = Math.round((paidMap[m] || 0) - (owedMap[m] || 0));
-        const r = document.createElement("div"); r.className = "balance-row";
-        const cls = net > 0 ? "balance-pos" : (net < 0 ? "balance-neg" : "balance-zero");
-        const txt = net > 0 ? `應收 +$${net}` : (net < 0 ? `應付 -$${Math.abs(net)}` : "$0");
-        r.innerHTML = `<span><strong>${m}</strong>（代墊 $${Math.round(paidMap[m] || 0)}）</span><span class="${cls}">${txt}</span>`;
-        balCard.appendChild(r);
-      });
-      container.appendChild(balCard);
-
-      const listCard = document.createElement("div"); listCard.className = "info-card";
-      listCard.innerHTML = `<div class="info-time">明細紀錄</div><div class="info-title">🧾 代墊明細（共 ${expenses.length} 筆）</div>`;
-      if (expenses.length === 0) listCard.innerHTML += `<div class="info-body">目前尚無代墊紀錄</div>`;
-      expenses.forEach((ex, idx) => {
-        const item = document.createElement("div"); item.className = "expense-item";
-        const tCount = (ex.targets && ex.targets.length) || members.length;
-        item.innerHTML = `<div class="expense-top"><span class="expense-title">${ex.title}</span><span class="expense-amt">$${ex.amount}</span></div><div class="expense-meta">付款：${ex.payer}｜分攤 ${tCount} 人（每人約 $${Math.round(ex.amount / Math.max(1, tCount))}）</div>`;
-        if (isEditing) {
-          const del = document.createElement("button"); del.type = "button"; del.className = "mini-btn del"; del.style.marginTop = "6px"; del.textContent = "刪除";
-          del.addEventListener("click", () => { state.expenses.splice(idx, 1); saveLocalDraftOnly(); renderInfoPage(); });
-          item.appendChild(del);
-        }
-        listCard.appendChild(item);
-      });
-      container.appendChild(listCard);
     }
 
     function handleCastVote(pollIdx, optIdx, voterNameInputEl) {
@@ -1949,8 +1769,7 @@
       container.innerHTML = "";
 
       if (state.activeView === "poll") { renderPollPage(container); }
-      else if (state.activeView === "split") { renderSplitPage(container); }
-      else if (state.activeView === "checklist") { renderChecklistAndContactsPage(container); }
+      else if (state.activeView === "checklist") { renderChecklistPage(container); }
       else {
         if (isEditing) container.appendChild(createEditAppearancePanel(() => renderInfoPage()));
         const items = state[state.activeView] || [];
@@ -1976,6 +1795,7 @@
           }
           container.appendChild(card);
         });
+        if (state.activeView === "notes") appendQuickContactsSection(container);
         if (isEditing) {
           const addBtn = document.createElement("button"); addBtn.className = "add-item-btn"; addBtn.textContent = "＋ 新增卡片";
           addBtn.addEventListener("click", () => { items.push({ time: "新增項目", title: "標題", image: "", body: "內容說明" }); saveLocalDraftOnly(); renderInfoPage(); });
@@ -1993,8 +1813,8 @@
     function renderAll() {
       applyThemePreset(state.themePreset); applyFontPreset(state.fontPreset); updateOnlineCountUI();
       const labels = {
-        notes: "注意事項", stay: "住宿尾款與房型", pricing: "租車與水上活動價目",
-        poll: "活動投票", split: "17人代墊分帳", checklist: "打包清單＆聯絡",
+        notes: "注意事項＆聯絡", stay: "住宿尾款與房型", pricing: "租車與水上活動價目",
+        poll: "活動投票", checklist: "打包清單",
         departure: "當天出發時間排程", day1: "3/19｜day1時間排程", day2: "3/20｜day2時間排程", day3: "3/21｜day3時間排程"
       };
       document.getElementById("currentViewLabel").textContent = labels[state.activeView] || "3/19｜day1時間排程";
