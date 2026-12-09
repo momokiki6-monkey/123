@@ -777,6 +777,33 @@
     .share-action-btn { width: 100%; padding: 10px; border-radius: 10px; border: none; font-size: 14.5px; font-weight: 800; cursor: pointer; text-decoration: none; display: flex; align-items: center; justify-content: center; }
     .share-line { background: #06c755; color: #fff; }
     .share-copy { background: #0f766e; color: #fff; }
+  
+    .cloud-sync-box {
+      background: #f0f9ff; border: 1.5px solid #0284c7; border-radius: 10px;
+      padding: 10px; margin-bottom: 12px; color: #0f172a;
+      display: flex; flex-direction: column; gap: 7px;
+    }
+    .cloud-sync-title {
+      font-size: 13px; font-weight: 900; color: #0369a1;
+      display: flex; align-items: center; justify-content: space-between;
+    }
+    .cloud-sync-desc {
+      font-size: 11.5px; color: #334155; line-height: 1.45;
+    }
+    .cloud-sync-row {
+      display: flex; gap: 6px; align-items: center; flex-wrap: wrap;
+    }
+    .cloud-sync-input {
+      flex: 1; min-width: 140px; padding: 7px 9px; border: 1.5px solid #7dd3fc;
+      border-radius: 8px; font-size: 13px; background: #fff; color: #0f172a;
+    }
+    .cloud-sync-btn {
+      padding: 7px 11px; border-radius: 8px; border: none; font-size: 12.5px;
+      font-weight: 800; cursor: pointer; white-space: nowrap;
+    }
+    .cloud-sync-btn.primary { background: #0284c7; color: #fff; }
+    .cloud-sync-btn.create { background: #0f766e; color: #fff; }
+    .cloud-sync-btn.off { background: #e2e8f0; color: #334155; }
   </style>
 </head>
 <body data-theme="dark_turtle" data-font="sans_tc">
@@ -900,6 +927,8 @@
     const EDIT_PIN = "3701";
     const STORAGE_KEY = "xlq_17_trip_sync_v58";
     const SYNC_CHANNEL_NAME = "xlq_17_trip_realtime_sync";
+    const CLOUD_ROOM_KEY = "xlq_17_cloud_room_id";
+    const CLOUD_API_BASE = "https://api.npoint.io";
     const VOTER_NAME_KEY = "xlq_17_voter_name";
     const VOTER_DEVICE_KEY = "xlq_17_voter_device_id";
     const MAX_NAV_SLOTS = 5;
@@ -1203,7 +1232,10 @@
       const target = rawUrl || window.location.href;
       try {
         const u = new URL(target);
-        if (/^https?:$/i.test(u.protocol) && !u.searchParams.has("openExternalBrowser")) u.searchParams.set("openExternalBrowser", "1");
+        if (/^https?:$/i.test(u.protocol)) {
+          if (!u.searchParams.has("openExternalBrowser")) u.searchParams.set("openExternalBrowser", "1");
+          if (cloudRoomId) u.searchParams.set("sync", cloudRoomId);
+        }
         return u.toString();
       } catch (e) { return target; }
     }
@@ -1648,12 +1680,193 @@
     const syncChannel = (typeof BroadcastChannel !== "undefined") ? new BroadcastChannel(SYNC_CHANNEL_NAME) : null;
     const mySyncSenderId = getVoterDeviceId();
     let isApplyingRemoteSync = false;
+    let cloudRoomId = initCloudRoomId();
+    let lastSyncedUpdatedAt = Number(state._updatedAt || 0);
+    let cloudPushTimer = null;
+    let cloudPollTimer = null;
+    let isCloudPushing = false;
+
+    function initCloudRoomId() {
+      try {
+        const u = new URL(window.location.href);
+        const qRoom = (u.searchParams.get("sync") || u.searchParams.get("room") || "").trim();
+        if (/^[a-zA-Z0-9_-]{8,40}$/.test(qRoom)) {
+          localStorage.setItem(CLOUD_ROOM_KEY, qRoom);
+          return qRoom;
+        }
+        const saved = (localStorage.getItem(CLOUD_ROOM_KEY) || "").trim();
+        if (/^[a-zA-Z0-9_-]{8,40}$/.test(saved)) return saved;
+      } catch (e) {}
+      return "";
+    }
+
+    function setCloudRoomId(newId, updateUrl = true) {
+      const clean = (newId || "").trim();
+      cloudRoomId = clean;
+      try {
+        if (clean) localStorage.setItem(CLOUD_ROOM_KEY, clean);
+        else localStorage.removeItem(CLOUD_ROOM_KEY);
+        if (updateUrl && window.history && window.history.replaceState) {
+          const u = new URL(window.location.href);
+          if (clean) u.searchParams.set("sync", clean);
+          else u.searchParams.delete("sync");
+          window.history.replaceState({}, "", u.toString());
+        }
+      } catch (e) {}
+      updateCloudStatusBanner();
+    }
+
+    function updateCloudStatusBanner(statusOverride = "") {
+      const stEl = document.getElementById("syncStatusText");
+      const dotEl = document.getElementById("syncDot");
+      if (!stEl) return;
+      if (statusOverride) {
+        stEl.textContent = statusOverride;
+        return;
+      }
+      if (cloudRoomId) {
+        stEl.textContent = `☁️ 雲端同步 (${cloudRoomId.slice(0, 6)}…)`;
+        stEl.style.color = "#4ade80";
+        if (dotEl) dotEl.style.background = "#4ade80";
+      } else {
+        stEl.textContent = "📱 僅本機模式";
+        stEl.style.color = "#fde047";
+        if (dotEl) dotEl.style.background = "#fbbf24";
+      }
+    }
+
+    async function createNewCloudRoom() {
+      try {
+        updateCloudStatusBanner("⏳ 建立雲端頻道…");
+        state._updatedAt = Date.now();
+        state._lastSender = mySyncSenderId;
+        const payload = Object.assign({}, state, { _presence: buildPresenceMapForCloud() });
+        const res = await fetch(`${CLOUD_API_BASE}/`, {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify(payload)
+        });
+        if (!res.ok) throw new Error("HTTP " + res.status);
+        const data = await res.json();
+        const binId = data && (data.id || (data.uri && data.uri.split("/").pop()));
+        if (!binId) throw new Error("NO_ID");
+        lastSyncedUpdatedAt = state._updatedAt;
+        setCloudRoomId(binId, true);
+        showToast("☁️ 已建立跨裝置雲端同步頻道！請點「分享行程」傳給夥伴");
+        renderAll();
+      } catch (err) {
+        updateCloudStatusBanner("⚠️ 建立失敗");
+        showToast("⚠️ 無法連線雲端伺服器，請確認網路連線");
+      }
+    }
+
+    function buildPresenceMapForCloud() {
+      const now = Date.now();
+      const map = {};
+      (onlineViewersList || []).forEach(v => {
+        if (v && v.id && (now - v.lastSeen) <= 60000) {
+          map[v.id] = { activeView: v.activeView, lastSeen: v.lastSeen };
+        }
+      });
+      map[mySyncSenderId] = { activeView: state.activeView, lastSeen: now };
+      return map;
+    }
+
+    async function pushStateToCloudImmediate() {
+      if (!cloudRoomId || isCloudPushing) return;
+      isCloudPushing = true;
+      try {
+        updateCloudStatusBanner("⬆️ 同步上傳中…");
+        const payload = Object.assign({}, state, { _presence: buildPresenceMapForCloud() });
+        const res = await fetch(`${CLOUD_API_BASE}/${encodeURIComponent(cloudRoomId)}`, {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify(payload)
+        });
+        if (!res.ok) throw new Error("HTTP " + res.status);
+        lastSyncedUpdatedAt = Number(state._updatedAt || Date.now());
+        updateCloudStatusBanner();
+      } catch (e) {
+        updateCloudStatusBanner("⚠️ 雲端暫時離線");
+      } finally {
+        isCloudPushing = false;
+      }
+    }
+
+    function scheduleCloudPush(immediate = false) {
+      if (!cloudRoomId) return;
+      clearTimeout(cloudPushTimer);
+      if (immediate) {
+        pushStateToCloudImmediate();
+      } else {
+        cloudPushTimer = setTimeout(pushStateToCloudImmediate, 700);
+      }
+    }
+
+    async function pullStateFromCloud(forceNotify = false) {
+      if (!cloudRoomId || isCloudPushing || isApplyingRemoteSync || isEditing) return;
+      try {
+        const res = await fetch(`${CLOUD_API_BASE}/${encodeURIComponent(cloudRoomId)}?t=${Date.now()}`, {
+          cache: "no-store"
+        });
+        if (!res.ok) return;
+        const remote = await res.json();
+        if (!remote || typeof remote !== "object") return;
+
+        if (remote._presence && typeof remote._presence === "object") {
+          const now = Date.now();
+          const merged = [];
+          Object.entries(remote._presence).forEach(([vid, info]) => {
+            if (vid !== mySyncSenderId && info && (now - Number(info.lastSeen || 0)) <= 60000) {
+              merged.push({ id: vid, activeView: info.activeView || "day1", lastSeen: Number(info.lastSeen) });
+            }
+          });
+          const me = { id: mySyncSenderId, activeView: state.activeView, lastSeen: now };
+          onlineViewersList = [me, ...merged];
+          updateOnlineCountUI();
+        }
+
+        const remoteTs = Number(remote._updatedAt || 0);
+        if (remoteTs > lastSyncedUpdatedAt && remote._lastSender !== mySyncSenderId) {
+          isApplyingRemoteSync = true;
+          const keepView = state.activeView;
+          state = normalizeState(remote);
+          state.activeView = keepView;
+          lastSyncedUpdatedAt = remoteTs;
+          try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch (e) {}
+          renderAll();
+          isApplyingRemoteSync = false;
+          showToast("☁️ 已收到夥伴最新行程更新");
+        } else if (forceNotify) {
+          showToast("☁️ 目前已是最新雲端版本");
+        }
+        updateCloudStatusBanner();
+      } catch (e) {}
+    }
+
+    function startCloudPolling() {
+      clearInterval(cloudPollTimer);
+      cloudPollTimer = setInterval(() => {
+        if (cloudRoomId && document.visibilityState !== "hidden") {
+          pullStateFromCloud(false);
+        }
+      }, 4000);
+    }
 
     function publishSyncPayload(payload) {
-      const msg = Object.assign({ senderId: mySyncSenderId, ts: Date.now() }, payload);
+      const now = Date.now();
+      if (payload.type === "STATE_SYNC") {
+        state._updatedAt = now;
+        state._lastSender = mySyncSenderId;
+        lastSyncedUpdatedAt = now;
+      }
+      const msg = Object.assign({ senderId: mySyncSenderId, ts: now }, payload);
       try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch (e) {}
       if (syncChannel) {
         try { syncChannel.postMessage(msg); } catch (e) {}
+      }
+      if (payload.type === "STATE_SYNC" && cloudRoomId) {
+        scheduleCloudPush(false);
       }
     }
 
@@ -2123,8 +2336,81 @@
       renderScheduleList(); renderDualLocationCards();
     }
 
+    function createCloudSyncControlBox() {
+      const box = document.createElement("div");
+      box.className = "cloud-sync-box";
+      const statusText = cloudRoomId ? `✅ 連線中（代碼：${cloudRoomId}）` : "⚠️ 尚未開啟跨裝置雲端同步";
+      box.innerHTML = `
+        <div class="cloud-sync-title">
+          <span>☁️ 17人跨裝置即時雲端同步</span>
+          <span style="font-size:11px;font-weight:800;">${cloudRoomId ? "已連線" : "未連線"}</span>
+        </div>
+        <div class="cloud-sync-desc">
+          狀態：<strong>${statusText}</strong><br>
+          建立或貼上同一組「同步代碼」，全團手機點開分享連結即可即時同步站點、編輯與投票！
+        </div>
+      `;
+      const row = document.createElement("div");
+      row.className = "cloud-sync-row";
+
+      const inp = document.createElement("input");
+      inp.className = "cloud-sync-input";
+      inp.placeholder = "貼上同步代碼或同步網址";
+      inp.value = cloudRoomId || "";
+
+      const joinBtn = document.createElement("button");
+      joinBtn.type = "button";
+      joinBtn.className = "cloud-sync-btn primary";
+      joinBtn.textContent = "🔗 連線代碼";
+      joinBtn.addEventListener("click", async () => {
+        let val = (inp.value || "").trim();
+        try {
+          if (val.includes("http")) {
+            const u = new URL(val);
+            val = (u.searchParams.get("sync") || u.searchParams.get("room") || "").trim();
+          }
+        } catch (e) {}
+        if (!/^[a-zA-Z0-9_-]{8,40}$/.test(val)) {
+          showToast("⚠️ 請輸入有效的同步代碼");
+          return;
+        }
+        lastSyncedUpdatedAt = 0;
+        setCloudRoomId(val, true);
+        showToast("🔄 正在從雲端載入最新行程…");
+        await pullStateFromCloud(true);
+        renderAll();
+      });
+
+      const createBtn = document.createElement("button");
+      createBtn.type = "button";
+      createBtn.className = "cloud-sync-btn create";
+      createBtn.textContent = cloudRoomId ? "🆕 另建新頻道" : "✨ 一鍵建立同步";
+      createBtn.addEventListener("click", () => createNewCloudRoom());
+
+      row.appendChild(inp);
+      row.appendChild(joinBtn);
+      row.appendChild(createBtn);
+
+      if (cloudRoomId) {
+        const offBtn = document.createElement("button");
+        offBtn.type = "button";
+        offBtn.className = "cloud-sync-btn off";
+        offBtn.textContent = "中斷雲端";
+        offBtn.addEventListener("click", () => {
+          setCloudRoomId("", true);
+          showToast("已切換回僅本機儲存模式");
+          renderAll();
+        });
+        row.appendChild(offBtn);
+      }
+
+      box.appendChild(row);
+      return box;
+    }
+
     function createBackupAndResetControls() {
       const wrap = document.createElement("div");
+      wrap.appendChild(createCloudSyncControlBox());
       const bar = document.createElement("div"); bar.className = "backup-bar";
 
       const expBtn = document.createElement("button"); expBtn.type = "button"; expBtn.className = "backup-btn"; expBtn.textContent = "📤 匯出 JSON 備份";
@@ -3098,8 +3384,11 @@
     document.getElementById("pinConfirmBtn").addEventListener("click", confirmPinModal);
     document.getElementById("pinInput").addEventListener("keydown", (e) => { if (e.key === "Enter") confirmPinModal(); });
 
-    document.getElementById("shareBtn").addEventListener("click", () => {
+    document.getElementById("shareBtn").addEventListener("click", async () => {
       document.getElementById("navDropdown").classList.remove("open");
+      if (!cloudRoomId && /^https?:$/i.test(window.location.protocol)) {
+        await createNewCloudRoom();
+      }
       const shareUrl = buildBrowserReadyUrl(window.location.href);
       document.getElementById("shareUrlInput").value = shareUrl;
       const key = getActiveScheduleKey();
@@ -3117,8 +3406,23 @@
     });
     document.getElementById("shareCloseBtn").addEventListener("click", () => document.getElementById("shareModal").classList.remove("open"));
 
+    document.getElementById("syncStatusText").style.cursor = "pointer";
+    document.getElementById("syncStatusText").title = "點擊立即雲端同步或建立同步頻道";
+    document.getElementById("syncStatusText").addEventListener("click", async () => {
+      if (cloudRoomId) {
+        await pullStateFromCloud(true);
+      } else {
+        await createNewCloudRoom();
+      }
+    });
+
     initExternalBrowserHelper();
+    updateCloudStatusBanner();
     renderAll();
+    if (cloudRoomId) {
+      pullStateFromCloud(false);
+    }
+    startCloudPolling();
   </script>
 </body>
 </html>
