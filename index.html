@@ -556,6 +556,18 @@
       border-radius: 7px; padding: 5px 8px; font-size: 11.5px; font-weight: 800; cursor: pointer;
       margin-left: auto;
     }
+    .nav-coord-input-row {
+      display: flex; align-items: center; gap: 6px;
+    }
+    .nav-coord-input-row .edit-input {
+      flex: 1; min-width: 0; font-size: 13.5px; padding: 7px 9px;
+    }
+    .nav-coord-apply-btn {
+      flex-shrink: 0; border: 1px solid #0f766e; background: #0f766e; color: #ffffff;
+      border-radius: 8px; padding: 7px 11px; font-size: 12.5px; font-weight: 900; cursor: pointer;
+      white-space: nowrap;
+    }
+    .nav-coord-apply-btn:active { transform: scale(0.97); }
 
     .lightbox-backdrop {
       position: fixed; inset: 0; background: rgba(2, 6, 23, 0.92); z-index: 3600;
@@ -959,12 +971,28 @@
     function parseLatLngFromText(rawText) {
       const s = (rawText || "").trim();
       if (!s) return null;
-      const m = s.match(/^\s*(-?\d+(?:\.\d+)?)\s*[,，\s]\s*(-?\d+(?:\.\d+)?)\s*$/);
-      if (!m) return null;
-      const lat = Number(m[1]);
-      const lng = Number(m[2]);
-      if (isValidTaiwanCoord(lat, lng)) {
-        return { lat: Number(lat.toFixed(5)), lng: Number(lng.toFixed(5)) };
+      const direct = s.match(/^\s*(-?\d+(?:\.\d+)?)\s*[,，\s]\s*(-?\d+(?:\.\d+)?)\s*$/);
+      if (direct) {
+        const lat = Number(direct[1]);
+        const lng = Number(direct[2]);
+        if (isValidTaiwanCoord(lat, lng)) {
+          return { lat: Number(lat.toFixed(5)), lng: Number(lng.toFixed(5)) };
+        }
+      }
+      const patterns = [
+        /!3d(-?\d+\.\d+)!4d(-?\d+\.\d+)/,
+        /@(-?\d+\.\d+),(-?\d+\.\d+)/,
+        /[?&](?:q|query|ll|destination)=(-?\d+\.\d+)(?:%2C|[,，])(-?\d+\.\d+)/i
+      ];
+      for (const re of patterns) {
+        const m = s.match(re);
+        if (m) {
+          const lat = Number(m[1]);
+          const lng = Number(m[2]);
+          if (isValidTaiwanCoord(lat, lng)) {
+            return { lat: Number(lat.toFixed(5)), lng: Number(lng.toFixed(5)) };
+          }
+        }
       }
       return null;
     }
@@ -979,7 +1007,7 @@
           lng: coordMatch.lng
         };
       }
-      const hit = lookupCoordsByPlaceName(trimmed || fallbackTitle);
+      const hit = trimmed ? lookupCoordsByPlaceName(trimmed) : lookupCoordsByPlaceName(fallbackTitle);
       return {
         query: trimmed,
         lat: hit ? hit.lat : null,
@@ -1075,34 +1103,49 @@
       if (isValidTaiwanCoord(act.lat, act.lng)) {
         item.lat = Number(Number(act.lat).toFixed(5));
         item.lng = Number(Number(act.lng).toFixed(5));
+      } else {
+        item.lat = null;
+        item.lng = null;
       }
-      if (typeof act.query === "string") {
-        item.navQuery = act.query;
-        ensureNavLinks(item)[0].query = act.query;
-      }
+      const qVal = (typeof act.query === "string" && act.query.trim()) ? act.query.trim() : (act.label || "").trim();
+      item.navQuery = qVal;
+      ensureNavLinks(item)[0].query = qVal;
     }
 
-    function applyNavDestinationToStop(item, rawDest) {
-      const resolved = resolveDestinationInput(rawDest, item.title || "");
+    function applyNavDestinationToStop(item, rawDest, customLabel = null) {
+      const resolved = resolveDestinationInput(rawDest, "");
       item.navQuery = resolved.query;
       ensureNavLinks(item)[0].query = resolved.query;
       const slots = ensureCoordSlots(item);
-      const act = slots[item.activeCoordSlot] || slots[0];
+      const actIdx = item.activeCoordSlot || 0;
+      const act = slots[actIdx] || slots[0];
       if (act) {
-        const displayLabel = resolved.query || (item.title || "").replace(/^\d+\.\s*/, "").trim() || `座標${(item.activeCoordSlot || 0) + 1}`;
-        act.label = displayLabel;
+        if (typeof customLabel === "string") {
+          act.label = customLabel.trim() || resolved.query || `定位點 ${actIdx + 1}`;
+        } else {
+          const prevLabel = (act.label || "").trim();
+          const isGenericLabel = !prevLabel || /^定位點\s*\d+$/.test(prevLabel) || /^座標\s*\d+$/.test(prevLabel) || prevLabel === (act.query || "").trim();
+          if (isGenericLabel) {
+            act.label = resolved.query || `定位點 ${actIdx + 1}`;
+          }
+        }
         act.query = resolved.query;
         if (resolved.lat !== null && resolved.lng !== null) {
           act.lat = resolved.lat;
           act.lng = resolved.lng;
           act.verified = true;
         } else {
+          act.lat = null;
+          act.lng = null;
           act.verified = false;
         }
       }
       if (resolved.lat !== null && resolved.lng !== null) {
         item.lat = resolved.lat;
         item.lng = resolved.lng;
+      } else {
+        item.lat = null;
+        item.lng = null;
       }
     }
 
@@ -1785,6 +1828,15 @@
           stop.lat = sLat; stop.lng = sLng;
           return { lat: sLat, lng: sLng };
         }
+        const slotNamed = lookupCoordsByPlaceName(actSlot.query || actSlot.label || "");
+        if (slotNamed && isValidTaiwanCoord(slotNamed.lat, slotNamed.lng)) {
+          actSlot.lat = slotNamed.lat; actSlot.lng = slotNamed.lng;
+          stop.lat = slotNamed.lat; stop.lng = slotNamed.lng;
+          return { lat: slotNamed.lat, lng: slotNamed.lng };
+        }
+        if ((actSlot.query || "").trim()) {
+          return null;
+        }
       }
       const rawLat = parseFloat(stop.lat);
       const rawLng = parseFloat(stop.lng);
@@ -1798,7 +1850,7 @@
 
       const cleanTitle = (stop.title || "").replace(/^\d+\.\s*/, "").trim();
       const defList = (scheduleKey && Array.isArray(DEFAULT_DATA[scheduleKey])) ? DEFAULT_DATA[scheduleKey] : [];
-      const matchedDef = defList.find(d => (d.title || "").replace(/^\d+\.\s*/, "").trim() === cleanTitle) || defList[stopIdx];
+      const matchedDef = defList.find(d => (d.title || "").replace(/^\d+\.\s*/, "").trim() === cleanTitle);
       if (matchedDef && isValidTaiwanCoord(matchedDef.lat, matchedDef.lng)) {
         stop.lat = matchedDef.lat; stop.lng = matchedDef.lng;
         return { lat: matchedDef.lat, lng: matchedDef.lng };
@@ -2336,21 +2388,20 @@
             const addSlotBtn = document.createElement("button");
             addSlotBtn.type = "button";
             addSlotBtn.className = "nav-slot-add-btn";
-            addSlotBtn.textContent = `＋ 定位點 (${slots.length}/${MAX_NAV_SLOTS})`;
+            addSlotBtn.textContent = `＋ 新增定位點 (${slots.length}/${MAX_NAV_SLOTS})`;
             addSlotBtn.addEventListener("click", (e) => {
               e.stopPropagation();
-              const basePt = resolveStopCoords(item, key, idx);
               const nextNum = slots.length + 1;
-              slots.push({
+              item.coordSlots.push({
                 label: `定位點 ${nextNum}`,
-                query: item.navQuery || "",
-                lat: basePt.lat,
-                lng: basePt.lng,
+                query: "",
+                lat: null,
+                lng: null,
                 verified: false
               });
-              item.activeCoordSlot = slots.length - 1;
+              item.activeCoordSlot = item.coordSlots.length - 1;
               syncActiveCoordSlotToStop(item);
-              broadcastSyncState(`＋ 已新增定位點 ${nextNum}`);
+              broadcastSyncState(`＋ 已新增定位點 ${nextNum}，請輸入座標或地點後套用`);
               renderScheduleList();
               renderDualLocationCards();
             });
@@ -2358,10 +2409,42 @@
           }
           navDestBox.appendChild(slotSwitcher);
 
+          const slotLabelIn = document.createElement("input");
+          slotLabelIn.className = "edit-input";
+          slotLabelIn.style.fontSize = "13.5px";
+          slotLabelIn.style.padding = "7px 9px";
+          slotLabelIn.value = (activeSlot && activeSlot.label) || "";
+          slotLabelIn.placeholder = `定位點 #${(item.activeCoordSlot || 0) + 1} 顯示標籤（例：主入口、停車場）`;
+          slotLabelIn.addEventListener("click", (e) => e.stopPropagation());
+          slotLabelIn.addEventListener("input", () => {
+            const curSlot = item.coordSlots[item.activeCoordSlot] || item.coordSlots[0];
+            if (curSlot) {
+              curSlot.label = slotLabelIn.value;
+              const activePill = slotSwitcher.querySelector(".nav-slot-pill.active");
+              if (activePill) {
+                activePill.textContent = `● ${getSlotDisplayName(curSlot, item.activeCoordSlot || 0)}${curSlot.verified ? " ✓" : ""}`;
+              }
+            }
+            broadcastSyncState("");
+            renderDualLocationCards();
+          });
+
+          const coordRow = document.createElement("div");
+          coordRow.className = "nav-coord-input-row";
+
           const navDestIn = document.createElement("input");
           navDestIn.className = "edit-input";
-          navDestIn.value = (activeSlot && (activeSlot.query || activeSlot.label)) || item.navQuery || "";
-          navDestIn.placeholder = "輸入地點名稱、地址或「緯度, 經度」（例：22.3536, 120.3842）";
+          navDestIn.value = (activeSlot && activeSlot.query) || "";
+          navDestIn.placeholder = "輸入「緯度, 經度」、地點名稱或 Google 地圖連結";
+          navDestIn.addEventListener("click", (e) => e.stopPropagation());
+
+          const applyCoordBtn = document.createElement("button");
+          applyCoordBtn.type = "button";
+          applyCoordBtn.className = "nav-coord-apply-btn";
+          applyCoordBtn.textContent = "📍 套用座標";
+
+          coordRow.appendChild(navDestIn);
+          coordRow.appendChild(applyCoordBtn);
 
           const navDestHint = document.createElement("div");
           navDestHint.className = "nav-dest-hint";
@@ -2378,10 +2461,13 @@
           confirmLocBtn.textContent = activeSlot && activeSlot.verified ? "✓ 已標記定位正確" : "確認定位正確";
 
           const syncDestStatusHint = () => {
-            const curSlot = slots[item.activeCoordSlot] || slots[0];
+            const curSlot = item.coordSlots[item.activeCoordSlot] || item.coordSlots[0];
             const pt = resolveStopCoords(item, key, idx);
             const qText = (curSlot && (curSlot.query || curSlot.label)) || item.navQuery || "未設定";
-            navDestHint.textContent = `目前定位點（#${(item.activeCoordSlot || 0) + 1}）：${qText}｜座標：${pt.lat.toFixed(5)}, ${pt.lng.toFixed(5)}`;
+            const coordStr = (pt && isValidTaiwanCoord(pt.lat, pt.lng))
+              ? `${Number(pt.lat).toFixed(5)}, ${Number(pt.lng).toFixed(5)}`
+              : "以地點名稱導航（未指定數值座標）";
+            navDestHint.textContent = `目前定位點（#${(item.activeCoordSlot || 0) + 1}）：${qText}｜座標：${coordStr}`;
             gmapLink.href = getGoogleVerifyUrl(item, curSlot);
             verifyBadge.className = "nav-verify-pill" + (curSlot && curSlot.verified ? "" : " unverified");
             verifyBadge.textContent = curSlot && curSlot.verified ? "✅ 定位已確認" : "⚠️ 定位待確認";
@@ -2390,16 +2476,46 @@
           };
           syncDestStatusHint();
 
+          const handleApplyCoord = (showConfirmToast = true) => {
+            const rawVal = navDestIn.value;
+            applyNavDestinationToStop(item, rawVal, slotLabelIn.value);
+            const curSlot = item.coordSlots[item.activeCoordSlot] || item.coordSlots[0];
+            if (curSlot && curSlot.label) slotLabelIn.value = curSlot.label;
+            syncDestStatusHint();
+            const pt = resolveStopCoords(item, key, idx);
+            const msg = showConfirmToast
+              ? (pt ? `📍 已套用座標（${Number(pt.lat).toFixed(5)}, ${Number(pt.lng).toFixed(5)}）` : `📍 已套用目的地：${rawVal.trim() || "未命名"}`)
+              : "";
+            broadcastSyncState(msg);
+            if (showConfirmToast) {
+              renderScheduleList();
+            }
+            renderDualLocationCards();
+          };
+
           navDestIn.addEventListener("input", () => {
-            applyNavDestinationToStop(item, navDestIn.value);
+            applyNavDestinationToStop(item, navDestIn.value, slotLabelIn.value);
             syncDestStatusHint();
             broadcastSyncState("");
             renderDualLocationCards();
           });
 
+          navDestIn.addEventListener("keydown", (e) => {
+            if (e.key === "Enter") {
+              e.preventDefault();
+              e.stopPropagation();
+              handleApplyCoord(true);
+            }
+          });
+
+          applyCoordBtn.addEventListener("click", (e) => {
+            e.stopPropagation();
+            handleApplyCoord(true);
+          });
+
           confirmLocBtn.addEventListener("click", (e) => {
             e.stopPropagation();
-            const curSlot = slots[item.activeCoordSlot] || slots[0];
+            const curSlot = item.coordSlots[item.activeCoordSlot] || item.coordSlots[0];
             if (!curSlot) return;
             curSlot.verified = !curSlot.verified;
             syncDestStatusHint();
@@ -2412,24 +2528,37 @@
           verifyActions.appendChild(gmapLink);
           verifyActions.appendChild(confirmLocBtn);
 
-          if (slots.length > 1) {
-            const delSlotBtn = document.createElement("button");
-            delSlotBtn.type = "button";
-            delSlotBtn.className = "nav-slot-del-btn";
-            delSlotBtn.textContent = "移除此點";
-            delSlotBtn.addEventListener("click", (e) => {
-              e.stopPropagation();
-              slots.splice(item.activeCoordSlot, 1);
-              item.activeCoordSlot = Math.max(0, Math.min(item.activeCoordSlot, slots.length - 1));
+          const delSlotBtn = document.createElement("button");
+          delSlotBtn.type = "button";
+          delSlotBtn.className = "nav-slot-del-btn";
+          delSlotBtn.textContent = item.coordSlots.length > 1 ? "🗑️ 刪除此定位點" : "🔄 重設定位點";
+          delSlotBtn.addEventListener("click", (e) => {
+            e.stopPropagation();
+            if (item.coordSlots.length > 1) {
+              const delIdx = item.activeCoordSlot || 0;
+              item.coordSlots.splice(delIdx, 1);
+              item.activeCoordSlot = Math.max(0, Math.min(delIdx, item.coordSlots.length - 1));
               syncActiveCoordSlotToStop(item);
-              broadcastSyncState("已移除定位點並切換至主定位點");
-              renderScheduleList();
-              renderDualLocationCards();
-            });
-            verifyActions.appendChild(delSlotBtn);
-          }
+              broadcastSyncState("🗑️ 已刪除該定位點並切換至相鄰定位點");
+            } else {
+              item.coordSlots = [{
+                label: "定位點 1",
+                query: "",
+                lat: null,
+                lng: null,
+                verified: false
+              }];
+              item.activeCoordSlot = 0;
+              syncActiveCoordSlotToStop(item);
+              broadcastSyncState("🔄 已重設定位點座標與名稱");
+            }
+            renderScheduleList();
+            renderDualLocationCards();
+          });
+          verifyActions.appendChild(delSlotBtn);
 
-          navDestBox.appendChild(navDestIn);
+          navDestBox.appendChild(slotLabelIn);
+          navDestBox.appendChild(coordRow);
           navDestBox.appendChild(navDestHint);
           navDestBox.appendChild(verifyActions);
 
