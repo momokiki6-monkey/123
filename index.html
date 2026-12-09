@@ -425,16 +425,6 @@
       background: #cbd5e1; border-color: #94a3b8; color: #475569; cursor: not-allowed;
     }
 
-    .coord-slot-mini-row {
-      display: flex; align-items: center; gap: 4px; flex-wrap: wrap;
-    }
-    .coord-slot-chip {
-      border: 1px solid #94a3b8; background: #ffffff; color: #0f172a;
-      border-radius: 999px; padding: 1px 7px; font-size: 9.5px; font-weight: 800; cursor: pointer;
-      white-space: nowrap; max-width: 100px; overflow: hidden; text-overflow: ellipsis;
-    }
-    .coord-slot-chip.active { background: #f59e0b; color: #0f172a; border-color: #b45309; font-weight: 900; }
-
     .list-box, .info-page {
       background-color: var(--bg);
       background-image: var(--themed-art), var(--page-bg);
@@ -508,9 +498,21 @@
 
     .nav-dest-box {
       background: #ecfdf5; border: 1px solid #6ee7b7; border-radius: 8px;
-      padding: 7px 9px; display: flex; flex-direction: column; gap: 5px;
+      padding: 8px 9px; display: flex; flex-direction: column; gap: 6px;
     }
-    .nav-dest-label { font-size: 11.5px; font-weight: 900; color: #065f46; }
+    .nav-dest-header { display: flex; align-items: center; justify-content: space-between; gap: 6px; flex-wrap: wrap; }
+    .nav-dest-label { font-size: 12px; font-weight: 900; color: #065f46; }
+    .nav-point-card {
+      background: #ffffff; border: 1px solid #a7f3d0; border-radius: 7px;
+      padding: 7px 8px; display: flex; flex-direction: column; gap: 5px;
+    }
+    .nav-point-top { display: flex; align-items: center; justify-content: space-between; gap: 6px; }
+    .nav-point-idx { font-size: 11px; font-weight: 900; color: #047857; }
+    .nav-point-btns { display: flex; align-items: center; gap: 4px; }
+    .nav-verify-btn {
+      border: 1px solid #0284c7; background: #e0f2fe; color: #0369a1;
+      border-radius: 6px; padding: 3px 8px; font-size: 11px; font-weight: 900; cursor: pointer;
+    }
     .nav-dest-hint { font-size: 11px; font-weight: 700; color: #047857; line-height: 1.35; }
 
     .lightbox-backdrop {
@@ -974,93 +976,33 @@
       return `約 ${mins} 分鐘到達`;
     }
 
-    function getSlotDisplayName(slot, fallbackIdx = 0) {
-      const raw = slot && typeof slot.label === "string" ? slot.label.trim() : "";
-      return raw || `座標${fallbackIdx + 1}`;
+    function getNavPoints(item) {
+      if (!item || typeof item !== "object") return [{ query: "" }];
+      const links = ensureNavLinks(item);
+      return links;
     }
 
-    function ensureCoordSlots(item) {
-      if (!item || typeof item !== "object") return [];
-      const namedPt = lookupCoordsByPlaceName(item.navQuery || item.title || "");
-      if (!Array.isArray(item.coordSlots) || item.coordSlots.length === 0) {
-        const baseLat = Number(item.lat);
-        const baseLng = Number(item.lng);
-        const hasBase = isValidTaiwanCoord(baseLat, baseLng);
-        const primaryQuery = (item.navQuery || (Array.isArray(item.navLinks) && item.navLinks[0] && item.navLinks[0].query) || (item.title || "").replace(/^\d+\.\s*/, "")).trim();
-        item.coordSlots = [{
-          label: primaryQuery || "座標1",
-          query: primaryQuery,
-          lat: hasBase ? Number(baseLat.toFixed(5)) : (namedPt ? namedPt.lat : null),
-          lng: hasBase ? Number(baseLng.toFixed(5)) : (namedPt ? namedPt.lng : null)
-        }];
-      }
-      if (item.coordSlots.length > MAX_NAV_SLOTS) item.coordSlots = item.coordSlots.slice(0, MAX_NAV_SLOTS);
-      item.coordSlots = item.coordSlots.map((sl, i) => {
-        const obj = Object.assign({ label: `座標${i + 1}`, query: "", lat: null, lng: null }, sl || {});
-        if (typeof obj.label !== "string") obj.label = `座標${i + 1}`;
-        const nLat = Number(obj.lat);
-        const nLng = Number(obj.lng);
-        if (isValidTaiwanCoord(nLat, nLng)) {
-          obj.lat = Number(nLat.toFixed(5));
-          obj.lng = Number(nLng.toFixed(5));
-        } else {
-          const parsedCoord = parseLatLngFromText(obj.query || obj.label);
-          const hit = parsedCoord || lookupCoordsByPlaceName(obj.query || obj.label || item.navQuery || item.title);
-          if (hit) {
-            obj.lat = hit.lat;
-            obj.lng = hit.lng;
-          } else {
-            obj.lat = null;
-            obj.lng = null;
-          }
-        }
-        return obj;
-      });
-      if (typeof item.activeCoordSlot !== "number" || item.activeCoordSlot < 0 || item.activeCoordSlot >= item.coordSlots.length) {
-        item.activeCoordSlot = 0;
-      }
-      return item.coordSlots;
-    }
-
-    function syncActiveCoordSlotToStop(item) {
-      const slots = ensureCoordSlots(item);
-      const act = slots[item.activeCoordSlot] || slots[0];
-      if (!act) return;
-      if (isValidTaiwanCoord(act.lat, act.lng)) {
-        item.lat = Number(Number(act.lat).toFixed(5));
-        item.lng = Number(Number(act.lng).toFixed(5));
-      }
-      if (typeof act.query === "string") {
-        item.navQuery = act.query;
-        ensureNavLinks(item)[0].query = act.query;
-      }
-    }
-
-    function applyNavDestinationToStop(item, rawDest) {
-      const resolved = resolveDestinationInput(rawDest, item.title || "");
-      item.navQuery = resolved.query;
-      ensureNavLinks(item)[0].query = resolved.query;
-      const slots = ensureCoordSlots(item);
-      const act = slots[item.activeCoordSlot] || slots[0];
-      if (act) {
-        const displayLabel = resolved.query || (item.title || "").replace(/^\d+\.\s*/, "").trim() || `座標${(item.activeCoordSlot || 0) + 1}`;
-        act.label = displayLabel;
-        act.query = resolved.query;
-        if (resolved.lat !== null && resolved.lng !== null) {
-          act.lat = resolved.lat;
-          act.lng = resolved.lng;
-        }
-      }
+    function syncNavPointsToStop(item) {
+      const links = ensureNavLinks(item);
+      const primaryQuery = (links[0] && typeof links[0].query === "string") ? links[0].query.trim() : "";
+      item.navQuery = primaryQuery;
+      const resolved = resolveDestinationInput(primaryQuery, item.title || "");
       if (resolved.lat !== null && resolved.lng !== null) {
         item.lat = resolved.lat;
         item.lng = resolved.lng;
       }
     }
 
-    function getActiveCoordName(item) {
-      const slots = ensureCoordSlots(item);
-      const actIdx = item.activeCoordSlot || 0;
-      return getSlotDisplayName(slots[actIdx] || slots[0], actIdx);
+    function openGooglePinVerification(queryOrStop, fallbackTitle = "") {
+      const rawQuery = typeof queryOrStop === "string"
+        ? queryOrStop.trim()
+        : getDestinationParam(queryOrStop);
+      const resolved = resolveDestinationInput(rawQuery, fallbackTitle);
+      const targetQuery = resolved.lat !== null && resolved.lng !== null
+        ? `${resolved.lat},${resolved.lng}`
+        : (rawQuery || fallbackTitle || "小琉球");
+      const url = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(targetQuery)}`;
+      window.open(url, "_blank", "noopener");
     }
 
     const DEFAULT_PACKING_ITEMS = [
@@ -1391,21 +1333,28 @@
     }
     function ensureNavLinks(item) {
       if (!Array.isArray(item.navLinks) || item.navLinks.length === 0) {
-        item.navLinks = [{ label: "導航", query: (item.navQuery || "").trim() || formatCoordText(item.lat, item.lng) }];
+        const fallbackQ = (item.navQuery || "").trim() || formatCoordText(item.lat, item.lng) || (item.title || "").replace(/^\d+\.\s*/, "").trim();
+        item.navLinks = [{ label: "導航", query: fallbackQ }];
       }
       if (item.navLinks.length > MAX_NAV_SLOTS) item.navLinks = item.navLinks.slice(0, MAX_NAV_SLOTS);
+      item.navLinks = item.navLinks.map(nl => Object.assign({ label: "導航", query: "" }, nl || {}));
       return item.navLinks;
     }
 
     function getDestinationParam(stop) {
-      const slots = ensureCoordSlots(stop);
-      const act = slots[stop.activeCoordSlot] || slots[0];
-      const dLat = Number(act && act.lat !== null ? act.lat : stop.lat);
-      const dLng = Number(act && act.lng !== null ? act.lng : stop.lng);
+      const links = ensureNavLinks(stop);
+      const firstQuery = (links[0] && typeof links[0].query === "string") ? links[0].query.trim() : "";
+      if (firstQuery) {
+        const resolved = resolveDestinationInput(firstQuery, stop.title || "");
+        if (resolved.lat !== null && resolved.lng !== null) return `${resolved.lat},${resolved.lng}`;
+        return firstQuery;
+      }
+      const dLat = Number(stop.lat);
+      const dLng = Number(stop.lng);
       if (isValidTaiwanCoord(dLat, dLng)) {
         return `${dLat},${dLng}`;
       }
-      return (act && act.query) || (stop.navQuery || "").trim() || stop.title || "";
+      return (stop.navQuery || "").trim() || stop.title || "";
     }
 
     function openGoogleMotorbikeNavigation(destStop) {
@@ -1443,6 +1392,21 @@
       } catch (e) { return "dev_fallback"; }
     }
     function buildVoterKey(name) { return `${getVoterDeviceId()}::${(name || "").trim().toLowerCase()}`; }
+
+    const DEFAULT_PACKING_ITEMS = [
+      "身分證／健保卡（搭船、水上活動、免稅店提貨必備）",
+      "現金（家興碳烤、小吃、部分加購項目）",
+      "泳衣／戲水衣物、海灘拖鞋與換洗衣物",
+      "防曬乳、太陽眼鏡、遮陽帽、防蚊液",
+      "行動電源、充電線、個人常備藥品與暈船藥",
+      "防水袋或手機防水套"
+    ];
+
+    const DEFAULT_CONTACTS = [
+      { name: "謐之境海景包棟民宿", role: "住宿／早餐／船票接洽", phone: "", note: "Day1 11:00 抵達白沙尾後確認" },
+      { name: "東琉線／泰富／藍白交通船", role: "東港 ⇄ 小琉球往返", phone: "", note: "須搭同一家船公司，開船前 1 小時完成免稅店結帳" },
+      { name: "緊急救援／醫療與消防", role: "島上緊急求助", phone: "119", note: "遇身體不適或海上突發狀況請立即通報" }
+    ];
 
     const DEFAULT_DATA = {
       activeView: "day1",
@@ -1493,7 +1457,7 @@
         { phase: "行前準備與抵島接洽（10:00 – 11:30）", time: "10:00", group: "", title: "1. 【東港】電話預訂小蝌蚪起司餅（14:00 取）", image: "", navQuery: "東港碼頭", navLinks: [{ label: "導航", query: "東港碼頭" }], note: "撥打電話預訂小蝌蚪起司餅，預約下午 14:00 取貨。", lat: 22.4682, lng: 120.4472, titleFont: "", titleAlign: "left" },
         { phase: "", time: "11:00－11:30", group: "", title: "2. 抵達白沙尾觀光港：接洽車行與民宿", image: "", navQuery: "白沙尾觀光港", navLinks: [{ label: "導航", query: "白沙尾觀光港" }], note: "與車行接洽載行李、領取機車共 9 台，並向民宿確認水上活動與晚餐訂位。", lat: 22.3522, lng: 120.3818, titleFont: "", titleAlign: "left" },
         { phase: "第一階段：全員共同行動（12:00 – 14:15）", time: "12:00－12:45", group: "", title: "3. 小琉球香村滷味麵食館", image: "", navQuery: "小琉球香村滷味麵食館", navLinks: [{ label: "導航", query: "小琉球香村滷味麵食館" }], note: "午餐時間（45分鐘），12:45 準時出發。", lat: 22.3456, lng: 120.3782, titleFont: "", titleAlign: "left" },
-        { phase: "", time: "12:50－13:10", group: "", title: "4. 杉福生態廊道（肚仔坪路61-5號）", image: "", navQuery: "杉福生態廊道", navLinks: [{ label: "導航", query: "杉福生態廊道" }], coordSlots: [{ label: "杉福生態廊道", query: "杉福生態廊道", lat: 22.3418, lng: 120.3632 }, { label: "肚仔坪潮間帶", query: "肚仔坪潮間帶", lat: 22.3432, lng: 120.3645 }], activeCoordSlot: 0, note: "地址：屏東縣琉球鄉杉福村肚仔坪路61-5號；外帶鯛魚燒、生態廊道拍照（停留約20分鐘）。", lat: 22.3418, lng: 120.3632, titleFont: "", titleAlign: "left" },
+        { phase: "", time: "12:50－13:10", group: "", title: "4. 杉福生態廊道（肚仔坪路61-5號）", image: "", navQuery: "杉福生態廊道", navLinks: [{ label: "導航", query: "杉福生態廊道" }], note: "地址：屏東縣琉球鄉杉福村肚仔坪路61-5號；外帶鯛魚燒、生態廊道拍照（停留約20分鐘）。", lat: 22.3418, lng: 120.3632, titleFont: "", titleAlign: "left" },
         { phase: "", time: "13:10－13:25", group: "", title: "5. 回「謐之境」民宿放行李＆換裝", image: "", navQuery: "小琉球謐之境", navLinks: [{ label: "導航", query: "小琉球謐之境" }], note: "12位獨木舟夥伴優先換裝、全員上廁所拿證件。", lat: 22.3396, lng: 120.3665, titleFont: "", titleAlign: "left" },
         { phase: "", time: "13:30－13:50", group: "", title: "6. 美人沙灘 ＆ 望海亭", image: "", navQuery: "望海亭", navLinks: [{ label: "導航", query: "望海亭" }], note: "找海龜拍照，13:50 準時離開。", lat: 22.3492, lng: 120.3698, titleFont: "", titleAlign: "left" },
         { phase: "", time: "14:00－14:15", group: "", title: "7. 小蝌蚪起司餅（14:00 取餐）", image: "", navQuery: "小蝌蚪起司餅", navLinks: [{ label: "導航", query: "小蝌蚪起司餅" }], note: "領取預訂的小蝌蚪起司餅，隨後前往水上活動集合點。", lat: 22.3508, lng: 120.3806, titleFont: "", titleAlign: "left" },
@@ -1640,11 +1604,12 @@
       ["day1", "day2", "day3A", "day3B"].forEach(k => {
         if (Array.isArray(merged[k])) {
           merged[k] = merged[k].map((st, idx) => {
-            const o = Object.assign({ navQuery: "", titleFont: "", titleAlign: "left", activeCoordSlot: 0 }, st || {});
+            const o = Object.assign({ navQuery: "", titleFont: "", titleAlign: "left" }, st || {});
             delete o._editOrderNum;
+            delete o.coordSlots;
+            delete o.activeCoordSlot;
             ensureNavLinks(o);
-            ensureCoordSlots(o);
-            syncActiveCoordSlotToStop(o);
+            syncNavPointsToStop(o);
             resolveStopCoords(o, k, idx);
             return o;
           });
@@ -1718,16 +1683,16 @@
 
     function resolveStopCoords(stop, scheduleKey = "", stopIdx = 0) {
       if (!stop) return LIUQIU_ISLAND_CENTER;
-      const slots = ensureCoordSlots(stop);
-      const actSlot = slots[stop.activeCoordSlot] || slots[0];
-      if (actSlot) {
-        const sLat = parseFloat(actSlot.lat);
-        const sLng = parseFloat(actSlot.lng);
-        if (isValidTaiwanCoord(sLat, sLng)) {
-          stop.lat = sLat; stop.lng = sLng;
-          return { lat: sLat, lng: sLng };
+      const links = ensureNavLinks(stop);
+      const firstQuery = (links[0] && typeof links[0].query === "string") ? links[0].query.trim() : "";
+      if (firstQuery) {
+        const res = resolveDestinationInput(firstQuery, stop.title || "");
+        if (res.lat !== null && res.lng !== null) {
+          stop.lat = res.lat; stop.lng = res.lng;
+          return { lat: res.lat, lng: res.lng };
         }
       }
+
       const rawLat = parseFloat(stop.lat);
       const rawLng = parseFloat(stop.lng);
       if (isValidTaiwanCoord(rawLat, rawLng)) return { lat: rawLat, lng: rawLng };
@@ -1762,11 +1727,9 @@
       const isPreview = Boolean(info.hasPreview && !isUnlocked);
       const activeStop = info.displayStop;
       const activeIdx = info.displayIdx;
-      ensureCoordSlots(activeStop);
 
       const actTime = activeStop.time || "待定";
       const actTitle = (activeStop.title || "").replace(/^\d+\.\s*/, "");
-      const actCoordName = getActiveCoordName(activeStop);
       const actNote = (activeStop.note || "").trim();
       const actPhoto = (activeStop.image || "").trim();
 
@@ -1788,28 +1751,6 @@
       leftTitleEl.className = "cur-loc-title";
       leftTitleEl.textContent = actTitle;
       leftCard.appendChild(leftTitleEl);
-
-      const slots = ensureCoordSlots(activeStop);
-      if (slots.length > 1) {
-        const slotRow = document.createElement("div");
-        slotRow.className = "coord-slot-mini-row";
-        slots.forEach((sl, sIdx) => {
-          const chip = document.createElement("button");
-          chip.type = "button";
-          const isActSlot = sIdx === activeStop.activeCoordSlot;
-          chip.className = "coord-slot-chip" + (isActSlot ? " active" : "");
-          chip.textContent = getSlotDisplayName(sl, sIdx);
-          chip.addEventListener("click", (e) => {
-            e.stopPropagation();
-            activeStop.activeCoordSlot = sIdx;
-            syncActiveCoordSlotToStop(activeStop);
-            saveState(isUnlocked, `已切換座標：${getSlotDisplayName(sl, sIdx)}`);
-            renderDualLocationCards();
-          });
-          slotRow.appendChild(chip);
-        });
-        leftCard.appendChild(slotRow);
-      }
 
       if (actPhoto) {
         const photoEl = document.createElement("img");
@@ -2091,6 +2032,122 @@
       return box;
     }
 
+    function buildNavigationEditorBox(item, key, idx, onRefresh) {
+      const links = ensureNavLinks(item);
+      const navDestBox = document.createElement("div");
+      navDestBox.className = "nav-dest-box";
+
+      const hdr = document.createElement("div");
+      hdr.className = "nav-dest-header";
+
+      const navDestLbl = document.createElement("div");
+      navDestLbl.className = "nav-dest-label";
+      navDestLbl.textContent = `🧭 Google 導航點管理（${links.length}/${MAX_NAV_SLOTS}）`;
+
+      const addNavBtn = document.createElement("button");
+      addNavBtn.type = "button";
+      addNavBtn.className = "mini-btn pin";
+      addNavBtn.textContent = "＋ 新增導航點";
+      addNavBtn.disabled = links.length >= MAX_NAV_SLOTS;
+      addNavBtn.addEventListener("click", (e) => {
+        e.stopPropagation();
+        if (links.length >= MAX_NAV_SLOTS) return;
+        links.push({ label: "導航", query: "" });
+        syncNavPointsToStop(item);
+        broadcastSyncState("＋ 已新增導航點");
+        onRefresh();
+      });
+
+      hdr.appendChild(navDestLbl);
+      hdr.appendChild(addNavBtn);
+      navDestBox.appendChild(hdr);
+
+      const navDestHint = document.createElement("div");
+      navDestHint.className = "nav-dest-hint";
+      const syncDestStatusHint = () => {
+        const pt = resolveStopCoords(item, key, idx);
+        const activeQuery = (links[0] && links[0].query || "").trim() || (item.title || "").replace(/^\d+\.\s*/, "").trim() || "未設定";
+        navDestHint.textContent = `主導航點：${activeQuery}｜目前定位：${pt.lat.toFixed(5)}, ${pt.lng.toFixed(5)}`;
+      };
+      syncDestStatusHint();
+
+      links.forEach((ptObj, nIdx) => {
+        const rowCard = document.createElement("div");
+        rowCard.className = "nav-point-card";
+
+        const topRow = document.createElement("div");
+        topRow.className = "nav-point-top";
+
+        const idxLbl = document.createElement("span");
+        idxLbl.className = "nav-point-idx";
+        idxLbl.textContent = nIdx === 0 ? "📍 導航點 #1（主導航）" : `📍 導航點 #${nIdx + 1}`;
+
+        const btnGroup = document.createElement("div");
+        btnGroup.className = "nav-point-btns";
+
+        const verifyBtn = document.createElement("button");
+        verifyBtn.type = "button";
+        verifyBtn.className = "nav-verify-btn";
+        verifyBtn.textContent = "🗺️ 確認位置";
+        verifyBtn.addEventListener("click", (e) => {
+          e.stopPropagation();
+          const qVal = (ptObj.query || "").trim() || (item.title || "").replace(/^\d+\.\s*/, "").trim();
+          if (!qVal) {
+            showToast("⚠️ 請先輸入地點名稱或座標再確認位置");
+            return;
+          }
+          openGooglePinVerification(qVal, item.title || "");
+          showToast(`🗺️ 已開啟 Google 地圖確認：${qVal}`);
+        });
+
+        const delNavBtn = document.createElement("button");
+        delNavBtn.type = "button";
+        delNavBtn.className = "mini-btn del";
+        delNavBtn.style.padding = "3px 7px";
+        delNavBtn.style.fontSize = "11px";
+        delNavBtn.textContent = "🗑️ 移除";
+        delNavBtn.addEventListener("click", (e) => {
+          e.stopPropagation();
+          if (links.length <= 1) {
+            links[0].query = "";
+            syncNavPointsToStop(item);
+            syncDestStatusHint();
+            broadcastSyncState("已清除導航點內容");
+            onRefresh();
+            return;
+          }
+          links.splice(nIdx, 1);
+          syncNavPointsToStop(item);
+          broadcastSyncState("🗑️ 已移除導航點");
+          onRefresh();
+        });
+
+        btnGroup.appendChild(verifyBtn);
+        btnGroup.appendChild(delNavBtn);
+        topRow.appendChild(idxLbl);
+        topRow.appendChild(btnGroup);
+
+        const navDestIn = document.createElement("input");
+        navDestIn.className = "edit-input";
+        navDestIn.value = ptObj.query || "";
+        navDestIn.placeholder = "輸入地點名稱或「緯度, 經度」（例：小琉球花瓶岩 或 22.3536, 120.3842）";
+        navDestIn.addEventListener("input", () => {
+          ptObj.query = navDestIn.value;
+          syncNavPointsToStop(item);
+          syncDestStatusHint();
+          broadcastSyncState("");
+          renderDualLocationCards();
+        });
+
+        rowCard.appendChild(topRow);
+        rowCard.appendChild(navDestIn);
+        navDestBox.appendChild(rowCard);
+      });
+
+      navDestBox.appendChild(navDestHint);
+      return navDestBox;
+    }
+
     function renderScheduleList() {
       const container = document.getElementById("scheduleListContainer");
       const prevScroll = container.scrollTop;
@@ -2235,51 +2292,18 @@
 
           const titleIn = document.createElement("input"); titleIn.className = "edit-input"; titleIn.value = item.title || ""; titleIn.placeholder = "目的地名稱";
 
-          const navDestBox = document.createElement("div");
-          navDestBox.className = "nav-dest-box";
-          const navDestLbl = document.createElement("div");
-          navDestLbl.className = "nav-dest-label";
-          navDestLbl.textContent = "🧭 導航目的地位置（可填地點名稱或「緯度, 經度」）";
-
-          const navDestIn = document.createElement("input");
-          navDestIn.className = "edit-input";
-          navDestIn.value = (item.navQuery || getActiveCoordName(item) || "").trim();
-          navDestIn.placeholder = "例如：小琉球花瓶岩 或 22.3536, 120.3842";
-
-          const navDestHint = document.createElement("div");
-          navDestHint.className = "nav-dest-hint";
-          const syncDestStatusHint = () => {
-            const pt = resolveStopCoords(item, key, idx);
-            navDestHint.textContent = `目前導航目標：${(item.navQuery || getActiveCoordName(item) || "未設定")}｜座標：${pt.lat.toFixed(5)}, ${pt.lng.toFixed(5)}`;
-          };
-          syncDestStatusHint();
-
-          navDestIn.addEventListener("input", () => {
-            applyNavDestinationToStop(item, navDestIn.value);
-            syncDestStatusHint();
-            broadcastSyncState("");
+          const navDestBox = buildNavigationEditorBox(item, key, idx, () => {
+            renderScheduleList();
             renderDualLocationCards();
           });
 
-          navDestBox.appendChild(navDestLbl);
-          navDestBox.appendChild(navDestIn);
-          navDestBox.appendChild(navDestHint);
-
           titleIn.addEventListener("input", () => {
             item.title = titleIn.value;
+            const links = ensureNavLinks(item);
             const hit = lookupCoordsByPlaceName(item.title);
-            if (hit && !(navDestIn.value || "").trim()) {
+            if (hit && !(links[0] && (links[0].query || "").trim())) {
               item.lat = hit.lat;
               item.lng = hit.lng;
-              const slots = ensureCoordSlots(item);
-              const act = slots[item.activeCoordSlot] || slots[0];
-              if (act) {
-                act.label = item.title.replace(/^\d+\.\s*/, "").trim();
-                act.query = act.label;
-                act.lat = hit.lat;
-                act.lng = hit.lng;
-              }
-              syncDestStatusHint();
               renderDualLocationCards();
             }
             subHint.textContent = `${item.time || "未設時間"} · ${(item.title || "未命名地點").replace(/^\d+\.\s*/, "")}`;
@@ -2328,7 +2352,7 @@
       if (isEditing) {
         const addBtn = document.createElement("button"); addBtn.className = "add-item-btn"; addBtn.textContent = "＋ 新增行程站點";
         addBtn.addEventListener("click", () => {
-          list.push({ phase: "", time: "待定", group: "", title: "新目的地", image: "", navQuery: "小琉球市區", navLinks: [{ label: "導航", query: "小琉球市區" }], coordSlots: [{ label: "新目的地", query: "小琉球市區", lat: 22.3495, lng: 120.3802 }], activeCoordSlot: 0, note: "", lat: 22.3495, lng: 120.3802, titleFont: "", titleAlign: "left" });
+          list.push({ phase: "", time: "待定", group: "", title: "新目的地", image: "", navQuery: "小琉球市區", navLinks: [{ label: "導航", query: "小琉球市區" }], note: "", lat: 22.3495, lng: 120.3802, titleFont: "", titleAlign: "left" });
           broadcastSyncState("＋ 已新增站點並同步"); renderScheduleList(); renderDualLocationCards();
         });
         container.appendChild(addBtn);
@@ -2807,8 +2831,9 @@
       document.getElementById("shareUrlInput").value = shareUrl;
       const key = getActiveScheduleKey();
       const curItem = key && state[key] && state[key][state.currentIndex[key] || 0];
+      const curNavLabel = curItem ? (getDestinationParam(curItem) || "") : "";
       const shareText = curItem
-        ? `趣小琉球Hi三天二夜（17人團）\n目前位置：${(curItem.title || "").replace(/^\d+\.\s*/, "")}（${getActiveCoordName(curItem)}）\n即時路線：${shareUrl}`
+        ? `趣小琉球Hi三天二夜（17人團）\n目前位置：${(curItem.title || "").replace(/^\d+\.\s*/, "")}${curNavLabel ? `（${curNavLabel}）` : ""}\n即時路線：${shareUrl}`
         : `趣小琉球Hi三天二夜（17人團）即時路線\n${shareUrl}`;
       document.getElementById("lineShareLink").href = `https://line.me/R/msg/text/?${encodeURIComponent(shareText)}`;
       document.getElementById("shareModal").classList.add("open");
