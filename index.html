@@ -302,13 +302,14 @@
 
     .schedule-wrap { flex: 1; display: flex; flex-direction: column; min-height: 0; overflow: hidden; }
 
-    /* 移除地圖後：當前位置卡（左）與下一站位置卡（右）左右並排 */
+    /* 雙欄位置卡：左當前位置卡、右下一站位置卡，上下對齊、排序整齊 */
     .dual-loc-split-row {
       flex-shrink: 0;
       display: grid;
       grid-template-columns: 1fr 1fr;
-      gap: 7px;
-      padding: 8px 10px 6px;
+      align-items: stretch;
+      gap: 8px;
+      padding: 8px 10px;
       background: var(--bg);
       border-bottom: 1.5px solid var(--border);
     }
@@ -317,7 +318,7 @@
       background: linear-gradient(160deg, #fffbeb 0%, #fef08a 55%, #fde047 100%);
       color: #290e02; border: 1.5px solid #d97706; border-left: 4px solid #dc2626;
       border-radius: 10px; padding: 8px 9px;
-      display: flex; flex-direction: column; justify-content: space-between; gap: 6px;
+      display: flex; flex-direction: column; justify-content: flex-start; gap: 6px;
       box-shadow: 0 2px 6px rgba(0, 0, 0, 0.22); min-width: 0;
     }
     .cur-loc-card.preview-mode {
@@ -338,12 +339,8 @@
       background: #dc2626; color: #ffffff; font-size: 10px; font-weight: 900;
       padding: 2px 6px; border-radius: 999px; white-space: nowrap;
     }
-    .loc-card-badge.preview {
-      background: #7c3aed; color: #ffffff;
-    }
-    .loc-card-badge.next {
-      background: #0369a1; color: #ffffff;
-    }
+    .loc-card-badge.preview { background: #7c3aed; color: #ffffff; }
+    .loc-card-badge.next { background: #0369a1; color: #ffffff; }
 
     .loc-card-time {
       background: #451a03; color: #fef08a; font-size: 10px; font-weight: 900;
@@ -353,59 +350,40 @@
       background: #082f49; color: #bae6fd;
     }
 
-    .loc-card-rows {
-      display: flex; flex-direction: column; gap: 3px;
-    }
-
-    .loc-kv-row {
-      display: flex; align-items: baseline; justify-content: space-between; gap: 4px;
-      font-size: 10.5px; line-height: 1.3;
-    }
-
-    .loc-kv-label {
-      color: #78350f; font-weight: 800; flex-shrink: 0;
-    }
-    .cur-loc-card.preview-mode .loc-kv-label {
-      color: #0369a1;
-    }
-
-    .loc-kv-val {
-      color: #290e02; font-weight: 900; text-align: right;
-      overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
-    }
-    .cur-loc-card.preview-mode .loc-kv-val {
-      color: #082f49;
-    }
-
     .cur-loc-title {
-      font-size: 13px; font-weight: 900; color: #290e02; line-height: 1.3;
+      font-size: 13px; font-weight: 900; color: #290e02; line-height: 1.32;
       word-break: break-word;
     }
-    .cur-loc-card.preview-mode .cur-loc-title {
-      color: #082f49;
+    .cur-loc-card.preview-mode .cur-loc-title { color: #082f49; }
+
+    .cur-loc-photo {
+      width: 100%; height: 74px; object-fit: cover; border-radius: 7px;
+      border: 1px solid rgba(180, 83, 9, 0.35); display: block; cursor: zoom-in;
+      background: rgba(255, 255, 255, 0.45);
+    }
+    .cur-loc-card.preview-mode .cur-loc-photo {
+      border-color: rgba(3, 105, 161, 0.35);
+    }
+
+    .cur-loc-content {
+      font-size: 11px; font-weight: 700; color: #451a03; line-height: 1.42;
+      background: rgba(255, 255, 255, 0.58); border: 1px solid rgba(180, 83, 9, 0.22);
+      border-radius: 7px; padding: 5px 7px; max-height: 62px; overflow-y: auto;
+      white-space: pre-line; word-break: break-word;
+    }
+    .cur-loc-card.preview-mode .cur-loc-content {
+      color: #0c4a6e; background: rgba(255, 255, 255, 0.72);
+      border-color: rgba(3, 105, 161, 0.25);
     }
 
     .cur-loc-actions {
-      display: grid; grid-template-columns: 1fr 1fr; gap: 4px; margin-top: 1px;
-    }
-
-    .card-action-btn {
-      border: 1px solid #b45309; border-radius: 6px; padding: 5px 5px;
-      font-size: 10.5px; font-weight: 900; cursor: pointer;
-      display: inline-flex; align-items: center; justify-content: center; gap: 2px;
-      white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+      display: flex; flex-direction: column; gap: 4px; margin-top: auto;
     }
 
     .card-action-btn.nav-moto {
-      background: #15803d; border-color: #166534; color: #ffffff;
-    }
-
-    .card-action-btn.photo-open {
-      background: #ffffff; border-color: #b45309; color: #78350f;
-    }
-
-    .card-action-btn.photo-open.empty {
-      background: rgba(255, 255, 255, 0.55); border-color: #d97706; color: #92400e;
+      width: 100%; border: 1px solid #166534; border-radius: 6px; padding: 5px 7px;
+      font-size: 11px; font-weight: 900; cursor: pointer; background: #15803d; color: #ffffff;
+      display: inline-flex; align-items: center; justify-content: center; gap: 3px;
     }
 
     .back-to-live-btn {
@@ -417,19 +395,19 @@
       background: rgba(255, 255, 255, 0.94); color: #0f172a;
       border: 1.5px solid #0284c7; border-left: 4px solid #0284c7;
       border-radius: 10px; padding: 8px 9px;
-      display: flex; flex-direction: column; justify-content: space-between; gap: 6px;
+      display: flex; flex-direction: column; justify-content: flex-start; gap: 6px;
       box-shadow: 0 2px 6px rgba(0, 0, 0, 0.2); min-width: 0;
     }
 
     .next-loc-title {
-      font-size: 12.5px; font-weight: 900; color: #082f49; line-height: 1.3;
+      font-size: 12.5px; font-weight: 900; color: #082f49; line-height: 1.32;
       word-break: break-word;
     }
 
     .next-arrival-pill {
-      display: inline-block; background: #e0f2fe; color: #0369a1;
-      border: 1px solid #7dd3fc; border-radius: 6px; padding: 2px 6px;
-      font-size: 10.5px; font-weight: 900; text-align: center;
+      display: block; background: #e0f2fe; color: #0369a1;
+      border: 1px solid #7dd3fc; border-radius: 6px; padding: 4px 6px;
+      font-size: 11px; font-weight: 900; text-align: center;
     }
 
     .next-arrival-pill.empty {
@@ -439,7 +417,7 @@
     .next-loc-nav-btn {
       width: 100%; border: 1px solid #0369a1; border-radius: 6px; padding: 5px 6px;
       background: linear-gradient(135deg, #0284c7 0%, #0369a1 100%); color: #ffffff;
-      font-size: 10.5px; font-weight: 900; cursor: pointer;
+      font-size: 10.5px; font-weight: 900; cursor: pointer; margin-top: auto;
       display: inline-flex; align-items: center; justify-content: center; gap: 3px;
     }
 
@@ -576,7 +554,7 @@
     .info-page { flex: 1; overflow-y: auto; padding: 12px 12px 28px; display: none; -webkit-overflow-scrolling: touch; }
     .info-page.active { display: block; }
     .info-card {
-      background: var(--card); border-radius: 11px; padding: 13px 14px; margin-bottom: 10px;
+      background: var(--card); border-radius: 11px; padding: 13px 14px; margin-bottom: 12px;
       border: 1px solid var(--border); box-shadow: 0 2px 6px rgba(0, 0, 0, 0.14);
     }
     .info-photo { width: 100%; border-radius: 9px; display: block; margin-bottom: 10px; border: 1px solid var(--border); cursor: zoom-in; }
@@ -668,6 +646,7 @@
     .swatch-btn.selected { box-shadow: 0 0 0 2px #fff, 0 0 0 4px #0369a1; }
 
     .poll-header-row { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 6px; }
+    .poll-header-right { display: inline-flex; align-items: center; gap: 6px; flex-shrink: 0; }
     .poll-total-badge {
       font-size: 12px; font-weight: 900; color: var(--info-time-text); background: var(--info-time-bg);
       border: 1px solid var(--info-time-border); padding: 2px 8px; border-radius: 999px; white-space: nowrap;
@@ -677,21 +656,29 @@
     .voter-name-label { font-size: 13px; font-weight: 900; color: #0f172a; white-space: nowrap; }
     .voter-name-input { flex: 1; min-width: 0; border: 1px solid #94a3b8; border-radius: 7px; padding: 6px 9px; font-size: 15px; font-weight: 700; color: #0f172a; background: #fff; }
     .poll-status-hint { font-size: 12.5px; font-weight: 700; color: var(--muted); margin-bottom: 8px; }
-    .poll-opt-list { display: flex; flex-direction: column; gap: 8px; }
+    .poll-opt-list { display: flex; flex-direction: column; gap: 10px; }
     .poll-opt-btn {
       width: 100%; text-align: left; background: #f8fafc; border: 1.5px solid #cbd5e1;
       border-radius: 10px; padding: 10px 11px; cursor: pointer; color: #0f172a;
     }
     .poll-opt-btn.my-vote { border-color: #0284c7; background: #e0f2fe; }
     .poll-opt-btn.leading { border-color: #f59e0b; background: #fffbeb; }
-    .poll-opt-top { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 5px; }
+    .poll-opt-top { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 6px; }
     .poll-opt-label { font-size: 14.5px; font-weight: 800; color: #0f172a; word-break: break-word; }
     .poll-opt-stat { font-size: 13px; font-weight: 900; color: #0369a1; white-space: nowrap; }
+    .poll-opt-photo {
+      width: 100%; max-height: 150px; object-fit: cover; border-radius: 8px;
+      border: 1px solid #cbd5e1; display: block; margin-bottom: 7px; background: #ffffff;
+    }
     .poll-bar-track { width: 100%; height: 7px; border-radius: 999px; background: #e2e8f0; overflow: hidden; margin-bottom: 6px; }
     .poll-bar-fill { height: 100%; background: #0284c7; border-radius: 999px; }
     .poll-opt-btn.leading .poll-bar-fill { background: #f59e0b; }
     .poll-voters-line { font-size: 12.5px; color: #334155; line-height: 1.45; }
-    .poll-opt-edit-row { display: flex; align-items: center; gap: 6px; margin-top: 6px; }
+    .poll-opt-edit-card {
+      background: rgba(255, 255, 255, 0.06); border: 1px solid var(--border);
+      border-radius: 10px; padding: 9px; margin-top: 8px; display: flex; flex-direction: column; gap: 7px;
+    }
+    .poll-opt-edit-row { display: flex; align-items: center; gap: 6px; }
     .poll-opt-edit-row .edit-input { flex: 1; padding: 6px 9px; font-size: 14px; }
 
     .edit-row { display: flex; flex-direction: column; gap: 7px; margin-top: 4px; }
@@ -702,7 +689,7 @@
     .mini-btn:disabled { cursor: not-allowed; opacity: 0.45; }
     .mini-btn.pin { background: #fef3c7; border-color: #f59e0b; color: #92400e; }
     .mini-btn.del { background: #fee2e2; border-color: #ef4444; color: #b91c1c; }
-    .add-item-btn { width: 100%; padding: 12px; border-radius: 12px; border: 2px dashed var(--title-chip-border); background: var(--card); color: var(--title-text); font-size: 15px; font-weight: 800; cursor: pointer; margin-top: 6px; }
+    .add-item-btn { width: 100%; padding: 12px; border-radius: 12px; border: 2px dashed var(--title-chip-border); background: var(--card); color: var(--title-text); font-size: 15px; font-weight: 800; cursor: pointer; margin-top: 8px; }
     .backup-bar { display: flex; gap: 8px; margin-top: 10px; }
     .backup-btn { flex: 1; padding: 9px; border-radius: 10px; border: 1.5px solid #94a3b8; background: #f8fafc; color: #0f172a; font-size: 12.5px; font-weight: 800; cursor: pointer; }
     .reset-default-btn { width: 100%; padding: 10px; border-radius: 10px; border: 1.5px solid #fca5a5; background: #fef2f2; color: #b91c1c; font-size: 13.5px; font-weight: 800; cursor: pointer; margin-top: 8px; }
@@ -855,7 +842,7 @@
 
   <script>
     const EDIT_PIN = "3701";
-    const STORAGE_KEY = "xlq_17_trip_sync_v57";
+    const STORAGE_KEY = "xlq_17_trip_sync_v58";
     const SYNC_CHANNEL_NAME = "xlq_17_trip_realtime_sync";
     const VOTER_NAME_KEY = "xlq_17_voter_name";
     const VOTER_DEVICE_KEY = "xlq_17_voter_device_id";
@@ -896,12 +883,10 @@
     function normalizeGithubPhotoUrl(rawInput) {
       const s = (rawInput || "").trim();
       if (!s) return "";
-      // 若為 github.com/<owner>/<repo>/blob/<branch>/<path>，自動轉為 raw.githubusercontent.com
       const blobMatch = s.match(/^https?:\/\/github\.com\/([^\/]+)\/([^\/]+)\/blob\/(.+)$/i);
       if (blobMatch) {
         return `https://raw.githubusercontent.com/${blobMatch[1]}/${blobMatch[2]}/${blobMatch[3]}`;
       }
-      // 若為 owner/repo/branch/path 格式（不含協定），自動補齊 raw.githubusercontent.com
       if (!/^https?:\/\//i.test(s) && !s.startsWith("./") && !s.startsWith("../") && !s.startsWith("/")) {
         const parts = s.split("/").filter(Boolean);
         if (parts.length >= 4) {
@@ -1484,18 +1469,18 @@
         { time: "DAY2｜水上活動價目表", title: "2. 精緻浮潛", image: "", body: "• 費用：600 元 / 人\n• 參與人數：9 人", bgColor: "", borderColor: "", textColor: "" }
       ],
       polls: [
-        { time: "DAY1 夜間", title: "第一晚夜間活動想怎麼安排？", image: "", description: "請先輸入名字再投票；每人限投 1 票，可改投或收回。", options: [
-          { label: "包棟民宿聚會＋小酌聊天", votes: 0, voters: [] },
-          { label: "夜間生態導覽看海龜與寄居蟹", votes: 0, voters: [] },
-          { label: "市區逛街買宵夜與伴手禮", votes: 0, voters: [] }
+        { time: "DAY1 夜間", title: "第一晚夜間活動想怎麼安排？", description: "請先輸入名字再投票；每人限投 1 票，可改投或收回。", options: [
+          { label: "包棟民宿聚會＋小酌聊天", image: "", votes: 0, voters: [] },
+          { label: "夜間生態導覽看海龜與寄居蟹", image: "", votes: 0, voters: [] },
+          { label: "市區逛街買宵夜與伴手禮", image: "", votes: 0, voters: [] }
         ]},
-        { time: "DAY2 午餐", title: "第二天中午午餐餐廳投票", image: "", description: "11:15 兩組會合後前往用餐，請先輸入名字再投票。", options: [
-          { label: "梨小龍（熱炒／合菜）", votes: 0, voters: [] },
-          { label: "相思麵（在地麵食小吃）", votes: 0, voters: [] }
+        { time: "DAY2 午餐", title: "第二天中午午餐餐廳投票", description: "11:15 兩組會合後前往用餐，請先輸入名字再投票。", options: [
+          { label: "梨小龍（熱炒／合菜）", image: "", votes: 0, voters: [] },
+          { label: "相思麵（在地麵食小吃）", image: "", votes: 0, voters: [] }
         ]},
-        { time: "DAY3 回程方案", title: "第三天午餐與回程船班偏好", image: "", description: "投票決定回程節奏，方便抓免稅店結帳與還車時間。", options: [
-          { label: "方案A：回東港吃海鮮午餐（12:00 / 12:30 船班）", votes: 0, voters: [] },
-          { label: "方案B：在小琉球吃午餐（14:00 / 14:30 船班）", votes: 0, voters: [] }
+        { time: "DAY3 回程方案", title: "第三天午餐與回程船班偏好", description: "投票決定回程節奏，方便抓免稅店結帳與還車時間。", options: [
+          { label: "方案A：回東港吃海鮮午餐（12:00 / 12:30 船班）", image: "", votes: 0, voters: [] },
+          { label: "方案B：在小琉球吃午餐（14:00 / 14:30 船班）", image: "", votes: 0, voters: [] }
         ]}
       ],
       departure: [
@@ -1668,7 +1653,15 @@
       if (!Array.isArray(merged.packingItems)) merged.packingItems = DEFAULT_PACKING_ITEMS.slice();
       if (!Array.isArray(merged.contacts)) merged.contacts = DEFAULT_CONTACTS.slice();
       if (!Array.isArray(merged.polls)) merged.polls = JSON.parse(JSON.stringify(DEFAULT_DATA.polls));
-      merged.polls = merged.polls.map(p => Object.assign({ image: "", options: [] }, p || {}));
+      merged.polls = merged.polls.map(p => {
+        const pollObj = Object.assign({ time: "活動投票", title: "", description: "", options: [] }, p || {});
+        pollObj.options = (Array.isArray(pollObj.options) ? pollObj.options : []).map(opt => {
+          const o = Object.assign({ label: "", image: "", votes: 0, voters: [] }, opt || {});
+          if (!o.image && pollObj.image) o.image = pollObj.image;
+          return o;
+        });
+        return pollObj;
+      });
       ["notes", "stay", "pricing", "departure"].forEach(k => {
         if (!Array.isArray(merged[k])) merged[k] = JSON.parse(JSON.stringify(DEFAULT_DATA[k] || []));
         merged[k] = merged[k].map(it => Object.assign({ image: "" }, it || {}));
@@ -1776,7 +1769,6 @@
       const actCoordName = getActiveCoordName(activeStop);
       const actNote = (activeStop.note || "").trim();
       const actPhoto = (activeStop.image || "").trim();
-      const hasPhoto = Boolean(actPhoto);
 
       const actCoords = resolveStopCoords(activeStop, info.key, activeIdx);
       const nextStop = info.list[activeIdx + 1] || null;
@@ -1788,7 +1780,7 @@
       const leftHdr = document.createElement("div");
       leftHdr.className = "loc-card-header";
       leftHdr.innerHTML = isPreview
-        ? `<span class="loc-card-badge preview">👁️ 預覽狀態</span><span class="loc-card-time">⏰ ${actTime}</span>`
+        ? `<span class="loc-card-badge preview">👁️ 預覽位置</span><span class="loc-card-time">⏰ ${actTime}</span>`
         : `<span class="loc-card-badge">📍 當前位置</span><span class="loc-card-time">⏰ ${actTime}</span>`;
       leftCard.appendChild(leftHdr);
 
@@ -1819,19 +1811,26 @@
         leftCard.appendChild(slotRow);
       }
 
-      const leftRows = document.createElement("div");
-      leftRows.className = "loc-card-rows";
-      leftRows.innerHTML = `
-        <div class="loc-kv-row">
-          <span class="loc-kv-label">${isPreview ? "預覽站號" : "導航點"}</span>
-          <span class="loc-kv-val" title="${actCoordName}">${isPreview ? `#${activeIdx + 1} · ${actCoordName}` : actCoordName}</span>
-        </div>
-        <div class="loc-kv-row">
-          <span class="loc-kv-label">照片狀態</span>
-          <span class="loc-kv-val">${hasPhoto ? "已附照片" : "無照片"}</span>
-        </div>
-      `;
-      leftCard.appendChild(leftRows);
+      if (actPhoto) {
+        const photoEl = document.createElement("img");
+        photoEl.className = "cur-loc-photo";
+        photoEl.src = actPhoto;
+        photoEl.alt = actTitle || "當前位置照片";
+        photoEl.title = "點擊放大照片";
+        photoEl.addEventListener("click", (e) => {
+          e.stopPropagation();
+          openLightbox(actPhoto, `${actTime}｜${actTitle}`, actNote);
+        });
+        photoEl.addEventListener("error", () => {
+          photoEl.style.display = "none";
+        });
+        leftCard.appendChild(photoEl);
+      }
+
+      const contentEl = document.createElement("div");
+      contentEl.className = "cur-loc-content";
+      contentEl.textContent = actNote || "尚無內容說明";
+      leftCard.appendChild(contentEl);
 
       const leftActions = document.createElement("div");
       leftActions.className = "cur-loc-actions";
@@ -1844,23 +1843,7 @@
         e.stopPropagation();
         openGoogleMotorbikeNavigation(activeStop);
       });
-
-      const curPhotoBtn = document.createElement("button");
-      curPhotoBtn.type = "button";
-      curPhotoBtn.className = "card-action-btn photo-open" + (hasPhoto ? "" : " empty");
-      curPhotoBtn.textContent = hasPhoto ? "🖼️ 開啟圖片" : "🖼️ 無圖片";
-      curPhotoBtn.addEventListener("click", (e) => {
-        e.stopPropagation();
-        if (!hasPhoto) {
-          showToast("此站點目前尚未設定圖片");
-          return;
-        }
-        openLightbox(actPhoto, `${actTime}｜${actTitle}（${actCoordName}）`, actNote);
-      });
-
       leftActions.appendChild(curNavBtn);
-      leftActions.appendChild(curPhotoBtn);
-      leftCard.appendChild(leftActions);
 
       if (isPreview) {
         const backBtn = document.createElement("button");
@@ -1872,8 +1855,10 @@
           selectedCardIndexMap[info.key] = null;
           renderAll();
         });
-        leftCard.appendChild(backBtn);
+        leftActions.appendChild(backBtn);
       }
+
+      leftCard.appendChild(leftActions);
 
       const nextHdr = document.createElement("div");
       nextHdr.className = "loc-card-header";
@@ -1887,16 +1872,6 @@
       nextTitleEl.className = "next-loc-title";
       nextTitleEl.textContent = nextStop ? (nextStop.title || "").replace(/^\d+\.\s*/, "") : "已抵達本段最後一站";
       rightCard.appendChild(nextTitleEl);
-
-      const nextRows = document.createElement("div");
-      nextRows.className = "loc-card-rows";
-      nextRows.innerHTML = `
-        <div class="loc-kv-row">
-          <span class="loc-kv-label">下站導航</span>
-          <span class="loc-kv-val">${nextStop ? getActiveCoordName(nextStop) : "無"}</span>
-        </div>
-      `;
-      rightCard.appendChild(nextRows);
 
       const nextEtaEl = document.createElement("div");
       nextEtaEl.className = "next-arrival-pill" + (nextStop ? "" : " empty");
@@ -2318,8 +2293,8 @@
             () => { renderScheduleList(); renderDualLocationCards(); }
           );
 
-          const noteIn = document.createElement("textarea"); noteIn.className = "edit-textarea"; noteIn.value = item.note || ""; noteIn.placeholder = "內容細項（點擊查看照片或詳細說明時顯示）";
-          noteIn.addEventListener("input", () => { item.note = noteIn.value; broadcastSyncState(""); });
+          const noteIn = document.createElement("textarea"); noteIn.className = "edit-textarea"; noteIn.value = item.note || ""; noteIn.placeholder = "內容細項（會顯示於當前位置卡與放大檢視）";
+          noteIn.addEventListener("input", () => { item.note = noteIn.value; broadcastSyncState(""); renderDualLocationCards(); });
 
           const acts = document.createElement("div"); acts.className = "edit-actions";
           const moveUpBtn = document.createElement("button"); moveUpBtn.type = "button"; moveUpBtn.className = "mini-btn"; moveUpBtn.textContent = "⬆️ 上移"; moveUpBtn.disabled = idx === 0;
@@ -2464,8 +2439,15 @@
 
       const currentVoterName = getSavedVoterName();
       const currentVoterKey = currentVoterName ? buildVoterKey(currentVoterName) : "";
+      if (!Array.isArray(state.polls)) state.polls = [];
 
-      (state.polls || []).forEach((poll) => {
+      if (state.polls.length === 0 && !isEditing) {
+        const emptyCard = document.createElement("div"); emptyCard.className = "info-card";
+        emptyCard.innerHTML = `<div class="info-time">活動投票</div><div class="info-title">目前尚無投票主題</div><div class="info-body">可點選上方「✏️ 編輯」新增投票主題。</div>`;
+        container.appendChild(emptyCard);
+      }
+
+      state.polls.forEach((poll, pIdx) => {
         const card = document.createElement("div"); card.className = "info-card";
         if (!Array.isArray(poll.options)) poll.options = [];
         const options = poll.options;
@@ -2476,22 +2458,29 @@
         });
 
         const hdr = document.createElement("div"); hdr.className = "poll-header-row";
-        hdr.innerHTML = `<span class="info-time">${poll.time || "活動投票"}</span><span class="poll-total-badge">共 ${totalVotes} 票</span>`;
+        const timeBadge = document.createElement("span"); timeBadge.className = "info-time"; timeBadge.textContent = poll.time || "活動投票";
+        const hdrRight = document.createElement("div"); hdrRight.className = "poll-header-right";
+        const totalBadge = document.createElement("span"); totalBadge.className = "poll-total-badge"; totalBadge.textContent = `共 ${totalVotes} 票`;
+        hdrRight.appendChild(totalBadge);
+
+        if (isEditing) {
+          const delTopicBtn = document.createElement("button");
+          delTopicBtn.type = "button";
+          delTopicBtn.className = "mini-btn del";
+          delTopicBtn.textContent = "🗑️ 移除主題";
+          delTopicBtn.addEventListener("click", () => {
+            state.polls.splice(pIdx, 1);
+            broadcastSyncState("已移除投票主題並同步");
+            renderInfoPage();
+          });
+          hdrRight.appendChild(delTopicBtn);
+        }
+
+        hdr.appendChild(timeBadge);
+        hdr.appendChild(hdrRight);
         card.appendChild(hdr);
 
         if (!isEditing) {
-          if (poll.image) {
-            const img = document.createElement("img"); img.className = "info-photo"; img.src = poll.image; img.alt = poll.title || "";
-            img.addEventListener("click", () => openLightbox(poll.image, poll.title || "", poll.description || ""));
-            img.addEventListener("error", () => {
-              img.style.display = "none";
-              const fb = document.createElement("div"); fb.className = "info-photo-fallback";
-              fb.textContent = `圖片檔案（${poll.image}）無法載入，可點選編輯後重新設定`;
-              card.appendChild(fb);
-            });
-            card.appendChild(img);
-          }
-
           const tEl = document.createElement("div"); tEl.className = "info-title"; tEl.textContent = poll.title || ""; card.appendChild(tEl);
           if (poll.description) { const dEl = document.createElement("div"); dEl.className = "poll-desc"; dEl.textContent = poll.description; card.appendChild(dEl); }
           const hint = document.createElement("div"); hint.className = "poll-status-hint";
@@ -2519,6 +2508,21 @@
               <div class="poll-bar-track"><div class="poll-bar-fill" style="width:${pct}%"></div></div>
               <div class="poll-voters-line">${votersText}</div>
             `;
+
+            if (opt.image) {
+              const optImg = document.createElement("img");
+              optImg.className = "poll-opt-photo";
+              optImg.src = opt.image;
+              optImg.alt = opt.label || "選項照片";
+              optImg.addEventListener("click", (e) => {
+                e.stopPropagation();
+                openLightbox(opt.image, opt.label || poll.title || "", `${vCount} 票（${pct}%）`);
+              });
+              optImg.addEventListener("error", () => {
+                optImg.style.display = "none";
+              });
+              btn.insertBefore(optImg, btn.querySelector(".poll-bar-track"));
+            }
 
             btn.addEventListener("click", () => {
               const typedName = (document.querySelector(".voter-name-input") ? document.querySelector(".voter-name-input").value : "").trim();
@@ -2550,38 +2554,70 @@
           });
           card.appendChild(optList);
         } else {
-          const titleIn = document.createElement("input"); titleIn.className = "edit-input"; titleIn.value = poll.title || ""; titleIn.placeholder = "投票議題標題";
-          titleIn.addEventListener("input", () => { poll.title = titleIn.value; broadcastSyncState(""); });
-          const descIn = document.createElement("textarea"); descIn.className = "edit-textarea"; descIn.value = poll.description || ""; descIn.placeholder = "投票說明";
-          descIn.addEventListener("input", () => { poll.description = descIn.value; broadcastSyncState(""); });
-          const pollPhotoBar = buildPhotoEditorBar(
-            poll,
-            poll.title || "",
-            poll.description || "",
-            () => renderInfoPage()
-          );
+          const timeIn = document.createElement("input"); timeIn.className = "edit-input"; timeIn.value = poll.time || ""; timeIn.placeholder = "時段或分類標籤（例如：DAY1 夜間）";
+          timeIn.addEventListener("input", () => { poll.time = timeIn.value; timeBadge.textContent = poll.time || "活動投票"; broadcastSyncState(""); });
 
-          card.appendChild(titleIn); card.appendChild(descIn); card.appendChild(pollPhotoBar);
+          const titleIn = document.createElement("input"); titleIn.className = "edit-input"; titleIn.style.marginTop = "6px"; titleIn.value = poll.title || ""; titleIn.placeholder = "投票議題標題";
+          titleIn.addEventListener("input", () => { poll.title = titleIn.value; broadcastSyncState(""); });
+
+          const descIn = document.createElement("textarea"); descIn.className = "edit-textarea"; descIn.style.marginTop = "6px"; descIn.value = poll.description || ""; descIn.placeholder = "投票說明";
+          descIn.addEventListener("input", () => { poll.description = descIn.value; broadcastSyncState(""); });
+
+          card.appendChild(timeIn); card.appendChild(titleIn); card.appendChild(descIn);
 
           options.forEach((opt, oIdx) => {
+            const optCard = document.createElement("div"); optCard.className = "poll-opt-edit-card";
             const row = document.createElement("div"); row.className = "poll-opt-edit-row";
-            const oIn = document.createElement("input"); oIn.className = "edit-input"; oIn.value = opt.label || "";
+            const oIn = document.createElement("input"); oIn.className = "edit-input"; oIn.value = opt.label || ""; oIn.placeholder = `選項 ${oIdx + 1} 名稱`;
             oIn.addEventListener("input", () => { opt.label = oIn.value; broadcastSyncState(""); });
+
             const delOptBtn = document.createElement("button"); delOptBtn.type = "button"; delOptBtn.className = "mini-btn del"; delOptBtn.textContent = "🗑️ 刪除";
             delOptBtn.addEventListener("click", () => {
               options.splice(oIdx, 1);
               broadcastSyncState(options.length === 0 ? "已刪除全部投票選項並同步" : "已刪除選項並同步");
               renderInfoPage();
             });
-            row.appendChild(oIn); row.appendChild(delOptBtn); card.appendChild(row);
+            row.appendChild(oIn); row.appendChild(delOptBtn);
+
+            const optPhotoBar = buildPhotoEditorBar(
+              opt,
+              opt.label || poll.title || "",
+              poll.description || "",
+              () => renderInfoPage()
+            );
+
+            optCard.appendChild(row);
+            optCard.appendChild(optPhotoBar);
+            card.appendChild(optCard);
           });
 
-          const addOptBtn = document.createElement("button"); addOptBtn.type = "button"; addOptBtn.className = "mini-btn pin"; addOptBtn.style.marginTop = "6px"; addOptBtn.textContent = "＋ 新增投票選項";
-          addOptBtn.addEventListener("click", () => { options.push({ label: `新選項 ${options.length + 1}`, votes: 0, voters: [] }); broadcastSyncState("已新增選項並同步"); renderInfoPage(); });
+          const addOptBtn = document.createElement("button"); addOptBtn.type = "button"; addOptBtn.className = "mini-btn pin"; addOptBtn.style.marginTop = "8px"; addOptBtn.textContent = "＋ 新增投票選項";
+          addOptBtn.addEventListener("click", () => { options.push({ label: `新選項 ${options.length + 1}`, image: "", votes: 0, voters: [] }); broadcastSyncState("已新增選項並同步"); renderInfoPage(); });
           card.appendChild(addOptBtn);
         }
         container.appendChild(card);
       });
+
+      if (isEditing) {
+        const addTopicBtn = document.createElement("button");
+        addTopicBtn.type = "button";
+        addTopicBtn.className = "add-item-btn";
+        addTopicBtn.textContent = "＋ 新增投票主題";
+        addTopicBtn.addEventListener("click", () => {
+          state.polls.push({
+            time: "自訂投票",
+            title: "新投票主題",
+            description: "請先輸入名字再投票；每人限投 1 票。",
+            options: [
+              { label: "選項 1", image: "", votes: 0, voters: [] },
+              { label: "選項 2", image: "", votes: 0, voters: [] }
+            ]
+          });
+          broadcastSyncState("＋ 已新增投票主題並同步");
+          renderInfoPage();
+        });
+        container.appendChild(addTopicBtn);
+      }
     }
 
     function renderInfoPage() {
