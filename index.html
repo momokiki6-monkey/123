@@ -2275,6 +2275,35 @@
       renderScheduleList(); renderDualLocationCards();
     }
 
+    function moveArrayItem(arr, fromIdx, toIdx, onDone, label = "項目") {
+      if (!Array.isArray(arr) || toIdx < 0 || toIdx >= arr.length || fromIdx === toIdx) return;
+      const temp = arr[fromIdx];
+      arr[fromIdx] = arr[toIdx];
+      arr[toIdx] = temp;
+      broadcastSyncState(toIdx < fromIdx ? `⬆️ 已上移${label}並同步` : `⬇️ 已下移${label}並同步`);
+      if (typeof onDone === "function") onDone();
+    }
+
+    function moveArrayItemToNumber(arr, fromIdx, targetNumberRaw, onDone, label = "項目") {
+      if (!Array.isArray(arr) || !arr.length) return;
+      const parsed = parseInt(String(targetNumberRaw).trim(), 10);
+      if (!Number.isFinite(parsed)) {
+        showToast("⚠️ 請輸入有效的號碼（1 ～ " + arr.length + "）");
+        if (typeof onDone === "function") onDone();
+        return;
+      }
+      const clampedNum = Math.max(1, Math.min(arr.length, parsed));
+      const toIdx = clampedNum - 1;
+      if (toIdx === fromIdx) {
+        if (typeof onDone === "function") onDone();
+        return;
+      }
+      const [moved] = arr.splice(fromIdx, 1);
+      arr.splice(toIdx, 0, moved);
+      broadcastSyncState(`🔢 已將${label}移至 #${clampedNum} 並同步`);
+      if (typeof onDone === "function") onDone();
+    }
+
     function moveScheduleStop(list, key, fromIdx, toIdx) {
       if (!Array.isArray(list) || toIdx < 0 || toIdx >= list.length) return;
       const temp = list[fromIdx];
@@ -2819,10 +2848,27 @@
           const row = document.createElement("div"); row.className = "pack-list-item";
           row.innerHTML = `<span class="pack-item-text">• ${text}</span>`;
           if (isEditing) {
+            const actWrap = document.createElement("div");
+            actWrap.style.display = "inline-flex";
+            actWrap.style.gap = "4px";
+            actWrap.style.flexShrink = "0";
+
+            const upBtn = document.createElement("button"); upBtn.type = "button"; upBtn.className = "mini-btn";
+            upBtn.style.padding = "3px 7px"; upBtn.textContent = "⬆️"; upBtn.disabled = idx === 0;
+            upBtn.addEventListener("click", () => moveArrayItem(items, idx, idx - 1, renderInfoPage, "打包項目"));
+
+            const downBtn = document.createElement("button"); downBtn.type = "button"; downBtn.className = "mini-btn";
+            downBtn.style.padding = "3px 7px"; downBtn.textContent = "⬇️"; downBtn.disabled = idx === items.length - 1;
+            downBtn.addEventListener("click", () => moveArrayItem(items, idx, idx + 1, renderInfoPage, "打包項目"));
+
             const rmBtn = document.createElement("button"); rmBtn.type = "button"; rmBtn.className = "mini-btn del";
             rmBtn.style.padding = "3px 8px"; rmBtn.textContent = "移除";
             rmBtn.addEventListener("click", () => { items.splice(idx, 1); broadcastSyncState("已移除並同步"); renderInfoPage(); });
-            row.appendChild(rmBtn);
+
+            actWrap.appendChild(upBtn);
+            actWrap.appendChild(downBtn);
+            actWrap.appendChild(rmBtn);
+            row.appendChild(actWrap);
           }
           listEl.appendChild(row);
         });
@@ -2873,9 +2919,15 @@
           const editCard = document.createElement("div"); editCard.className = "contact-edit-card";
           const topBar = document.createElement("div"); topBar.className = "contact-edit-top";
           const lbl = document.createElement("span"); lbl.className = "contact-edit-label"; lbl.textContent = `聯絡人 #${cIdx + 1}`;
+          const cBtns = document.createElement("div"); cBtns.style.display = "inline-flex"; cBtns.style.gap = "4px";
+          const cUpBtn = document.createElement("button"); cUpBtn.type = "button"; cUpBtn.className = "mini-btn"; cUpBtn.style.padding = "3px 7px"; cUpBtn.textContent = "⬆️ 上移"; cUpBtn.disabled = cIdx === 0;
+          cUpBtn.addEventListener("click", () => moveArrayItem(contacts, cIdx, cIdx - 1, renderInfoPage, "聯絡人"));
+          const cDownBtn = document.createElement("button"); cDownBtn.type = "button"; cDownBtn.className = "mini-btn"; cDownBtn.style.padding = "3px 7px"; cDownBtn.textContent = "⬇️ 下移"; cDownBtn.disabled = cIdx === contacts.length - 1;
+          cDownBtn.addEventListener("click", () => moveArrayItem(contacts, cIdx, cIdx + 1, renderInfoPage, "聯絡人"));
           const delBtn = document.createElement("button"); delBtn.type = "button"; delBtn.className = "mini-btn del"; delBtn.style.padding = "3px 8px"; delBtn.textContent = "🗑️ 刪除";
           delBtn.addEventListener("click", () => { contacts.splice(cIdx, 1); broadcastSyncState("已刪除聯絡人並同步"); renderInfoPage(); });
-          topBar.appendChild(lbl); topBar.appendChild(delBtn);
+          cBtns.appendChild(cUpBtn); cBtns.appendChild(cDownBtn); cBtns.appendChild(delBtn);
+          topBar.appendChild(lbl); topBar.appendChild(cBtns);
 
           const nameIn = document.createElement("input"); nameIn.className = "edit-input"; nameIn.value = ct.name || ""; nameIn.placeholder = "聯絡對象名稱";
           nameIn.addEventListener("input", () => { ct.name = nameIn.value; publishSyncPayload({ type: "STATE_SYNC", state }); });
@@ -2933,6 +2985,24 @@
         hdrRight.appendChild(totalBadge);
 
         if (isEditing) {
+          const upTopicBtn = document.createElement("button");
+          upTopicBtn.type = "button";
+          upTopicBtn.className = "mini-btn";
+          upTopicBtn.style.padding = "4px 7px";
+          upTopicBtn.textContent = "⬆️";
+          upTopicBtn.title = "上移投票主題";
+          upTopicBtn.disabled = pIdx === 0;
+          upTopicBtn.addEventListener("click", () => moveArrayItem(state.polls, pIdx, pIdx - 1, renderInfoPage, "投票主題"));
+
+          const downTopicBtn = document.createElement("button");
+          downTopicBtn.type = "button";
+          downTopicBtn.className = "mini-btn";
+          downTopicBtn.style.padding = "4px 7px";
+          downTopicBtn.textContent = "⬇️";
+          downTopicBtn.title = "下移投票主題";
+          downTopicBtn.disabled = pIdx === state.polls.length - 1;
+          downTopicBtn.addEventListener("click", () => moveArrayItem(state.polls, pIdx, pIdx + 1, renderInfoPage, "投票主題"));
+
           const delTopicBtn = document.createElement("button");
           delTopicBtn.type = "button";
           delTopicBtn.className = "mini-btn del";
@@ -2942,6 +3012,8 @@
             broadcastSyncState("已移除投票主題並同步");
             renderInfoPage();
           });
+          hdrRight.appendChild(upTopicBtn);
+          hdrRight.appendChild(downTopicBtn);
           hdrRight.appendChild(delTopicBtn);
         }
 
@@ -3040,13 +3112,19 @@
             const oIn = document.createElement("input"); oIn.className = "edit-input"; oIn.value = opt.label || ""; oIn.placeholder = `選項 ${oIdx + 1} 名稱`;
             oIn.addEventListener("input", () => { opt.label = oIn.value; publishSyncPayload({ type: "STATE_SYNC", state }); });
 
+            const upOptBtn = document.createElement("button"); upOptBtn.type = "button"; upOptBtn.className = "mini-btn"; upOptBtn.style.padding = "6px 7px"; upOptBtn.textContent = "⬆️"; upOptBtn.title = "上移選項"; upOptBtn.disabled = oIdx === 0;
+            upOptBtn.addEventListener("click", () => moveArrayItem(options, oIdx, oIdx - 1, renderInfoPage, "投票選項"));
+
+            const downOptBtn = document.createElement("button"); downOptBtn.type = "button"; downOptBtn.className = "mini-btn"; downOptBtn.style.padding = "6px 7px"; downOptBtn.textContent = "⬇️"; downOptBtn.title = "下移選項"; downOptBtn.disabled = oIdx === options.length - 1;
+            downOptBtn.addEventListener("click", () => moveArrayItem(options, oIdx, oIdx + 1, renderInfoPage, "投票選項"));
+
             const delOptBtn = document.createElement("button"); delOptBtn.type = "button"; delOptBtn.className = "mini-btn del"; delOptBtn.textContent = "🗑️ 刪除";
             delOptBtn.addEventListener("click", () => {
               options.splice(oIdx, 1);
               broadcastSyncState(options.length === 0 ? "已刪除全部投票選項並同步" : "已刪除選項並同步");
               renderInfoPage();
             });
-            row.appendChild(oIn); row.appendChild(delOptBtn);
+            row.appendChild(oIn); row.appendChild(upOptBtn); row.appendChild(downOptBtn); row.appendChild(delOptBtn);
 
             const optPhotoBar = buildPhotoEditorBar(
               opt,
@@ -3123,10 +3201,32 @@
           if (item.textColor) bodyEl.style.color = item.textColor;
           card.appendChild(tBadge); card.appendChild(titleEl); card.appendChild(bodyEl);
         } else {
-          const tIn = document.createElement("input"); tIn.className = "edit-input"; tIn.value = item.time || ""; tIn.placeholder = "時間或分類";
-          tIn.addEventListener("input", () => { item.time = tIn.value; publishSyncPayload({ type: "STATE_SYNC", state }); });
+          const cardHeader = document.createElement("div"); cardHeader.className = "edit-card-header";
+          const orderWrap = document.createElement("div"); orderWrap.className = "edit-order-wrap";
+          const badge = document.createElement("span"); badge.className = "edit-card-badge"; badge.textContent = "📌 項目 #";
+
+          const numInput = document.createElement("input");
+          numInput.type = "number"; numInput.inputMode = "numeric"; numInput.min = "1"; numInput.max = String(list.length);
+          numInput.step = "1"; numInput.className = "edit-order-input";
+          numInput.value = String(idx + 1);
+          numInput.addEventListener("keydown", (e) => {
+            if (e.key === "Enter") { e.preventDefault(); moveArrayItemToNumber(list, idx, numInput.value, renderInfoPage, "項目"); }
+          });
+
+          const applyNumBtn = document.createElement("button");
+          applyNumBtn.type = "button"; applyNumBtn.className = "edit-order-apply-btn"; applyNumBtn.textContent = "排位";
+          applyNumBtn.addEventListener("click", () => moveArrayItemToNumber(list, idx, numInput.value, renderInfoPage, "項目"));
+
+          orderWrap.appendChild(badge); orderWrap.appendChild(numInput); orderWrap.appendChild(applyNumBtn);
+          const subHint = document.createElement("span"); subHint.className = "edit-card-sub";
+          subHint.textContent = `${item.time || "未設分類"} · ${item.title || "未命名項目"}`;
+          cardHeader.appendChild(orderWrap); cardHeader.appendChild(subHint);
+          card.appendChild(cardHeader);
+
+          const tIn = document.createElement("input"); tIn.className = "edit-input"; tIn.style.marginTop = "6px"; tIn.value = item.time || ""; tIn.placeholder = "時間或分類";
+          tIn.addEventListener("input", () => { item.time = tIn.value; subHint.textContent = `${item.time || "未設分類"} · ${item.title || "未命名項目"}`; publishSyncPayload({ type: "STATE_SYNC", state }); });
           const tiIn = document.createElement("input"); tiIn.className = "edit-input"; tiIn.style.marginTop = "6px"; tiIn.value = item.title || ""; tiIn.placeholder = "標題";
-          tiIn.addEventListener("input", () => { item.title = tiIn.value; publishSyncPayload({ type: "STATE_SYNC", state }); });
+          tiIn.addEventListener("input", () => { item.title = tiIn.value; subHint.textContent = `${item.time || "未設分類"} · ${item.title || "未命名項目"}`; publishSyncPayload({ type: "STATE_SYNC", state }); });
           const photoBar = buildPhotoEditorBar(
             item,
             item.title || "",
@@ -3137,11 +3237,21 @@
           const bIn = document.createElement("textarea"); bIn.className = "edit-textarea"; bIn.style.marginTop = "6px"; bIn.value = item.body || ""; bIn.placeholder = "詳細內容";
           bIn.addEventListener("input", () => { item.body = bIn.value; publishSyncPayload({ type: "STATE_SYNC", state }); });
 
-          const delBtn = document.createElement("button"); delBtn.className = "mini-btn del"; delBtn.style.marginTop = "6px"; delBtn.textContent = "🗑️ 刪除";
+          const acts = document.createElement("div"); acts.className = "edit-actions"; acts.style.marginTop = "6px";
+          const moveUpBtn = document.createElement("button"); moveUpBtn.type = "button"; moveUpBtn.className = "mini-btn"; moveUpBtn.textContent = "⬆️ 上移"; moveUpBtn.disabled = idx === 0;
+          moveUpBtn.addEventListener("click", () => moveArrayItem(list, idx, idx - 1, renderInfoPage, "項目"));
+
+          const moveDownBtn = document.createElement("button"); moveDownBtn.type = "button"; moveDownBtn.className = "mini-btn"; moveDownBtn.textContent = "⬇️ 下移"; moveDownBtn.disabled = idx === list.length - 1;
+          moveDownBtn.addEventListener("click", () => moveArrayItem(list, idx, idx + 1, renderInfoPage, "項目"));
+
+          const delBtn = document.createElement("button"); delBtn.type = "button"; delBtn.className = "mini-btn del"; delBtn.textContent = "🗑️ 刪除";
           delBtn.addEventListener("click", () => { list.splice(idx, 1); broadcastSyncState("已刪除並同步"); renderInfoPage(); });
+
+          acts.appendChild(moveUpBtn); acts.appendChild(moveDownBtn); acts.appendChild(delBtn);
+
           card.appendChild(tIn); card.appendChild(tiIn); card.appendChild(photoBar); card.appendChild(bIn);
           card.appendChild(buildColorPickerPanel(item, () => renderInfoPage()));
-          card.appendChild(delBtn);
+          card.appendChild(acts);
         }
         container.appendChild(card);
       });
