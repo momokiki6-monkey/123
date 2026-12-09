@@ -519,7 +519,7 @@
     .nav-dest-label { font-size: 12px; font-weight: 900; color: #065f46; }
     .nav-verify-pill {
       font-size: 10.5px; font-weight: 900; padding: 2px 7px; border-radius: 999px;
-      border: 1px solid #059669; background: #d1fae5; color: #065f46;
+      border: 1px solid #059669; background: #d1fae5; color: #064f46;
     }
     .nav-verify-pill.unverified {
       border-color: #d97706; background: #fef3c7; color: #92400e;
@@ -942,6 +942,21 @@
       "小琉球高記在地小吃": { lat: 22.3502, lng: 120.3808 }
     };
 
+    const DEFAULT_PACKING_ITEMS = [
+      "身分證／健保卡（搭船、水上活動、免稅店提貨必備）",
+      "現金（家興碳烤、小吃、部分加購項目）",
+      "泳衣／戲水衣物、海灘拖鞋與換洗衣物",
+      "防曬乳、太陽眼鏡、遮陽帽、防蚊液",
+      "行動電源、充電線、個人常備藥品與暈船藥",
+      "防水袋或手機防水套"
+    ];
+
+    const DEFAULT_CONTACTS = [
+      { name: "謐之境海景包棟民宿", role: "住宿／早餐／船票接洽", phone: "", note: "Day1 11:00 抵達白沙尾後確認" },
+      { name: "東琉線／泰富／藍白交通船", role: "東港 ⇄ 小琉球往返", phone: "", note: "須搭同一家船公司，開船前 1 小時完成免稅店結帳" },
+      { name: "緊急救援／醫療與消防", role: "島上緊急求助", phone: "119", note: "遇身體不適或海上突發狀況請立即通報" }
+    ];
+
     function normalizeGithubPhotoUrl(rawInput) {
       const s = (rawInput || "").trim();
       if (!s) return "";
@@ -1163,27 +1178,6 @@
         : ((slot && (slot.query || slot.label)) || (stop && (stop.navQuery || stop.title)) || "小琉球").trim();
       return `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(targetQuery)}`;
     }
-
-    function getActiveCoordName(item) {
-      const slots = ensureCoordSlots(item);
-      const actIdx = item.activeCoordSlot || 0;
-      return getSlotDisplayName(slots[actIdx] || slots[0], actIdx);
-    }
-
-    const DEFAULT_PACKING_ITEMS = [
-      "身分證／健保卡（搭船、水上活動、免稅店提貨必備）",
-      "現金（家興碳烤、小吃、部分加購項目）",
-      "泳衣／戲水衣物、海灘拖鞋與換洗衣物",
-      "防曬乳、太陽眼鏡、遮陽帽、防蚊液",
-      "行動電源、充電線、個人常備藥品與暈船藥",
-      "防水袋或手機防水套"
-    ];
-
-    const DEFAULT_CONTACTS = [
-      { name: "謐之境海景包棟民宿", role: "住宿／早餐／船票接洽", phone: "", note: "Day1 11:00 抵達白沙尾後確認" },
-      { name: "東琉線／泰富／藍白交通船", role: "東港 ⇄ 小琉球往返", phone: "", note: "須搭同一家船公司，開船前 1 小時完成免稅店結帳" },
-      { name: "緊急救援／醫療與消防", role: "島上緊急求助", phone: "119", note: "遇身體不適或海上突發狀況請立即通報" }
-    ];
 
     function openLightbox(src, caption = "", detail = "") {
       const imgEl = document.getElementById("lightboxImg");
@@ -1550,21 +1544,6 @@
       } catch (e) { return "dev_fallback"; }
     }
     function buildVoterKey(name) { return `${getVoterDeviceId()}::${(name || "").trim().toLowerCase()}`; }
-
-    const DEFAULT_PACKING_ITEMS = [
-      "身分證／健保卡（搭船、水上活動、免稅店提貨必備）",
-      "現金（家興碳烤、小吃、部分加購項目）",
-      "泳衣／戲水衣物、海灘拖鞋與換洗衣物",
-      "防曬乳、太陽眼鏡、遮陽帽、防蚊液",
-      "行動電源、充電線、個人常備藥品與暈船藥",
-      "防水袋或手機防水套"
-    ];
-
-    const DEFAULT_CONTACTS = [
-      { name: "謐之境海景包棟民宿", role: "住宿／早餐／船票接洽", phone: "", note: "Day1 11:00 抵達白沙尾後確認" },
-      { name: "東琉線／泰富／藍白交通船", role: "東港 ⇄ 小琉球往返", phone: "", note: "須搭同一家船公司，開船前 1 小時完成免稅店結帳" },
-      { name: "緊急救援／醫療與消防", role: "島上緊急求助", phone: "119", note: "遇身體不適或海上突發狀況請立即通報" }
-    ];
 
     const DEFAULT_DATA = {
       activeView: "day1",
