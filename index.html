@@ -165,16 +165,6 @@
     body.fullscreen-editing .map-call-split-row {
       display: none !important;
     }
-    body.fullscreen-editing .map-call-split-row.picking-map-active {
-      display: grid !important;
-      grid-template-columns: 1fr !important;
-      height: var(--map-fixed-height, 260px);
-      min-height: var(--map-fixed-height, 260px);
-      max-height: var(--map-fixed-height, 260px);
-    }
-    body.fullscreen-editing .map-call-split-row.picking-map-active .right-call-panel {
-      display: none !important;
-    }
     body.fullscreen-editing .list-box,
     body.fullscreen-editing .info-page {
       padding: 12px 12px 44px;
@@ -418,12 +408,6 @@
       box-shadow: 0 2px 6px rgba(0,0,0,0.55); margin-bottom: 3px;
     }
     .preview-pin-txt { transform: rotate(45deg); color: #ffffff; font-size: 9px; font-weight: 900; line-height: 1; }
-
-    .pick-banner {
-      position: absolute; bottom: 8px; left: 8px; right: 8px; z-index: 840;
-      background: #dc2626; color: #fff; padding: 6px 10px; border-radius: 8px; font-size: 12px; font-weight: 800; display: none; text-align: center;
-    }
-    .pick-banner.show { display: block; }
 
     .right-call-panel {
       height: 100%; padding: 6px; background: var(--bg);
@@ -741,42 +725,12 @@
     .poll-opt-edit-row .edit-input { flex: 1; padding: 6px 9px; font-size: 14px; }
 
     .edit-row { display: flex; flex-direction: column; gap: 7px; margin-top: 4px; }
-    .nav-slots-box { background: #f1f5f9; border: 1px solid #cbd5e1; border-radius: 8px; padding: 7px 8px; display: flex; flex-direction: column; gap: 6px; }
-    .coord-switch-bar { display: flex; align-items: center; gap: 5px; flex-wrap: wrap; padding: 4px 2px; }
-    .coord-switch-pill {
-      border: 1.5px solid #94a3b8; background: #ffffff; color: #0f172a;
-      border-radius: 999px; padding: 3px 9px; font-size: 11.5px; font-weight: 800; cursor: pointer;
-    }
-    .coord-switch-pill.active { background: #f59e0b; border-color: #b45309; color: #ffffff; font-weight: 900; }
-    .nav-slot-row { display: flex; align-items: center; gap: 5px; flex-wrap: wrap; background: #ffffff; border: 1px solid #e2e8f0; border-radius: 7px; padding: 5px 6px; }
-    .nav-slot-row.active-slot { border-color: #f59e0b; background: #fffbeb; }
-    .nav-slot-idx-tag { font-size: 10.5px; font-weight: 900; color: #475569; background: #e2e8f0; border-radius: 5px; padding: 2px 5px; flex-shrink: 0; }
-    .nav-slot-label-in { width: 104px; padding: 5px 7px; border: 1.5px solid #64748b; border-radius: 7px; font-size: 12.5px; font-weight: 800; background: #fff; color: #0f172a; flex-shrink: 0; }
-    .nav-slot-query-in { flex: 1 1 130px; min-width: 110px; padding: 5px 8px; border: 1.5px solid #94a3b8; border-radius: 7px; font-size: 13px; background: #fff; color: #0f172a; }
-    .geocode-lookup-btn {
-      padding: 5px 8px; border-radius: 7px; border: 1px solid #0284c7; background: #e0f2fe;
-      color: #0369a1; font-size: 11.5px; font-weight: 800; cursor: pointer; white-space: nowrap; flex-shrink: 0;
-    }
-    .gmap-search-btn {
-      padding: 5px 8px; border-radius: 7px; border: 1px solid #15803d; background: #dcfce7;
-      color: #166534; font-size: 11.5px; font-weight: 800; cursor: pointer; white-space: nowrap; flex-shrink: 0;
-    }
-    .coord-status-bar {
-      display: flex; align-items: center; justify-content: space-between; gap: 6px;
-      font-size: 11.5px; font-weight: 700; color: #334155; background: #e2e8f0;
-      padding: 5px 8px; border-radius: 6px; flex-wrap: wrap; line-height: 1.35;
-    }
-    .coord-status-bar.geocoding { background: #fef3c7; color: #92400e; }
-    .coord-status-bar.ok { background: #dcfce7; color: #166534; }
-    .coord-status-bar.err { background: #fee2e2; color: #b91c1c; }
-
     .edit-input, .edit-textarea { width: 100%; padding: 8px 10px; border: 1.5px solid #94a3b8; border-radius: 8px; font-size: 15px; background: #fff; color: #0f172a; }
     .edit-textarea { min-height: 64px; resize: vertical; }
     .edit-actions { display: flex; gap: 6px; margin-top: 4px; flex-wrap: wrap; }
     .mini-btn { padding: 6px 10px; border-radius: 7px; border: 1px solid #cbd5e1; background: #f1f5f9; font-size: 12.5px; font-weight: 700; cursor: pointer; color: #0f172a; }
     .mini-btn:disabled { cursor: not-allowed; opacity: 0.45; }
     .mini-btn.pin { background: #fef3c7; border-color: #f59e0b; color: #92400e; }
-    .mini-btn.gps { background: #e0f2fe; border-color: #0284c7; color: #0369a1; }
     .mini-btn.del { background: #fee2e2; border-color: #ef4444; color: #b91c1c; }
     .add-item-btn { width: 100%; padding: 12px; border-radius: 12px; border: 2px dashed var(--title-chip-border); background: var(--card); color: var(--title-text); font-size: 15px; font-weight: 800; cursor: pointer; margin-top: 6px; }
     .backup-bar { display: flex; gap: 8px; margin-top: 10px; }
@@ -878,7 +832,6 @@
             <button type="button" class="gmaps-open-btn" id="openGoogleNavBtn">🧭 Google 導航</button>
             <button type="button" class="map-island-corner-btn" id="fitIslandBtn" title="查看整個小琉球">🏝️ 全島</button>
           </div>
-          <div class="pick-banner" id="pickBanner">📍 點擊地圖設位置</div>
         </div>
 
         <div class="right-call-panel" id="rightCallPanel"></div>
@@ -965,23 +918,54 @@
     const LIUQIU_ISLAND_CENTER = [22.342, 120.373];
     const LIUQIU_ISLAND_ZOOM = 13;
 
+    // 依地點名稱直接定位的內建座標表（提供新地點名稱時可直接在這裡擴充或更新）
+    const NAMED_PLACE_COORDS = {
+      "東港碼頭": { lat: 22.4682, lng: 120.4472 },
+      "白沙尾觀光港": { lat: 22.3522, lng: 120.3818 },
+      "小琉球香村滷味麵食館": { lat: 22.3456, lng: 120.3782 },
+      "杉福生態廊道": { lat: 22.3418, lng: 120.3632 },
+      "肚仔坪潮間帶": { lat: 22.3432, lng: 120.3645 },
+      "小琉球謐之境": { lat: 22.3396, lng: 120.3665 },
+      "美人沙灘": { lat: 22.3492, lng: 120.3698 },
+      "望海亭": { lat: 22.3492, lng: 120.3698 },
+      "小蝌蚪起司餅": { lat: 22.3508, lng: 120.3806 },
+      "小琉球花瓶岩": { lat: 22.3536, lng: 120.3842 },
+      "家興海鮮碳烤自助吧": { lat: 22.3458, lng: 120.3752 },
+      "小琉球市區": { lat: 22.3495, lng: 120.3802 },
+      "小琉球美人洞": { lat: 22.3515, lng: 120.3712 },
+      "小琉球相思麵": { lat: 22.3422, lng: 120.3745 },
+      "小琉球百年老榕樹": { lat: 22.3338, lng: 120.3748 },
+      "厚石魚澳": { lat: 22.3268, lng: 120.3718 },
+      "小琉球海找冰": { lat: 22.3238, lng: 120.3665 },
+      "小琉球紅番石": { lat: 22.3248, lng: 120.3618 },
+      "小本愛玉 小琉球旗艦店": { lat: 22.3315, lng: 120.3622 },
+      "蛤板灣": { lat: 22.3372, lng: 120.3612 },
+      "Sea Daze Liuqiu": { lat: 22.3435, lng: 120.3642 },
+      "寶哥麻花捲旗艦店": { lat: 22.3452, lng: 120.3775 },
+      "澎坊小琉球白沙港店": { lat: 22.3518, lng: 120.3812 },
+      "禾豐手撕魷魚專賣": { lat: 22.3495, lng: 120.3802 },
+      "東港華僑市場": { lat: 22.4645, lng: 120.4452 },
+      "小琉球高記在地小吃": { lat: 22.3502, lng: 120.3808 }
+    };
+
+    function lookupCoordsByPlaceName(nameOrQuery) {
+      const q = (nameOrQuery || "").trim();
+      if (!q) return null;
+      if (NAMED_PLACE_COORDS[q]) return NAMED_PLACE_COORDS[q];
+      const cleaned = q.replace(/^\d+\.\s*/, "").replace(/屏東縣琉球鄉|小琉球/g, "").trim();
+      if (NAMED_PLACE_COORDS[cleaned]) return NAMED_PLACE_COORDS[cleaned];
+      for (const [key, pt] of Object.entries(NAMED_PLACE_COORDS)) {
+        if (q.includes(key) || key.includes(cleaned)) return pt;
+      }
+      return null;
+    }
+
     function isValidTaiwanCoord(lat, lng) {
       const nLat = Number(lat);
       const nLng = Number(lng);
       return Number.isFinite(nLat) && Number.isFinite(nLng) &&
         nLat >= 21.75 && nLat <= 25.45 &&
         nLng >= 119.25 && nLng <= 122.15;
-    }
-
-    function buildGoogleMapSearchUrl(queryText, lat = null, lng = null) {
-      if (isValidTaiwanCoord(lat, lng)) {
-        const q = (queryText || "").trim();
-        return q
-          ? `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(q + " " + Number(lat).toFixed(5) + "," + Number(lng).toFixed(5))}`
-          : `https://www.google.com/maps/search/?api=1&query=${Number(lat).toFixed(5)},${Number(lng).toFixed(5)}`;
-      }
-      const q = (queryText || "").trim() || "小琉球";
-      return `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(q)}`;
     }
 
     function computeDistanceMeters(c1, c2) {
@@ -1016,16 +1000,17 @@
 
     function ensureCoordSlots(item) {
       if (!item || typeof item !== "object") return [];
+      const namedPt = lookupCoordsByPlaceName(item.navQuery || item.title || "");
       if (!Array.isArray(item.coordSlots) || item.coordSlots.length === 0) {
         const baseLat = Number(item.lat);
         const baseLng = Number(item.lng);
         const hasBase = isValidTaiwanCoord(baseLat, baseLng);
         const primaryQuery = (item.navQuery || (Array.isArray(item.navLinks) && item.navLinks[0] && item.navLinks[0].query) || (item.title || "").replace(/^\d+\.\s*/, "")).trim();
         item.coordSlots = [{
-          label: "座標1",
+          label: primaryQuery || "座標1",
           query: primaryQuery,
-          lat: hasBase ? Number(baseLat.toFixed(5)) : null,
-          lng: hasBase ? Number(baseLng.toFixed(5)) : null
+          lat: hasBase ? Number(baseLat.toFixed(5)) : (namedPt ? namedPt.lat : null),
+          lng: hasBase ? Number(baseLng.toFixed(5)) : (namedPt ? namedPt.lng : null)
         }];
       }
       if (item.coordSlots.length > MAX_NAV_SLOTS) item.coordSlots = item.coordSlots.slice(0, MAX_NAV_SLOTS);
@@ -1038,8 +1023,14 @@
           obj.lat = Number(nLat.toFixed(5));
           obj.lng = Number(nLng.toFixed(5));
         } else {
-          obj.lat = null;
-          obj.lng = null;
+          const hit = lookupCoordsByPlaceName(obj.query || obj.label || item.navQuery || item.title);
+          if (hit) {
+            obj.lat = hit.lat;
+            obj.lng = hit.lng;
+          } else {
+            obj.lat = null;
+            obj.lng = null;
+          }
         }
         return obj;
       });
@@ -1058,8 +1049,8 @@
         item.lng = Number(Number(act.lng).toFixed(5));
       }
       if (typeof act.query === "string") {
-        item.navQuery = act.query.trim();
-        ensureNavLinks(item)[0].query = item.navQuery;
+        item.navQuery = act.query;
+        ensureNavLinks(item)[0].query = act.query;
       }
     }
 
@@ -1319,197 +1310,6 @@
       return item.navLinks;
     }
 
-    function parseNavQueryInput(rawInput) {
-      const trimmed = (rawInput || "").trim();
-      if (!trimmed) return { query: "", lat: null, lng: null };
-
-      const embed3d4d = trimmed.match(/!3d(-?\d+(?:\.\d+)?)!4d(-?\d+(?:\.\d+)?)/);
-      if (embed3d4d) {
-        const latVal = Number(embed3d4d[1]), lngVal = Number(embed3d4d[2]);
-        if (isValidTaiwanCoord(latVal, lngVal)) {
-          return { query: `${latVal.toFixed(5)}, ${lngVal.toFixed(5)}`, lat: Number(latVal.toFixed(5)), lng: Number(lngVal.toFixed(5)) };
-        }
-      }
-
-      const atCoord = trimmed.match(/@\s*(-?\d+(?:\.\d+)?)\s*,\s*(-?\d+(?:\.\d+)?)/);
-      if (atCoord) {
-        const latVal = Number(atCoord[1]), lngVal = Number(atCoord[2]);
-        if (isValidTaiwanCoord(latVal, lngVal)) {
-          return { query: `${latVal.toFixed(5)}, ${lngVal.toFixed(5)}`, lat: Number(latVal.toFixed(5)), lng: Number(lngVal.toFixed(5)) };
-        }
-      }
-
-      const queryLatLng = trimmed.match(/[?&](?:q|query|ll|center|destination)=(-?\d+(?:\.\d+)?)\s*[,%2C]\s*(-?\d+(?:\.\d+)?)/i);
-      if (queryLatLng) {
-        const latVal = Number(queryLatLng[1]), lngVal = Number(queryLatLng[2]);
-        if (isValidTaiwanCoord(latVal, lngVal)) {
-          return { query: `${latVal.toFixed(5)}, ${lngVal.toFixed(5)}`, lat: Number(latVal.toFixed(5)), lng: Number(lngVal.toFixed(5)) };
-        }
-      }
-
-      const coordMatch = trimmed.match(/^\s*(-?\d+(?:\.\d+)?)\s*[,，\s]\s*(-?\d+(?:\.\d+)?)\s*$/);
-      if (coordMatch) {
-        const latVal = Number(coordMatch[1]), lngVal = Number(coordMatch[2]);
-        if (isValidTaiwanCoord(latVal, lngVal)) {
-          return { query: `${latVal.toFixed(5)}, ${lngVal.toFixed(5)}`, lat: Number(latVal.toFixed(5)), lng: Number(lngVal.toFixed(5)) };
-        }
-      }
-
-      return { query: trimmed, lat: null, lng: null };
-    }
-
-    const geocodeTimers = {};
-
-    async function queryNominatimBestCandidate(candidateQuery) {
-      const q = (candidateQuery || "").trim().replace(/\s+/g, " ");
-      if (!q) return null;
-      try {
-        const url = `https://nominatim.openstreetmap.org/search?format=json&limit=3&addressdetails=1&countrycodes=tw&q=${encodeURIComponent(q)}`;
-        const res = await fetch(url, { headers: { "Accept-Language": "zh-TW" } });
-        if (!res.ok) return null;
-        const data = await res.json();
-        if (Array.isArray(data) && data.length > 0) {
-          for (const entry of data) {
-            const lat = Number(Number(entry.lat).toFixed(5));
-            const lng = Number(Number(entry.lon).toFixed(5));
-            if (isValidTaiwanCoord(lat, lng)) {
-              return { lat, lng, displayName: entry.display_name || q };
-            }
-          }
-        }
-      } catch (e) {}
-      return null;
-    }
-
-    async function lookupAddressCoords(queryText, stopContextTitle = "", slotLabel = "") {
-      const q = (queryText || "").trim();
-      if (!q) return null;
-
-      const googleSearchUrl = buildGoogleMapSearchUrl(q);
-      const cleanedZip = q.replace(/^\d{3,6}\s*/, "").trim();
-      const withoutSubfloor = cleanedZip.replace(/(?:地下|B\d+|一樓|二樓|三樓|四樓|\d+樓|\d+F).*$/i, "").trim();
-      const withoutHouseNum = withoutSubfloor
-        .replace(/\d+(?:-\d+)?號.*$/, "")
-        .replace(/之\d+.*$/, "")
-        .replace(/\d+巷.*$/, "")
-        .trim();
-      const areaCore = withoutHouseNum
-        .replace(/屏東縣|琉球鄉|小琉球|杉福村|肚仔坪路/g, "")
-        .trim();
-
-      const rawCandidates = [q, cleanedZip, withoutSubfloor, withoutHouseNum];
-
-      const ctxHasLiuqiu = /小琉球|琉球|杉福|肚仔坪/.test(`${q} ${stopContextTitle} ${slotLabel}`);
-      if (ctxHasLiuqiu) {
-        rawCandidates.push(`屏東縣琉球鄉 ${cleanedZip}`);
-        rawCandidates.push(`小琉球 ${cleanedZip}`);
-        if (withoutHouseNum) {
-          rawCandidates.push(`屏東縣琉球鄉 ${withoutHouseNum}`);
-          rawCandidates.push(`小琉球 ${withoutHouseNum}`);
-        }
-        if (/肚仔坪/.test(`${q} ${stopContextTitle} ${slotLabel}`)) {
-          rawCandidates.push("屏東縣琉球鄉肚仔坪");
-          rawCandidates.push("小琉球肚仔坪");
-          rawCandidates.push("屏東縣琉球鄉杉福漁港");
-        }
-        if (areaCore) {
-          rawCandidates.push(`小琉球 ${areaCore}`);
-          rawCandidates.push(`屏東縣琉球鄉 ${areaCore}`);
-        }
-      } else if (!/台灣|臺灣|縣|市|區|鄉|鎮/.test(cleanedZip)) {
-        rawCandidates.push(`${cleanedZip} 台灣`);
-        if (withoutHouseNum) rawCandidates.push(`${withoutHouseNum} 台灣`);
-      }
-
-      const candidates = [...new Set(rawCandidates.map(s => (s || "").trim()).filter(Boolean))];
-
-      for (const cand of candidates) {
-        const hit = await queryNominatimBestCandidate(cand);
-        if (hit) {
-          return { lat: hit.lat, lng: hit.lng, displayName: hit.displayName, googleUrl: googleSearchUrl };
-        }
-      }
-
-      return { lat: null, lng: null, displayName: q, googleUrl: googleSearchUrl };
-    }
-
-    function updateCoordStatusBar(statusEl, item, slotIdx, stateType, htmlOrText, isHtml = false) {
-      if (!statusEl) return;
-      const slots = ensureCoordSlots(item);
-      const sl = slots[slotIdx] || slots[0];
-      const slotName = getSlotDisplayName(sl, slotIdx);
-      const coordStr = formatCoordText(sl && sl.lat, sl && sl.lng) || "尚未設定經緯度";
-      statusEl.className = `coord-status-bar ${stateType || ""}`;
-      if (isHtml) {
-        statusEl.innerHTML = htmlOrText;
-      } else {
-        statusEl.textContent = htmlOrText || `📌 ${slotName}：${coordStr}`;
-      }
-    }
-
-    async function geocodeStopAddress(item, rawQuery, statusEl, silent = false, slotIdx = null, forcePanMap = true) {
-      const slots = ensureCoordSlots(item);
-      const targetSlotIdx = (typeof slotIdx === "number" && slots[slotIdx]) ? slotIdx : (item.activeCoordSlot || 0);
-      const targetSlot = slots[targetSlotIdx];
-      const trimmed = ((rawQuery !== undefined && rawQuery !== null ? rawQuery : (targetSlot && targetSlot.query)) || "").trim();
-      if (!trimmed) {
-        if (!silent) showToast("請先輸入定位名稱、位址或經緯度");
-        return false;
-      }
-
-      const slotName = getSlotDisplayName(targetSlot, targetSlotIdx);
-      const parsed = parseNavQueryInput(trimmed);
-      if (parsed.lat !== null && parsed.lng !== null) {
-        targetSlot.lat = parsed.lat;
-        targetSlot.lng = parsed.lng;
-        targetSlot.query = parsed.query;
-        item.activeCoordSlot = targetSlotIdx;
-        syncActiveCoordSlotToStop(item);
-        broadcastSyncState(!silent ? `✅ 「${slotName}」已更新座標：${parsed.lat}, ${parsed.lng}` : "");
-        updateCoordStatusBar(statusEl, item, targetSlotIdx, "ok", `✅ 「${slotName}」座標：${parsed.lat}, ${parsed.lng}`);
-        renderMap(forcePanMap);
-        return true;
-      }
-
-      updateCoordStatusBar(statusEl, item, targetSlotIdx, "geocoding", `⏳ 正在查詢「${slotName}（${trimmed}）」...`);
-
-      const found = await lookupAddressCoords(trimmed, item.title || "", slotName);
-      if (found && isValidTaiwanCoord(found.lat, found.lng)) {
-        targetSlot.lat = found.lat;
-        targetSlot.lng = found.lng;
-        targetSlot.query = trimmed;
-        item.activeCoordSlot = targetSlotIdx;
-        syncActiveCoordSlotToStop(item);
-        broadcastSyncState(!silent ? `✅ 「${slotName}」已定位：${found.lat}, ${found.lng}` : "");
-        updateCoordStatusBar(
-          statusEl,
-          item,
-          targetSlotIdx,
-          "ok",
-          `✅ 「${slotName}」：${found.lat}, ${found.lng} · <a href="${found.googleUrl}" target="_blank" rel="noopener" style="color:#0369a1;font-weight:900;">Google 地圖 ↗</a>`,
-          true
-        );
-        renderMap(forcePanMap);
-        return true;
-      } else {
-        const gUrl = (found && found.googleUrl) || buildGoogleMapSearchUrl(trimmed);
-        const curSlotCoord = formatCoordText(targetSlot.lat, targetSlot.lng) || "尚未設定經緯度";
-        updateCoordStatusBar(
-          statusEl,
-          item,
-          targetSlotIdx,
-          "err",
-          `⚠️ 自動查無「${trimmed}」（${slotName}目前：${curSlotCoord}）· <a href="${gUrl}" target="_blank" rel="noopener" style="color:#b91c1c;font-weight:900;">開 Google 地圖查座標 ↗</a>`,
-          true
-        );
-        if (!silent) {
-          window.open(gUrl, "_blank", "noopener");
-          showToast("已開 Google 地圖搜尋，複製座標或網址貼回即可定位");
-        }
-        return false;
-      }
-    }
-
     function parseTimeRangeMinutes(timeStr) {
       if (!timeStr || typeof timeStr !== "string") return null;
       const matches = [...timeStr.matchAll(/(\d{1,2})\s*[:：]\s*(\d{2})/g)];
@@ -1634,36 +1434,6 @@
       }
     }
 
-    function fillCurrentGpsIntoStop(item, qIn, statusEl) {
-      if (!navigator.geolocation) { showToast("此裝置不支援 GPS 定位"); return; }
-      const slots = ensureCoordSlots(item);
-      const targetSlotIdx = item.activeCoordSlot || 0;
-      const targetSlot = slots[targetSlotIdx] || slots[0];
-      const slotName = getSlotDisplayName(targetSlot, targetSlotIdx);
-
-      updateCoordStatusBar(statusEl, item, targetSlotIdx, "geocoding", `📡 正在抓取「${slotName}」目前 GPS 座標...`);
-      showToast(`📡 正在抓取「${slotName}」目前位置座標...`);
-      navigator.geolocation.getCurrentPosition(
-        (pos) => {
-          const lat = Number(pos.coords.latitude.toFixed(5));
-          const lng = Number(pos.coords.longitude.toFixed(5));
-          const coordStr = `${lat}, ${lng}`;
-          targetSlot.lat = lat; targetSlot.lng = lng; targetSlot.query = coordStr;
-          syncActiveCoordSlotToStop(item);
-          if (qIn) qIn.value = coordStr;
-          broadcastSyncState(`✅ 「${slotName}」已填入座標：${coordStr}`);
-          updateCoordStatusBar(statusEl, item, targetSlotIdx, "ok", `✅ 已填入「${slotName}」：${coordStr}`);
-          renderMap(true);
-        },
-        (err) => {
-          const msg = (err && err.code === 1) ? "請開啟瀏覽器定位權限" : "定位失敗，請移至空曠處再試";
-          updateCoordStatusBar(statusEl, item, targetSlotIdx, "err", `❌ ${msg}`);
-          showToast(`❌ ${msg}`);
-        },
-        { enableHighAccuracy: true, timeout: 12000, maximumAge: 0 }
-      );
-    }
-
     function getSavedVoterName() { try { return (localStorage.getItem(VOTER_NAME_KEY) || "").trim(); } catch (e) { return ""; } }
     function setSavedVoterName(name) { try { localStorage.setItem(VOTER_NAME_KEY, (name || "").trim()); } catch (e) {} }
     function getVoterDeviceId() {
@@ -1726,10 +1496,10 @@
         { phase: "行前準備與抵島接洽（10:00 – 11:30）", time: "10:00", group: "", title: "1. 【東港】電話預訂小蝌蚪起司餅（14:00 取）", image: "", navQuery: "東港碼頭", navLinks: [{ label: "導航", query: "東港碼頭" }], note: "撥打電話預訂小蝌蚪起司餅，預約下午 14:00 取貨。", lat: 22.4682, lng: 120.4472, titleFont: "", titleAlign: "left" },
         { phase: "", time: "11:00－11:30", group: "", title: "2. 抵達白沙尾觀光港：接洽車行與民宿", image: "", navQuery: "白沙尾觀光港", navLinks: [{ label: "導航", query: "白沙尾觀光港" }], note: "與車行接洽載行李、領取機車共 9 台，並向民宿確認水上活動與晚餐訂位。", lat: 22.3522, lng: 120.3818, titleFont: "", titleAlign: "left" },
         { phase: "第一階段：全員共同行動（12:00 – 14:15）", time: "12:00－12:45", group: "", title: "3. 小琉球香村滷味麵食館", image: "", navQuery: "小琉球香村滷味麵食館", navLinks: [{ label: "導航", query: "小琉球香村滷味麵食館" }], note: "午餐時間（45分鐘），12:45 準時出發。", lat: 22.3456, lng: 120.3782, titleFont: "", titleAlign: "left" },
-        { phase: "", time: "12:50－13:10", group: "", title: "4. 杉福生態廊道（肚仔坪路61-5號）", image: "", navQuery: "屏東縣琉球鄉杉福村肚仔坪路61-5號", navLinks: [{ label: "導航", query: "屏東縣琉球鄉杉福村肚仔坪路61-5號" }], coordSlots: [{ label: "座標1", query: "屏東縣琉球鄉杉福村肚仔坪路61-5號", lat: 22.3418, lng: 120.3632 }, { label: "座標2", query: "肚仔坪潮間帶", lat: 22.3432, lng: 120.3645 }], activeCoordSlot: 0, note: "地址：屏東縣琉球鄉杉福村肚仔坪路61-5號；外帶鯛魚燒、生態廊道拍照（停留約20分鐘）。", lat: 22.3418, lng: 120.3632, titleFont: "", titleAlign: "left" },
+        { phase: "", time: "12:50－13:10", group: "", title: "4. 杉福生態廊道（肚仔坪路61-5號）", image: "", navQuery: "杉福生態廊道", navLinks: [{ label: "導航", query: "杉福生態廊道" }], coordSlots: [{ label: "杉福生態廊道", query: "杉福生態廊道", lat: 22.3418, lng: 120.3632 }, { label: "肚仔坪潮間帶", query: "肚仔坪潮間帶", lat: 22.3432, lng: 120.3645 }], activeCoordSlot: 0, note: "地址：屏東縣琉球鄉杉福村肚仔坪路61-5號；外帶鯛魚燒、生態廊道拍照（停留約20分鐘）。", lat: 22.3418, lng: 120.3632, titleFont: "", titleAlign: "left" },
         { phase: "", time: "13:10－13:25", group: "", title: "5. 回「謐之境」民宿放行李＆換裝", image: "", navQuery: "小琉球謐之境", navLinks: [{ label: "導航", query: "小琉球謐之境" }], note: "12位獨木舟夥伴優先換裝、全員上廁所拿證件。", lat: 22.3396, lng: 120.3665, titleFont: "", titleAlign: "left" },
-        { phase: "", time: "13:30－13:50", group: "", title: "6. 美人沙灘 ＆ 望海亭", image: "", navQuery: "小琉球望海亭", navLinks: [{ label: "導航", query: "小琉球望海亭" }], note: "找海龜拍照，13:50 準時離開。", lat: 22.3492, lng: 120.3698, titleFont: "", titleAlign: "left" },
-        { phase: "", time: "14:00－14:15", group: "", title: "7. 小蝌蚪起司餅（14:00 取餐）", image: "", navQuery: "小琉球起司餅", navLinks: [{ label: "導航", query: "小琉球起司餅" }], note: "領取預訂的小蝌蚪起司餅，隨後前往水上活動集合點。", lat: 22.3508, lng: 120.3806, titleFont: "", titleAlign: "left" },
+        { phase: "", time: "13:30－13:50", group: "", title: "6. 美人沙灘 ＆ 望海亭", image: "", navQuery: "望海亭", navLinks: [{ label: "導航", query: "望海亭" }], note: "找海龜拍照，13:50 準時離開。", lat: 22.3492, lng: 120.3698, titleFont: "", titleAlign: "left" },
+        { phase: "", time: "14:00－14:15", group: "", title: "7. 小蝌蚪起司餅（14:00 取餐）", image: "", navQuery: "小蝌蚪起司餅", navLinks: [{ label: "導航", query: "小蝌蚪起司餅" }], note: "領取預訂的小蝌蚪起司餅，隨後前往水上活動集合點。", lat: 22.3508, lng: 120.3806, titleFont: "", titleAlign: "left" },
         { phase: "第二階段：14:15 水上活動兩批分流", time: "14:20－15:10", group: "A", title: "8. 🚤 A組：玻璃船（5人｜14:30航班）", image: "", navQuery: "白沙尾觀光港", navLinks: [{ label: "導航", query: "白沙尾觀光港" }], note: "14:20 白沙觀光碼頭 15 號攤位報到（必帶證件），14:30 出海。", lat: 22.3522, lng: 120.3818, titleFont: "", titleAlign: "left" },
         { phase: "", time: "14:30－16:30", group: "B", title: "9. 🛶 B組：獨木舟（12人｜15:00場次）", image: "", navQuery: "小琉球花瓶岩", navLinks: [{ label: "導航", query: "小琉球花瓶岩" }], note: "14:30 報到著裝，15:00 下水 ➔ 16:30 上岸。", lat: 22.3536, lng: 120.3842, titleFont: "", titleAlign: "left" },
         { phase: "", time: "15:15－16:45", group: "AB", title: "10. 🚤 A組花瓶岩／夯香魚／龍蝦洞／琉冰 ＆ 🛶 B組上岸會合", image: "", navQuery: "小琉球花瓶岩", navLinks: [{ label: "導航", query: "小琉球花瓶岩" }], note: "A組東岸吃喝拍照，B組 16:30 上岸後可同行或回民宿休息。", lat: 22.3554, lng: 120.3812, titleFont: "", titleAlign: "left" },
@@ -1774,7 +1544,6 @@
     let editSnapshot = null;
     let isUnlocked = false;
     let pendingAction = null;
-    let pickingIndex = null;
     let selectedCardIndexMap = { day1: null, day2: null, day3A: null, day3B: null };
     let onlineViewersList = [];
     let map, markersLayer;
@@ -2044,7 +1813,7 @@
     }
 
     function resolveStopCoords(stop, scheduleKey = "", stopIdx = 0) {
-      if (!stop) return null;
+      if (!stop) return { lat: LIUQIU_ISLAND_CENTER[0], lng: LIUQIU_ISLAND_CENTER[1] };
       const slots = ensureCoordSlots(stop);
       const actSlot = slots[stop.activeCoordSlot] || slots[0];
       if (actSlot) {
@@ -2054,24 +1823,17 @@
           stop.lat = sLat; stop.lng = sLng;
           return { lat: sLat, lng: sLng };
         }
-        const pSlot = parseNavQueryInput(actSlot.query);
-        if (pSlot.lat !== null && pSlot.lng !== null && isValidTaiwanCoord(pSlot.lat, pSlot.lng)) {
-          actSlot.lat = pSlot.lat; actSlot.lng = pSlot.lng;
-          stop.lat = pSlot.lat; stop.lng = pSlot.lng;
-          return { lat: pSlot.lat, lng: pSlot.lng };
-        }
       }
       const rawLat = parseFloat(stop.lat);
       const rawLng = parseFloat(stop.lng);
       if (isValidTaiwanCoord(rawLat, rawLng)) return { lat: rawLat, lng: rawLng };
-      const qCandidates = [stop.navQuery, Array.isArray(stop.navLinks) && stop.navLinks[0] ? stop.navLinks[0].query : ""];
-      for (const q of qCandidates) {
-        const parsed = parseNavQueryInput(q);
-        if (parsed.lat !== null && parsed.lng !== null && isValidTaiwanCoord(parsed.lat, parsed.lng)) {
-          stop.lat = parsed.lat; stop.lng = parsed.lng;
-          return { lat: parsed.lat, lng: parsed.lng };
-        }
+
+      const namedHit = lookupCoordsByPlaceName(stop.navQuery || stop.title || "");
+      if (namedHit && isValidTaiwanCoord(namedHit.lat, namedHit.lng)) {
+        stop.lat = namedHit.lat; stop.lng = namedHit.lng;
+        return { lat: namedHit.lat, lng: namedHit.lng };
       }
+
       const cleanTitle = (stop.title || "").replace(/^\d+\.\s*/, "").trim();
       const defList = (scheduleKey && Array.isArray(DEFAULT_DATA[scheduleKey])) ? DEFAULT_DATA[scheduleKey] : [];
       const matchedDef = defList.find(d => (d.title || "").replace(/^\d+\.\s*/, "").trim() === cleanTitle) || defList[stopIdx];
@@ -2088,26 +1850,6 @@
       L.tileLayer("https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png", { maxZoom: 19 }).addTo(map);
       markersLayer = L.layerGroup().addTo(map);
       enableFreeMapInteraction();
-
-      map.on("click", (e) => {
-        if (pickingIndex === null) return;
-        const key = getActiveScheduleKey();
-        if (!key) return;
-        const targetItem = state[key][pickingIndex];
-        const latVal = Number(e.latlng.lat.toFixed(5)), lngVal = Number(e.latlng.lng.toFixed(5));
-        const slots = ensureCoordSlots(targetItem);
-        const slotIdx = targetItem.activeCoordSlot || 0;
-        const targetSlot = slots[slotIdx] || slots[0];
-        if (targetSlot) {
-          targetSlot.label = getSlotDisplayName(targetSlot, slotIdx);
-          targetSlot.lat = latVal; targetSlot.lng = lngVal; targetSlot.query = `${latVal}, ${lngVal}`;
-        }
-        syncActiveCoordSlotToStop(targetItem);
-        pickingIndex = null;
-        document.getElementById("pickBanner").classList.remove("show");
-        broadcastSyncState(`已更新「${getActiveCoordName(targetItem)}」位置並同步`);
-        renderAll();
-      });
     }
 
     function renderRightCallPanel() {
@@ -2251,7 +1993,7 @@
       }
 
       if (Number.isFinite(lat) && Number.isFinite(lng)) {
-        const isPreviewPin = Boolean(info && info.hasPreview && pickingIndex === null);
+        const isPreviewPin = Boolean(info && info.hasPreview);
         const pinPrefix = isPreviewPin ? "預覽" : "當前";
         const pinLabelText = curCoordName ? `${pinPrefix}｜${curCoordName}` : `${pinPrefix}｜${curTitle}`;
         const pinClassWrap = isPreviewPin ? "preview-pin-wrap" : "cur-pin-wrap";
@@ -2278,6 +2020,7 @@
       if (!chipsOverlay || !targetStop) return;
       chipsOverlay.innerHTML = "";
       const coordSlots = ensureCoordSlots(targetStop);
+      if (coordSlots.length <= 1) return;
       coordSlots.forEach((sl, sIdx) => {
         const chip = document.createElement("button");
         chip.type = "button";
@@ -2295,21 +2038,14 @@
             map.setView([nextPt.lat, nextPt.lng], Math.max(map.getZoom() || 14, 14), { animate: true });
           }
           broadcastSyncState(`已切換至「${slotDisplayName}」`);
-          renderMap(true);
-          if (isEditing && window._activeEditCoordSync) {
-            window._activeEditCoordSync(targetStop, activeIdx);
-          }
+          renderMap();
         });
         chipsOverlay.appendChild(chip);
       });
     }
 
-    function renderMap(forcePan = false) {
+    function renderMap() {
       applyFixedMapHeight(state.mapHeight, false);
-
-      const splitRowEl = document.getElementById("mapCallSplitRow");
-      if (splitRowEl) splitRowEl.classList.toggle("picking-map-active", pickingIndex !== null);
-
       renderRightCallPanel();
 
       const info = getScheduleSelectionInfo();
@@ -2320,7 +2056,7 @@
       ensureLeafletMapInitialized();
       enableFreeMapInteraction();
 
-      const activeIdx = pickingIndex !== null ? pickingIndex : info.mapTargetIdx;
+      const activeIdx = info.mapTargetIdx;
       const targetStop = info.list[activeIdx] || info.mapTargetStop;
       ensureCoordSlots(targetStop);
 
@@ -2349,13 +2085,9 @@
       }
 
       renderMapMarkers(info, targetStop, curCoords, nextStop, nextCoords);
-      if (curCoords && Number.isFinite(curCoords.lat) && Number.isFinite(curCoords.lng)) {
-        if (!hasCenteredOnce) {
-          map.setView([curCoords.lat, curCoords.lng], 14, { animate: false });
-          hasCenteredOnce = true;
-        } else if (forcePan) {
-          map.setView([curCoords.lat, curCoords.lng], Math.max(map.getZoom() || 14, 14), { animate: true });
-        }
+      if (!hasCenteredOnce && curCoords && Number.isFinite(curCoords.lat) && Number.isFinite(curCoords.lng)) {
+        map.setView([curCoords.lat, curCoords.lng], 14, { animate: false });
+        hasCenteredOnce = true;
       }
       setTimeout(() => {
         if (map) {
@@ -2409,7 +2141,6 @@
       const curItem = list[state.currentIndex[key] || 0] || null;
       const selIdx = selectedCardIndexMap[key];
       const selItem = (selIdx !== null && selIdx !== undefined) ? list[selIdx] : null;
-      const pickItem = (pickingIndex !== null && pickingIndex !== undefined) ? list[pickingIndex] : null;
 
       orderedEntries.forEach((entry, newIdx) => {
         delete entry.item._editOrderNum;
@@ -2424,10 +2155,6 @@
       if (selItem) {
         const foundSel = list.indexOf(selItem);
         selectedCardIndexMap[key] = foundSel >= 0 ? foundSel : null;
-      }
-      if (pickItem) {
-        const foundPick = list.indexOf(pickItem);
-        pickingIndex = foundPick >= 0 ? foundPick : null;
       }
     }
 
@@ -2447,7 +2174,6 @@
       const curItem = list[state.currentIndex[key] || 0] || null;
       const selIdx = selectedCardIndexMap[key];
       const selItem = (selIdx !== null && selIdx !== undefined) ? list[selIdx] : null;
-      const pickItem = (pickingIndex !== null && pickingIndex !== undefined) ? list[pickingIndex] : null;
 
       const [moved] = list.splice(fromIdx, 1);
       list.splice(toIdx, 0, moved);
@@ -2459,7 +2185,6 @@
 
       if (curItem) { const foundCur = list.indexOf(curItem); state.currentIndex[key] = foundCur >= 0 ? foundCur : 0; }
       if (selItem) { const foundSel = list.indexOf(selItem); selectedCardIndexMap[key] = foundSel >= 0 ? foundSel : null; }
-      if (pickItem) { const foundPick = list.indexOf(pickItem); pickingIndex = foundPick >= 0 ? foundPick : null; }
 
       broadcastSyncState(`🔢 已將地點卡移至 #${clampedNum} 並同步`);
       renderScheduleList(); renderMap();
@@ -2493,9 +2218,6 @@
 
       if (selectedCardIndexMap[key] === fromIdx) selectedCardIndexMap[key] = toIdx;
       else if (selectedCardIndexMap[key] === toIdx) selectedCardIndexMap[key] = fromIdx;
-
-      if (pickingIndex === fromIdx) pickingIndex = toIdx;
-      else if (pickingIndex === toIdx) pickingIndex = fromIdx;
 
       broadcastSyncState(toIdx < fromIdx ? "⬆️ 已上移並同步" : "⬇️ 已下移並同步");
       renderScheduleList(); renderMap();
@@ -2582,7 +2304,6 @@
       const container = document.getElementById("scheduleListContainer");
       const prevScroll = container.scrollTop;
       container.innerHTML = "";
-      window._activeEditCoordSync = null;
       const key = getActiveScheduleKey();
       if (!key) return;
 
@@ -2724,237 +2445,23 @@
           const titleIn = document.createElement("input"); titleIn.className = "edit-input"; titleIn.value = item.title || ""; titleIn.placeholder = "目的地名稱";
           titleIn.addEventListener("input", () => {
             item.title = titleIn.value;
+            const hit = lookupCoordsByPlaceName(item.title);
+            if (hit) {
+              item.lat = hit.lat;
+              item.lng = hit.lng;
+              const slots = ensureCoordSlots(item);
+              const act = slots[item.activeCoordSlot] || slots[0];
+              if (act) {
+                act.label = item.title.replace(/^\d+\.\s*/, "").trim();
+                act.query = act.label;
+                act.lat = hit.lat;
+                act.lng = hit.lng;
+              }
+              renderMap();
+            }
             subHint.textContent = `${item.time || "未設時間"} · ${(item.title || "未命名地點").replace(/^\d+\.\s*/, "")}`;
             broadcastSyncState(""); renderRightCallPanel();
           });
-
-          const coordStatus = document.createElement("div"); coordStatus.className = "coord-status-bar";
-          const coordSlots = ensureCoordSlots(item);
-          const initSlotIdx = item.activeCoordSlot || 0;
-          const curSlot = coordSlots[initSlotIdx] || coordSlots[0];
-          const initCoordStr = formatCoordText(curSlot.lat, curSlot.lng) || "尚未設定經緯度";
-          coordStatus.innerHTML = `<span>📌 ${getSlotDisplayName(curSlot, initSlotIdx)}：${initCoordStr}</span><a href="${buildGoogleMapSearchUrl(curSlot.query || item.title, curSlot.lat, curSlot.lng)}" target="_blank" rel="noopener" style="color:#0369a1;font-weight:900;">Google 搜尋 ↗</a>`;
-
-          const coordBox = document.createElement("div"); coordBox.className = "nav-slots-box";
-          const slotHeader = document.createElement("div");
-          slotHeader.style.cssText = "display:flex;align-items:center;justify-content:space-between;gap:6px;flex-wrap:wrap;";
-          const slotTitle = document.createElement("span");
-          slotTitle.style.cssText = "font-size:11.5px;font-weight:900;color:#0f172a;";
-          slotTitle.textContent = `🗺️ 多座標名稱與位址（${coordSlots.length}/${MAX_NAV_SLOTS} 組，改名稱與位址立即同步）`;
-          slotHeader.appendChild(slotTitle);
-
-          if (coordSlots.length < MAX_NAV_SLOTS) {
-            const addSlotBtn = document.createElement("button");
-            addSlotBtn.type = "button"; addSlotBtn.className = "geocode-lookup-btn"; addSlotBtn.textContent = "＋ 新增座標";
-            addSlotBtn.addEventListener("click", (e) => {
-              e.stopPropagation();
-              const freshSlots = ensureCoordSlots(item);
-              if (freshSlots.length >= MAX_NAV_SLOTS) return;
-              const nextNum = freshSlots.length + 1;
-              freshSlots.push({ label: `座標${nextNum}`, query: "", lat: item.lat || 22.342, lng: item.lng || 120.373 });
-              item.activeCoordSlot = freshSlots.length - 1;
-              syncActiveCoordSlotToStop(item);
-              broadcastSyncState(`已新增「座標${nextNum}」`);
-              renderScheduleList(); renderMap(true);
-            });
-            slotHeader.appendChild(addSlotBtn);
-          }
-          coordBox.appendChild(slotHeader);
-
-          const quickSwitchBar = document.createElement("div");
-          quickSwitchBar.className = "coord-switch-bar";
-          const switchPillRefs = [];
-
-          let activeQueryInput = null;
-          const slotRowRefs = [];
-
-          const syncSlotVisuals = (sIdx, shouldCenterMap = false, showSwitchToast = false) => {
-            const freshSlots = ensureCoordSlots(item);
-            if (!freshSlots[sIdx]) return;
-            item.activeCoordSlot = sIdx;
-            syncActiveCoordSlotToStop(item);
-
-            slotRowRefs.forEach((refObj, rIdx) => {
-              const isNowActive = rIdx === sIdx;
-              refObj.row.classList.toggle("active-slot", isNowActive);
-              refObj.selBtn.classList.toggle("active", isNowActive);
-              refObj.selBtn.textContent = isNowActive ? "顯示中" : "切換";
-              if (isNowActive) activeQueryInput = refObj.qIn;
-            });
-
-            switchPillRefs.forEach((pBtn, rIdx) => {
-              const isNowActive = rIdx === sIdx;
-              const slObj = freshSlots[rIdx];
-              pBtn.classList.toggle("active", isNowActive);
-              pBtn.textContent = (isNowActive ? "📍 " : "") + getSlotDisplayName(slObj, rIdx);
-            });
-
-            const targetSl = freshSlots[sIdx];
-            const liveName = getSlotDisplayName(targetSl, sIdx);
-            const cText = formatCoordText(targetSl.lat, targetSl.lng) || "尚未設定經緯度";
-            updateCoordStatusBar(
-              coordStatus,
-              item,
-              sIdx,
-              isValidTaiwanCoord(targetSl.lat, targetSl.lng) ? "ok" : "",
-              `<span>📌 ${liveName}：${cText}</span><a href="${buildGoogleMapSearchUrl(targetSl.query || item.title, targetSl.lat, targetSl.lng)}" target="_blank" rel="noopener" style="color:#0369a1;font-weight:900;">Google 搜尋 ↗</a>`,
-              true
-            );
-
-            selectedCardIndexMap[key] = idx;
-            const nextPt = resolveStopCoords(item, key, idx);
-            if (shouldCenterMap && map && nextPt && isValidTaiwanCoord(nextPt.lat, nextPt.lng)) {
-              map.setView([nextPt.lat, nextPt.lng], Math.max(map.getZoom() || 14, 14), { animate: true });
-            }
-            broadcastSyncState("");
-            renderMap(shouldCenterMap);
-            if (showSwitchToast) showToast(`🗺️ 已切換至「${liveName}」`);
-          };
-
-          window._activeEditCoordSync = (syncedItem, syncedIdx) => {
-            if (syncedItem === item && syncedIdx === idx) {
-              syncSlotVisuals(item.activeCoordSlot || 0, false, false);
-            }
-          };
-
-          coordSlots.forEach((slot, sIdx) => {
-            const pillBtn = document.createElement("button");
-            pillBtn.type = "button";
-            const isSlotActive = sIdx === item.activeCoordSlot;
-            pillBtn.className = "coord-switch-pill" + (isSlotActive ? " active" : "");
-            pillBtn.textContent = (isSlotActive ? "📍 " : "") + getSlotDisplayName(slot, sIdx);
-            pillBtn.addEventListener("click", (e) => {
-              e.stopPropagation();
-              syncSlotVisuals(sIdx, true, true);
-            });
-            switchPillRefs.push(pillBtn);
-            quickSwitchBar.appendChild(pillBtn);
-          });
-          coordBox.appendChild(quickSwitchBar);
-
-          coordSlots.forEach((slot, sIdx) => {
-            const isSlotActive = sIdx === item.activeCoordSlot;
-            const sRow = document.createElement("div");
-            sRow.className = "nav-slot-row" + (isSlotActive ? " active-slot" : "");
-
-            const idxTag = document.createElement("span"); idxTag.className = "nav-slot-idx-tag"; idxTag.textContent = `#${sIdx + 1}`;
-            const selRadioBtn = document.createElement("button");
-            selRadioBtn.type = "button"; selRadioBtn.className = "coord-slot-chip" + (isSlotActive ? " active" : "");
-            selRadioBtn.textContent = isSlotActive ? "顯示中" : "切換";
-            selRadioBtn.addEventListener("click", (e) => {
-              e.stopPropagation();
-              syncSlotVisuals(sIdx, true, true);
-            });
-
-            const lblIn = document.createElement("input");
-            lblIn.type = "text";
-            lblIn.className = "nav-slot-label-in";
-            lblIn.value = typeof slot.label === "string" ? slot.label : `座標${sIdx + 1}`;
-            lblIn.placeholder = `定位名稱${sIdx + 1}`;
-            lblIn.addEventListener("click", (e) => e.stopPropagation());
-            lblIn.addEventListener("focus", () => {
-              syncSlotVisuals(sIdx, false, false);
-            });
-            const handleLabelChange = () => {
-              slot.label = lblIn.value;
-              item.activeCoordSlot = sIdx;
-              syncActiveCoordSlotToStop(item);
-              const liveName = getSlotDisplayName(slot, sIdx);
-              if (switchPillRefs[sIdx]) {
-                switchPillRefs[sIdx].textContent = (item.activeCoordSlot === sIdx ? "📍 " : "") + liveName;
-              }
-              const cText = formatCoordText(slot.lat, slot.lng) || "尚未設定經緯度";
-              updateCoordStatusBar(
-                coordStatus,
-                item,
-                sIdx,
-                isValidTaiwanCoord(slot.lat, slot.lng) ? "ok" : "",
-                `<span>📌 ${liveName}：${cText}</span><a href="${buildGoogleMapSearchUrl(slot.query || item.title, slot.lat, slot.lng)}" target="_blank" rel="noopener" style="color:#0369a1;font-weight:900;">Google 搜尋 ↗</a>`,
-                true
-              );
-              broadcastSyncState("");
-              renderMap(false);
-            };
-            lblIn.addEventListener("input", handleLabelChange);
-            lblIn.addEventListener("change", handleLabelChange);
-
-            const qIn = document.createElement("input");
-            qIn.type = "text";
-            qIn.className = "nav-slot-query-in";
-            qIn.value = slot.query || formatCoordText(slot.lat, slot.lng) || "";
-            qIn.placeholder = "輸入地名、位址、座標或 Google 網址";
-            if (isSlotActive) activeQueryInput = qIn;
-            qIn.addEventListener("click", (e) => e.stopPropagation());
-            qIn.addEventListener("focus", () => syncSlotVisuals(sIdx, false, false));
-            qIn.addEventListener("input", () => {
-              const parsed = parseNavQueryInput(qIn.value);
-              slot.query = qIn.value; item.activeCoordSlot = sIdx; activeQueryInput = qIn;
-              item.navQuery = qIn.value.trim(); ensureNavLinks(item)[0].query = item.navQuery;
-              const liveName = getSlotDisplayName(slot, sIdx);
-              if (parsed.lat !== null && parsed.lng !== null) {
-                slot.lat = parsed.lat; slot.lng = parsed.lng; item.lat = parsed.lat; item.lng = parsed.lng;
-                updateCoordStatusBar(coordStatus, item, sIdx, "ok", `✅ 「${liveName}」座標：${parsed.lat}, ${parsed.lng}`);
-                renderMap(true);
-              } else {
-                const timerKey = `${key}_${idx}_slot_${sIdx}`;
-                clearTimeout(geocodeTimers[timerKey]);
-                const qTrim = qIn.value.trim();
-                if (qTrim.length >= 2) {
-                  updateCoordStatusBar(coordStatus, item, sIdx, "geocoding", `⏳ 正在定位「${liveName}（${qTrim}）」...`);
-                  geocodeTimers[timerKey] = setTimeout(() => geocodeStopAddress(item, qTrim, coordStatus, true, sIdx, true), 550);
-                }
-              }
-              broadcastSyncState("");
-            });
-            qIn.addEventListener("keydown", (e) => {
-              if (e.key === "Enter") {
-                e.preventDefault();
-                clearTimeout(geocodeTimers[`${key}_${idx}_slot_${sIdx}`]);
-                syncSlotVisuals(sIdx, false, false);
-                geocodeStopAddress(item, qIn.value, coordStatus, false, sIdx, true);
-              }
-            });
-
-            const lookupBtn = document.createElement("button");
-            lookupBtn.type = "button"; lookupBtn.className = "geocode-lookup-btn"; lookupBtn.textContent = "🔍 定位";
-            lookupBtn.addEventListener("click", async (e) => {
-              e.stopPropagation();
-              clearTimeout(geocodeTimers[`${key}_${idx}_slot_${sIdx}`]);
-              syncSlotVisuals(sIdx, false, false);
-              await geocodeStopAddress(item, qIn.value, coordStatus, false, sIdx, true);
-            });
-
-            const gmapBtn = document.createElement("button");
-            gmapBtn.type = "button"; gmapBtn.className = "gmap-search-btn"; gmapBtn.textContent = "🌐 Google";
-            gmapBtn.title = "開啟 Google 地圖搜尋此位址／名稱";
-            gmapBtn.addEventListener("click", (e) => {
-              e.stopPropagation();
-              syncSlotVisuals(sIdx, false, false);
-              const searchVal = (qIn.value || lblIn.value || item.title || "").trim();
-              const url = buildGoogleMapSearchUrl(searchVal, slot.lat, slot.lng);
-              window.open(url, "_blank", "noopener");
-              showToast(`🌐 已開啟 Google 地圖搜尋「${searchVal}」`);
-            });
-
-            slotRowRefs.push({ row: sRow, selBtn: selRadioBtn, lblIn, qIn });
-            sRow.appendChild(idxTag); sRow.appendChild(selRadioBtn); sRow.appendChild(lblIn); sRow.appendChild(qIn); sRow.appendChild(lookupBtn); sRow.appendChild(gmapBtn);
-
-            if (coordSlots.length > 1) {
-              const delSlotBtn = document.createElement("button");
-              delSlotBtn.type = "button"; delSlotBtn.className = "mini-btn del"; delSlotBtn.style.padding = "4px 7px"; delSlotBtn.textContent = "✕";
-              delSlotBtn.addEventListener("click", (e) => {
-                e.stopPropagation();
-                const freshSlots = ensureCoordSlots(item);
-                freshSlots.splice(sIdx, 1);
-                if (item.activeCoordSlot >= freshSlots.length) item.activeCoordSlot = Math.max(0, freshSlots.length - 1);
-                syncActiveCoordSlotToStop(item); broadcastSyncState(""); renderScheduleList(); renderMap(true);
-              });
-              sRow.appendChild(delSlotBtn);
-            }
-            coordBox.appendChild(sRow);
-          });
-
-          coordBox.appendChild(coordStatus);
 
           const photoBar = document.createElement("div"); photoBar.className = "photo-upload-bar";
           const pickBtn = document.createElement("button"); pickBtn.type = "button"; pickBtn.className = "photo-pick-btn";
@@ -2984,35 +2491,21 @@
           const moveDownBtn = document.createElement("button"); moveDownBtn.type = "button"; moveDownBtn.className = "mini-btn"; moveDownBtn.textContent = "⬇️ 下移"; moveDownBtn.disabled = idx === list.length - 1;
           moveDownBtn.addEventListener("click", (e) => { e.stopPropagation(); if (idx < list.length - 1) moveScheduleStop(list, key, idx, idx + 1); });
 
-          const gpsFillBtn = document.createElement("button"); gpsFillBtn.type = "button"; gpsFillBtn.className = "mini-btn gps"; gpsFillBtn.textContent = "📡 填入目前座標";
-          gpsFillBtn.addEventListener("click", (e) => { e.stopPropagation(); fillCurrentGpsIntoStop(item, activeQueryInput, coordStatus); });
-
-          const pinBtn = document.createElement("button"); pinBtn.type = "button"; pinBtn.className = "mini-btn pin";
-          pinBtn.textContent = pickingIndex === idx ? "🎯 點擊上方地圖..." : "📍 地圖設位置";
-          pinBtn.addEventListener("click", (e) => {
-            e.stopPropagation();
-            pickingIndex = pickingIndex === idx ? null : idx;
-            document.getElementById("pickBanner").classList.toggle("show", pickingIndex !== null);
-            renderScheduleList(); renderMap(true);
-          });
-
           const delBtn = document.createElement("button"); delBtn.type = "button"; delBtn.className = "mini-btn del"; delBtn.textContent = "🗑️ 刪除";
           delBtn.addEventListener("click", (e) => {
             e.stopPropagation();
             list.splice(idx, 1);
-            if (pickingIndex === idx) { pickingIndex = null; document.getElementById("pickBanner").classList.remove("show"); }
-            else if (pickingIndex !== null && pickingIndex > idx) pickingIndex -= 1;
             const maxIdx = Math.max(0, list.length - 1);
             if ((state.currentIndex[key] || 0) > maxIdx) state.currentIndex[key] = maxIdx;
             selectedCardIndexMap[key] = null;
-            broadcastSyncState("🗑️ 已刪除站點並同步"); renderScheduleList(); renderMap(true);
+            broadcastSyncState("🗑️ 已刪除站點並同步"); renderScheduleList(); renderMap();
           });
 
-          acts.appendChild(moveUpBtn); acts.appendChild(moveDownBtn); acts.appendChild(gpsFillBtn); acts.appendChild(pinBtn); acts.appendChild(delBtn);
+          acts.appendChild(moveUpBtn); acts.appendChild(moveDownBtn); acts.appendChild(delBtn);
 
           editRow.appendChild(timeIn); editRow.appendChild(titleIn);
           editRow.appendChild(buildTitleStylePanel(item, () => renderScheduleList()));
-          editRow.appendChild(coordBox); editRow.appendChild(photoBar); editRow.appendChild(noteIn);
+          editRow.appendChild(photoBar); editRow.appendChild(noteIn);
           editRow.appendChild(buildColorPickerPanel(item, () => renderScheduleList()));
           editRow.appendChild(acts);
           card.appendChild(editRow);
@@ -3023,8 +2516,8 @@
       if (isEditing) {
         const addBtn = document.createElement("button"); addBtn.className = "add-item-btn"; addBtn.textContent = "＋ 新增行程站點";
         addBtn.addEventListener("click", () => {
-          list.push({ phase: "", time: "待定", group: "", title: "新目的地", image: "", navQuery: "", navLinks: [{ label: "導航", query: "" }], coordSlots: [{ label: "座標1", query: "", lat: 22.3522, lng: 120.3818 }, { label: "座標2", query: "", lat: 22.342, lng: 120.373 }], activeCoordSlot: 0, note: "", lat: 22.3522, lng: 120.3818, titleFont: "", titleAlign: "left" });
-          broadcastSyncState("＋ 已新增站點並同步"); renderScheduleList(); renderMap(true);
+          list.push({ phase: "", time: "待定", group: "", title: "新目的地", image: "", navQuery: "小琉球市區", navLinks: [{ label: "導航", query: "小琉球市區" }], coordSlots: [{ label: "新目的地", query: "小琉球市區", lat: 22.3495, lng: 120.3802 }], activeCoordSlot: 0, note: "", lat: 22.3495, lng: 120.3802, titleFont: "", titleAlign: "left" });
+          broadcastSyncState("＋ 已新增站點並同步"); renderScheduleList(); renderMap();
         });
         container.appendChild(addBtn);
         container.appendChild(createBackupAndResetControls());
@@ -3107,7 +2600,7 @@
           nameIn.addEventListener("input", () => { ct.name = nameIn.value; broadcastSyncState(""); });
           const roleIn = document.createElement("input"); roleIn.className = "edit-input"; roleIn.value = ct.role || ""; roleIn.placeholder = "負責項目";
           roleIn.addEventListener("input", () => { ct.role = roleIn.value; broadcastSyncState(""); });
-          const phoneIn = document.createElement("input"); phoneIn.className = "edit-input"; phoneIn.value = ct.phone || ""; phoneIn.placeholder = "電話號碼";
+          const phoneIn = document.createElement("input"); phoneIn.className = "edit-input"; phoneIn.value = ct.phone || ""; phoneIn.placeholder = "聯絡電話";
           phoneIn.addEventListener("input", () => { ct.phone = phoneIn.value; broadcastSyncState(""); });
           const noteIn = document.createElement("input"); noteIn.className = "edit-input"; noteIn.value = ct.note || ""; noteIn.placeholder = "備註說明";
           noteIn.addEventListener("input", () => { ct.note = noteIn.value; broadcastSyncState(""); });
@@ -3118,110 +2611,130 @@
       });
 
       if (isEditing) {
-        const addCBtn = document.createElement("button"); addCBtn.type = "button"; addCBtn.className = "add-item-btn"; addCBtn.textContent = "＋ 新增聯絡資訊";
-        addCBtn.addEventListener("click", () => { contacts.push({ name: "新聯絡窗口", role: "行程聯繫", phone: "", note: "" }); broadcastSyncState("已新增聯絡人並同步"); renderInfoPage(); });
-        cCard.appendChild(addCBtn);
+        const addBtn = document.createElement("button"); addBtn.type = "button"; addBtn.className = "add-item-btn"; addBtn.textContent = "＋ 新增聯絡人";
+        addBtn.addEventListener("click", () => { state.contacts.push({ name: "新聯絡窗口", role: "", phone: "", note: "" }); broadcastSyncState("已新增聯絡人並同步"); renderInfoPage(); });
+        cCard.appendChild(addBtn);
       }
       container.appendChild(cCard);
     }
 
     function renderPollPage(container) {
-      let currentVoterName = getSavedVoterName();
       const voterBox = document.createElement("div"); voterBox.className = "voter-name-box";
-      voterBox.innerHTML = `<span class="voter-name-label">🙋 你的名字：</span>`;
-      const nameInput = document.createElement("input");
-      nameInput.type = "text"; nameInput.className = "voter-name-input"; nameInput.placeholder = "輸入名字後再投票"; nameInput.value = currentVoterName;
-      nameInput.addEventListener("input", () => { currentVoterName = nameInput.value.trim(); setSavedVoterName(currentVoterName); });
-      voterBox.appendChild(nameInput); container.appendChild(voterBox);
+      const nameLbl = document.createElement("span"); nameLbl.className = "voter-name-label"; nameLbl.textContent = "🙋 你的名字：";
+      const nameInput = document.createElement("input"); nameInput.className = "voter-name-input"; nameInput.placeholder = "請輸入名字再投票"; nameInput.value = getSavedVoterName();
+      nameInput.addEventListener("input", () => { setSavedVoterName(nameInput.value); renderInfoPage(); });
+      voterBox.appendChild(nameLbl); voterBox.appendChild(nameInput); container.appendChild(voterBox);
 
-      const polls = state.polls || [];
-      polls.forEach((poll, pIdx) => {
+      const currentVoterName = getSavedVoterName();
+      const currentVoterKey = currentVoterName ? buildVoterKey(currentVoterName) : "";
+
+      (state.polls || []).forEach((poll, pIdx) => {
         const card = document.createElement("div"); card.className = "info-card";
         const options = Array.isArray(poll.options) ? poll.options : [];
-        const totalVotes = options.reduce((sum, opt) => sum + (Number(opt.votes) || 0), 0);
-        const maxVotes = Math.max(0, ...options.map(opt => Number(opt.votes) || 0));
+        let totalVotes = 0, maxVotes = 0;
+        options.forEach(o => {
+          const v = Array.isArray(o.voters) ? o.voters.length : (o.votes || 0);
+          o.votes = v; totalVotes += v; if (v > maxVotes) maxVotes = v;
+        });
 
-        const headerRow = document.createElement("div"); headerRow.className = "poll-header-row";
-        headerRow.innerHTML = `<div class="info-time" style="margin-bottom:0;">${poll.time || "活動投票"}</div><span class="poll-total-badge">共 ${totalVotes} 票</span>`;
-        card.appendChild(headerRow);
+        const hdr = document.createElement("div"); hdr.className = "poll-header-row";
+        hdr.innerHTML = `<span class="info-time">${poll.time || "活動投票"}</span><span class="poll-total-badge">共 ${totalVotes} 票</span>`;
+        card.appendChild(hdr);
 
         if (!isEditing) {
-          card.innerHTML += `<div class="info-title">${poll.title || ""}</div><div class="poll-desc">${poll.description || ""}</div><div class="poll-status-hint">💡 點選選項即可投票、改投或收回</div>`;
+          const tEl = document.createElement("div"); tEl.className = "info-title"; tEl.textContent = poll.title || ""; card.appendChild(tEl);
+          if (poll.description) { const dEl = document.createElement("div"); dEl.className = "poll-desc"; dEl.textContent = poll.description; card.appendChild(dEl); }
+          const hint = document.createElement("div"); hint.className = "poll-status-hint";
+          hint.textContent = currentVoterName ? `目前以「${currentVoterName}」身分投票（每人限 1 票，點選可改投或收回）` : "💡 請先在上方輸入你的名字，再點選選項投票";
+          card.appendChild(hint);
+
           const optList = document.createElement("div"); optList.className = "poll-opt-list";
           options.forEach((opt, oIdx) => {
-            const votes = Number(opt.votes) || 0;
-            const pct = totalVotes > 0 ? Math.round((votes / totalVotes) * 100) : 0;
             const voters = Array.isArray(opt.voters) ? opt.voters : [];
-            const myKey = currentVoterName ? buildVoterKey(currentVoterName) : "";
-            const isMyVote = Boolean(myKey && voters.some(v => v.toLowerCase() === myKey));
-            const isLeading = votes > 0 && votes === maxVotes;
+            const vCount = voters.length;
+            const pct = totalVotes > 0 ? Math.round((vCount / totalVotes) * 100) : 0;
+            const hasMyVote = Boolean(currentVoterKey && voters.some(v => (v.key && v.key === currentVoterKey) || (!v.key && v.name === currentVoterName)));
+            const isLeading = vCount > 0 && vCount === maxVotes;
 
             const btn = document.createElement("button"); btn.type = "button";
-            btn.className = "poll-opt-btn" + (isMyVote ? " my-vote" : "") + (isLeading ? " leading" : "");
-            const displayVoters = voters.map(v => v.includes("::") ? v.split("::")[1] : v);
-            btn.innerHTML = `<div class="poll-opt-top"><span class="poll-opt-label">${isMyVote ? "✅ " : ""}${opt.label || ""}</span><span class="poll-opt-stat">${votes} 票（${pct}%）</span></div><div class="poll-bar-track"><div class="poll-bar-fill" style="width:${pct}%"></div></div><div class="poll-voters-line">👥 ${displayVoters.length ? displayVoters.join("、") : "尚無人投票"}</div>`;
+            btn.className = "poll-opt-btn" + (hasMyVote ? " my-vote" : "") + (isLeading ? " leading" : "");
+
+            const voterNames = voters.map(v => v.name).filter(Boolean);
+            const votersText = voterNames.length > 0 ? `已投：${voterNames.join("、")}` : "尚未有人投票";
+
+            btn.innerHTML = `
+              <div class="poll-opt-top"><span class="poll-opt-label">${hasMyVote ? "✅ " : ""}${opt.label}</span><span class="poll-opt-stat">${vCount} 票（${pct}%）</span></div>
+              <div class="poll-bar-track"><div class="poll-bar-fill" style="width:${pct}%"></div></div>
+              <div class="poll-voters-line">${votersText}</div>
+            `;
 
             btn.addEventListener("click", () => {
-              const activeName = (nameInput.value || "").trim();
-              if (!activeName) { showToast("⚠️ 請先輸入你的名字再投票"); nameInput.focus(); return; }
-              currentVoterName = activeName; setSavedVoterName(activeName);
-              const voterToken = buildVoterKey(activeName);
-              const alreadyOnThis = Array.isArray(opt.voters) && opt.voters.some(v => v.toLowerCase() === voterToken.toLowerCase());
-              options.forEach(o => {
-                if (!Array.isArray(o.voters)) o.voters = [];
-                o.voters = o.voters.filter(v => v.toLowerCase() !== voterToken.toLowerCase());
-                o.votes = o.voters.length;
+              const typedName = (document.querySelector(".voter-name-input") ? document.querySelector(".voter-name-input").value : "").trim();
+              if (!typedName) { showToast("⚠️ 請先輸入你的名字再投票"); const el = document.querySelector(".voter-name-input"); if (el) el.focus(); return; }
+              setSavedVoterName(typedName);
+              const vKey = buildVoterKey(typedName);
+
+              let removedFromTarget = false;
+              options.forEach(otherOpt => {
+                if (!Array.isArray(otherOpt.voters)) otherOpt.voters = [];
+                const beforeLen = otherOpt.voters.length;
+                otherOpt.voters = otherOpt.voters.filter(v => !((v.key && v.key === vKey) || (!v.key && v.name === typedName)));
+                if (otherOpt === opt && otherOpt.voters.length < beforeLen) removedFromTarget = true;
+                otherOpt.votes = otherOpt.voters.length;
               });
-              if (!alreadyOnThis) { opt.voters.push(voterToken); opt.votes = opt.voters.length; }
-              saveState(true, alreadyOnThis ? "已收回這一票並同步" : `「${activeName}」已投票並同步`);
+
+              if (!removedFromTarget) {
+                if (!Array.isArray(opt.voters)) opt.voters = [];
+                opt.voters.push({ key: vKey, name: typedName, at: Date.now() });
+                opt.votes = opt.voters.length;
+                saveState(true, `🗳️ ${typedName} 已投票給「${opt.label}」`);
+              } else {
+                saveState(true, `↩️ ${typedName} 已收回「${opt.label}」的投票`);
+              }
               renderInfoPage();
             });
+
             optList.appendChild(btn);
           });
           card.appendChild(optList);
         } else {
-          const tIn = document.createElement("input"); tIn.className = "edit-input"; tIn.style.marginBottom = "6px"; tIn.value = poll.title || ""; tIn.placeholder = "投票議題標題";
-          tIn.addEventListener("input", () => { poll.title = tIn.value; broadcastSyncState(""); });
-          const dIn = document.createElement("textarea"); dIn.className = "edit-textarea"; dIn.style.marginBottom = "8px"; dIn.value = poll.description || ""; dIn.placeholder = "投票說明";
-          dIn.addEventListener("input", () => { poll.description = dIn.value; broadcastSyncState(""); });
-          card.appendChild(tIn); card.appendChild(dIn);
+          const titleIn = document.createElement("input"); titleIn.className = "edit-input"; titleIn.value = poll.title || ""; titleIn.placeholder = "投票議題標題";
+          titleIn.addEventListener("input", () => { poll.title = titleIn.value; broadcastSyncState(""); });
+          const descIn = document.createElement("textarea"); descIn.className = "edit-textarea"; descIn.value = poll.description || ""; descIn.placeholder = "投票說明";
+          descIn.addEventListener("input", () => { poll.description = descIn.value; broadcastSyncState(""); });
+          card.appendChild(titleIn); card.appendChild(descIn);
 
           options.forEach((opt, oIdx) => {
-            const r = document.createElement("div"); r.className = "poll-opt-edit-row";
-            const oIn = document.createElement("input"); oIn.className = "edit-input"; oIn.value = opt.label || ""; oIn.placeholder = `選項 ${oIdx + 1}`;
+            const row = document.createElement("div"); row.className = "poll-opt-edit-row";
+            const oIn = document.createElement("input"); oIn.className = "edit-input"; oIn.value = opt.label || "";
             oIn.addEventListener("input", () => { opt.label = oIn.value; broadcastSyncState(""); });
-            const delO = document.createElement("button"); delO.type = "button"; delO.className = "mini-btn del"; delO.textContent = "刪除";
-            delO.addEventListener("click", () => { options.splice(oIdx, 1); broadcastSyncState("已刪除選項並同步"); renderInfoPage(); });
-            r.appendChild(oIn); r.appendChild(delO); card.appendChild(r);
+            const delOptBtn = document.createElement("button"); delOptBtn.type = "button"; delOptBtn.className = "mini-btn del"; delOptBtn.textContent = "✕";
+            delOptBtn.addEventListener("click", () => {
+              if (options.length <= 2) { showToast("至少保留 2 個選項"); return; }
+              options.splice(oIdx, 1); broadcastSyncState("已刪除選項並同步"); renderInfoPage();
+            });
+            row.appendChild(oIn); row.appendChild(delOptBtn); card.appendChild(row);
           });
 
-          const addOptBtn = document.createElement("button"); addOptBtn.type = "button"; addOptBtn.className = "mini-btn pin"; addOptBtn.style.marginTop = "8px"; addOptBtn.textContent = "＋ 新增投票選項";
+          const addOptBtn = document.createElement("button"); addOptBtn.type = "button"; addOptBtn.className = "mini-btn pin"; addOptBtn.style.marginTop = "6px"; addOptBtn.textContent = "＋ 新增投票選項";
           addOptBtn.addEventListener("click", () => { options.push({ label: `新選項 ${options.length + 1}`, votes: 0, voters: [] }); broadcastSyncState("已新增選項並同步"); renderInfoPage(); });
           card.appendChild(addOptBtn);
         }
         container.appendChild(card);
       });
-
-      if (isEditing) {
-        const addPBtn = document.createElement("button"); addPBtn.className = "add-item-btn"; addPBtn.textContent = "＋ 新增投票議題";
-        addPBtn.addEventListener("click", () => {
-          polls.push({ time: "自訂投票", title: "新投票議題", description: "請輸入名字後投票", options: [{ label: "選項 1", votes: 0, voters: [] }, { label: "選項 2", votes: 0, voters: [] }] });
-          broadcastSyncState("已新增投票議題並同步"); renderInfoPage();
-        });
-        container.appendChild(addPBtn);
-        container.appendChild(createBackupAndResetControls());
-      }
     }
 
     function renderInfoPage() {
       const container = document.getElementById("infoPageContainer");
       const prevScroll = container.scrollTop;
       container.innerHTML = "";
-      if (isEditing) container.appendChild(createEditAppearancePanel(() => renderInfoPage()));
-      if (state.activeView === "poll") { renderPollPage(container); container.scrollTop = prevScroll; return; }
-      if (state.activeView === "checklist") { renderChecklistPage(container); appendQuickContactsSection(container); container.scrollTop = prevScroll; return; }
+      const view = state.activeView;
 
-      const list = state[state.activeView] || [];
+      if (isEditing) container.appendChild(createEditAppearancePanel(() => renderInfoPage()));
+      if (view === "checklist") { renderChecklistPage(container); if (isEditing) container.appendChild(createBackupAndResetControls()); container.scrollTop = prevScroll; return; }
+      if (view === "poll") { renderPollPage(container); if (isEditing) container.appendChild(createBackupAndResetControls()); container.scrollTop = prevScroll; return; }
+
+      const list = state[view] || [];
       list.forEach((item, idx) => {
         const card = document.createElement("div"); card.className = "info-card";
         if (item.bgColor) { card.style.background = item.bgColor; if (item.borderColor) card.style.borderColor = item.borderColor; }
@@ -3231,208 +2744,183 @@
             const img = document.createElement("img"); img.className = "info-photo"; img.src = item.image; img.alt = item.title || "";
             img.addEventListener("click", () => openLightbox(item.image, item.title || "", item.body || ""));
             img.addEventListener("error", () => {
+              img.style.display = "none";
               const fb = document.createElement("div"); fb.className = "info-photo-fallback";
-              fb.textContent = `📷 圖片預覽載入失敗（${item.image}）`;
-              img.replaceWith(fb);
+              fb.textContent = `圖片檔案（${item.image}）無法載入，可點選編輯後重新上傳`;
+              card.insertBefore(fb, card.firstChild.nextSibling || null);
             });
             card.appendChild(img);
           }
-          const tDiv = document.createElement("div"); tDiv.className = "info-time"; tDiv.textContent = item.time || "";
-          const tiDiv = document.createElement("div"); tiDiv.className = "info-title"; tiDiv.textContent = item.title || "";
-          if (item.textColor) tiDiv.style.color = item.textColor;
-          const bDiv = document.createElement("div"); bDiv.className = "info-body"; bDiv.textContent = item.body || "";
-          card.appendChild(tDiv); card.appendChild(tiDiv); card.appendChild(bDiv);
+          const tBadge = document.createElement("div"); tBadge.className = "info-time"; tBadge.textContent = item.time || "";
+          const titleEl = document.createElement("div"); titleEl.className = "info-title"; titleEl.textContent = item.title || "";
+          if (item.textColor) titleEl.style.color = item.textColor;
+          const bodyEl = document.createElement("div"); bodyEl.className = "info-body"; bodyEl.textContent = item.body || "";
+          if (item.textColor) bodyEl.style.color = item.textColor;
+          card.appendChild(tBadge); card.appendChild(titleEl); card.appendChild(bodyEl);
         } else {
-          const row = document.createElement("div"); row.className = "edit-row";
-          const timeIn = document.createElement("input"); timeIn.className = "edit-input"; timeIn.value = item.time || ""; timeIn.placeholder = "時間或分類標籤";
-          timeIn.addEventListener("input", () => { item.time = timeIn.value; broadcastSyncState(""); });
-          const titleIn = document.createElement("input"); titleIn.className = "edit-input"; titleIn.value = item.title || ""; titleIn.placeholder = "標題";
-          titleIn.addEventListener("input", () => { item.title = titleIn.value; broadcastSyncState(""); });
+          const tIn = document.createElement("input"); tIn.className = "edit-input"; tIn.value = item.time || ""; tIn.placeholder = "時間或分類";
+          tIn.addEventListener("input", () => { item.time = tIn.value; broadcastSyncState(""); });
+          const tiIn = document.createElement("input"); tiIn.className = "edit-input"; tiIn.style.marginTop = "6px"; tiIn.value = item.title || ""; tiIn.placeholder = "標題";
+          tiIn.addEventListener("input", () => { item.title = tiIn.value; broadcastSyncState(""); });
+          const bIn = document.createElement("textarea"); bIn.className = "edit-textarea"; bIn.style.marginTop = "6px"; bIn.value = item.body || ""; bIn.placeholder = "詳細內容";
+          bIn.addEventListener("input", () => { item.body = bIn.value; broadcastSyncState(""); });
 
-          const photoBar = document.createElement("div"); photoBar.className = "photo-upload-bar";
-          const pickBtn = document.createElement("button"); pickBtn.type = "button"; pickBtn.className = "photo-pick-btn";
-          pickBtn.textContent = item.image ? "📷 更換照片" : "📷 選取照片";
-          pickBtn.addEventListener("click", () => { pendingPhotoTarget = { key: state.activeView, idx }; document.getElementById("stopPhotoFileInput").click(); });
-          photoBar.appendChild(pickBtn);
-
-          if (item.image) {
-            const viewBtn = document.createElement("button"); viewBtn.type = "button"; viewBtn.className = "mini-btn";
-            viewBtn.textContent = "👁️ 查看照片";
-            viewBtn.addEventListener("click", () => openLightbox(item.image, item.title || "", item.body || ""));
-            photoBar.appendChild(viewBtn);
-
-            const clrBtn = document.createElement("button"); clrBtn.type = "button"; clrBtn.className = "photo-clear-btn";
-            clrBtn.textContent = "🗑️ 移除";
-            clrBtn.addEventListener("click", () => { item.image = ""; broadcastSyncState(""); renderInfoPage(); });
-            photoBar.appendChild(clrBtn);
-          }
-
-          const bodyIn = document.createElement("textarea"); bodyIn.className = "edit-textarea"; bodyIn.value = item.body || ""; bodyIn.placeholder = "詳細內容";
-          bodyIn.addEventListener("input", () => { item.body = bodyIn.value; broadcastSyncState(""); });
-          const delBtn = document.createElement("button"); delBtn.type = "button"; delBtn.className = "mini-btn del"; delBtn.textContent = "🗑️ 刪除此卡片";
-          delBtn.addEventListener("click", () => { list.splice(idx, 1); broadcastSyncState("已刪除卡片並同步"); renderInfoPage(); });
-
-          row.appendChild(timeIn); row.appendChild(titleIn); row.appendChild(photoBar);
-          row.appendChild(bodyIn); row.appendChild(buildColorPickerPanel(item, () => renderInfoPage())); row.appendChild(delBtn);
-          card.appendChild(row);
+          const delBtn = document.createElement("button"); delBtn.className = "mini-btn del"; delBtn.style.marginTop = "6px"; delBtn.textContent = "🗑️ 刪除";
+          delBtn.addEventListener("click", () => { list.splice(idx, 1); broadcastSyncState("已刪除並同步"); renderInfoPage(); });
+          card.appendChild(tIn); card.appendChild(tiIn); card.appendChild(bIn);
+          card.appendChild(buildColorPickerPanel(item, () => renderInfoPage()));
+          card.appendChild(delBtn);
         }
         container.appendChild(card);
       });
 
-      if (state.activeView === "notes") appendQuickContactsSection(container);
-
-      if (isEditing) {
-        const addBtn = document.createElement("button"); addBtn.className = "add-item-btn"; addBtn.textContent = "＋ 新增資訊卡片";
-        addBtn.addEventListener("click", () => { list.push({ time: "新項目", title: "新資訊標題", image: "", body: "請輸入內容", bgColor: "", borderColor: "", textColor: "" }); broadcastSyncState("已新增卡片並同步"); renderInfoPage(); });
+      if (view === "notes") appendQuickContactsSection(container);
+      if (isEditing && view !== "notes") {
+        const addBtn = document.createElement("button"); addBtn.className = "add-item-btn"; addBtn.textContent = "＋ 新增項目";
+        addBtn.addEventListener("click", () => { list.push({ time: "補充說明", title: "新項目", body: "請輸入內容", bgColor: "", borderColor: "", textColor: "" }); broadcastSyncState("已新增項目並同步"); renderInfoPage(); });
         container.appendChild(addBtn);
-        container.appendChild(createBackupAndResetControls());
       }
+      if (isEditing) container.appendChild(createBackupAndResetControls());
       container.scrollTop = prevScroll;
     }
 
-    const VIEW_LABELS = {
-      notes: "📋 注意事項＆聯絡", stay: "🏠 住宿尾款與房型", pricing: "🏍️ 租車與水上活動價目",
-      poll: "🗳️ 活動投票", checklist: "🎒 行前打包清單", departure: "🚄 當天出發時間排程",
-      day1: "3/19｜day1時間排程", day2: "3/20｜day2時間排程", day3: "3/21｜day3時間排程"
-    };
+    function updateEditButtonsUI() {
+      document.body.classList.toggle("fullscreen-editing", isEditing);
+      const editBtn = document.getElementById("editToggleBtn");
+      const cancelBtn = document.getElementById("cancelEditBtn");
+      editBtn.textContent = isEditing ? "💾 完成" : "✏️ 編輯";
+      editBtn.classList.toggle("active", isEditing);
+      cancelBtn.classList.toggle("show", isEditing);
+    }
 
     function renderAll() {
       applyThemePreset(state.themePreset || "dark_turtle");
       applyFontPreset(state.fontPreset || "sans_tc");
       applyFixedMapHeight(state.mapHeight, false);
-      document.body.classList.toggle("fullscreen-editing", isEditing);
+      updateEditButtonsUI();
+      updateOnlineCountUI();
+      if (window._updateMyPresence) window._updateMyPresence();
 
-      document.getElementById("currentViewLabel").textContent = VIEW_LABELS[state.activeView] || "";
-      document.querySelectorAll(".nav-item[data-view]").forEach(el => el.classList.toggle("active", el.dataset.view === state.activeView));
-      document.querySelectorAll(".quick-tab[data-view]").forEach(el => el.classList.toggle("active", el.dataset.view === state.activeView));
-
-      const editBtn = document.getElementById("editToggleBtn");
-      editBtn.textContent = isEditing ? "✓ 完成" : "✏️ 編輯";
-      editBtn.classList.toggle("active", isEditing);
-      document.getElementById("cancelEditBtn").classList.toggle("show", isEditing);
+      const viewNames = {
+        notes: "📋 注意事項＆聯絡", stay: "🏠 住宿尾款與房型", pricing: "🏍️ 租車與水上活動價目",
+        poll: "🗳️ 活動投票", checklist: "🎒 行前打包清單", departure: "🚄 當天出發時間排程",
+        day1: "3/19｜day1時間排程", day2: "3/20｜day2時間排程", day3: "3/21｜day3時間排程"
+      };
+      document.getElementById("currentViewLabel").textContent = viewNames[state.activeView] || "";
+      document.querySelectorAll(".nav-item[data-view]").forEach(b => b.classList.toggle("active", b.dataset.view === state.activeView));
+      document.querySelectorAll(".quick-tab[data-view]").forEach(b => b.classList.toggle("active", b.dataset.view === state.activeView));
 
       const isSchedule = ["day1", "day2", "day3"].includes(state.activeView);
-      document.getElementById("prevStopBtn").style.display = isSchedule ? "inline-flex" : "none";
-      document.getElementById("nextStopBtn").style.display = isSchedule ? "inline-flex" : "none";
       document.getElementById("mapScheduleWrap").style.display = isSchedule ? "flex" : "none";
       document.getElementById("infoPageContainer").classList.toggle("active", !isSchedule);
 
       if (isSchedule) {
+        renderMap();
         renderScheduleList();
-        renderMap(false);
-        const curCard = document.getElementById("activeStopCard");
-        if (curCard) curCard.scrollIntoView({ behavior: "smooth", block: "nearest" });
       } else {
-        if (pickingIndex !== null) { pickingIndex = null; document.getElementById("pickBanner").classList.remove("show"); }
         renderInfoPage();
       }
-      updateOnlineCountUI();
-      if (typeof window._updateMyPresence === "function") window._updateMyPresence();
     }
 
-    function switchView(viewName) {
-      state.activeView = viewName;
+    function switchToView(viewName) {
       document.getElementById("navDropdown").classList.remove("open");
-      if (pickingIndex !== null) { pickingIndex = null; document.getElementById("pickBanner").classList.remove("show"); }
-      saveState(true, ""); renderAll();
+      state.activeView = viewName;
+      saveState(false, "");
+      if (window._updateMyPresence) window._updateMyPresence();
+      renderAll();
     }
 
     document.getElementById("menuToggleBtn").addEventListener("click", (e) => { e.stopPropagation(); document.getElementById("navDropdown").classList.toggle("open"); });
     document.addEventListener("click", (e) => {
-      const dd = document.getElementById("navDropdown"), btn = document.getElementById("menuToggleBtn");
-      if (dd.classList.contains("open") && !dd.contains(e.target) && e.target !== btn) dd.classList.remove("open");
+      const dd = document.getElementById("navDropdown");
+      if (!dd.contains(e.target) && e.target.id !== "menuToggleBtn") dd.classList.remove("open");
     });
-    document.querySelectorAll(".nav-item[data-view]").forEach(el => el.addEventListener("click", () => switchView(el.dataset.view)));
-    document.querySelectorAll(".quick-tab[data-view]").forEach(el => el.addEventListener("click", () => switchView(el.dataset.view)));
-
-    document.getElementById("prevStopBtn").addEventListener("click", () => {
-      const key = getActiveScheduleKey(); if (!key) return;
-      requireAdmin(() => {
-        const list = state[key] || []; if (!list.length) return;
-        const cur = state.currentIndex[key] || 0;
-        if (cur <= 0) { showToast("已經是第一站了"); return; }
-        state.currentIndex[key] = cur - 1; selectedCardIndexMap[key] = null;
-        saveState(true, `⬅ 返回上一站：${list[state.currentIndex[key]].title.replace(/^\d+\.\s*/, "")}`); renderAll();
-      }, "請輸入管理者權限密碼以返回上一站");
-    });
-
-    document.getElementById("nextStopBtn").addEventListener("click", () => {
-      const key = getActiveScheduleKey(); if (!key) return;
-      requireAdmin(() => {
-        const list = state[key] || []; if (!list.length) return;
-        const cur = state.currentIndex[key] || 0;
-        if (cur >= list.length - 1) { showToast("已經是最後一站了"); return; }
-        state.currentIndex[key] = cur + 1; selectedCardIndexMap[key] = null;
-        saveState(true, `➔ 前往下一站：${list[state.currentIndex[key]].title.replace(/^\d+\.\s*/, "")}`); renderAll();
-      }, "請輸入管理者權限密碼以切換至下一站");
-    });
+    document.querySelectorAll(".nav-item[data-view]").forEach(btn => btn.addEventListener("click", () => switchToView(btn.dataset.view)));
+    document.querySelectorAll(".quick-tab[data-view]").forEach(btn => btn.addEventListener("click", () => switchToView(btn.dataset.view)));
 
     document.getElementById("editToggleBtn").addEventListener("click", () => {
-      if (isEditing) {
-        isEditing = false; editSnapshot = null; isAppearanceOpen = false;
-        if (pickingIndex !== null) { pickingIndex = null; document.getElementById("pickBanner").classList.remove("show"); }
-        saveState(true, "✓ 已完成編輯並同步"); renderAll(); return;
+      if (!isEditing) {
+        requireAdmin(() => {
+          editSnapshot = JSON.stringify(state);
+          isEditing = true;
+          updateEditButtonsUI();
+          renderAll();
+        });
+      } else {
+        isEditing = false; editSnapshot = null;
+        updateEditButtonsUI();
+        saveState(true, "✅ 已儲存並同步至所有裝置");
+        renderAll();
       }
-      requireAdmin(() => {
-        editSnapshot = JSON.stringify(state); isEditing = true;
-        showToast("✏️ 已進入編輯模式（未儲存前可按「↩️ 取消」復原）"); renderAll();
-      });
     });
 
     document.getElementById("cancelEditBtn").addEventListener("click", () => {
       if (!isEditing) return;
-      if (editSnapshot) { state = normalizeState(JSON.parse(editSnapshot)); try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch (e) {} }
-      isEditing = false; editSnapshot = null; isAppearanceOpen = false;
-      if (pickingIndex !== null) { pickingIndex = null; document.getElementById("pickBanner").classList.remove("show"); }
-      selectedCardIndexMap = { day1: null, day2: null, day3A: null, day3B: null };
-      broadcastSyncState("↩️ 已取消本次修改並復原"); renderAll();
+      if (editSnapshot) {
+        try { state = normalizeState(JSON.parse(editSnapshot)); } catch (e) {}
+      }
+      isEditing = false; editSnapshot = null;
+      updateEditButtonsUI();
+      saveState(true, "↩️ 已取消本次修改並同步復原");
+      renderAll();
     });
 
-    function submitPin() {
-      const val = document.getElementById("pinInput").value.trim();
-      if (val === EDIT_PIN) {
-        isUnlocked = true; document.getElementById("pinModal").classList.remove("open");
-        const fn = pendingAction; pendingAction = null; if (fn) fn();
+    function stepScheduleIndex(delta) {
+      requireAdmin(() => {
+        const key = getActiveScheduleKey();
+        if (!key) return;
+        const list = state[key] || [];
+        if (!list.length) return;
+        const nextIdx = Math.max(0, Math.min(list.length - 1, (state.currentIndex[key] || 0) + delta));
+        state.currentIndex[key] = nextIdx;
+        selectedCardIndexMap[key] = nextIdx;
+        const targetStop = list[nextIdx];
+        const pt = targetStop ? resolveStopCoords(targetStop, key, nextIdx) : null;
+        if (map && pt && isValidTaiwanCoord(pt.lat, pt.lng)) {
+          map.setView([pt.lat, pt.lng], Math.max(map.getZoom() || 14, 14), { animate: true });
+        }
+        saveState(true, (delta > 0 ? "➔ 前往下一站：" : "⬅ 返回上一站：") + targetStop.title.replace(/^\d+\.\s*/, ""));
+        renderAll();
+        const el = document.getElementById("activeStopCard");
+        if (el) el.scrollIntoView({ behavior: "smooth", block: "center" });
+      });
+    }
+    document.getElementById("prevStopBtn").addEventListener("click", () => stepScheduleIndex(-1));
+    document.getElementById("nextStopBtn").addEventListener("click", () => stepScheduleIndex(1));
+
+    function closePinModal() { document.getElementById("pinModal").classList.remove("open"); pendingAction = null; }
+    function confirmPinModal() {
+      if (document.getElementById("pinInput").value.trim() === EDIT_PIN) {
+        isUnlocked = true; const act = pendingAction;
+        document.getElementById("pinModal").classList.remove("open"); pendingAction = null;
+        showToast("🔓 已解鎖管理者權限");
+        if (act) act(); else renderAll();
       } else {
         document.getElementById("pinError").textContent = "密碼錯誤，請重新輸入";
-        document.getElementById("pinInput").value = ""; document.getElementById("pinInput").focus();
       }
     }
-    document.getElementById("pinCancelBtn").addEventListener("click", () => { pendingAction = null; document.getElementById("pinModal").classList.remove("open"); });
-    document.getElementById("pinConfirmBtn").addEventListener("click", submitPin);
-    document.getElementById("pinInput").addEventListener("keydown", (e) => { if (e.key === "Enter") submitPin(); });
-
-    function buildShareUrl() {
-      try {
-        const u = new URL(window.location.href);
-        if (/^https?:$/i.test(u.protocol)) {
-          u.searchParams.set("view", state.activeView);
-          u.searchParams.set("plan", state.day3Plan);
-          u.searchParams.set("openExternalBrowser", "1");
-          return u.toString();
-        }
-      } catch (e) {}
-      return window.location.href;
-    }
+    document.getElementById("pinCancelBtn").addEventListener("click", closePinModal);
+    document.getElementById("pinConfirmBtn").addEventListener("click", confirmPinModal);
+    document.getElementById("pinInput").addEventListener("keydown", (e) => { if (e.key === "Enter") confirmPinModal(); });
 
     document.getElementById("shareBtn").addEventListener("click", () => {
       document.getElementById("navDropdown").classList.remove("open");
-      const shareUrl = buildShareUrl();
-      const key = getActiveScheduleKey();
-      const curTitle = key && state[key] && state[key][state.currentIndex[key]] ? state[key][state.currentIndex[key]].title : (VIEW_LABELS[state.activeView] || "");
-      const shareText = `趣小琉球Hi三天二夜(17人團)\n目前進度：${curTitle}\n即時路線地圖：${shareUrl}`;
+      const shareUrl = buildBrowserReadyUrl(window.location.href);
       document.getElementById("shareUrlInput").value = shareUrl;
+      const key = getActiveScheduleKey();
+      const curItem = key && state[key] && state[key][state.currentIndex[key] || 0];
+      const shareText = curItem
+        ? `趣小琉球Hi三天二夜（17人團）\n目前位置：${curItem.title.replace(/^\d+\.\s*/, "")}（${getActiveCoordName(curItem)}）\n即時地圖：${shareUrl}`
+        : `趣小琉球Hi三天二夜（17人團）即時路線地圖\n${shareUrl}`;
       document.getElementById("lineShareLink").href = `https://line.me/R/msg/text/?${encodeURIComponent(shareText)}`;
       document.getElementById("shareModal").classList.add("open");
     });
-
     document.getElementById("copyShareBtn").addEventListener("click", () => {
-      const shareUrl = document.getElementById("shareUrlInput").value;
-      if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(shareUrl).catch(() => {});
+      const val = document.getElementById("shareUrlInput").value;
+      if (navigator.clipboard) navigator.clipboard.writeText(val).catch(() => {});
       showToast("已複製分享連結");
     });
     document.getElementById("shareCloseBtn").addEventListener("click", () => document.getElementById("shareModal").classList.remove("open"));
-    document.getElementById("shareModal").addEventListener("click", (e) => { if (e.target.id === "shareModal") document.getElementById("shareModal").classList.remove("open"); });
 
     initExternalBrowserHelper();
     initMapHeightControls();
