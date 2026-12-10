@@ -1326,6 +1326,42 @@
       { id: "xlarge", label: "特大" }
     ];
 
+    const LOC_CARD_BG_PRESETS = [
+      { id: "", label: "預設", css: "" },
+      { id: "amber", label: "暖金黃", css: "linear-gradient(160deg, #fffbeb 0%, #fef08a 55%, #fde047 100%)" },
+      { id: "sky", label: "晴空藍", css: "linear-gradient(160deg, #f8fafc 0%, #e0f2fe 65%, #bae6fd 100%)" },
+      { id: "mint", label: "海龜綠", css: "linear-gradient(160deg, #f0fdfa 0%, #ccfbf1 65%, #99f6e4 100%)" },
+      { id: "coral", label: "珊瑚粉", css: "linear-gradient(160deg, #fff1f2 0%, #ffe4e6 65%, #fecdd3 100%)" },
+      { id: "violet", label: "薰衣草", css: "linear-gradient(160deg, #f5f3ff 0%, #ede9fe 65%, #ddd6fe 100%)" },
+      { id: "white", label: "純淨白", css: "#ffffff" },
+      { id: "dark_teal", label: "深海墨綠", css: "linear-gradient(160deg, #0f2e2b 0%, #133834 100%)" },
+      { id: "dark_navy", label: "深夜藍黑", css: "linear-gradient(160deg, #0f2338 0%, #15314d 100%)" }
+    ];
+
+    const LOC_CARD_BORDER_PRESETS = [
+      { id: "", label: "預設", color: "" },
+      { id: "#dc2626", label: "警示紅", color: "#dc2626" },
+      { id: "#d97706", label: "琥珀橘", color: "#d97706" },
+      { id: "#0284c7", label: "海洋藍", color: "#0284c7" },
+      { id: "#0d9488", label: "海龜綠", color: "#0d9488" },
+      { id: "#7c3aed", label: "星耀紫", color: "#7c3aed" },
+      { id: "#e11d48", label: "珊瑚紅", color: "#e11d48" },
+      { id: "#16a34a", label: "森翠綠", color: "#16a34a" },
+      { id: "#facc15", label: "亮金黃", color: "#facc15" }
+    ];
+
+    const LOC_CARD_TEXT_PRESETS = [
+      { id: "", label: "預設", color: "" },
+      { id: "#290e02", label: "深咖黑", color: "#290e02" },
+      { id: "#082f49", label: "深海藍", color: "#082f49" },
+      { id: "#064e3b", label: "深墨綠", color: "#064e3b" },
+      { id: "#991b1b", label: "深磚紅", color: "#991b1b" },
+      { id: "#4c1d95", label: "深紫羅蘭", color: "#4c1d95" },
+      { id: "#ffffff", label: "純白字", color: "#ffffff" },
+      { id: "#fef08a", label: "亮金黃", color: "#fef08a" },
+      { id: "#5eead4", label: "螢光水綠", color: "#5eead4" }
+    ];
+
     const STOP_TITLE_FONTS = [
       { id: "", label: "跟隨全站", css: "" },
       { id: "sans", label: "黑體", css: '"Noto Sans TC", -apple-system, BlinkMacSystemFont, "Microsoft JhengHei", sans-serif' },
@@ -1339,6 +1375,61 @@
       { id: "center", label: "↔ 置中" },
       { id: "right", label: "➡ 靠右" }
     ];
+
+    const DECOR_ICONS = [
+      { id: "", label: "無小圖", emoji: "", svg: "" },
+      { id: "turtle", label: "🐢 綠蠵龜", emoji: "🐢", svg: `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><ellipse cx="50" cy="54" rx="22" ry="26" fill="#2dd4bf" opacity="0.28"/><circle cx="50" cy="23" r="9" fill="#5eead4" opacity="0.32"/><ellipse cx="24" cy="45" rx="10" ry="5" transform="rotate(-25 24 45)" fill="#2dd4bf" opacity="0.25"/><ellipse cx="76" cy="45" rx="10" ry="5" transform="rotate(25 76 45)" fill="#2dd4bf" opacity="0.25"/></svg>` },
+      { id: "scooter", label: "🛵 雙人機車", emoji: "🛵", svg: `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><circle cx="30" cy="70" r="11" fill="#fbbf24" opacity="0.3"/><circle cx="72" cy="70" r="11" fill="#fbbf24" opacity="0.3"/><path d="M25 65 L45 45 L68 45 L75 65 Z" fill="#38bdf8" opacity="0.26"/></svg>` },
+      { id: "vase_rock", label: "🗿 花瓶岩", emoji: "🗿", svg: `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><path d="M35 82 L42 55 L32 32 Q50 18 68 32 L58 55 L65 82 Z" fill="#34d399" opacity="0.28"/></svg>` },
+      { id: "diving", label: "🤿 潛水浮潛", emoji: "🤿", svg: `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><rect x="24" y="38" width="52" height="24" rx="12" fill="#38bdf8" opacity="0.3"/><circle cx="38" cy="50" r="7" fill="#bae6fd" opacity="0.35"/><circle cx="62" cy="50" r="7" fill="#bae6fd" opacity="0.35"/></svg>` },
+      { id: "kayak", label: "🛶 獨木舟", emoji: "🛶", svg: `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><path d="M18 56 Q50 74 82 56 Q50 64 18 56 Z" fill="#fbbf24" opacity="0.32"/><line x1="36" y1="30" x2="64" y2="76" stroke="#38bdf8" stroke-width="5" opacity="0.3"/></svg>` },
+      { id: "boat", label: "🚤 玻璃船", emoji: "🚤", svg: `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><polygon points="18,60 82,60 72,76 28,76" fill="#38bdf8" opacity="0.3"/><polygon points="32,60 44,42 66,42 74,60" fill="#5eead4" opacity="0.28"/></svg>` },
+      { id: "ferry", label: "🚢 交通船班", emoji: "🚢", svg: `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><polygon points="20,58 80,58 70,76 30,76" fill="#38bdf8" opacity="0.3"/><rect x="35" y="40" width="30" height="18" rx="4" fill="#fbbf24" opacity="0.28"/></svg>` },
+      { id: "beach", label: "🏖️ 貝殼沙灘", emoji: "🏖️", svg: `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><path d="M15 76 Q50 56 85 76 Z" fill="#fbbf24" opacity="0.3"/><circle cx="72" cy="30" r="12" fill="#fde047" opacity="0.32"/></svg>` },
+      { id: "wave", label: "🌊 蔚藍海浪", emoji: "🌊", svg: `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><path d="M15 55 Q32 38 50 55 T85 55 L85 78 L15 78 Z" fill="#38bdf8" opacity="0.3"/></svg>` },
+      { id: "sunset", label: "🌅 夕陽海景", emoji: "🌅", svg: `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><circle cx="50" cy="54" r="22" fill="#fb923c" opacity="0.32"/><rect x="15" y="56" width="70" height="22" fill="#38bdf8" opacity="0.24"/></svg>` },
+      { id: "palm", label: "🌴 椰林海風", emoji: "🌴", svg: `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><rect x="47" y="42" width="6" height="40" fill="#a16207" opacity="0.3"/><ellipse cx="50" cy="38" rx="28" ry="10" fill="#22c55e" opacity="0.28"/></svg>` },
+      { id: "lighthouse", label: "🗼 白色燈塔", emoji: "🗼", svg: `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><polygon points="42,82 46,32 54,32 58,82" fill="#f8fafc" opacity="0.34"/><circle cx="50" cy="27" r="7" fill="#fbbf24" opacity="0.35"/></svg>` },
+      { id: "coral", label: "🪸 珊瑚礁生態", emoji: "🪸", svg: `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><path d="M50 82 L50 42 M50 60 L34 44 M50 54 L66 38" stroke="#fb7185" stroke-width="7" stroke-linecap="round" opacity="0.3"/></svg>` },
+      { id: "fish", label: "🐠 熱帶魚群", emoji: "🐠", svg: `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><ellipse cx="48" cy="50" rx="22" ry="14" fill="#fbbf24" opacity="0.3"/><polygon points="68,50 84,38 84,62" fill="#fb923c" opacity="0.3"/></svg>` },
+      { id: "shell", label: "🐚 潮間帶貝殼", emoji: "🐚", svg: `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><path d="M26 62 Q50 24 74 62 Q50 76 26 62 Z" fill="#f9a8d4" opacity="0.3"/></svg>` },
+      { id: "food", label: "🍜 在地美食", emoji: "🍜", svg: `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><path d="M22 52 Q50 85 78 52 Z" fill="#fbbf24" opacity="0.3"/><line x1="25" y1="42" x2="75" y2="36" stroke="#fde68a" stroke-width="5" opacity="0.3"/></svg>` },
+      { id: "bbq", label: "🍖 海鮮碳烤", emoji: "🍖", svg: `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><ellipse cx="50" cy="52" rx="24" ry="15" fill="#ea580c" opacity="0.3"/><line x1="22" y1="68" x2="78" y2="68" stroke="#fbbf24" stroke-width="5" opacity="0.3"/></svg>` },
+      { id: "ice", label: "🍧 海景冰品", emoji: "🍧", svg: `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><polygon points="32,48 68,48 50,82" fill="#f472b6" opacity="0.28"/><circle cx="50" cy="40" r="18" fill="#38bdf8" opacity="0.28"/></svg>` },
+      { id: "drink", label: "🍹 清涼飲品", emoji: "🍹", svg: `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><polygon points="32,36 68,36 52,62 52,80 48,80 48,62" fill="#38bdf8" opacity="0.3"/></svg>` },
+      { id: "snack", label: "🥟 起司餅點心", emoji: "🥟", svg: `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><path d="M24 62 Q50 28 76 62 Z" fill="#facc15" opacity="0.32"/></svg>` },
+      { id: "gift", label: "🎁 麻花捲伴手禮", emoji: "🎁", svg: `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><rect x="28" y="42" width="44" height="36" rx="6" fill="#f472b6" opacity="0.28"/><rect x="46" y="42" width="8" height="36" fill="#fde047" opacity="0.34"/></svg>` },
+      { id: "hotel", label: "🏠 包棟民宿", emoji: "🏠", svg: `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><polygon points="50,24 22,50 78,50" fill="#fbbf24" opacity="0.3"/><rect x="30" y="50" width="40" height="30" fill="#2dd4bf" opacity="0.26"/></svg>` },
+      { id: "camera", label: "📸 網美打卡", emoji: "📸", svg: `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><rect x="22" y="36" width="56" height="38" rx="8" fill="#38bdf8" opacity="0.28"/><circle cx="50" cy="55" r="11" fill="#fde047" opacity="0.34"/></svg>` },
+      { id: "train", label: "🚄 高鐵接駁", emoji: "🚄", svg: `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><rect x="26" y="34" width="48" height="34" rx="10" fill="#fb923c" opacity="0.3"/></svg>` },
+      { id: "bag", label: "🎒 行李換裝", emoji: "🎒", svg: `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><rect x="32" y="32" width="36" height="46" rx="10" fill="#34d399" opacity="0.28"/></svg>` },
+      { id: "money", label: "💰 結帳門票", emoji: "💰", svg: `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><circle cx="50" cy="52" r="24" fill="#fbbf24" opacity="0.32"/></svg>` },
+      { id: "star", label: "⭐ 必去推薦", emoji: "⭐", svg: `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><polygon points="50,18 60,40 84,42 66,58 71,82 50,69 29,82 34,58 16,42 40,40" fill="#fbbf24" opacity="0.3"/></svg>` },
+      { id: "heart", label: "❤️ 團員最愛", emoji: "❤️", svg: `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><path d="M50 78 C20 58 20 32 38 32 C46 32 50 38 50 38 C50 38 54 32 62 32 C80 32 80 58 50 78 Z" fill="#fb7185" opacity="0.3"/></svg>` },
+      { id: "fire", label: "🔥 熱門必搶", emoji: "🔥", svg: `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><path d="M50 20 C66 40 74 54 64 72 C56 84 36 82 32 66 C28 52 40 42 50 20 Z" fill="#f97316" opacity="0.3"/></svg>` },
+      { id: "clock", label: "⏰ 準時集合", emoji: "⏰", svg: `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><circle cx="50" cy="52" r="24" fill="#38bdf8" opacity="0.28"/></svg>` },
+      { id: "warn", label: "⚠️ 重要提醒", emoji: "⚠️", svg: `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><polygon points="50,22 80,76 20,76" fill="#facc15" opacity="0.32"/></svg>` }
+    ];
+
+    function applyBoardDecorIcon(iconId) {
+      const found = DECOR_ICONS.find(i => i.id === (iconId || "")) || DECOR_ICONS[0];
+      if (found.svg) {
+        const encoded = `url("data:image/svg+xml;utf8,${encodeURIComponent(found.svg)}")`;
+        document.documentElement.style.setProperty("--themed-art", encoded);
+      } else {
+        document.documentElement.style.setProperty("--themed-art", "none");
+      }
+      let badge = document.getElementById("boardDecorBadge");
+      const titleEl = document.querySelector(".app-title");
+      if (titleEl && !badge) {
+        badge = document.createElement("span");
+        badge.id = "boardDecorBadge";
+        badge.style.cssText = "font-size:15px; line-height:1; flex-shrink:0;";
+        titleEl.appendChild(badge);
+      }
+      if (badge) badge.textContent = found.emoji || "";
+      return found.id;
+    }
 
     function getStopTitleFontCss(fontKey) {
       const found = STOP_TITLE_FONTS.find(f => f.id === (fontKey || ""));
@@ -1371,8 +1462,45 @@
       }
       return valid;
     }
+    function applyCustomStyleToLocCard(cardEl, bgId, borderColor, textColor) {
+      if (!cardEl) return;
+      const bgObj = LOC_CARD_BG_PRESETS.find(b => b.id === (bgId || ""));
+      if (bgObj && bgObj.css) {
+        cardEl.style.background = bgObj.css;
+      } else {
+        cardEl.style.background = "";
+      }
+      if (borderColor) {
+        cardEl.style.borderColor = borderColor;
+        cardEl.style.borderLeftColor = borderColor;
+      } else {
+        cardEl.style.borderColor = "";
+        cardEl.style.borderLeftColor = "";
+      }
+      if (textColor) {
+        cardEl.style.color = textColor;
+        const tEl = cardEl.querySelector(".loc-card-title");
+        const cEl = cardEl.querySelector(".cur-loc-content");
+        const pEl = cardEl.querySelector(".loc-media-placeholder");
+        if (tEl) tEl.style.color = textColor;
+        if (cEl) {
+          cEl.style.color = textColor;
+          if (bgId === "dark_teal" || bgId === "dark_navy") {
+            cEl.style.background = "rgba(0, 0, 0, 0.28)";
+            cEl.style.borderColor = "rgba(255, 255, 255, 0.22)";
+          }
+        }
+        if (pEl) pEl.style.color = textColor;
+      } else {
+        cardEl.style.color = "";
+      }
+    }
+
     function applyLocationCardSettings(locCfg) {
-      const cfg = Object.assign({ swapOrder: false, compactMode: false, font: "", size: "normal" }, locCfg || {});
+      const cfg = Object.assign({
+        swapOrder: false, compactMode: false, font: "", size: "normal",
+        curBg: "", curBorder: "", curText: "", nextBg: "", nextBorder: "", nextText: ""
+      }, locCfg || {});
       const validFont = LOC_CARD_FONTS.some(f => f.id === cfg.font) ? cfg.font : "";
       const validSize = LOC_CARD_SIZES.some(s => s.id === cfg.size) ? cfg.size : "normal";
       document.body.setAttribute("data-loc-font", validFont);
@@ -1394,7 +1522,13 @@
         swapOrder: Boolean(cfg.swapOrder),
         compactMode: Boolean(cfg.compactMode),
         font: validFont,
-        size: validSize
+        size: validSize,
+        curBg: cfg.curBg || "",
+        curBorder: cfg.curBorder || "",
+        curText: cfg.curText || "",
+        nextBg: cfg.nextBg || "",
+        nextBorder: cfg.nextBorder || "",
+        nextText: cfg.nextText || ""
       };
     }
 
@@ -1514,6 +1648,35 @@
         alignRow.appendChild(btn);
       });
       panel.appendChild(alignRow);
+
+      const iconRow = document.createElement("div");
+      iconRow.className = "title-style-row";
+      iconRow.innerHTML = `<span class="title-style-label">✨ 標題小圖</span>`;
+      DECOR_ICONS.forEach(ic => {
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "style-chip-btn" + ((item.titleIcon || "") === ic.id ? " active" : "");
+        btn.textContent = ic.id ? ic.emoji : "無";
+        btn.title = ic.label;
+        btn.addEventListener("click", () => {
+          item.titleIcon = ic.id;
+          const allEmojis = DECOR_ICONS.map(x => x.emoji).filter(Boolean);
+          let clean = item.title || "";
+          const numMatch = clean.match(/^(\d+\.\s*)/);
+          const numPrefix = numMatch ? numMatch[1] : "";
+          let bodyText = numMatch ? clean.slice(numPrefix.length) : clean;
+          allEmojis.forEach(em => {
+            if (bodyText.startsWith(em + " ")) bodyText = bodyText.slice((em + " ").length);
+            else if (bodyText.startsWith(em)) bodyText = bodyText.slice(em.length);
+          });
+          item.title = numPrefix + (ic.emoji ? `${ic.emoji} ${bodyText}` : bodyText);
+          broadcastSyncState(ic.emoji ? `已為標題加入小圖 ${ic.emoji}` : "已移除標題小圖");
+          onUpdate();
+          renderDualLocationCards();
+        });
+        iconRow.appendChild(btn);
+      });
+      panel.appendChild(iconRow);
 
       return panel;
     }
@@ -1682,11 +1845,18 @@
       day3Plan: "A",
       themePreset: "dark_turtle",
       fontPreset: "sans_tc",
+      boardDecorIcon: "",
       locationCardConfig: {
         swapOrder: false,
         compactMode: false,
         font: "",
-        size: "normal"
+        size: "normal",
+        curBg: "",
+        curBorder: "",
+        curText: "",
+        nextBg: "",
+        nextBorder: "",
+        nextText: ""
       },
       updatedAt: 0,
       currentIndex: { day1: 0, day2: 0, day3A: 0, day3B: 0 },
@@ -2048,8 +2218,9 @@
       if (!validViews.includes(merged.activeView)) merged.activeView = "day1";
       if (!THEME_PRESETS.some(t => t.id === merged.themePreset)) merged.themePreset = "dark_turtle";
       if (!FONT_PRESETS.some(f => f.id === merged.fontPreset)) merged.fontPreset = "sans_tc";
+      if (!DECOR_ICONS.some(i => i.id === merged.boardDecorIcon)) merged.boardDecorIcon = "";
       merged.locationCardConfig = Object.assign(
-        { swapOrder: false, compactMode: false, font: "", size: "normal" },
+        { swapOrder: false, compactMode: false, font: "", size: "normal", curBg: "", curBorder: "", curText: "", nextBg: "", nextBorder: "", nextText: "" },
         merged.locationCardConfig || {}
       );
       merged.updatedAt = Number(merged.updatedAt) || 0;
@@ -2353,6 +2524,10 @@
           renderDualLocationCards();
         }
       });
+
+      const locCfg = state.locationCardConfig || {};
+      applyCustomStyleToLocCard(leftCard, locCfg.curBg, locCfg.curBorder, locCfg.curText);
+      applyCustomStyleToLocCard(rightCard, locCfg.nextBg, locCfg.nextBorder, locCfg.nextText);
     }
 
     function requireAdmin(actionFn, descText = "請輸入管理者權限密碼以進行操作") {
@@ -2693,6 +2868,97 @@
       });
       body.appendChild(sizeBar);
 
+      const buildSingleLocColorBlock = (headingText, bgKey, borderKey, textKey, cardName) => {
+        const h = document.createElement("div");
+        h.className = "theme-group-heading";
+        h.textContent = headingText;
+        body.appendChild(h);
+
+        const panel = document.createElement("div");
+        panel.className = "color-picker-panel";
+        panel.style.marginBottom = "8px";
+
+        // 底色
+        const bgRow = document.createElement("div");
+        bgRow.className = "color-picker-row";
+        bgRow.innerHTML = `<span class="color-picker-label">🎨 底色</span>`;
+        const bgSw = document.createElement("div");
+        bgSw.className = "color-swatches";
+        LOC_CARD_BG_PRESETS.forEach(p => {
+          const b = document.createElement("button");
+          b.type = "button";
+          b.className = "swatch-btn" + ((cfg[bgKey] || "") === p.id ? " selected" : "");
+          b.style.background = p.css || "#f1f5f9";
+          b.title = p.label;
+          if (!p.id) { b.textContent = "預設"; b.style.fontSize = "9.5px"; b.style.color = "#475569"; }
+          b.addEventListener("click", () => {
+            state.locationCardConfig[bgKey] = p.id;
+            broadcastSyncState(`🎨 已更新「${cardName}」底色：${p.label}`);
+            renderDualLocationCards();
+            onRefresh();
+          });
+          bgSw.appendChild(b);
+        });
+        bgRow.appendChild(bgSw);
+        panel.appendChild(bgRow);
+
+        // 外框色
+        const bdRow = document.createElement("div");
+        bdRow.className = "color-picker-row";
+        bdRow.innerHTML = `<span class="color-picker-label">🖼️ 外框色</span>`;
+        const bdSw = document.createElement("div");
+        bdSw.className = "color-swatches";
+        LOC_CARD_BORDER_PRESETS.forEach(p => {
+          const b = document.createElement("button");
+          b.type = "button";
+          b.className = "swatch-btn" + ((cfg[borderKey] || "") === p.color ? " selected" : "");
+          b.style.background = "#ffffff";
+          b.style.border = p.color ? `3px solid ${p.color}` : "1.5px solid #94a3b8";
+          b.title = p.label;
+          if (!p.color) { b.textContent = "預設"; b.style.fontSize = "9.5px"; b.style.color = "#475569"; }
+          b.addEventListener("click", () => {
+            state.locationCardConfig[borderKey] = p.color;
+            broadcastSyncState(`🖼️ 已更新「${cardName}」外框色：${p.label}`);
+            renderDualLocationCards();
+            onRefresh();
+          });
+          bdSw.appendChild(b);
+        });
+        bdRow.appendChild(bdSw);
+        panel.appendChild(bdRow);
+
+        // 字體顏色
+        const txRow = document.createElement("div");
+        txRow.className = "color-picker-row";
+        txRow.innerHTML = `<span class="color-picker-label">✒️ 字體顏色</span>`;
+        const txSw = document.createElement("div");
+        txSw.className = "color-swatches";
+        LOC_CARD_TEXT_PRESETS.forEach(p => {
+          const b = document.createElement("button");
+          b.type = "button";
+          b.className = "swatch-btn" + ((cfg[textKey] || "") === p.color ? " selected" : "");
+          b.style.background = (p.color === "#ffffff" || p.color === "#fef08a" || p.color === "#5eead4") ? "#0f172a" : "#ffffff";
+          b.style.color = p.color || "#475569";
+          b.textContent = p.color ? "A" : "預設";
+          if (!p.color) b.style.fontSize = "9.5px";
+          b.title = p.label;
+          b.addEventListener("click", () => {
+            state.locationCardConfig[textKey] = p.color;
+            broadcastSyncState(`✒️ 已更新「${cardName}」字體顏色：${p.label}`);
+            renderDualLocationCards();
+            onRefresh();
+          });
+          txSw.appendChild(b);
+        });
+        txRow.appendChild(txSw);
+        panel.appendChild(txRow);
+
+        body.appendChild(panel);
+      };
+
+      buildSingleLocColorBlock("📍 當前位置卡配色（底色／外框色／字體顏色）", "curBg", "curBorder", "curText", "當前位置卡");
+      buildSingleLocColorBlock("➔ 下一站位置卡配色（底色／外框色／字體顏色）", "nextBg", "nextBorder", "nextText", "下一站位置卡");
+
       box.appendChild(body);
       return box;
     }
@@ -2734,6 +3000,28 @@
         fGrid.appendChild(card);
       });
       body.appendChild(fGrid);
+
+      const decorHeading = document.createElement("div");
+      decorHeading.className = "theme-group-heading";
+      decorHeading.textContent = "🖼️ 版面小圖（顯示於頂部標題與背景浮水印）";
+      body.appendChild(decorHeading);
+
+      const decorBar = document.createElement("div");
+      decorBar.className = "loc-chip-bar";
+      DECOR_ICONS.forEach(ic => {
+        const chip = document.createElement("button");
+        chip.type = "button";
+        chip.className = "loc-chip-opt" + ((state.boardDecorIcon || "") === ic.id ? " selected" : "");
+        chip.textContent = ic.label;
+        chip.addEventListener("click", (e) => {
+          e.stopPropagation();
+          state.boardDecorIcon = applyBoardDecorIcon(ic.id);
+          broadcastSyncState(`🖼️ 已切換版面小圖：${ic.label}`);
+          onRefresh();
+        });
+        decorBar.appendChild(chip);
+      });
+      body.appendChild(decorBar);
 
       const themeHeading = document.createElement("div");
       themeHeading.className = "theme-group-heading";
@@ -2899,6 +3187,7 @@
           });
 
           const titleIn = document.createElement("input"); titleIn.className = "edit-input"; titleIn.value = item.title || ""; titleIn.placeholder = "目的地名稱";
+          titleIn.dataset.stopTitleInput = "1";
 
           const navDestBox = document.createElement("div");
           navDestBox.className = "nav-dest-box";
@@ -3567,6 +3856,9 @@
         if (!isEditing) {
           const timeEl = document.createElement("div"); timeEl.className = "info-time"; timeEl.textContent = item.time || "";
           const titleEl = document.createElement("div"); titleEl.className = "info-title"; titleEl.textContent = item.title || "";
+          titleEl.style.textAlign = item.titleAlign || "left";
+          const customInfoFontCss = getStopTitleFontCss(item.titleFont);
+          if (customInfoFontCss) titleEl.style.fontFamily = customInfoFontCss;
           if (item.textColor) titleEl.style.color = item.textColor;
 
           card.appendChild(timeEl); card.appendChild(titleEl);
@@ -3666,6 +3958,7 @@
 
           editRow.appendChild(timeIn);
           editRow.appendChild(titleIn);
+          editRow.appendChild(buildTitleStylePanel(item, renderInfoPage));
           editRow.appendChild(photoBar);
           editRow.appendChild(bodyIn);
           editRow.appendChild(buildColorPickerPanel(item, renderInfoPage));
@@ -3707,6 +4000,7 @@
     function renderAll() {
       applyThemePreset(state.themePreset || "dark_turtle");
       applyFontPreset(state.fontPreset || "sans_tc");
+      applyBoardDecorIcon(state.boardDecorIcon || "");
       applyLocationCardSettings(state.locationCardConfig);
 
       document.body.classList.toggle("fullscreen-editing", isEditing);
