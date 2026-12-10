@@ -177,7 +177,7 @@
     body.fullscreen-editing #nextStopBtn {
       display: none !important;
     }
-    body.fullscreen-editing .dual-loc-split-row {
+    body.fullscreen-editing .top-photo-showcase {
       display: none !important;
     }
     body.fullscreen-editing .list-box,
@@ -322,176 +322,172 @@
 
     .schedule-wrap { flex: 1; display: flex; flex-direction: column; min-height: 0; overflow: hidden; }
 
-    /* ========== 左右位置卡：照片顯示全圖 ========== */
-    .dual-loc-split-row {
+    /* ========== 上方大圖展示框 + 下方當前位置卡 ========== */
+    .top-photo-showcase {
       flex-shrink: 0;
-      display: grid;
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-      align-items: stretch;
-      gap: 7px;
-      padding: 8px 8px;
+      padding: 8px 10px;
       background: var(--bg);
       border-bottom: 1.5px solid var(--border);
     }
-
-    .dual-loc-split-row.swapped #leftCurrentLocCard {
-      order: 2;
-    }
-    .dual-loc-split-row.swapped #rightNextLocCard {
-      order: 1;
-    }
-
-    .loc-split-card {
-      font-family: var(--loc-card-font);
-      border-radius: 10px;
-      padding: 6px 7px;
-      display: grid;
-      grid-template-rows: 22px 38px auto 74px 64px auto;
-      gap: 5px;
-      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.22);
-      min-width: 0;
-    }
-    .loc-split-card button,
-    .loc-split-card span,
-    .loc-split-card div {
-      font-family: inherit;
-    }
-
-    .dual-loc-split-row.compact-mode .loc-split-card {
-      grid-template-rows: 22px 38px auto 64px auto;
-    }
-    .dual-loc-split-row.compact-mode .loc-media-box {
-      display: none !important;
-    }
-
-    .cur-loc-card {
-      background: linear-gradient(160deg, #fffbeb 0%, #fef08a 55%, #fde047 100%);
-      color: #290e02;
-      border: 1.5px solid #d97706;
-      border-left: 4px solid #dc2626;
-    }
-    .cur-loc-card.preview-mode {
-      background: linear-gradient(160deg, #f0f9ff 0%, #e0f2fe 55%, #bae6fd 100%);
-      color: #082f49;
-      border: 1.5px solid #0284c7;
-      border-left: 4px solid #7c3aed;
-      box-shadow: 0 0 0 2px rgba(124, 58, 237, 0.22), 0 3px 8px rgba(0, 0, 0, 0.24);
-    }
-    .next-loc-card {
-      background: linear-gradient(160deg, #f8fafc 0%, #e0f2fe 65%, #bae6fd 100%);
-      color: #082f49;
-      border: 1.5px solid #0284c7;
-      border-left: 4px solid #0284c7;
-    }
-
-    .loc-card-header {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 3px;
-      padding-bottom: 3px;
-      border-bottom: 1px dashed rgba(180, 83, 9, 0.32);
-      height: 22px;
-      min-width: 0;
-    }
-    .cur-loc-card.preview-mode .loc-card-header,
-    .next-loc-card .loc-card-header {
-      border-bottom-color: rgba(3, 105, 161, 0.32);
-    }
-
-    .loc-card-badge {
-      background: #dc2626; color: #ffffff; font-size: 9px; font-weight: 900;
-      padding: 2px 5px; border-radius: 999px; white-space: nowrap; flex-shrink: 0;
-      letter-spacing: -0.2px;
-    }
-    .loc-card-badge.preview { background: #7c3aed; color: #ffffff; }
-    .loc-card-badge.next { background: #0369a1; color: #ffffff; }
-
-    .loc-card-time {
-      background: #451a03; color: #fef08a; font-size: 9px; font-weight: 900;
-      padding: 2px 4px; border-radius: 5px; font-variant-numeric: tabular-nums;
-      white-space: nowrap; flex: 1; min-width: 0; text-align: center;
-      letter-spacing: -0.3px;
-    }
-    .cur-loc-card.preview-mode .loc-card-time,
-    .next-loc-card .loc-card-time {
-      background: #082f49; color: #bae6fd;
-    }
-
-    .loc-card-title {
-      font-size: var(--loc-title-size);
-      font-weight: 900;
-      line-height: 1.35;
-      height: 38px;
-      display: -webkit-box;
-      -webkit-line-clamp: 2;
-      -webkit-box-orient: vertical;
-      overflow: hidden;
-      word-break: break-word;
-    }
-    .cur-loc-card .loc-card-title { color: #290e02; }
-    .cur-loc-card.preview-mode .loc-card-title,
-    .next-loc-card .loc-card-title { color: #082f49; }
-
-    .loc-slot-area {
-      min-height: 0;
-      display: flex;
-      align-items: center;
-      gap: 3px;
-      overflow-x: auto;
-      scrollbar-width: none;
-    }
-    .loc-slot-area::-webkit-scrollbar { display: none; }
-    .loc-slot-area.is-empty { display: none; }
-
-    .coord-slot-chip {
-      border: 1px solid #94a3b8; background: #ffffff; color: #0f172a;
-      border-radius: 999px; padding: 1px 6px; font-size: 9.5px; font-weight: 800; cursor: pointer;
-      white-space: nowrap; max-width: 92px; overflow: hidden; text-overflow: ellipsis; flex-shrink: 0;
-    }
-    .coord-slot-chip.active { background: #f59e0b; color: #0f172a; border-color: #b45309; font-weight: 900; }
-
-    .loc-media-box {
-      width: 100%;
-      height: 76px;
-      border-radius: 7px;
-      overflow: hidden;
+    .top-photo-frame {
       position: relative;
-      border: 1px solid rgba(180, 83, 9, 0.3);
-      background: rgba(255, 255, 255, 0.58);
+      width: 100%;
+      height: 196px;
+      border-radius: 12px;
+      overflow: hidden;
+      background: var(--card);
+      border: 1.5px solid var(--title-chip-border);
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.28);
       display: flex;
       align-items: center;
       justify-content: center;
-      padding: 2px;
     }
-    .cur-loc-card.preview-mode .loc-media-box,
-    .next-loc-card .loc-media-box {
-      border-color: rgba(3, 105, 161, 0.3);
-      background: rgba(255, 255, 255, 0.72);
-    }
-
-    .cur-loc-photo {
+    .top-photo-img {
       width: 100%;
       height: 100%;
       object-fit: contain;
       display: block;
       cursor: zoom-in;
-      border-radius: 5px;
+      background: rgba(0, 0, 0, 0.18);
     }
-    .loc-media-placeholder {
-      font-size: 10.5px; font-weight: 800; color: rgba(69, 26, 3, 0.55);
-      display: flex; align-items: center; gap: 4px; user-select: none;
+    .top-photo-empty {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 4px;
+      color: var(--muted);
+      font-size: 13px;
+      font-weight: 800;
+      text-align: center;
+      padding: 12px;
+      user-select: none;
     }
-    .cur-loc-card.preview-mode .loc-media-placeholder,
-    .next-loc-card .loc-media-placeholder {
-      color: rgba(12, 74, 110, 0.55);
+    .top-photo-caption-bar {
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      padding: 6px 10px;
+      background: linear-gradient(180deg, rgba(2, 6, 23, 0) 0%, rgba(2, 6, 23, 0.86) 45%, rgba(2, 6, 23, 0.95) 100%);
+      color: #ffffff;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      pointer-events: none;
+    }
+    .top-photo-caption-text {
+      font-size: 12.5px;
+      font-weight: 900;
+      color: #fef08a;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      min-width: 0;
+      flex: 1;
+    }
+    .top-photo-zoom-pill {
+      pointer-events: auto;
+      flex-shrink: 0;
+      background: rgba(251, 191, 36, 0.92);
+      color: #0f172a;
+      border: none;
+      border-radius: 999px;
+      padding: 3px 9px;
+      font-size: 11px;
+      font-weight: 900;
+      cursor: zoom-in;
     }
 
+    /* 下方列表中的當前位置卡（右側附機車導航與操作按鈕） */
+    .inline-cur-loc-card {
+      font-family: var(--loc-card-font);
+      flex: 1;
+      min-width: 0;
+      margin: 4px 0;
+      border-radius: 11px;
+      padding: 8px 10px;
+      background: linear-gradient(160deg, #fffbeb 0%, #fef08a 55%, #fde047 100%);
+      color: #290e02;
+      border: 2px solid #d97706;
+      border-left: 5px solid #dc2626;
+      box-shadow: 0 3px 10px rgba(0, 0, 0, 0.25);
+      display: flex;
+      align-items: stretch;
+      justify-content: space-between;
+      gap: 9px;
+    }
+    .inline-cur-loc-card.preview-mode {
+      background: linear-gradient(160deg, #f0f9ff 0%, #e0f2fe 55%, #bae6fd 100%);
+      color: #082f49;
+      border: 2px solid #0284c7;
+      border-left: 5px solid #7c3aed;
+      box-shadow: 0 0 0 2px rgba(124, 58, 237, 0.22), 0 3px 10px rgba(0, 0, 0, 0.24);
+    }
+    .inline-cur-loc-card button,
+    .inline-cur-loc-card span,
+    .inline-cur-loc-card div {
+      font-family: inherit;
+    }
+    .inline-cur-left {
+      flex: 1;
+      min-width: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+    }
+    .inline-cur-header {
+      display: flex;
+      align-items: center;
+      gap: 5px;
+      flex-wrap: wrap;
+    }
+    .loc-card-badge {
+      background: #dc2626; color: #ffffff; font-size: 10px; font-weight: 900;
+      padding: 2px 7px; border-radius: 999px; white-space: nowrap; flex-shrink: 0;
+    }
+    .loc-card-badge.preview { background: #7c3aed; color: #ffffff; }
+    .loc-card-time {
+      background: #451a03; color: #fef08a; font-size: 10.5px; font-weight: 900;
+      padding: 2px 7px; border-radius: 6px; font-variant-numeric: tabular-nums;
+      white-space: nowrap;
+    }
+    .inline-cur-loc-card.preview-mode .loc-card-time {
+      background: #082f49; color: #bae6fd;
+    }
+    .loc-card-title {
+      font-size: var(--loc-title-size);
+      font-weight: 900;
+      line-height: 1.35;
+      color: #290e02;
+      word-break: break-word;
+    }
+    .inline-cur-loc-card.preview-mode .loc-card-title {
+      color: #082f49;
+    }
+    .loc-slot-area {
+      display: flex;
+      align-items: center;
+      gap: 4px;
+      flex-wrap: wrap;
+    }
+    .loc-slot-area.is-empty { display: none; }
+    .coord-slot-chip {
+      border: 1px solid #94a3b8; background: #ffffff; color: #0f172a;
+      border-radius: 999px; padding: 2px 7px; font-size: 10px; font-weight: 800; cursor: pointer;
+      white-space: nowrap; max-width: 110px; overflow: hidden; text-overflow: ellipsis;
+    }
+    .coord-slot-chip.active { background: #f59e0b; color: #0f172a; border-color: #b45309; font-weight: 900; }
     .cur-loc-content {
       font-size: var(--loc-content-size); font-weight: 700; color: #451a03; line-height: 1.42;
-      background: rgba(255, 255, 255, 0.65); border: 1px solid rgba(180, 83, 9, 0.22);
-      border-radius: 7px; padding: 4px 6px; height: 64px; overflow-y: auto;
+      background: rgba(255, 255, 255, 0.68); border: 1px solid rgba(180, 83, 9, 0.24);
+      border-radius: 7px; padding: 5px 7px;
       word-break: break-word;
+    }
+    .inline-cur-loc-card.preview-mode .cur-loc-content {
+      color: #0c4a6e; background: rgba(255, 255, 255, 0.78);
+      border-color: rgba(3, 105, 161, 0.25);
     }
     .loc-bullet-list {
       list-style: none;
@@ -516,38 +512,58 @@
       flex: 1;
       min-width: 0;
     }
-    .cur-loc-card.preview-mode .cur-loc-content,
-    .next-loc-card .cur-loc-content {
-      color: #0c4a6e; background: rgba(255, 255, 255, 0.78);
-      border-color: rgba(3, 105, 161, 0.25);
-    }
 
-    .cur-loc-actions {
-      display: flex; flex-direction: column; gap: 4px; margin-top: auto;
+    /* 右側操作按鈕區 */
+    .inline-cur-right-actions {
+      flex-shrink: 0;
+      width: 82px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      gap: 6px;
+      padding-left: 7px;
+      border-left: 1px dashed rgba(180, 83, 9, 0.35);
     }
-
+    .inline-cur-loc-card.preview-mode .inline-cur-right-actions {
+      border-left-color: rgba(3, 105, 161, 0.35);
+    }
     .card-action-btn.nav-moto {
-      width: 100%; height: 28px; border: 1px solid #166534; border-radius: 6px; padding: 0 7px;
-      font-size: 11px; font-weight: 900; cursor: pointer; background: #15803d; color: #ffffff;
-      display: inline-flex; align-items: center; justify-content: center; gap: 3px;
+      width: 100%;
+      min-height: 44px;
+      border: 1.5px solid #166534;
+      border-radius: 9px;
+      padding: 5px 4px;
+      font-size: 11.5px;
+      font-weight: 900;
+      line-height: 1.25;
+      cursor: pointer;
+      background: linear-gradient(135deg, #16a34a 0%, #15803d 100%);
+      color: #ffffff;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 2px;
+      text-align: center;
+      box-shadow: 0 2px 5px rgba(21, 128, 61, 0.3);
     }
-
+    .card-action-btn.nav-moto:active {
+      transform: scale(0.97);
+    }
     .back-to-live-btn {
-      width: 100%; height: 24px; border: 1px solid #6d28d9; border-radius: 6px; padding: 0 6px;
-      background: #ede9fe; color: #5b21b6; font-size: 10px; font-weight: 900; cursor: pointer;
+      width: 100%;
+      border: 1px solid #6d28d9;
+      border-radius: 7px;
+      padding: 4px 4px;
+      background: #ede9fe;
+      color: #5b21b6;
+      font-size: 10.5px;
+      font-weight: 900;
+      line-height: 1.25;
+      cursor: pointer;
+      text-align: center;
     }
-
-    .next-loc-nav-btn {
-      width: 100%; height: 28px; border: 1px solid #0369a1; border-radius: 6px; padding: 0 7px;
-      background: linear-gradient(135deg, #0284c7 0%, #0369a1 100%); color: #ffffff;
-      font-size: 11px; font-weight: 900; cursor: pointer;
-      display: inline-flex; align-items: center; justify-content: center; gap: 3px;
-    }
-
-    .next-loc-nav-btn:disabled {
-      background: #cbd5e1; border-color: #94a3b8; color: #475569; cursor: not-allowed;
-    }
-    /* ========== 左右位置卡樣式結束 ========== */
+    /* ========== 上方大圖展示框 + 下方當前位置卡樣式結束 ========== */
 
     .list-box, .info-page {
       background-color: var(--bg);
@@ -973,9 +989,8 @@
     </div>
 
     <div class="schedule-wrap" id="scheduleWrap">
-      <div class="dual-loc-split-row" id="dualLocSplitRow">
-        <div class="loc-split-card cur-loc-card" id="leftCurrentLocCard"></div>
-        <div class="loc-split-card next-loc-card" id="rightNextLocCard"></div>
+      <div class="top-photo-showcase" id="topPhotoShowcase">
+        <div class="top-photo-frame" id="topPhotoFrame"></div>
       </div>
       <div class="list-box" id="scheduleListContainer"></div>
     </div>
@@ -1536,10 +1551,9 @@
         document.documentElement.style.setProperty("--loc-card-font", "var(--font-family)");
       }
 
-      const splitRow = document.getElementById("dualLocSplitRow");
-      if (splitRow) {
-        splitRow.classList.toggle("swapped", Boolean(cfg.swapOrder));
-        splitRow.classList.toggle("compact-mode", Boolean(cfg.compactMode));
+      const photoFrame = document.getElementById("topPhotoFrame");
+      if (photoFrame) {
+        photoFrame.style.height = cfg.compactMode ? "140px" : "210px";
       }
       return {
         swapOrder: Boolean(cfg.swapOrder),
@@ -2478,35 +2492,34 @@
       return LIUQIU_ISLAND_CENTER;
     }
 
-    function buildLocationCardContent(cardEl, options) {
-      const {
-        stop,
-        badgeHtml,
-        timeText,
-        titleText,
-        emptyNoteText,
-        navBtnClass,
-        navBtnLabel,
-        navDisabled,
-        showBackBtn,
-        onBackClick,
-        onSlotSwitch
-      } = options;
+    function buildInlineCurrentLocationCard(stop, info, isPreview) {
+      const cardEl = document.createElement("div");
+      cardEl.id = "activeStopCard";
+      cardEl.className = "inline-cur-loc-card" + (isPreview ? " preview-mode" : "");
+
+      const actTime = stop.time || "待定";
+      const actTitle = (stop.title || "").replace(/^\d+\.\s*/, "");
+      const noteText = (stop.note || "").trim();
+
+      const leftCol = document.createElement("div");
+      leftCol.className = "inline-cur-left";
 
       const hdr = document.createElement("div");
-      hdr.className = "loc-card-header";
-      hdr.innerHTML = `${badgeHtml}<span class="loc-card-time" title="${timeText}">${timeText}</span>`;
-      cardEl.appendChild(hdr);
+      hdr.className = "inline-cur-header";
+      hdr.innerHTML = (isPreview
+        ? `<span class="loc-card-badge preview">👁️ 預覽位置</span>`
+        : `<span class="loc-card-badge">📍 當前位置</span>`) +
+        `<span class="loc-card-time">⏰ ${actTime}</span>`;
+      leftCol.appendChild(hdr);
 
       const titleEl = document.createElement("div");
       titleEl.className = "loc-card-title";
-      titleEl.textContent = titleText;
-      titleEl.title = titleText;
-      cardEl.appendChild(titleEl);
+      titleEl.textContent = actTitle;
+      leftCol.appendChild(titleEl);
 
-      const slotArea = document.createElement("div");
-      const slots = stop ? ensureCoordSlots(stop) : [];
-      if (stop && slots.length > 1) {
+      const slots = ensureCoordSlots(stop);
+      if (slots.length > 1) {
+        const slotArea = document.createElement("div");
         slotArea.className = "loc-slot-area";
         slots.forEach((sl, sIdx) => {
           const chip = document.createElement("button");
@@ -2516,42 +2529,20 @@
           chip.textContent = getSlotDisplayName(sl, sIdx);
           chip.addEventListener("click", (e) => {
             e.stopPropagation();
-            if (typeof onSlotSwitch === "function") onSlotSwitch(sIdx, sl);
+            stop.activeCoordSlot = sIdx;
+            syncActiveCoordSlotToStop(stop);
+            saveState(isUnlocked, `已切換座標：${getSlotDisplayName(sl, sIdx)}`);
+            renderScheduleList();
+            renderDualLocationCards();
           });
           slotArea.appendChild(chip);
         });
-      } else {
-        slotArea.className = "loc-slot-area is-empty";
+        leftCol.appendChild(slotArea);
       }
-      cardEl.appendChild(slotArea);
-
-      const mediaBox = document.createElement("div");
-      mediaBox.className = "loc-media-box";
-      const photoUrl = stop ? (stop.image || "").trim() : "";
-      const noteText = stop ? (stop.note || "").trim() : "";
-
-      if (photoUrl) {
-        const photoEl = document.createElement("img");
-        photoEl.className = "cur-loc-photo";
-        photoEl.src = photoUrl;
-        photoEl.alt = titleText || "位置照片";
-        photoEl.title = "點擊放大照片";
-        photoEl.addEventListener("click", (e) => {
-          e.stopPropagation();
-          openLightbox(photoUrl, `${timeText.replace(/^⏰\s*/, "")}｜${titleText}`, noteText);
-        });
-        photoEl.addEventListener("error", () => {
-          mediaBox.innerHTML = `<span class="loc-media-placeholder">📷 暫無照片</span>`;
-        });
-        mediaBox.appendChild(photoEl);
-      } else {
-        mediaBox.innerHTML = `<span class="loc-media-placeholder">${stop ? "📷 暫無照片" : "🏁 已達終點"}</span>`;
-      }
-      cardEl.appendChild(mediaBox);
 
       const contentEl = document.createElement("div");
       contentEl.className = "cur-loc-content";
-      const rawNoteStr = stop ? (noteText || "尚無內容說明") : emptyNoteText;
+      const rawNoteStr = noteText || "尚無內容說明";
       const lines = rawNoteStr
         .split(/\r?\n|[；;]/)
         .map(s => s.replace(/^\s*[•・●▪▸\-*\d+\.、]+\s*/, "").trim())
@@ -2572,116 +2563,87 @@
         ul.appendChild(li);
       });
       contentEl.appendChild(ul);
-      cardEl.appendChild(contentEl);
+      leftCol.appendChild(contentEl);
 
-      const actionsEl = document.createElement("div");
-      actionsEl.className = "cur-loc-actions";
+      const rightCol = document.createElement("div");
+      rightCol.className = "inline-cur-right-actions";
 
       const navBtn = document.createElement("button");
       navBtn.type = "button";
-      navBtn.className = navBtnClass;
-      navBtn.disabled = Boolean(navDisabled);
-      navBtn.textContent = navBtnLabel;
-      if (!navDisabled && stop) {
-        navBtn.addEventListener("click", (e) => {
-          e.stopPropagation();
-          openGoogleMotorbikeNavigation(stop);
-        });
-      }
-      actionsEl.appendChild(navBtn);
+      navBtn.className = "card-action-btn nav-moto";
+      navBtn.innerHTML = `<span style="font-size:15px;">🏍️</span><span>機車導航</span>`;
+      navBtn.addEventListener("click", (e) => {
+        e.stopPropagation();
+        openGoogleMotorbikeNavigation(stop);
+      });
+      rightCol.appendChild(navBtn);
 
-      if (showBackBtn && typeof onBackClick === "function") {
+      if (isPreview) {
         const backBtn = document.createElement("button");
         backBtn.type = "button";
         backBtn.className = "back-to-live-btn";
-        backBtn.textContent = "↩️ 回到目前進行站點";
+        backBtn.textContent = "↩️ 回目前站";
         backBtn.addEventListener("click", (e) => {
           e.stopPropagation();
-          onBackClick();
+          selectedCardIndexMap[info.key] = null;
+          renderAll();
         });
-        actionsEl.appendChild(backBtn);
+        rightCol.appendChild(backBtn);
       }
 
-      cardEl.appendChild(actionsEl);
+      cardEl.appendChild(leftCol);
+      cardEl.appendChild(rightCol);
+
+      const locCfg = state.locationCardConfig || {};
+      applyCustomStyleToLocCard(cardEl, locCfg.curBg, locCfg.curBorder, locCfg.curText);
+      return cardEl;
     }
 
     function renderDualLocationCards() {
-      const leftCard = document.getElementById("leftCurrentLocCard");
-      const rightCard = document.getElementById("rightNextLocCard");
-      if (!leftCard || !rightCard) return;
-
+      const frame = document.getElementById("topPhotoFrame");
+      if (!frame) return;
       applyLocationCardSettings(state.locationCardConfig);
-
-      leftCard.innerHTML = "";
-      rightCard.innerHTML = "";
+      frame.innerHTML = "";
 
       const info = getScheduleSelectionInfo();
       if (!info || !info.displayStop) return;
 
-      const isPreview = Boolean(info.hasPreview && !isUnlocked);
       const activeStop = info.displayStop;
-      const activeIdx = info.displayIdx;
-      ensureCoordSlots(activeStop);
-
       const actTime = activeStop.time || "待定";
       const actTitle = (activeStop.title || "").replace(/^\d+\.\s*/, "");
+      const photoUrl = (activeStop.image || "").trim();
+      const noteText = (activeStop.note || "").trim();
 
-      const nextStop = info.list[activeIdx + 1] || null;
-      if (nextStop) {
-        ensureCoordSlots(nextStop);
+      if (photoUrl) {
+        const img = document.createElement("img");
+        img.className = "top-photo-img";
+        img.src = photoUrl;
+        img.alt = actTitle || "位置卡照片";
+        img.title = "點擊放大檢視完整照片";
+        img.addEventListener("click", () => {
+          openLightbox(photoUrl, `${actTime}｜${actTitle}`, noteText);
+        });
+        img.addEventListener("error", () => {
+          frame.innerHTML = `<div class="top-photo-empty"><span>⚠️ 位置卡照片無法載入</span><span style="font-size:11px;opacity:0.8;">${actTitle}</span></div>`;
+        });
+        frame.appendChild(img);
+
+        const capBar = document.createElement("div");
+        capBar.className = "top-photo-caption-bar";
+        capBar.innerHTML = `<span class="top-photo-caption-text">📸 ${actTitle}</span>`;
+        const zoomBtn = document.createElement("button");
+        zoomBtn.type = "button";
+        zoomBtn.className = "top-photo-zoom-pill";
+        zoomBtn.textContent = "🔍 放大";
+        zoomBtn.addEventListener("click", (e) => {
+          e.stopPropagation();
+          openLightbox(photoUrl, `${actTime}｜${actTitle}`, noteText);
+        });
+        capBar.appendChild(zoomBtn);
+        frame.appendChild(capBar);
+      } else {
+        frame.innerHTML = `<div class="top-photo-empty"><span style="font-size:22px;">📷</span><span>${actTitle}</span><span style="font-size:11px;opacity:0.75;">此位置卡尚未上傳照片（可於編輯模式新增）</span></div>`;
       }
-
-      leftCard.className = "loc-split-card cur-loc-card" + (isPreview ? " preview-mode" : "");
-      buildLocationCardContent(leftCard, {
-        stop: activeStop,
-        badgeHtml: isPreview
-          ? `<span class="loc-card-badge preview">👁️ 預覽位置</span>`
-          : `<span class="loc-card-badge">📍 當前位置</span>`,
-        timeText: `⏰${actTime}`,
-        titleText: actTitle,
-        emptyNoteText: "",
-        navBtnClass: "card-action-btn nav-moto",
-        navBtnLabel: "🏍️ 機車導航",
-        navDisabled: false,
-        showBackBtn: isPreview,
-        onBackClick: () => {
-          selectedCardIndexMap[info.key] = null;
-          renderAll();
-        },
-        onSlotSwitch: (sIdx, sl) => {
-          activeStop.activeCoordSlot = sIdx;
-          syncActiveCoordSlotToStop(activeStop);
-          saveState(isUnlocked, `已切換座標：${getSlotDisplayName(sl, sIdx)}`);
-          renderDualLocationCards();
-        }
-      });
-
-      const nextTime = nextStop ? (nextStop.time || "待定") : "—";
-      const nextTitle = nextStop ? (nextStop.title || "").replace(/^\d+\.\s*/, "") : "已抵達本段最後一站";
-
-      rightCard.className = "loc-split-card next-loc-card";
-      buildLocationCardContent(rightCard, {
-        stop: nextStop,
-        badgeHtml: `<span class="loc-card-badge next">➔ 下一站位置</span>`,
-        timeText: nextStop ? `⏰${nextTime}` : "—",
-        titleText: nextTitle,
-        emptyNoteText: "本段行程已全數完成",
-        navBtnClass: "next-loc-nav-btn",
-        navBtnLabel: nextStop ? "🏍️ 機車導航" : "無下一站可導航",
-        navDisabled: !nextStop,
-        showBackBtn: false,
-        onSlotSwitch: (sIdx, sl) => {
-          if (!nextStop) return;
-          nextStop.activeCoordSlot = sIdx;
-          syncActiveCoordSlotToStop(nextStop);
-          saveState(isUnlocked, `已切換下一站座標：${getSlotDisplayName(sl, sIdx)}`);
-          renderDualLocationCards();
-        }
-      });
-
-      const locCfg = state.locationCardConfig || {};
-      applyCustomStyleToLocCard(leftCard, locCfg.curBg, locCfg.curBorder, locCfg.curText);
-      applyCustomStyleToLocCard(rightCard, locCfg.nextBg, locCfg.nextBorder, locCfg.nextText);
     }
 
     function requireAdmin(actionFn, descText = "請輸入管理者權限密碼以進行操作") {
@@ -3264,43 +3226,46 @@
           const node = document.createElement("span"); node.className = "mrt-node";
           railCol.appendChild(node);
 
-          const card = document.createElement("div");
-          card.className = "stop-card" +
-            (isCur ? " current" : "") +
-            (isPreviewLit ? " selected-lit" : "") +
-            (isDone && !isPreviewLit ? " done-stop" : "");
-          if (isCur) card.id = "activeStopCard";
-          if (item.bgColor && !isPreviewLit) {
-            card.style.background = item.bgColor;
-            if (item.borderColor) card.style.borderColor = item.borderColor;
+          const showAsExpandedCurrentCard = hasPreview ? isPreviewLit : isCur;
+
+          if (showAsExpandedCurrentCard) {
+            const infoObj = getScheduleSelectionInfo();
+            const expandedCard = buildInlineCurrentLocationCard(item, infoObj, hasPreview && isPreviewLit);
+            mrtRow.appendChild(railCol);
+            mrtRow.appendChild(expandedCard);
+            container.appendChild(mrtRow);
+          } else {
+            const card = document.createElement("div");
+            card.className = "stop-card" +
+              (isCur ? " current" : "") +
+              (isDone ? " done-stop" : "");
+            if (item.bgColor) {
+              card.style.background = item.bgColor;
+              if (item.borderColor) card.style.borderColor = item.borderColor;
+            }
+
+            card.addEventListener("click", () => handleStopSelect(idx));
+
+            const top = document.createElement("div"); top.className = "stop-top";
+            const main = document.createElement("div"); main.className = "stop-main";
+
+            const titleBox = document.createElement("div"); titleBox.className = "stop-title-box";
+            const title = document.createElement("div"); title.className = "stop-title"; title.textContent = item.title || "";
+            title.style.textAlign = item.titleAlign || "left";
+            const customFontCss = getStopTitleFontCss(item.titleFont);
+            if (customFontCss) title.style.fontFamily = customFontCss;
+            if (item.textColor) title.style.color = item.textColor;
+
+            titleBox.appendChild(title);
+            main.appendChild(titleBox);
+
+            top.appendChild(main);
+            card.appendChild(top);
+
+            mrtRow.appendChild(railCol);
+            mrtRow.appendChild(card);
+            container.appendChild(mrtRow);
           }
-
-          card.addEventListener("click", () => handleStopSelect(idx));
-
-          const top = document.createElement("div"); top.className = "stop-top";
-          const main = document.createElement("div"); main.className = "stop-main";
-
-          const titleBox = document.createElement("div"); titleBox.className = "stop-title-box";
-          const title = document.createElement("div"); title.className = "stop-title"; title.textContent = item.title || "";
-          title.style.textAlign = item.titleAlign || "left";
-          const customFontCss = getStopTitleFontCss(item.titleFont);
-          if (customFontCss) title.style.fontFamily = customFontCss;
-          if (item.textColor && !isPreviewLit) title.style.color = item.textColor;
-
-          const litBadge = document.createElement("span");
-          litBadge.className = "stop-lit-badge";
-          litBadge.textContent = "預覽中";
-
-          titleBox.appendChild(title);
-          titleBox.appendChild(litBadge);
-          main.appendChild(titleBox);
-
-          top.appendChild(main);
-          card.appendChild(top);
-
-          mrtRow.appendChild(railCol);
-          mrtRow.appendChild(card);
-          container.appendChild(mrtRow);
         } else {
           const card = document.createElement("div");
           card.className = "stop-card editing-stop-card" + (isCur ? " current" : "");
