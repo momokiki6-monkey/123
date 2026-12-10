@@ -346,7 +346,7 @@
       border-radius: 10px;
       padding: 6px 7px;
       display: grid;
-      grid-template-rows: 22px 38px auto 76px 54px auto;
+      grid-template-rows: 22px 38px auto 74px 64px auto;
       gap: 5px;
       box-shadow: 0 2px 6px rgba(0, 0, 0, 0.22);
       min-width: 0;
@@ -358,7 +358,7 @@
     }
 
     .dual-loc-split-row.compact-mode .loc-split-card {
-      grid-template-rows: 22px 38px auto 54px auto;
+      grid-template-rows: 22px 38px auto 64px auto;
     }
     .dual-loc-split-row.compact-mode .loc-media-box {
       display: none !important;
@@ -488,10 +488,33 @@
     }
 
     .cur-loc-content {
-      font-size: var(--loc-content-size); font-weight: 700; color: #451a03; line-height: 1.38;
+      font-size: var(--loc-content-size); font-weight: 700; color: #451a03; line-height: 1.42;
       background: rgba(255, 255, 255, 0.65); border: 1px solid rgba(180, 83, 9, 0.22);
-      border-radius: 7px; padding: 4px 6px; height: 54px; overflow-y: auto;
-      white-space: pre-line; word-break: break-word;
+      border-radius: 7px; padding: 4px 6px; height: 64px; overflow-y: auto;
+      word-break: break-word;
+    }
+    .loc-bullet-list {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+    .loc-bullet-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 4px;
+      line-height: 1.38;
+    }
+    .loc-bullet-dot {
+      flex-shrink: 0;
+      font-weight: 900;
+      line-height: 1.38;
+    }
+    .loc-bullet-text {
+      flex: 1;
+      min-width: 0;
     }
     .cur-loc-card.preview-mode .cur-loc-content,
     .next-loc-card .cur-loc-content {
@@ -2417,7 +2440,27 @@
 
       const contentEl = document.createElement("div");
       contentEl.className = "cur-loc-content";
-      contentEl.textContent = stop ? (noteText || "尚無內容說明") : emptyNoteText;
+      const rawNoteStr = stop ? (noteText || "尚無內容說明") : emptyNoteText;
+      const lines = rawNoteStr
+        .split(/\r?\n|[；;]/)
+        .map(s => s.replace(/^\s*[•・●▪▸\-*\d+\.、]+\s*/, "").trim())
+        .filter(Boolean);
+      const ul = document.createElement("ul");
+      ul.className = "loc-bullet-list";
+      (lines.length ? lines : [rawNoteStr]).forEach(lineText => {
+        const li = document.createElement("li");
+        li.className = "loc-bullet-item";
+        const dot = document.createElement("span");
+        dot.className = "loc-bullet-dot";
+        dot.textContent = "•";
+        const txt = document.createElement("span");
+        txt.className = "loc-bullet-text";
+        txt.textContent = lineText;
+        li.appendChild(dot);
+        li.appendChild(txt);
+        ul.appendChild(li);
+      });
+      contentEl.appendChild(ul);
       cardEl.appendChild(contentEl);
 
       const actionsEl = document.createElement("div");
