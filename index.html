@@ -407,6 +407,12 @@
       word-break: break-word;
     }
 
+    .next-loc-photo {
+      width: 100%; height: 74px; object-fit: cover; border-radius: 7px;
+      border: 1px solid rgba(2, 132, 199, 0.35); display: block; cursor: zoom-in;
+      background: rgba(224, 242, 254, 0.65);
+    }
+
     .next-arrival-pill {
       display: block; background: #e0f2fe; color: #0369a1;
       border: 1px solid #7dd3fc; border-radius: 6px; padding: 4px 6px;
@@ -2000,14 +2006,17 @@
           stop.lat = sLat; stop.lng = sLng;
           return { lat: sLat, lng: sLng };
         }
+        const parsedCoord = parseLatLngFromText(actSlot.query || actSlot.label || "");
+        if (parsedCoord && isValidTaiwanCoord(parsedCoord.lat, parsedCoord.lng)) {
+          actSlot.lat = parsedCoord.lat; actSlot.lng = parsedCoord.lng;
+          stop.lat = parsedCoord.lat; stop.lng = parsedCoord.lng;
+          return { lat: parsedCoord.lat, lng: parsedCoord.lng };
+        }
         const slotNamed = lookupCoordsByPlaceName(actSlot.query || actSlot.label || "");
         if (slotNamed && isValidTaiwanCoord(slotNamed.lat, slotNamed.lng)) {
           actSlot.lat = slotNamed.lat; actSlot.lng = slotNamed.lng;
           stop.lat = slotNamed.lat; stop.lng = slotNamed.lng;
           return { lat: slotNamed.lat, lng: slotNamed.lng };
-        }
-        if ((actSlot.query || "").trim()) {
-          return null;
         }
       }
       const rawLat = parseFloat(stop.lat);
@@ -2053,6 +2062,7 @@
 
       const actCoords = resolveStopCoords(activeStop, info.key, activeIdx);
       const nextStop = info.list[activeIdx + 1] || null;
+      if (nextStop) ensureCoordSlots(nextStop);
       const nextCoords = nextStop ? resolveStopCoords(nextStop, info.key, activeIdx + 1) : null;
       const arrivalDurationText = nextStop ? formatArrivalDurationText(actCoords, nextCoords) : "已是最後一站";
 
@@ -2141,18 +2151,39 @@
 
       leftCard.appendChild(leftActions);
 
+      const nextTime = nextStop ? (nextStop.time || "待定") : "—";
+      const nextTitle = nextStop ? (nextStop.title || "").replace(/^\d+\.\s*/, "") : "已抵達本段最後一站";
+      const nextNote = nextStop ? (nextStop.note || "").trim() : "";
+      const nextPhoto = nextStop ? (nextStop.image || "").trim() : "";
+
       const nextHdr = document.createElement("div");
       nextHdr.className = "loc-card-header";
       nextHdr.innerHTML = `
         <span class="loc-card-badge next">➔ 下一站位置</span>
-        <span class="loc-card-time">${nextStop ? (nextStop.time || "待定") : "—"}</span>
+        <span class="loc-card-time">${nextTime}</span>
       `;
       rightCard.appendChild(nextHdr);
 
       const nextTitleEl = document.createElement("div");
       nextTitleEl.className = "next-loc-title";
-      nextTitleEl.textContent = nextStop ? (nextStop.title || "").replace(/^\d+\.\s*/, "") : "已抵達本段最後一站";
+      nextTitleEl.textContent = nextTitle;
       rightCard.appendChild(nextTitleEl);
+
+      if (nextStop && nextPhoto) {
+        const nextPhotoEl = document.createElement("img");
+        nextPhotoEl.className = "next-loc-photo";
+        nextPhotoEl.src = nextPhoto;
+        nextPhotoEl.alt = nextTitle || "下一站位置照片";
+        nextPhotoEl.title = "點擊放大檢視本站照片與行程細項";
+        nextPhotoEl.addEventListener("click", (e) => {
+          e.stopPropagation();
+          openLightbox(nextPhoto, `${nextTime}｜${nextTitle}`, nextNote);
+        });
+        nextPhotoEl.addEventListener("error", () => {
+          nextPhotoEl.style.display = "none";
+        });
+        rightCard.appendChild(nextPhotoEl);
+      }
 
       const nextEtaEl = document.createElement("div");
       nextEtaEl.className = "next-arrival-pill" + (nextStop ? "" : " empty");
@@ -3257,144 +3288,182 @@
       });
 
       if (view === "notes") appendQuickContactsSection(container);
-      if (isEditing && view !== "notes") {
+      if (isEditing) {
         const addBtn = document.createElement("button"); addBtn.className = "add-item-btn"; addBtn.textContent = "＋ 新增項目";
-        addBtn.addEventListener("click", () => { list.push({ time: "補充說明", title: "新項目", image: "", body: "請輸入內容", bgColor: "", borderColor: "", textColor: "" }); broadcastSyncState("已新增項目並同步"); renderInfoPage(); });
+        addBtn.addEventListener("click", () => { list.push({ time: "新增項目", title: "標題", image: "", body: "內容說明", bgColor: "", borderColor: "", textColor: "" }); broadcastSyncState("已新增項目並同步"); renderInfoPage(); });
         container.appendChild(addBtn);
+        container.appendChild(createBackupAndResetControls());
       }
-      if (isEditing) container.appendChild(createBackupAndResetControls());
       container.scrollTop = prevScroll;
     }
 
-    function updateEditButtonsUI() {
-      document.body.classList.toggle("fullscreen-editing", isEditing);
-      const editBtn = document.getElementById("editToggleBtn");
-      const cancelBtn = document.getElementById("cancelEditBtn");
-      editBtn.textContent = isEditing ? "💾 完成" : "✏️ 編輯";
-      editBtn.classList.toggle("active", isEditing);
-      cancelBtn.classList.toggle("show", isEditing);
+    function updateNavigationButtons() {
+      const key = getActiveScheduleKey();
+      const prevBtn = document.getElementById("prevStopBtn");
+      const nextBtn = document.getElementById("nextStopBtn");
+      if (!key) { prevBtn.style.display = "none"; nextBtn.style.display = "none"; return; }
+      const list = state[key] || [];
+      const curIdx = state.currentIndex[key] || 0;
+      prevBtn.style.display = "inline-flex"; nextBtn.style.display = "inline-flex";
+      prevBtn.disabled = curIdx <= 0; prevBtn.style.opacity = curIdx <= 0 ? "0.45" : "1";
+      nextBtn.disabled = curIdx >= list.length - 1; nextBtn.style.opacity = curIdx >= list.length - 1 ? "0.45" : "1";
     }
 
     function renderAll() {
       applyThemePreset(state.themePreset || "dark_turtle");
       applyFontPreset(state.fontPreset || "sans_tc");
-      updateEditButtonsUI();
-      updateOnlineCountUI();
-
-      const viewNames = {
+      const labels = {
         notes: "📋 注意事項＆聯絡", stay: "🏠 住宿尾款與房型", pricing: "🏍️ 租車與水上活動價目",
         poll: "🗳️ 活動投票", checklist: "🎒 行前打包清單", departure: "🚄 當天出發時間排程",
         day1: "3/19｜day1時間排程", day2: "3/20｜day2時間排程", day3: "3/21｜day3時間排程"
       };
-      document.getElementById("currentViewLabel").textContent = viewNames[state.activeView] || "";
-      document.querySelectorAll(".nav-item[data-view]").forEach(b => b.classList.toggle("active", b.dataset.view === state.activeView));
-      document.querySelectorAll(".quick-tab[data-view]").forEach(b => b.classList.toggle("active", b.dataset.view === state.activeView));
+      document.getElementById("currentViewLabel").textContent = labels[state.activeView] || "行程檢視";
+      document.querySelectorAll(".nav-item[data-view]").forEach(btn => btn.classList.toggle("active", btn.dataset.view === state.activeView));
+      document.querySelectorAll(".quick-tab[data-view]").forEach(btn => btn.classList.toggle("active", btn.dataset.view === state.activeView));
 
       const isSchedule = ["day1", "day2", "day3"].includes(state.activeView);
+      document.body.classList.toggle("fullscreen-editing", isEditing);
       document.getElementById("scheduleWrap").style.display = isSchedule ? "flex" : "none";
       document.getElementById("infoPageContainer").classList.toggle("active", !isSchedule);
 
+      const editBtn = document.getElementById("editToggleBtn");
+      const cancelBtn = document.getElementById("cancelEditBtn");
+      editBtn.textContent = isEditing ? "💾 儲存" : "✏️ 編輯";
+      editBtn.classList.toggle("active", isEditing);
+      cancelBtn.classList.toggle("show", isEditing);
+
       if (isSchedule) {
-        renderDualLocationCards();
+        updateNavigationButtons();
         renderScheduleList();
+        renderDualLocationCards();
       } else {
+        document.getElementById("prevStopBtn").style.display = "none";
+        document.getElementById("nextStopBtn").style.display = "none";
         renderInfoPage();
       }
+      updateOnlineCountUI();
     }
 
-    function switchToView(viewName) {
-      document.getElementById("navDropdown").classList.remove("open");
-      state.activeView = viewName;
-      saveState(false, "");
-      if (window._updateMyPresence) window._updateMyPresence();
-      renderAll();
-    }
+    const navDropdown = document.getElementById("navDropdown");
+    document.getElementById("menuToggleBtn").addEventListener("click", (e) => { e.stopPropagation(); navDropdown.classList.toggle("open"); });
+    document.addEventListener("click", () => navDropdown.classList.remove("open"));
 
-    document.getElementById("menuToggleBtn").addEventListener("click", (e) => { e.stopPropagation(); document.getElementById("navDropdown").classList.toggle("open"); });
-    document.addEventListener("click", (e) => {
-      const dd = document.getElementById("navDropdown");
-      if (!dd.contains(e.target) && e.target.id !== "menuToggleBtn") dd.classList.remove("open");
-    });
-    document.querySelectorAll(".nav-item[data-view]").forEach(btn => btn.addEventListener("click", () => switchToView(btn.dataset.view)));
+    function switchToView(targetView) {
+      if (!targetView) return;
+      state.activeView = targetView;
+      if (typeof window._updateMyPresence === "function") window._updateMyPresence();
+      saveState(false, ""); renderAll();
+    }
+    document.querySelectorAll(".nav-item[data-view]").forEach(btn => btn.addEventListener("click", () => { navDropdown.classList.remove("open"); switchToView(btn.dataset.view); }));
     document.querySelectorAll(".quick-tab[data-view]").forEach(btn => btn.addEventListener("click", () => switchToView(btn.dataset.view)));
 
-    document.getElementById("editToggleBtn").addEventListener("click", () => {
-      if (!isEditing) {
-        requireAdmin(() => {
-          editSnapshot = JSON.stringify(state);
-          isEditing = true;
-          updateEditButtonsUI();
+    document.getElementById("prevStopBtn").addEventListener("click", () => {
+      requireAdmin(() => {
+        const key = getActiveScheduleKey();
+        if (!key) return;
+        const list = state[key] || [];
+        const cur = state.currentIndex[key] || 0;
+        if (cur > 0) {
+          state.currentIndex[key] = cur - 1;
+          selectedCardIndexMap[key] = state.currentIndex[key];
+          saveState(true, `⬅ 已退回：${(list[state.currentIndex[key]].title || "").replace(/^\d+\.\s*/, "")}`);
           renderAll();
+        }
+      }, "切換「上一站」為管理者專屬權限，請輸入管理密碼（3701）");
+    });
+
+    document.getElementById("nextStopBtn").addEventListener("click", () => {
+      requireAdmin(() => {
+        const key = getActiveScheduleKey();
+        if (!key) return;
+        const list = state[key] || [];
+        const cur = state.currentIndex[key] || 0;
+        if (cur < list.length - 1) {
+          state.currentIndex[key] = cur + 1;
+          selectedCardIndexMap[key] = state.currentIndex[key];
+          saveState(true, `➔ 前往：${(list[state.currentIndex[key]].title || "").replace(/^\d+\.\s*/, "")}`);
+          renderAll();
+        }
+      }, "切換「下一站」為管理者專屬權限，請輸入管理密碼（3701）");
+    });
+
+    function enterEditMode() {
+      editSnapshot = JSON.stringify(state);
+      isEditing = true;
+      renderAll();
+      showToast("已解鎖全螢幕編輯模式");
+    }
+
+    document.getElementById("editToggleBtn").addEventListener("click", () => {
+      if (isEditing) {
+        ["day1", "day2", "day3A", "day3B"].forEach(k => {
+          if (Array.isArray(state[k])) {
+            state[k].forEach((st, i) => {
+              delete st._editOrderNum;
+              syncActiveCoordSlotToStop(st);
+              resolveStopCoords(st, k, i);
+            });
+          }
         });
-      } else {
-        isEditing = false; editSnapshot = null;
-        updateEditButtonsUI();
-        saveState(true, "✅ 已儲存並同步至 Firebase 與所有裝置");
-        renderAll();
+        isEditing = false; editSnapshot = null; saveState(true, "✅ 已儲存並同步至雲端"); renderAll(); return;
       }
+      requireAdmin(enterEditMode, "編輯行程與切換站點為管理者專屬權限，請輸入管理密碼（3701）");
     });
 
     document.getElementById("cancelEditBtn").addEventListener("click", () => {
       if (!isEditing) return;
       if (editSnapshot) {
-        try { state = normalizeState(JSON.parse(editSnapshot)); } catch (e) {}
+        try {
+          state = normalizeState(JSON.parse(editSnapshot));
+          saveState(true, "↩️ 已取消本次編輯並還原");
+        } catch (e) {}
       }
-      isEditing = false; editSnapshot = null;
-      updateEditButtonsUI();
-      saveState(true, "↩️ 已取消本次修改並同步復原");
-      renderAll();
+      isEditing = false; editSnapshot = null; renderAll();
     });
 
-    function stepScheduleIndex(delta) {
-      requireAdmin(() => {
-        const key = getActiveScheduleKey();
-        if (!key) return;
-        const list = state[key] || [];
-        if (!list.length) return;
-        const nextIdx = Math.max(0, Math.min(list.length - 1, (state.currentIndex[key] || 0) + delta));
-        state.currentIndex[key] = nextIdx;
-        selectedCardIndexMap[key] = null;
-        const targetStop = list[nextIdx];
-        saveState(true, (delta > 0 ? "➔ 前往下一站：" : "⬅ 返回上一站：") + (targetStop.title || "").replace(/^\d+\.\s*/, ""));
-        renderAll();
-        const el = document.getElementById("activeStopCard");
-        if (el) el.scrollIntoView({ behavior: "smooth", block: "center" });
-      });
-    }
-    document.getElementById("prevStopBtn").addEventListener("click", () => stepScheduleIndex(-1));
-    document.getElementById("nextStopBtn").addEventListener("click", () => stepScheduleIndex(1));
-
-    function closePinModal() { document.getElementById("pinModal").classList.remove("open"); pendingAction = null; }
-    function confirmPinModal() {
-      if (document.getElementById("pinInput").value.trim() === EDIT_PIN) {
-        isUnlocked = true; const act = pendingAction;
-        document.getElementById("pinModal").classList.remove("open"); pendingAction = null;
-        showToast("🔓 已解鎖管理者權限");
-        if (act) act(); else renderAll();
+    function submitPin() {
+      const val = document.getElementById("pinInput").value.trim();
+      if (val === EDIT_PIN) {
+        isUnlocked = true;
+        document.getElementById("pinModal").classList.remove("open");
+        const act = pendingAction; pendingAction = null;
+        if (typeof act === "function") act();
       } else {
-        document.getElementById("pinError").textContent = "密碼錯誤，請重新輸入";
+        document.getElementById("pinError").textContent = "密碼錯誤（請輸入 3701）";
       }
     }
-    document.getElementById("pinCancelBtn").addEventListener("click", closePinModal);
-    document.getElementById("pinConfirmBtn").addEventListener("click", confirmPinModal);
-    document.getElementById("pinInput").addEventListener("keydown", (e) => { if (e.key === "Enter") confirmPinModal(); });
+    document.getElementById("pinConfirmBtn").addEventListener("click", submitPin);
+    document.getElementById("pinInput").addEventListener("keydown", (e) => { if (e.key === "Enter") submitPin(); });
+    document.getElementById("pinCancelBtn").addEventListener("click", () => {
+      pendingAction = null;
+      document.getElementById("pinModal").classList.remove("open");
+    });
 
-    document.getElementById("shareBtn").addEventListener("click", () => {
-      document.getElementById("navDropdown").classList.remove("open");
+    const shareModal = document.getElementById("shareModal");
+    function getSharePayload() {
       const shareUrl = buildBrowserReadyUrl(window.location.href);
-      document.getElementById("shareUrlInput").value = shareUrl;
       const key = getActiveScheduleKey();
-      const curItem = key && state[key] && state[key][state.currentIndex[key] || 0];
-      const msg = curItem ? `🐢 趣小琉球Hi三天二夜｜目前進行：${(curItem.title || "").replace(/^\d+\.\s*/, "")}（${curItem.time || ""}）\n${shareUrl}` : `🐢 趣小琉球Hi三天二夜行程：\n${shareUrl}`;
-      document.getElementById("lineShareLink").href = `https://line.me/R/msg/text/?${encodeURIComponent(msg)}`;
-      document.getElementById("shareModal").classList.add("open");
+      let locText = "趣小琉球Hi三天二夜(17人團)";
+      if (key && state[key] && state[key][state.currentIndex[key] || 0]) {
+        const cur = state[key][state.currentIndex[key] || 0];
+        locText = `趣小琉球Hi三天二夜(17人團)｜目前位置：${cur.title}（${cur.time}）`;
+      }
+      return { shareUrl, text: `${locText}\n即時路線連結：${shareUrl}` };
+    }
+    document.getElementById("shareBtn").addEventListener("click", () => {
+      navDropdown.classList.remove("open");
+      const { shareUrl, text } = getSharePayload();
+      document.getElementById("shareUrlInput").value = shareUrl;
+      document.getElementById("lineShareLink").href = `https://line.me/R/msg/text/?${encodeURIComponent(text)}`;
+      shareModal.classList.add("open");
     });
     document.getElementById("copyShareBtn").addEventListener("click", () => {
-      const inp = document.getElementById("shareUrlInput");
-      if (navigator.clipboard) navigator.clipboard.writeText(inp.value).catch(() => {});
-      inp.select(); showToast("已複製連結");
+      const { text } = getSharePayload();
+      if (navigator.clipboard) navigator.clipboard.writeText(text).catch(() => {});
+      shareModal.classList.remove("open"); showToast("📋 已複製連結與目前位置！");
     });
-    document.getElementById("shareCloseBtn").addEventListener("click", () => document.getElementById("shareModal").classList.remove("open"));
+    document.getElementById("shareCloseBtn").addEventListener("click", () => shareModal.classList.remove("open"));
+    shareModal.addEventListener("click", (e) => { if (e.target === shareModal) shareModal.classList.remove("open"); });
 
     initExternalBrowserHelper();
     renderAll();
