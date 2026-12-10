@@ -1981,9 +1981,13 @@
     const syncChannel = (typeof BroadcastChannel !== "undefined") ? new BroadcastChannel(SYNC_CHANNEL_NAME) : null;
     const mySyncSenderId = getVoterDeviceId();
     let isApplyingRemoteSync = false;
+    let hasInitialCloudSync = false;
     let firebaseStateSource = null;
     let firebasePresenceSource = null;
     let lastCloudWriteTs = 0;
+    let lastPollsWriteTs = 0;
+    let lastCurrentIndexWriteTs = 0;
+    let debouncedCloudSyncTimer = null;
 
     function buildFirebaseUrl(subPath) {
       const base = FIREBASE_DB_URL.replace(/\/+$/, "");
@@ -2007,12 +2011,32 @@
       }
     }
 
+    function handleFirebaseAuthWarning(status) {
+      if (status === 401 || status === 403) {
+        setFirebaseSyncIndicator("err", "DB Rules 待開放");
+        if (!window._warnedFirebaseRules) {
+          window._warnedFirebaseRules = true;
+          showToast("⚠️ Firebase 讀寫權限未開放（401/403），目前僅存本機！");
+        }
+        return true;
+      }
+      return false;
+    }
+
     async function pushStateToFirebase(nextState, showFeedbackToast = "") {
+      if (!hasInitialCloudSync) {
+        await fetchStateFromFirebaseOnce();
+      }
+      const ts = Date.now();
       const payload = Object.assign({}, nextState, {
-        updatedAt: Date.now(),
-        updatedBy: mySyncSenderId
+        updatedAt: ts,
+        updatedBy: mySyncSenderId,
+        pollsUpdatedAt: ts,
+        indexUpdatedAt: ts
       });
-      lastCloudWriteTs = payload.updatedAt;
+      lastCloudWriteTs = ts;
+      lastPollsWriteTs = ts;
+      lastCurrentIndexWriteTs = ts;
       setFirebaseSyncIndicator("warn", "雲端同步中...");
       try {
         const res = await fetch(buildFirebaseUrl("/state.json"), {
@@ -2021,8 +2045,43 @@
           body: JSON.stringify(payload)
         });
         if (!res.ok) {
-          setFirebaseSyncIndicator("err", res.status === 401 || res.status === 403 ? "權限受限(本機)" : "雲端同步異常");
-          if (showFeedbackToast) showToast(`${showFeedbackToast}（雲端權限或網路受限，已存本機）`);
+          if (!handleFirebaseAuthWarning(res.status)) {
+            setFirebaseSyncIndicator("err", "雲端同步異常");
+            if (showFeedbackToast) showToast(`${showFeedbackToast}（雲端網路異常，已存本機）`);
+          }
+          return;
+        }
+        setFirebaseSyncIndicator("ok", "Firebase 已同步");
+        if (showFeedbackToast) showToast(showFeedbackToast);
+      } catch (err) {
+        setFirebaseSyncIndicator("err", "離線模式(本機)");
+        if (showFeedbackToast) showToast(`${showFeedbackToast}（目前離線，已存本機）`);
+      }
+    }
+
+    async function pushPartialFirebase(subPath, partialObj, tsField, showFeedbackToast = "") {
+      if (!hasInitialCloudSync) {
+        await fetchStateFromFirebaseOnce();
+      }
+      const ts = Date.now();
+      if (tsField === "pollsUpdatedAt") lastPollsWriteTs = ts;
+      if (tsField === "indexUpdatedAt") lastCurrentIndexWriteTs = ts;
+      state[tsField] = ts;
+      try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch (e) {}
+      if (syncChannel) {
+        try { syncChannel.postMessage({ senderId: mySyncSenderId, ts, type: "STATE_SYNC", state }); } catch (e) {}
+      }
+      setFirebaseSyncIndicator("warn", "雲端同步中...");
+      try {
+        const res = await fetch(buildFirebaseUrl(subPath), {
+          method: "PATCH",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify(Object.assign({}, partialObj, { [tsField]: ts, updatedBy: mySyncSenderId }))
+        });
+        if (!res.ok) {
+          if (!handleFirebaseAuthWarning(res.status)) {
+            setFirebaseSyncIndicator("err", "雲端同步異常");
+          }
           return;
         }
         setFirebaseSyncIndicator("ok", "Firebase 已同步");
@@ -2037,12 +2096,17 @@
       try {
         const res = await fetch(buildFirebaseUrl("/state.json"), { cache: "no-store" });
         if (!res.ok) {
-          setFirebaseSyncIndicator("err", res.status === 401 || res.status === 403 ? "DB Rules 待開放" : "雲端讀取失敗");
+          if (!handleFirebaseAuthWarning(res.status)) {
+            setFirebaseSyncIndicator("err", "雲端讀取失敗");
+          }
           return;
         }
         const remote = await res.json();
+        hasInitialCloudSync = true;
         setFirebaseSyncIndicator("ok", "Firebase 即時同步");
-        applyRemoteFirebaseState(remote);
+        if (remote && typeof remote === "object") {
+          applyRemoteFirebaseState(remote);
+        }
       } catch (err) {
         setFirebaseSyncIndicator("err", "雲端連線中斷");
       }
@@ -2051,16 +2115,42 @@
     function applyRemoteFirebaseState(remoteData) {
       if (!remoteData || typeof remoteData !== "object") return;
       if (remoteData.updatedBy === mySyncSenderId && remoteData.updatedAt === lastCloudWriteTs) return;
+
       const remoteTs = Number(remoteData.updatedAt) || 0;
       const localTs = Number(state.updatedAt) || 0;
-      if (remoteTs && localTs && remoteTs <= localTs) return;
+      const remotePollsTs = Number(remoteData.pollsUpdatedAt) || remoteTs;
+      const localPollsTs = Number(state.pollsUpdatedAt) || localTs;
+      const remoteIdxTs = Number(remoteData.indexUpdatedAt) || remoteTs;
+      const localIdxTs = Number(state.indexUpdatedAt) || localTs;
 
+      let changed = false;
       const preserveView = state.activeView;
+      let nextMerged = Object.assign({}, state);
+
+      if (remoteTs > localTs && !isEditing) {
+        nextMerged = Object.assign({}, remoteData, {
+          activeView: preserveView || remoteData.activeView || "day1",
+          updatedAt: remoteTs
+        });
+        changed = true;
+      }
+
+      if (remotePollsTs > localPollsTs && Array.isArray(remoteData.polls)) {
+        nextMerged.polls = remoteData.polls;
+        nextMerged.pollsUpdatedAt = remotePollsTs;
+        changed = true;
+      }
+
+      if (remoteIdxTs > localIdxTs && remoteData.currentIndex && typeof remoteData.currentIndex === "object") {
+        nextMerged.currentIndex = Object.assign({}, nextMerged.currentIndex, remoteData.currentIndex);
+        nextMerged.indexUpdatedAt = remoteIdxTs;
+        changed = true;
+      }
+
+      if (!changed) return;
+
       isApplyingRemoteSync = true;
-      state = normalizeState(Object.assign({}, remoteData, {
-        activeView: preserveView || remoteData.activeView || "day1",
-        updatedAt: remoteTs || Date.now()
-      }));
+      state = normalizeState(nextMerged);
       try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch (e) {}
       renderAll();
       isApplyingRemoteSync = false;
@@ -2146,20 +2236,39 @@
         fetchStateFromFirebaseOnce();
         fetchPresenceFromFirebaseOnce();
       }, 6000);
+
+      if (!window._hasVisibilitySyncHook) {
+        window._hasVisibilitySyncHook = true;
+        document.addEventListener("visibilitychange", () => {
+          if (document.visibilityState === "visible") {
+            initFirebaseRealtimeListeners();
+            updatePresenceSync();
+          }
+        });
+      }
     }
 
-    function publishSyncPayload(payload) {
+    function publishSyncPayload(payload, syncToCloudDebounced = true) {
       const msg = Object.assign({ senderId: mySyncSenderId, ts: Date.now() }, payload);
       try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch (e) {}
       if (syncChannel) {
         try { syncChannel.postMessage(msg); } catch (e) {}
       }
+      if (syncToCloudDebounced && payload && payload.type === "STATE_SYNC") {
+        clearTimeout(debouncedCloudSyncTimer);
+        debouncedCloudSyncTimer = setTimeout(() => {
+          state.updatedAt = Date.now();
+          state.updatedBy = mySyncSenderId;
+          pushStateToFirebase(state, "");
+        }, 900);
+      }
     }
 
     function broadcastSyncState(toastMsg = "🔄 已即時同步") {
+      clearTimeout(debouncedCloudSyncTimer);
       state.updatedAt = Date.now();
       state.updatedBy = mySyncSenderId;
-      publishSyncPayload({ type: "STATE_SYNC", state });
+      publishSyncPayload({ type: "STATE_SYNC", state }, false);
       pushStateToFirebase(state, toastMsg);
     }
 
@@ -2247,6 +2356,8 @@
         merged.locationCardConfig || {}
       );
       merged.updatedAt = Number(merged.updatedAt) || 0;
+      merged.pollsUpdatedAt = Number(merged.pollsUpdatedAt) || merged.updatedAt;
+      merged.indexUpdatedAt = Number(merged.indexUpdatedAt) || merged.updatedAt;
       ["day1", "day2", "day3A", "day3B"].forEach(k => {
         if (Array.isArray(merged[k])) {
           merged[k] = merged[k].map((st, idx) => {
@@ -2595,7 +2706,7 @@
 
       if (isUnlocked) {
         state.currentIndex[key] = idx;
-        saveState(true, `已更新當前位置：${cleanName}`);
+        pushPartialFirebase("/state.json", { currentIndex: state.currentIndex }, "indexUpdatedAt", `已更新當前位置：${cleanName}`);
       } else {
         showToast(`👁️ 當前位置卡預覽：${cleanName}`);
       }
@@ -3642,7 +3753,8 @@
       const voterBox = document.createElement("div"); voterBox.className = "voter-name-box";
       const nameLbl = document.createElement("span"); nameLbl.className = "voter-name-label"; nameLbl.textContent = "🙋 你的名字：";
       const nameInput = document.createElement("input"); nameInput.className = "voter-name-input"; nameInput.placeholder = "請輸入名字再投票"; nameInput.value = getSavedVoterName();
-      nameInput.addEventListener("input", () => { setSavedVoterName(nameInput.value); renderInfoPage(); });
+      nameInput.addEventListener("input", () => { setSavedVoterName(nameInput.value); });
+      nameInput.addEventListener("change", () => { setSavedVoterName(nameInput.value); renderInfoPage(); });
       voterBox.appendChild(nameLbl); voterBox.appendChild(nameInput); container.appendChild(voterBox);
 
       const currentVoterName = getSavedVoterName();
@@ -3757,11 +3869,13 @@
               options.forEach(o => { o.voters = (o.voters || []).filter(v => !(typeof v === "object" ? v.key === keyNow : v === nameNow)); });
               if (myVotedIdx === oIdx) {
                 options.forEach(o => { o.votes = o.voters.length; });
-                broadcastSyncState(`已收回「${opt.label}」的投票`); renderInfoPage(); return;
+                pushPartialFirebase("/state.json", { polls: state.polls }, "pollsUpdatedAt", `已收回「${opt.label}」的投票`);
+                renderInfoPage(); return;
               }
               opt.voters.push({ key: keyNow, name: nameNow });
               options.forEach(o => { o.votes = o.voters.length; });
-              broadcastSyncState(`✅ ${nameNow} 已投給「${opt.label}」`); renderInfoPage();
+              pushPartialFirebase("/state.json", { polls: state.polls }, "pollsUpdatedAt", `✅ ${nameNow} 已投給「${opt.label}」`);
+              renderInfoPage();
             });
             optList.appendChild(btn);
           });
@@ -4090,7 +4204,8 @@
         selectedCardIndexMap[key] = cur - 1;
         const prevStop = list[cur - 1];
         const prevName = prevStop ? (prevStop.title || "").replace(/^\d+\.\s*/, "") : "";
-        saveState(true, `⬅ 已退回上一站：${prevName}`); renderAll();
+        pushPartialFirebase("/state.json", { currentIndex: state.currentIndex }, "indexUpdatedAt", `⬅ 已退回上一站：${prevName}`);
+        renderAll();
         const activeEl = document.getElementById("activeStopCard");
         if (activeEl) activeEl.scrollIntoView({ behavior: "smooth", block: "center" });
       }, "請輸入管理密碼，方可操作「上一站」進度");
@@ -4106,7 +4221,8 @@
         selectedCardIndexMap[key] = cur + 1;
         const nxtStop = list[cur + 1];
         const nxtName = nxtStop ? (nxtStop.title || "").replace(/^\d+\.\s*/, "") : "";
-        saveState(true, `➔ 已推進至：${nxtName}`); renderAll();
+        pushPartialFirebase("/state.json", { currentIndex: state.currentIndex }, "indexUpdatedAt", `➔ 已推進至：${nxtName}`);
+        renderAll();
         const activeEl = document.getElementById("activeStopCard");
         if (activeEl) activeEl.scrollIntoView({ behavior: "smooth", block: "center" });
       }, "請輸入管理密碼，方可操作「下一站」進度");
