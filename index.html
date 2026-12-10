@@ -1,277 +1,4 @@
-<!DOCTYPE html>
-<html lang="zh-Hant">
-<head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>趣小琉球Hi三天二夜｜即時路線同步</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@500;700;900&family=Noto+Serif+TC:wght@600;700;900&family=Zen+Maru+Gothic:wght@500;700;900&family=JetBrains+Mono:wght@600;700;800&display=swap" rel="stylesheet">
-  <style>
-    :root {
-      --primary: #0f766e;
-      --primary-dark: #115e59;
-      --deep-navy: #042f2e;
-      --accent: #fbbf24;
-      --accent-dark: #d97706;
-      --bg: #071917;
-      --card: #0e2926;
-      --text: #fef3c7;
-      --muted: #d1fae5;
-      --border: #1e4e48;
-      --shell-bg: radial-gradient(circle at 50% 0%, #0d3b36 0%, #041312 65%, #020a09 100%);
-      --page-bg: linear-gradient(180deg, #071917 0%, #0b2421 50%, #061513 100%);
-      --tabbar-bg: #031210;
-      --title-chip-bg: #133834;
-      --title-chip-border: #2dd4bf;
-      --title-text: #fef08a;
-      --phase-bg: linear-gradient(90deg, rgba(45, 212, 191, 0.22) 0%, transparent 100%);
-      --phase-text: #5eead4;
-      --phase-border: #2dd4bf;
-      --info-time-bg: #133834;
-      --info-time-text: #fde68a;
-      --info-time-border: #2dd4bf;
-      --done-bg: rgba(14, 41, 38, 0.65);
-      --done-title-bg: #102e2b;
-      --done-title-text: #a7f3d0;
-      --themed-art: none;
-      --font-family: "Noto Sans TC", -apple-system, BlinkMacSystemFont, "Microsoft JhengHei", sans-serif;
-      --loc-card-font: var(--font-family);
-      --loc-title-size: 12.5px;
-      --loc-content-size: 11px;
-    }
-
-    body[data-font="sans_tc"] { --font-family: "Noto Sans TC", -apple-system, BlinkMacSystemFont, "Microsoft JhengHei", sans-serif; }
-    body[data-font="serif_tc"] { --font-family: "Noto Serif TC", "PMingLiU", "MingLiU", Georgia, serif; }
-    body[data-font="rounded_tc"] { --font-family: "Zen Maru Gothic", "cwTeXYen", "Noto Sans TC", sans-serif; }
-    body[data-font="pingfang_tc"] { --font-family: "PingFang TC", "Heiti TC", "Microsoft JhengHei", "Noto Sans TC", sans-serif; }
-    body[data-font="mono_tc"] { --font-family: "JetBrains Mono", ui-monospace, "Cascadia Mono", "Noto Sans TC", monospace; }
-    body[data-font="elder_clean"] { --font-family: "BiauKai", "DFKai-SB", "Noto Serif TC", "Microsoft JhengHei", serif; }
-
-    body[data-loc-font=""] { --loc-card-font: var(--font-family); }
-    body[data-loc-font="sans"] { --loc-card-font: "Noto Sans TC", -apple-system, BlinkMacSystemFont, "Microsoft JhengHei", sans-serif; }
-    body[data-loc-font="serif"] { --loc-card-font: "Noto Serif TC", "PMingLiU", Georgia, serif; }
-    body[data-loc-font="rounded"] { --loc-card-font: "Zen Maru Gothic", "cwTeXYen", "Noto Sans TC", sans-serif; }
-    body[data-loc-font="mono"] { --loc-card-font: "JetBrains Mono", ui-monospace, "Cascadia Mono", "Noto Sans TC", monospace; }
-
-    body[data-loc-size="normal"] { --loc-title-size: 12.5px; --loc-content-size: 11px; }
-    body[data-loc-size="large"] { --loc-title-size: 14px; --loc-content-size: 12.5px; }
-    body[data-loc-size="xlarge"] { --loc-title-size: 15.5px; --loc-content-size: 13.5px; }
-
-    body[data-theme="dark_turtle"] {
-      --primary: #0f766e; --primary-dark: #115e59; --deep-navy: #042f2e; --accent: #fbbf24; --accent-dark: #f59e0b;
-      --bg: #071917; --card: #0e2926; --text: #fef3c7; --muted: #d1fae5; --border: #1e4e48;
-      --shell-bg: radial-gradient(circle at 50% 0%, #0d3b36 0%, #041312 65%, #020a09 100%);
-      --page-bg: linear-gradient(180deg, #071917 0%, #0b2421 50%, #061513 100%);
-      --tabbar-bg: #031210; --title-chip-bg: #133834; --title-chip-border: #2dd4bf; --title-text: #fef08a;
-      --phase-bg: linear-gradient(90deg, rgba(45, 212, 191, 0.22) 0%, transparent 100%); --phase-text: #5eead4; --phase-border: #2dd4bf;
-      --info-time-bg: #133834; --info-time-text: #fde68a; --info-time-border: #2dd4bf;
-      --done-bg: rgba(14, 41, 38, 0.65); --done-title-bg: #102e2b; --done-title-text: #a7f3d0; --themed-art: none;
-    }
-    body[data-theme="dark_diver"] {
-      --primary: #0369a1; --primary-dark: #075985; --deep-navy: #061b2e; --accent: #38bdf8; --accent-dark: #0284c7;
-      --bg: #081421; --card: #0f2338; --text: #f8fafc; --muted: #cbd5e1; --border: #1e3a5f;
-      --shell-bg: radial-gradient(circle at 50% 0%, #0c2d4d 0%, #050d17 65%, #02060c 100%);
-      --page-bg: linear-gradient(180deg, #081421 0%, #0c1e30 50%, #06101b 100%);
-      --tabbar-bg: #040c14; --title-chip-bg: #15314d; --title-chip-border: #38bdf8; --title-text: #ffffff;
-      --phase-bg: linear-gradient(90deg, rgba(56, 189, 248, 0.22) 0%, transparent 100%); --phase-text: #7dd3fc; --phase-border: #38bdf8;
-      --info-time-bg: #15314d; --info-time-text: #7dd3fc; --info-time-border: #38bdf8;
-      --done-bg: rgba(15, 35, 56, 0.65); --done-title-bg: #11263d; --done-title-text: #94a3b8; --themed-art: none;
-    }
-    body[data-theme="dark_forest"] {
-      --primary: #15803d; --primary-dark: #166534; --deep-navy: #0a2615; --accent: #facc15; --accent-dark: #eab308;
-      --bg: #0c1c12; --card: #132b1c; --text: #fefce8; --muted: #dcfce7; --border: #234d33;
-      --shell-bg: radial-gradient(circle at 50% 0%, #143822 0%, #07120b 65%, #030805 100%);
-      --page-bg: linear-gradient(180deg, #0c1c12 0%, #102618 50%, #09170e 100%);
-      --tabbar-bg: #06100a; --title-chip-bg: #183824; --title-chip-border: #4ade80; --title-text: #fef9c3;
-      --phase-bg: linear-gradient(90deg, rgba(74, 222, 128, 0.2) 0%, transparent 100%); --phase-text: #86efac; --phase-border: #4ade80;
-      --info-time-bg: #183824; --info-time-text: #fef08a; --info-time-border: #4ade80;
-      --done-bg: rgba(19, 43, 28, 0.65); --done-title-bg: #142e1e; --done-title-text: #bbf7d0; --themed-art: none;
-    }
-    body[data-theme="dark_charcoal"] {
-      --primary: #b45309; --primary-dark: #92400e; --deep-navy: #291808; --accent: #fbbf24; --accent-dark: #f59e0b;
-      --bg: #161513; --card: #22201d; --text: #faf6ee; --muted: #e7e0d2; --border: #3d3830;
-      --shell-bg: radial-gradient(circle at 50% 0%, #33291d 0%, #12110f 65%, #080706 100%);
-      --page-bg: linear-gradient(180deg, #161513 0%, #1d1b18 50%, #12110f 100%);
-      --tabbar-bg: #0e0d0b; --title-chip-bg: #2c2822; --title-chip-border: #fbbf24; --title-text: #fef3c7;
-      --phase-bg: linear-gradient(90deg, rgba(251, 191, 36, 0.2) 0%, transparent 100%); --phase-text: #fcd34d; --phase-border: #fbbf24;
-      --info-time-bg: #2c2822; --info-time-text: #fde68a; --info-time-border: #fbbf24;
-      --done-bg: rgba(34, 32, 29, 0.65); --done-title-bg: #24221e; --done-title-text: #d6cfc2; --themed-art: none;
-    }
-    body[data-theme="turtle"] {
-      --primary: #0d9488; --primary-dark: #115e59; --deep-navy: #042f2e; --accent: #f59e0b; --accent-dark: #d97706;
-      --bg: #ecfdf5; --card: rgba(255, 255, 255, 0.95); --text: #062827; --muted: #3b5957; --border: #99f6e4;
-      --shell-bg: radial-gradient(circle at 50% 0%, #115e59 0%, #042f2e 58%, #021a19 100%);
-      --page-bg: linear-gradient(180deg, #ccfbf1 0%, #ecfdf5 45%, #f0fdfa 100%);
-      --tabbar-bg: #042f2e; --title-chip-bg: #f0fdfa; --title-chip-border: #5eead4; --title-text: #042f2e;
-      --phase-bg: linear-gradient(90deg, rgba(13, 148, 136, 0.16) 0%, transparent 100%); --phase-text: #115e59; --phase-border: #115e59;
-      --info-time-bg: #f0fdfa; --info-time-text: #115e59; --info-time-border: #5eead4;
-      --done-bg: rgba(255, 255, 255, 0.78); --done-title-bg: rgba(255, 255, 255, 0.75); --done-title-text: #334155; --themed-art: none;
-    }
-    body[data-theme="diver"] {
-      --primary: #0284c7; --primary-dark: #075985; --deep-navy: #082f49; --accent: #38bdf8; --accent-dark: #0284c7;
-      --bg: #e0f2fe; --card: rgba(255, 255, 255, 0.95); --text: #082f49; --muted: #335c75; --border: #7dd3fc;
-      --shell-bg: radial-gradient(circle at 50% 0%, #0369a1 0%, #082f49 58%, #031524 100%);
-      --page-bg: linear-gradient(180deg, #bae6fd 0%, #e0f2fe 45%, #f0f9ff 100%);
-      --tabbar-bg: #082f49; --title-chip-bg: #f0f9ff; --title-chip-border: #7dd3fc; --title-text: #082f49;
-      --phase-bg: linear-gradient(90deg, rgba(2, 132, 199, 0.16) 0%, transparent 100%); --phase-text: #075985; --phase-border: #075985;
-      --info-time-bg: #f0f9ff; --info-time-text: #075985; --info-time-border: #7dd3fc;
-      --done-bg: rgba(255, 255, 255, 0.78); --done-title-bg: rgba(255, 255, 255, 0.75); --done-title-text: #334155; --themed-art: none;
-    }
-    body[data-theme="coral"] {
-      --primary: #e11d48; --primary-dark: #9f1239; --deep-navy: #4c0519; --accent: #fb7185; --accent-dark: #e11d48;
-      --bg: #fff1f2; --card: rgba(255, 255, 255, 0.95); --text: #3b0714; --muted: #6b3b47; --border: #fecdd3;
-      --shell-bg: radial-gradient(circle at 50% 0%, #9f1239 0%, #4c0519 60%, #27020c 100%);
-      --page-bg: linear-gradient(180deg, #ffe4e6 0%, #fff1f2 45%, #fff8f9 100%);
-      --tabbar-bg: #4c0519; --title-chip-bg: #fff1f2; --title-chip-border: #fda4af; --title-text: #4c0519;
-      --phase-bg: linear-gradient(90deg, rgba(225, 29, 72, 0.14) 0%, transparent 100%); --phase-text: #9f1239; --phase-border: #9f1239;
-      --info-time-bg: #fff1f2; --info-time-text: #9f1239; --info-time-border: #fda4af;
-      --done-bg: rgba(255, 255, 255, 0.78); --done-title-bg: rgba(255, 255, 255, 0.75); --done-title-text: #475569; --themed-art: none;
-    }
-    body[data-theme="ocean"] {
-      --primary: #0369a1; --primary-dark: #0c4a6e; --deep-navy: #082f49; --accent: #f59e0b; --accent-dark: #d97706;
-      --bg: #eef6fb; --card: #ffffff; --text: #0f172a; --muted: #475569; --border: #cbd5e1;
-      --shell-bg: radial-gradient(circle at 50% 0%, #0c4a6e 0%, #082f49 58%, #041c2c 100%);
-      --page-bg: linear-gradient(180deg, #e8f2f9 0%, #eef6fb 40%, #f4f9fc 100%);
-      --tabbar-bg: #082f49; --title-chip-bg: #f0f9ff; --title-chip-border: #bae6fd; --title-text: #082f49;
-      --phase-bg: linear-gradient(90deg, rgba(3, 105, 161, 0.14) 0%, transparent 100%); --phase-text: #0c4a6e; --phase-border: #0c4a6e;
-      --info-time-bg: #f0f9ff; --info-time-text: #0c4a6e; --info-time-border: #bae6fd;
-      --done-bg: rgba(255, 255, 255, 0.78); --done-title-bg: rgba(255, 255, 255, 0.75); --done-title-text: #334155; --themed-art: none;
-    }
-    body[data-theme="sunset"] {
-      --primary: #c2410c; --primary-dark: #9a3412; --deep-navy: #431407; --accent: #f59e0b; --accent-dark: #d97706;
-      --bg: #fdf6ec; --card: rgba(255, 253, 249, 0.95); --text: #291d14; --muted: #6b5344; --border: #e6ccb2;
-      --shell-bg: radial-gradient(circle at 50% 0%, #9a3412 0%, #431407 60%, #240a03 100%);
-      --page-bg: linear-gradient(180deg, #faebd7 0%, #fdf6ec 45%, #fffcf7 100%);
-      --tabbar-bg: #431407; --title-chip-bg: #fff7ed; --title-chip-border: #fed7aa; --title-text: #431407;
-      --phase-bg: linear-gradient(90deg, rgba(194, 65, 12, 0.14) 0%, transparent 100%); --phase-text: #9a3412; --phase-border: #9a3412;
-      --info-time-bg: #fff7ed; --info-time-text: #9a3412; --info-time-border: #fed7aa;
-      --done-bg: rgba(255, 253, 249, 0.78); --done-title-bg: rgba(255, 255, 255, 0.75); --done-title-text: #574437; --themed-art: none;
-    }
-    body[data-theme="minimal"] {
-      --primary: #0284c7; --primary-dark: #0369a1; --deep-navy: #0f172a; --accent: #0ea5e9; --accent-dark: #0284c7;
-      --bg: #f8fafc; --card: #ffffff; --text: #0f172a; --muted: #475569; --border: #e2e8f0;
-      --shell-bg: linear-gradient(180deg, #e2e8f0 0%, #cbd5e1 100%);
-      --page-bg: linear-gradient(180deg, #f1f5f9 0%, #f8fafc 50%, #ffffff 100%);
-      --tabbar-bg: #0f172a; --title-chip-bg: #f1f5f9; --title-chip-border: #cbd5e1; --title-text: #0f172a;
-      --phase-bg: linear-gradient(90deg, rgba(2, 132, 199, 0.12) 0%, transparent 100%); --phase-text: #0369a1; --phase-border: #0369a1;
-      --info-time-bg: #f1f5f9; --info-time-text: #0369a1; --info-time-border: #cbd5e1;
-      --done-bg: rgba(255, 255, 255, 0.8); --done-title-bg: #f8fafc; --done-title-text: #475569; --themed-art: none;
-    }
-
-    * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
-    html, body {
-      margin: 0; padding: 0; height: 100%; width: 100%;
-      font-family: var(--font-family); background: var(--shell-bg); color: var(--text); overflow: hidden;
-    }
-    button, input, textarea, select { font-family: var(--font-family); }
-    .app-shell {
-      width: 100%; max-width: 520px; height: 100dvh; margin: 0 auto; background: var(--bg);
-      display: flex; flex-direction: column; position: relative; box-shadow: 0 0 40px rgba(0, 0, 0, 0.72);
-    }
-
-    body.fullscreen-editing .topbar-title-row,
-    body.fullscreen-editing .quick-tabs-bar,
-    body.fullscreen-editing .ext-browser-bar,
-    body.fullscreen-editing #prevStopBtn,
-    body.fullscreen-editing #nextStopBtn {
-      display: none !important;
-    }
-    body.fullscreen-editing .top-photo-showcase {
-      display: none !important;
-    }
-    body.fullscreen-editing .list-box,
-    body.fullscreen-editing .info-page {
-      padding: 12px 12px 44px;
-    }
-
-    body.fullscreen-editing .stop-card.editing-stop-card {
-      background: var(--card); border: 2px solid var(--title-chip-border); border-radius: 14px;
-      padding: 11px 12px 12px; margin: 10px 0 14px;
-      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.32), inset 0 0 0 1px rgba(255, 255, 255, 0.08); opacity: 1;
-    }
-    body.fullscreen-editing .stop-card.editing-stop-card.current {
-      border: 2.5px solid #fbbf24; box-shadow: 0 0 0 2px rgba(251, 191, 36, 0.25), 0 8px 20px rgba(0, 0, 0, 0.38);
-    }
-    .edit-card-header {
-      display: flex; align-items: center; justify-content: space-between; gap: 8px;
-      padding-bottom: 7px; margin-bottom: 2px; border-bottom: 1.5px dashed rgba(255, 255, 255, 0.18);
-    }
-    .edit-card-badge {
-      display: inline-flex; align-items: center; gap: 5px;
-      background: var(--title-chip-bg); color: var(--title-text); border: 1px solid var(--title-chip-border);
-      border-radius: 999px; padding: 2px 9px; font-size: 12px; font-weight: 900;
-    }
-    .edit-card-badge.cur-badge { background: #dc2626; color: #ffffff; border-color: #fde047; }
-    .edit-order-wrap { display: inline-flex; align-items: center; gap: 4px; flex-shrink: 0; }
-    .edit-order-input {
-      width: 50px; padding: 2px 4px; border: 1.5px solid #fbbf24; border-radius: 7px;
-      background: #fffbeb; color: #0f172a; font-size: 13px; font-weight: 900; text-align: center;
-    }
-    .edit-order-apply-btn {
-      padding: 2px 7px; border: 1px solid #f59e0b; border-radius: 7px; background: #fbbf24;
-      color: #0f172a; font-size: 11px; font-weight: 900; cursor: pointer; white-space: nowrap;
-    }
-    .edit-sort-toolbar {
-      display: flex; align-items: center; justify-content: space-between; gap: 8px;
-      background: var(--card); border: 1.5px solid var(--title-chip-border); border-radius: 10px;
-      padding: 8px 10px; margin: 6px 0 8px;
-    }
-    .edit-sort-hint { font-size: 12px; font-weight: 800; color: var(--muted); line-height: 1.35; }
-    .edit-sort-btn {
-      flex-shrink: 0; padding: 6px 11px; border-radius: 8px; border: 1px solid #f59e0b;
-      background: linear-gradient(135deg, #fbbf24 0%, #f59e0b 100%); color: #0f172a;
-      font-size: 12.5px; font-weight: 900; cursor: pointer; white-space: nowrap;
-    }
-    .edit-card-sub {
-      font-size: 11px; font-weight: 700; color: var(--muted);
-      overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
-    }
-
-    .ext-browser-bar {
-      display: none; align-items: center; justify-content: space-between; gap: 8px;
-      padding: 6px 10px; background: #1e293b; color: #f8fafc; font-size: 11.5px; font-weight: 800;
-      border-bottom: 1px solid #334155; flex-shrink: 0; z-index: 1100;
-    }
-    .ext-browser-bar.show { display: flex; }
-    .ext-browser-text { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-    .ext-browser-btn {
-      flex-shrink: 0; background: #38bdf8; color: #082f49; text-decoration: none;
-      border-radius: 999px; padding: 3px 9px; font-size: 11px; font-weight: 900; white-space: nowrap;
-    }
-
-    .topbar {
-      flex-shrink: 0; background: linear-gradient(135deg, var(--primary-dark) 0%, var(--primary) 100%);
-      color: #fff; display: flex; flex-direction: column; z-index: 1000; border-bottom: 1px solid var(--deep-navy);
-    }
-    .topbar-title-row {
-      width: 100%; padding: 5px 8px 4px;
-      background: linear-gradient(90deg, var(--deep-navy) 0%, var(--primary-dark) 100%);
-      border-bottom: 1px solid rgba(255,255,255,0.14);
-      display: flex; align-items: center; justify-content: space-between; gap: 4px;
-    }
-    .app-title {
-      font-size: 13.5px; font-weight: 900; letter-spacing: 0.2px;
-      white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
-      display: flex; align-items: center; gap: 5px; color: #f8fafc; min-width: 0; flex: 1;
-    }
-    .topbar-status-group { display: flex; align-items: center; gap: 4px; flex-shrink: 0; }
-    .online-count-pill {
-      border: 1px solid rgba(255, 255, 255, 0.28); background: rgba(255, 255, 255, 0.14);
-      color: #ffffff; border-radius: 999px; padding: 1px 6px; font-size: 11px; font-weight: 800; cursor: pointer;
-    }
-    .sync-status-text { font-size: 11px; font-weight: 800; color: #4ade80; white-space: nowrap; }
-    .sync-status-text.warn { color: #fde047; }
-    .sync-status-text.err { color: #fca5a5; }
-    .topbar-ctrl-row { height: 42px; padding: 0 8px; display: flex; align-items: center; justify-content: space-between; gap: 6px; }
-    .topbar-left { display: flex; align-items: center; gap: 6px; min-width: 0; flex: 1; }
-    .menu-btn {
-      width: 34px; height: 34px; border-radius: 8px; border: 1px solid rgba(255,255,255,0.24);
-      background: rgba(255,255,255,0.12); color: #fff; font-size: 16px;
-      display: flex; align-items: center; justify-content: center; cursor: pointer; flex-shrink: 0;
-    }
-    .title-wrap { min-width: 0; line-height: 1.2; flex: 1; }
-    .sync-dot { width: 7px; height: 7px; border-radius: 50%; background: #4ade80; box-shadow: 0 0 6px rgba(74, 222, 128, 0.85); display: inline-block; flex-shrink: 0; }
+ border-radius: 50%; background: #4ade80; box-shadow: 0 0 6px rgba(74, 222, 128, 0.85); display: inline-block; flex-shrink: 0; }
     .sync-dot.warn { background: #fde047; box-shadow: 0 0 6px rgba(253, 224, 71, 0.85); }
     .sync-dot.err { background: #f87171; box-shadow: 0 0 6px rgba(248, 113, 113, 0.85); }
     .sub-view-name { font-size: 13px; color: #ffffff; font-weight: 900; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
@@ -282,8 +9,16 @@
     }
     .btn-cancel-edit { background: #dc2626; color: #fff; display: none; }
     .btn-cancel-edit.show { display: inline-flex; }
+    .btn-toggle-edit-vis { background: rgba(255,255,255,0.12); color: #e2e8f0; border: 1px solid rgba(255,255,255,0.28); }
+    .btn-toggle-edit-vis.shown { background: rgba(251, 191, 36, 0.24); color: #fef08a; border-color: rgba(251, 191, 36, 0.65); }
     .btn-edit { background: rgba(255,255,255,0.16); color: #f8fafc; border: 1px solid rgba(255,255,255,0.3); }
     .btn-edit.active { background: #16a34a; border-color: #16a34a; color: #fff; }
+    body.hide-edit-controls #editToggleBtn,
+    body.hide-edit-controls .card-mini-edit-btn,
+    body.hide-edit-controls .stop-row-mini-edit-btn,
+    body.hide-edit-controls .quick-add-loc-btn {
+      display: none !important;
+    }
     .btn-prev { background: rgba(251, 191, 36, 0.2); color: #fef3c7; border: 1px solid rgba(251, 191, 36, 0.65); font-weight: 900; }
     .btn-next { background: linear-gradient(135deg, #fbbf24 0%, #f59e0b 100%); color: #082f49; font-weight: 900; }
 
@@ -1434,7 +1169,7 @@
     .share-copy { background: #0f766e; color: #fff; }
   </style>
 </head>
-<body data-theme="dark_turtle" data-font="sans_tc" data-loc-font="" data-loc-size="normal">
+<body class="hide-edit-controls" data-theme="dark_turtle" data-font="sans_tc" data-loc-font="" data-loc-size="normal">
   <div class="app-shell">
     <div class="ext-browser-bar" id="extBrowserBar">
       <span class="ext-browser-text">🌐 建議用外部瀏覽器開啟，操作更順暢</span>
@@ -1460,6 +1195,7 @@
         </div>
         <div class="topbar-right">
           <button class="btn-sm btn-cancel-edit" id="cancelEditBtn" title="放棄本次修改並復原">↩️ 取消</button>
+          <button class="btn-sm btn-toggle-edit-vis" id="toggleEditVisBtn" title="顯示或隱藏編輯按鈕（顯示需輸入管理密碼）">👁️ 顯示編輯</button>
           <button class="btn-sm btn-edit" id="editToggleBtn">✏️ 編輯</button>
           <button class="btn-sm btn-prev" id="prevStopBtn" title="返回上一站（限管理者）">⬅ 上一站</button>
           <button class="btn-sm btn-next" id="nextStopBtn" title="前往下一站（限管理者）">下一站 ➔</button>
@@ -3161,6 +2897,7 @@
 
     let state = loadLocalState();
     let isEditing = false;
+    let isEditButtonsVisible = false;
     let isAppearanceOpen = false;
     let isLocCardSettingOpen = false;
     let editSnapshot = null;
@@ -3789,7 +3526,18 @@
     document.getElementById("pinCancelBtn").addEventListener("click", closePinModal);
     document.getElementById("pinInput").addEventListener("keydown", (e) => { if (e.key === "Enter") submitPin(); });
 
+    function setEditButtonsVisibility(visible) {
+      isEditButtonsVisible = Boolean(visible);
+      document.body.classList.toggle("hide-edit-controls", !isEditButtonsVisible);
+      const visBtn = document.getElementById("toggleEditVisBtn");
+      if (visBtn) {
+        visBtn.textContent = isEditButtonsVisible ? "🙈 隱藏編輯" : "👁️ 顯示編輯";
+        visBtn.classList.toggle("shown", isEditButtonsVisible);
+      }
+    }
+
     function enterEditMode() {
+      setEditButtonsVisibility(true);
       editSnapshot = JSON.stringify({
         themePreset: state.themePreset, fontPreset: state.fontPreset, boardDecorIcon: state.boardDecorIcon, locationCardConfig: state.locationCardConfig,
         packingItems: state.packingItems, contacts: state.contacts, notes: state.notes, stay: state.stay, pricing: state.pricing,
@@ -3830,6 +3578,21 @@
       if (isUnlocked) enterEditMode(); else openPinModal("進入編輯模式需輸入管理密碼：", enterEditMode);
     });
     document.getElementById("cancelEditBtn").addEventListener("click", cancelEditModeAndRestore);
+    document.getElementById("toggleEditVisBtn").addEventListener("click", () => {
+      if (isEditButtonsVisible) {
+        if (isEditing) {
+          showToast("⚠️ 請先儲存或取消全螢幕編輯後再隱藏編輯按鈕");
+          return;
+        }
+        setEditButtonsVisibility(false);
+        showToast("🙈 已隱藏所有編輯按鈕（切回純瀏覽模式）");
+      } else {
+        openPinModal("顯示編輯按鈕需輸入管理密碼（3701）：", () => {
+          setEditButtonsVisibility(true);
+          showToast("👁️ 已解鎖並顯示編輯按鈕");
+        });
+      }
+    });
     document.getElementById("resetCancelBtn").addEventListener("click", () => document.getElementById("confirmResetModal").classList.remove("open"));
     document.getElementById("resetConfirmBtn").addEventListener("click", () => {
       const def = normalizeStateData(DEFAULT_DATA);
@@ -4774,9 +4537,15 @@
       navDropdown.querySelectorAll(".nav-item[data-view]").forEach(btn => btn.classList.toggle("active", btn.dataset.view === state.activeView));
       document.querySelectorAll(".quick-tab[data-view]").forEach(btn => btn.classList.toggle("active", btn.dataset.view === state.activeView));
 
-      const editBtn = document.getElementById("editToggleBtn"), cancelBtn = document.getElementById("cancelEditBtn");
+      const editBtn = document.getElementById("editToggleBtn"), cancelBtn = document.getElementById("cancelEditBtn"), visBtn = document.getElementById("toggleEditVisBtn");
       editBtn.textContent = isEditing ? "✅ 儲存" : "✏️ 編輯"; editBtn.classList.toggle("active", isEditing);
       cancelBtn.classList.toggle("show", isEditing);
+      if (visBtn) {
+        visBtn.style.display = isEditing ? "none" : "inline-flex";
+        visBtn.textContent = isEditButtonsVisible ? "🙈 隱藏編輯" : "👁️ 顯示編輯";
+        visBtn.classList.toggle("shown", isEditButtonsVisible);
+      }
+      document.body.classList.toggle("hide-edit-controls", !isEditButtonsVisible && !isEditing);
 
       const isSched = ["day1", "day2", "day3"].includes(state.activeView);
       document.getElementById("nextStopBtn").style.display = (isSched && !isEditing) ? "inline-flex" : "none";
