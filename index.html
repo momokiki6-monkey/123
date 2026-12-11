@@ -266,6 +266,35 @@
       font-size: 13.5px; font-weight: 900; color: #0f172a;
       white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
     }
+    .menu-order-row.is-hidden-menu {
+      background: #f1f5f9;
+      border-style: dashed;
+      border-color: #94a3b8;
+      opacity: 0.78;
+    }
+    .menu-order-row.is-hidden-menu .menu-order-num {
+      background: #64748b;
+    }
+    .menu-order-row.is-hidden-menu .menu-order-name {
+      color: #64748b;
+      text-decoration: line-through;
+    }
+    .menu-vis-toggle-btn {
+      padding: 4px 8px;
+      border-radius: 7px;
+      border: 1px solid #0d9488;
+      background: #ccfbf1;
+      color: #115e59;
+      font-size: 11.5px;
+      font-weight: 900;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+    .menu-vis-toggle-btn.hidden-state {
+      border-color: #94a3b8;
+      background: #e2e8f0;
+      color: #475569;
+    }
     .menu-order-btns {
       display: inline-flex; align-items: center; gap: 4px; flex-shrink: 0;
     }
@@ -1780,14 +1809,36 @@
       return res;
     }
 
-    function renderNavigationMenus() {
+    function normalizeHiddenMenus(rawHidden) {
+      const validSet = new Set(DEFAULT_MENU_ORDER);
+      const res = [];
+      if (Array.isArray(rawHidden)) {
+        rawHidden.forEach(id => {
+          if (validSet.has(id) && !res.includes(id)) res.push(id);
+        });
+      }
+      // 至少保留 1 個分頁顯示，避免所有分頁都被隱藏
+      if (res.length >= DEFAULT_MENU_ORDER.length) {
+        res.pop();
+      }
+      return res;
+    }
+
+    function getVisibleMenuOrder() {
       const order = normalizeMenuOrder(state && state.menuOrder);
+      const hiddenSet = new Set(normalizeHiddenMenus(state && state.hiddenMenus));
+      const visible = order.filter(id => !hiddenSet.has(id));
+      return visible.length > 0 ? visible : [order[0]];
+    }
+
+    function renderNavigationMenus() {
+      const visibleOrder = getVisibleMenuOrder();
       const quickBar = document.getElementById("quickTabsBar");
       const dropdown = document.getElementById("navDropdown");
 
       if (quickBar) {
         quickBar.innerHTML = "";
-        order.forEach(viewId => {
+        visibleOrder.forEach(viewId => {
           const meta = MENU_META[viewId];
           if (!meta) return;
           const btn = document.createElement("button");
@@ -1817,7 +1868,7 @@
         div.className = "nav-divider";
         dropdown.appendChild(div);
 
-        order.forEach(viewId => {
+        visibleOrder.forEach(viewId => {
           const meta = MENU_META[viewId];
           if (!meta) return;
           const itemBtn = document.createElement("button");
@@ -3192,6 +3243,7 @@
     const DEFAULT_DATA = {
       activeView: "day1",
       menuOrder: DEFAULT_MENU_ORDER.slice(),
+      hiddenMenus: [],
       day3Plan: "A",
       day3HasPlanB: false,
       themePreset: "dark_turtle",
@@ -3322,6 +3374,7 @@
       if (!raw || typeof raw !== "object") return base;
       const merged = Object.assign({}, base, raw);
       merged.menuOrder = normalizeMenuOrder(raw.menuOrder);
+      merged.hiddenMenus = normalizeHiddenMenus(raw.hiddenMenus);
       merged.themePreset = applyThemePreset(raw.themePreset || "dark_turtle");
       merged.fontPreset = applyFontPreset(raw.fontPreset || "sans_tc");
       merged.boardDecorIcon = applyBoardDecorIcon(raw.boardDecorIcon || "");
@@ -3938,19 +3991,23 @@
       shiftCurrentStop(-1);
     });
 
-    /* ========== 編輯選單順序面板 ========== */
+    /* ========== 編輯選單順序與顯示/隱藏面板 ========== */
     function buildMenuOrderEditorPanel() {
       const box = document.createElement("div");
       box.className = "edit-appearance-box";
 
+      const hiddenMenus = normalizeHiddenMenus(state.hiddenMenus);
+      state.hiddenMenus = hiddenMenus;
+      const hiddenCount = hiddenMenus.length;
+
       const toggleBtn = document.createElement("button");
       toggleBtn.type = "button";
       toggleBtn.className = "edit-appearance-toggle";
-      toggleBtn.innerHTML = `<span>🧭 選單分頁順序調整（可上下移動或拖曳）</span><span>${editMenuOrderOpen ? "▲ 收合" : "▼ 展開"}</span>`;
+      toggleBtn.innerHTML = `<span>🧭 選單分頁顯示／隱藏與順序調整${hiddenCount > 0 ? `（已隱藏 ${hiddenCount} 項）` : ""}</span><span>${editMenuOrderOpen ? "▲ 收合" : "▼ 展開"}</span>`;
 
       const sub = document.createElement("div");
       sub.className = "edit-appearance-sub";
-      sub.textContent = "調整上方快速分頁列與左上角 ☰ 選單的排列順序";
+      sub.textContent = "可設定各分頁顯示或隱藏，並調整上方快速分頁列與左上角 ☰ 選單順序";
 
       toggleBtn.addEventListener("click", () => {
         editMenuOrderOpen = !editMenuOrderOpen;
@@ -3967,6 +4024,7 @@
 
       const order = normalizeMenuOrder(state.menuOrder);
       state.menuOrder = order;
+      const hiddenSet = new Set(hiddenMenus);
 
       const listEl = document.createElement("div");
       listEl.className = "menu-order-list";
@@ -3975,8 +4033,9 @@
 
       order.forEach((viewId, idx) => {
         const meta = MENU_META[viewId] || { tabLabel: viewId, dropdownLabel: viewId };
+        const isMenuHidden = hiddenSet.has(viewId);
         const row = document.createElement("div");
-        row.className = "menu-order-row";
+        row.className = "menu-order-row" + (isMenuHidden ? " is-hidden-menu" : "");
         row.draggable = true;
 
         row.addEventListener("dragstart", (e) => {
@@ -4025,6 +4084,34 @@
         const btns = document.createElement("div");
         btns.className = "menu-order-btns";
 
+        const visBtn = document.createElement("button");
+        visBtn.type = "button";
+        visBtn.className = "menu-vis-toggle-btn" + (isMenuHidden ? " hidden-state" : "");
+        visBtn.textContent = isMenuHidden ? "🙈 已隱藏" : "👁️ 顯示中";
+        visBtn.title = isMenuHidden ? "點擊重新打開此選單分頁" : "點擊隱藏此選單分頁";
+        visBtn.addEventListener("click", () => {
+          const curHidden = normalizeHiddenMenus(state.hiddenMenus);
+          if (curHidden.includes(viewId)) {
+            state.hiddenMenus = curHidden.filter(id => id !== viewId);
+            broadcastSyncState(`👁️ 已打開「${meta.tabLabel}」選單`);
+          } else {
+            const visibleNow = order.filter(id => !curHidden.includes(id));
+            if (visibleNow.length <= 1) {
+              showToast("⚠️ 至少須保留 1 個顯示中的選單分頁");
+              return;
+            }
+            state.hiddenMenus = [...curHidden, viewId];
+            if (state.activeView === viewId) {
+              const nextVis = order.find(id => !state.hiddenMenus.includes(id));
+              if (nextVis) state.activeView = nextVis;
+            }
+            broadcastSyncState(`🙈 已隱藏「${meta.tabLabel}」選單`);
+          }
+          renderNavigationMenus();
+          renderAll();
+        });
+        btns.appendChild(visBtn);
+
         const upBtn = document.createElement("button");
         upBtn.type = "button";
         upBtn.className = "mini-btn";
@@ -4068,10 +4155,11 @@
       resetMenuBtn.type = "button";
       resetMenuBtn.className = "mini-btn";
       resetMenuBtn.style.marginTop = "8px";
-      resetMenuBtn.textContent = "↺ 還原預設選單順序";
+      resetMenuBtn.textContent = "↺ 還原全部顯示與預設順序";
       resetMenuBtn.addEventListener("click", () => {
         state.menuOrder = DEFAULT_MENU_ORDER.slice();
-        broadcastSyncState("🧭 已還原預設選單順序");
+        state.hiddenMenus = [];
+        broadcastSyncState("🧭 已還原全部選單顯示與預設順序");
         renderNavigationMenus();
         renderAll();
       });
@@ -5275,6 +5363,7 @@
 
     function renderAll() {
       state.menuOrder = normalizeMenuOrder(state.menuOrder);
+      state.hiddenMenus = normalizeHiddenMenus(state.hiddenMenus);
       state.themePreset = applyThemePreset(state.themePreset);
       state.fontPreset = applyFontPreset(state.fontPreset);
       state.boardDecorIcon = applyBoardDecorIcon(state.boardDecorIcon);
