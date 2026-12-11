@@ -3290,7 +3290,6 @@
       try {
         const payload = JSON.parse(JSON.stringify(nextState));
         payload._lastSenderId = mySyncSenderId;
-        payload._initialized = true;
         const res = await fetch(buildFirebaseUrl("/appState"), {
           method: "PUT",
           headers: { "Content-Type": "application/json" },
@@ -3315,11 +3314,10 @@
       lastCloudWriteTs = Date.now();
       setSyncStatus("warn", "投票同步中...");
       try {
-        const safePolls = Array.isArray(pollsData) ? pollsData : [];
         const res = await fetch(buildFirebaseUrl("/appState/polls"), {
           method: "PUT",
           headers: { "Content-Type": "application/json" },
-          body: JSON.stringify(safePolls)
+          body: JSON.stringify(pollsData)
         });
         if (!res.ok) throw new Error(`HTTP_${res.status}`);
         await fetch(buildFirebaseUrl("/appState/updatedAt"), {
@@ -3355,21 +3353,7 @@
       }
     }
 
-    function normalizeFirebaseList(val) {
-      if (Array.isArray(val)) return val.filter(item => item !== null && item !== undefined);
-      if (val && typeof val === "object") {
-        const keys = Object.keys(val);
-        if (keys.length === 0) return [];
-        const numericKeys = keys.filter(k => /^\d+$/.test(k)).sort((a, b) => Number(a) - Number(b));
-        if (numericKeys.length > 0) {
-          return numericKeys.map(k => val[k]).filter(item => item !== null && item !== undefined);
-        }
-      }
-      return null;
-    }
-
-    function normalizeStateData(parsed, isRemoteOrSaved = false) {
-      const hasData = Boolean(parsed && typeof parsed === "object");
+    function normalizeStateData(parsed) {
       const merged = Object.assign({}, JSON.parse(JSON.stringify(DEFAULT_DATA)), parsed || {});
       merged.currentIndex = Object.assign({ day1: 0, day2: 0, day3A: 0, day3B: 0 }, (parsed && parsed.currentIndex) || {});
       merged.themePreset = applyThemePreset(merged.themePreset);
@@ -3377,40 +3361,22 @@
       merged.boardDecorIcon = applyBoardDecorIcon(merged.boardDecorIcon);
       merged.locationCardConfig = applyLocationCardSettings(merged.locationCardConfig);
       if (typeof merged.day3HasPlanB !== "boolean") {
-        const parsedDay3B = hasData ? normalizeFirebaseList(parsed.day3B) : null;
-        merged.day3HasPlanB = Boolean(parsedDay3B && parsedDay3B.length > 0) || !(hasData && parsed.day3B !== undefined);
+        merged.day3HasPlanB = Boolean(parsed && Array.isArray(parsed.day3B) && parsed.day3B.length > 0) || !(parsed && parsed.day3B !== undefined);
       }
       if (!merged.day3HasPlanB) {
         merged.day3Plan = "A";
         if (!Array.isArray(merged.day3B)) merged.day3B = [];
       }
-
-      const resolveArrayField = (fieldName, fallbackArr) => {
-        if (!hasData) return JSON.parse(JSON.stringify(fallbackArr));
-        if (Object.prototype.hasOwnProperty.call(parsed, fieldName)) {
-          if (parsed[fieldName] === null) return [];
-          const normalized = normalizeFirebaseList(parsed[fieldName]);
-          if (normalized !== null) return normalized;
-        }
-        if (isRemoteOrSaved || Boolean(parsed._initialized || parsed.updatedAt > 0)) {
-          return [];
-        }
-        return JSON.parse(JSON.stringify(fallbackArr));
-      };
-
-      merged.packingItems = resolveArrayField("packingItems", DEFAULT_PACKING_ITEMS);
-      merged.contacts = resolveArrayField("contacts", DEFAULT_CONTACTS);
-      merged.polls = resolveArrayField("polls", DEFAULT_DATA.polls);
-      merged.notes = resolveArrayField("notes", DEFAULT_DATA.notes);
-      merged.stay = resolveArrayField("stay", DEFAULT_DATA.stay);
-      merged.pricing = resolveArrayField("pricing", DEFAULT_DATA.pricing);
-      merged.departure = resolveArrayField("departure", DEFAULT_DATA.departure);
-
+      if (!Array.isArray(merged.packingItems)) merged.packingItems = DEFAULT_PACKING_ITEMS.slice();
+      if (!Array.isArray(merged.contacts)) merged.contacts = DEFAULT_CONTACTS.slice();
+      if (!Array.isArray(merged.polls)) merged.polls = JSON.parse(JSON.stringify(DEFAULT_DATA.polls));
+      if (!Array.isArray(merged.notes)) merged.notes = JSON.parse(JSON.stringify(DEFAULT_DATA.notes));
+      if (!Array.isArray(merged.stay)) merged.stay = JSON.parse(JSON.stringify(DEFAULT_DATA.stay));
+      if (!Array.isArray(merged.pricing)) merged.pricing = JSON.parse(JSON.stringify(DEFAULT_DATA.pricing));
+      if (!Array.isArray(merged.departure)) merged.departure = JSON.parse(JSON.stringify(DEFAULT_DATA.departure));
       ["day1", "day2", "day3A", "day3B"].forEach(k => {
-        if (k === "day3B" && !merged.day3HasPlanB) {
-          merged[k] = [];
-        } else {
-          merged[k] = resolveArrayField(k, DEFAULT_DATA[k]);
+        if (!Array.isArray(merged[k])) {
+          merged[k] = (k === "day3B" && !merged.day3HasPlanB) ? [] : JSON.parse(JSON.stringify(DEFAULT_DATA[k]));
         }
         merged[k].forEach(stop => {
           ensureCoordSlots(stop);
@@ -3418,17 +3384,13 @@
           if (stop.photoCrop) stop.photoCrop = normalizePhotoCrop(stop.photoCrop);
         });
       });
-
       merged.polls.forEach(p => {
-        const opts = normalizeFirebaseList(p.options);
-        p.options = opts !== null ? opts : [];
+        if (!Array.isArray(p.options)) p.options = [];
         p.options.forEach(opt => {
-          const vtrs = normalizeFirebaseList(opt.voters);
-          opt.voters = vtrs !== null ? vtrs : [];
+          if (!Array.isArray(opt.voters)) opt.voters = [];
           opt.votes = opt.voters.length;
         });
       });
-      merged._initialized = true;
       return merged;
     }
 
@@ -3441,19 +3403,11 @@
       }
       if (isEditing) return;
 
-      const localUpdated = Number(state && state.updatedAt) || 0;
-      const cloudUpdated = Number(cloudObj && cloudObj.updatedAt) || 0;
-      if (localUpdated > 0 && cloudUpdated > 0 && localUpdated > cloudUpdated) {
-        hasInitialCloudSync = true;
-        writeStateToFirebase(state);
-        return;
-      }
-
       isApplyingRemoteSync = true;
       try {
         const preservedView = state.activeView;
         const preservedPlan = state.day3Plan;
-        const next = normalizeStateData(cloudObj, true);
+        const next = normalizeStateData(cloudObj);
         next.activeView = preservedView;
         next.day3Plan = next.day3HasPlanB ? preservedPlan : "A";
         state = next;
@@ -3471,7 +3425,7 @@
       fetch(buildFirebaseUrl("/appState"))
         .then(r => r.ok ? r.json() : null)
         .then(data => {
-          if (data && typeof data === "object" && (data._initialized || data.day1 || data.polls || data.notes || data.updatedAt)) {
+          if (data && typeof data === "object" && (data.day1 || data.polls || data.updatedAt)) {
             applyIncomingCloudSnapshot(data);
           } else {
             hasInitialCloudSync = true;
@@ -3493,11 +3447,10 @@
               if (payload.data && typeof payload.data === "object") {
                 applyIncomingCloudSnapshot(payload.data);
               }
-            } else if (payload.path === "/polls") {
+            } else if (payload.path === "/polls" && Array.isArray(payload.data)) {
               if ((Date.now() - lastPollsWriteTs) < 2500) return;
               isApplyingRemoteSync = true;
-              const normPolls = normalizeFirebaseList(payload.data);
-              state.polls = normalizeStateData({ polls: normPolls !== null ? normPolls : [], _initialized: true }, true).polls;
+              state.polls = normalizeStateData({ polls: payload.data }).polls;
               saveLocalOnly(state);
               if (state.activeView === "poll") renderAll();
               isApplyingRemoteSync = false;
@@ -3532,7 +3485,7 @@
       try {
         const raw = localStorage.getItem(STORAGE_KEY);
         if (!raw) return normalizeStateData(DEFAULT_DATA);
-        return normalizeStateData(JSON.parse(raw), true);
+        return normalizeStateData(JSON.parse(raw));
       } catch (e) { return normalizeStateData(DEFAULT_DATA); }
     }
 
@@ -3561,7 +3514,7 @@
         try {
           const preservedView = state.activeView;
           const preservedPlan = state.day3Plan;
-          state = normalizeStateData(msg.payload, true);
+          state = normalizeStateData(msg.payload);
           state.activeView = preservedView;
           state.day3Plan = state.day3HasPlanB ? preservedPlan : "A";
           saveLocalOnly(state);
@@ -3576,7 +3529,7 @@
       try {
         const preservedView = state.activeView;
         const preservedPlan = state.day3Plan;
-        state = normalizeStateData(JSON.parse(e.newValue), true);
+        state = normalizeStateData(JSON.parse(e.newValue));
         state.activeView = preservedView;
         state.day3Plan = state.day3HasPlanB ? preservedPlan : "A";
         renderAll();
@@ -4526,7 +4479,7 @@
           const inp = document.createElement("input"); inp.className = "edit-input"; inp.style.flex = "1"; inp.value = txt;
           inp.addEventListener("input", () => { items[idx] = inp.value; broadcastSyncState(); });
           const del = document.createElement("button"); del.className = "mini-btn del"; del.textContent = "🗑️ 刪除";
-          del.addEventListener("click", () => { items.splice(idx, 1); broadcastSyncState("已刪除清單項目", true); renderAll(); });
+          del.addEventListener("click", () => { items.splice(idx, 1); broadcastSyncState("已刪除清單項目"); renderAll(); });
           row.append(inp, del); packCard.appendChild(row);
         });
         const addBar = document.createElement("div"); addBar.className = "check-add-bar"; addBar.style.marginTop = "8px";
@@ -4556,7 +4509,7 @@
         } else {
           const box = document.createElement("div"); box.className = "contact-edit-card";
           box.innerHTML = `<div class="contact-edit-top"><span class="contact-edit-label">聯絡窗口 #${idx + 1}</span><button type="button" class="mini-btn del">🗑️ 刪除窗口</button></div>`;
-          box.querySelector(".del").addEventListener("click", () => { contacts.splice(idx, 1); broadcastSyncState("已刪除聯絡窗口", true); renderAll(); });
+          box.querySelector(".del").addEventListener("click", () => { contacts.splice(idx, 1); broadcastSyncState("已刪除聯絡窗口"); renderAll(); });
 
           const nIn = document.createElement("input"); nIn.className = "edit-input"; nIn.placeholder = "名稱（例：謐之境民宿）"; nIn.value = c.name || "";
           nIn.addEventListener("input", () => { c.name = nIn.value; broadcastSyncState(); });
@@ -4718,7 +4671,7 @@
           const clrVotesBtn = document.createElement("button"); clrVotesBtn.type = "button"; clrVotesBtn.className = "mini-btn"; clrVotesBtn.textContent = "🔄 清空票數";
           clrVotesBtn.addEventListener("click", () => { poll.options.forEach(o => { o.voters = []; o.votes = 0; }); broadcastSyncState("已清空票數"); renderPollPage(); });
           const delPollBtn = document.createElement("button"); delPollBtn.type = "button"; delPollBtn.className = "mini-btn del"; delPollBtn.textContent = "🗑️ 刪除議題";
-          delPollBtn.addEventListener("click", () => { polls.splice(pIdx, 1); broadcastSyncState("已刪除投票議題", true); renderPollPage(); });
+          delPollBtn.addEventListener("click", () => { polls.splice(pIdx, 1); broadcastSyncState("已刪除投票議題"); renderPollPage(); });
           acts.append(addOptBtn, clrVotesBtn, delPollBtn); wrap.appendChild(acts); card.appendChild(wrap);
         }
         container.appendChild(card);
@@ -4763,7 +4716,7 @@
           bIn.addEventListener("input", () => { item.body = bIn.value; broadcastSyncState(); });
           const acts = document.createElement("div"); acts.className = "edit-actions";
           const delBtn = document.createElement("button"); delBtn.className = "mini-btn del"; delBtn.textContent = "🗑️ 刪除卡片";
-          delBtn.addEventListener("click", () => { list.splice(idx, 1); broadcastSyncState("已刪除卡片", true); renderAll(); });
+          delBtn.addEventListener("click", () => { list.splice(idx, 1); broadcastSyncState("已刪除卡片"); renderAll(); });
           acts.appendChild(delBtn);
           wrap.append(tmIn, tIn, buildPhotoEditorBar(item, item.title || item.time || "", item.body || "", renderAll), buildColorPickerPanel(item, renderAll), bIn, acts);
           card.appendChild(wrap);
@@ -4851,24 +4804,6 @@
     document.addEventListener("click", (e) => { if (!navDropdown.contains(e.target) && e.target !== menuToggleBtn) navDropdown.classList.remove("open"); });
     document.querySelectorAll(".nav-item[data-view]").forEach(btn => btn.addEventListener("click", () => switchToView(btn.dataset.view)));
     document.querySelectorAll(".quick-tab[data-view]").forEach(btn => btn.addEventListener("click", () => switchToView(btn.dataset.view)));
-
-    window.addEventListener("pagehide", () => {
-      if (debouncedCloudSyncTimer) {
-        clearTimeout(debouncedCloudSyncTimer);
-        debouncedCloudSyncTimer = null;
-        try {
-          const payload = JSON.parse(JSON.stringify(state));
-          payload._lastSenderId = mySyncSenderId;
-          payload._initialized = true;
-          fetch(buildFirebaseUrl("/appState"), {
-            method: "PUT",
-            headers: { "Content-Type": "application/json" },
-            body: JSON.stringify(payload),
-            keepalive: true
-          });
-        } catch (e) {}
-      }
-    });
 
     window.addEventListener("DOMContentLoaded", () => {
       initExternalBrowserHelper();
