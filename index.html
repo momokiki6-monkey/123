@@ -3258,11 +3258,7 @@
       currentIndex: { day1: 0, day2: 0, day3A: 0, day3B: 0 },
       packingItems: DEFAULT_PACKING_ITEMS.slice(),
       contacts: DEFAULT_CONTACTS.slice(),
-      notes: [
-        { time: "行前必備", title: "證件、現金與個人裝備", image: "", body: "1. 務必攜帶身分證／健保卡（搭船、水上活動報到、免稅店提貨必備）。\n2. 部分餐飲與水上活動加購建議備妥現金。\n3. 戲水衣物、防曬用品、換洗衣物與個人常備藥品請依個人需求準備。", bgColor: "", borderColor: "", textColor: "" },
-        { time: "分組與集合", title: "17人分組與時間控管", image: "", body: "1. 行程中部分時段將依人數與項目分組進行，集合與報到請務必提前抵達。\n2. 第3天前往澎坊免稅店結帳，請務必於開船前 1 小時完成，並留足還車、取行李與提貨時間。", bgColor: "", borderColor: "", textColor: "" },
-        { time: "安全與環保", title: "海上活動安全與生態維護", image: "", body: "1. 參與玻璃船、獨木舟、深潛或浮潛時，請全程聽從教練指示並穿戴救生裝備。\n2. 觀察海龜與潮間帶生態時請保持距離、不觸碰、不餵食。", bgColor: "", borderColor: "", textColor: "" }
-      ],
+      notes: [],
       stay: [
         { time: "尾款結算", title: "謐之境海景包棟民宿｜住宿尾款結算", image: "./16852.jpg", body: "• 住宿確定：17 人\n• 總金額：$58,800\n• 扣除已付訂金：$21,700\n• 剩餘尾款：$37,100\n\n【每人整數收費】\n• 原 15 人：每人 $2,010（已扣訂金）\n• 新 2 人：每人 $3,460", bgColor: "", borderColor: "", textColor: "" },
         { time: "樓層與房型", title: "謐之境海景包棟民宿｜樓層規劃與包含項目", image: "./16853.jpg", body: "• 四樓：雙人房（季漾＆男友）、四人房（勁仁、至恩、a朋友）\n• 三樓：雙人房（邱程＆女友）、四人房（采緹、b朋友、b女兒、a朋友女兒）\n• 二樓：雙人房（至呈夫妻）、四人房（宜臻、淑秋、雪玉、孝親）\n• 一樓：休閒活動區\n\n※ 住宿包含 2 日早餐送至大廳＆包含來回船票", bgColor: "", borderColor: "", textColor: "" }
@@ -4997,7 +4993,7 @@
       container.appendChild(packCard);
 
       const contactCard = document.createElement("div"); contactCard.className = "info-card";
-      contactCard.innerHTML = `<div class="info-time">📞 重要聯絡窗口</div><div class="info-title">民宿、船班與緊急聯絡資訊</div>`;
+      contactCard.innerHTML = `<div class="info-time">📞 重要聯絡窗口</div><div class="info-title">民宿、租車緊急聯絡資訊</div>`;
       const contacts = Array.isArray(state.contacts) ? state.contacts : [];
 
       if (!isEditMode) {
