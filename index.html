@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="zh-Hant">
 <head>
@@ -1518,7 +1519,7 @@
     .share-copy { background: #0f766e; color: #fff; }
   </style>
 </head>
-<body class="hide-edit-controls" data-theme="dark_turtle" data-font="sans_tc" data-loc-font="" data-loc-size="normal">
+<body class="hide-edit-controls" data-theme="dark_diver" data-font="rounded_tc" data-loc-font="" data-loc-size="normal">
   <div class="app-shell">
     <div class="ext-browser-bar" id="extBrowserBar">
       <span class="ext-browser-text">🌐 建議用外部瀏覽器開啟，操作更順暢</span>
@@ -3233,106 +3234,1584 @@
     function buildVoterKey(name) { return `${getVoterDeviceId()}::${(name || "").trim().toLowerCase()}`; }
 
     const DEFAULT_DATA = {
-      activeView: "day1",
-      menuOrder: DEFAULT_MENU_ORDER.slice(),
-      hiddenMenus: [],
-      day3Plan: "A",
-      day3HasPlanB: false,
-      themePreset: "dark_turtle",
-      fontPreset: "sans_tc",
-      boardDecorIcon: "",
-      locationCardConfig: {
-        swapOrder: false,
-        compactMode: false,
-        photoAspectRatio: "16:9",
-        font: "",
-        size: "normal",
-        curBg: "",
-        curBorder: "",
-        curText: "",
-        nextBg: "",
-        nextBorder: "",
-        nextText: ""
-      },
-      updatedAt: 0,
-      currentIndex: { day1: 0, day2: 0, day3A: 0, day3B: 0 },
-      packingItems: DEFAULT_PACKING_ITEMS.slice(),
-      contacts: DEFAULT_CONTACTS.slice(),
-      notes: [],
-      stay: [
-        { time: "尾款結算", title: "謐之境海景包棟民宿｜住宿尾款結算", image: "./16852.jpg", body: "• 住宿確定：17 人\n• 總金額：$58,800\n• 扣除已付訂金：$21,700\n• 剩餘尾款：$37,100\n\n【每人整數收費】\n• 原 15 人：每人 $2,010（已扣訂金）\n• 新 2 人：每人 $3,460", bgColor: "", borderColor: "", textColor: "" },
-        { time: "樓層與房型", title: "謐之境海景包棟民宿｜樓層規劃與包含項目", image: "./16853.jpg", body: "• 四樓：雙人房（季漾＆男友）、四人房（勁仁、至恩、a朋友）\n• 三樓：雙人房（邱程＆女友）、四人房（采緹、b朋友、b女兒、a朋友女兒）\n• 二樓：雙人房（至呈夫妻）、四人房（宜臻、淑秋、雪玉、孝親）\n• 一樓：休閒活動區\n\n※ 住宿包含 2 日早餐送至大廳＆包含來回船票", bgColor: "", borderColor: "", textColor: "" }
-      ],
-      pricing: [
-        { time: "DAY1｜租賃機車價目表", title: "1. 島上租賃機車", image: "", body: "• 費用：租三天二夜一台 800 元\n• 參與人數：17 人（以 2 人 1 台為主，共 9 台）", bgColor: "", borderColor: "", textColor: "" },
-        { time: "DAY1｜水上活動價目表", title: "1. 一般獨木舟", image: "", body: "• 費用：600 元 / 人\n• 參與人數：12 人（6 艘）", bgColor: "", borderColor: "", textColor: "" },
-        { time: "DAY1｜水上活動價目表", title: "2. 玻璃船潛水艇", image: "", body: "• 費用：全票 380 元/人 + 保險票 60 元/人 = 440 元/人\n• 參與人數：5 人", bgColor: "", borderColor: "", textColor: "" },
-        { time: "DAY2｜水上活動價目表", title: "1. 水肺潛水體驗", image: "", body: "• 費用：2600 元 / 人\n• 參與人數：6 人", bgColor: "", borderColor: "", textColor: "" },
-        { time: "DAY2｜水上活動價目表", title: "2. 精緻浮潛", image: "", body: "• 費用：600 元 / 人\n• 參與人數：9 人", bgColor: "", borderColor: "", textColor: "" }
-      ],
-      polls: [
-        { time: "DAY1 夜間", title: "第一晚夜間活動想怎麼安排？", description: "請先輸入名字再投票；每人限投 1 票，可改投或收回。", options: [
-          { label: "包棟民宿聚會＋小酌聊天", image: "", votes: 0, voters: [] },
-          { label: "夜間生態導覽看海龜與寄居蟹", image: "", votes: 0, voters: [] },
-          { label: "市區逛街買宵夜與伴手禮", image: "", votes: 0, voters: [] }
-        ]},
-        { time: "DAY2 午餐", title: "第二天中午午餐餐廳投票", description: "11:15 兩組會合後前往用餐，請先輸入名字再投票。", options: [
-          { label: "梨小龍（熱炒／合菜）", image: "", votes: 0, voters: [] },
-          { label: "相思麵（在地麵食小吃）", image: "", votes: 0, voters: [] }
-        ]},
-        { time: "DAY3 回程方案", title: "第三天午餐與回程船班偏好", description: "投票決定回程節奏，方便抓免稅店結帳與還車時間。", options: [
-          { label: "方案A：回東港吃海鮮午餐（12:00 / 12:30 船班）", image: "", votes: 0, voters: [] },
-          { label: "方案B：在小琉球吃午餐（14:00 / 14:30 船班）", image: "", votes: 0, voters: [] }
-        ]}
-      ],
-      departure: [
-        { time: "去程集合（勁仁3人、至呈3人）", title: "🚄 高鐵桃園 06:40 ➔ 高鐵左營 08:40 ➔ 東港碼頭 09:40", image: "", body: "全員準時會合，搭乘休旅車前往東港碼頭領取來回船票。", bgColor: "", borderColor: "", textColor: "" },
-        { time: "去程集合（致恩6人）", title: "🚄 高鐵台中 07:15 ➔ 高鐵左營 08:40 ➔ 東港碼頭 09:40", image: "", body: "全員準時會合，搭乘休旅車前往東港碼頭領取來回船票。", bgColor: "", borderColor: "", textColor: "" },
-        { time: "去程集合（邱程3人）", title: "🚄 桃園開車 05:30 ➔ 東港碼頭 09:30", image: "", body: "開車前往東港碼頭領取來回船票。", bgColor: "", borderColor: "", textColor: "" },
-        { time: "登船航程 3/19去程3/21回程", title: "🚢 東港 ➔ 小琉球白沙尾觀光港", image: "", body: "※ 各家船票不通用，須搭乘同一家船公司往返\n\n■ 東琉線聯營處：去程 10:00、10:45｜回程 10:30、12:00、(13:00)、14:00\n■ 泰富航運：去程 10:30｜回程 09:50、11:20、12:50、14:30\n■ 藍白航運：去程 10:20｜回程 11:10、12:50、14:20", bgColor: "", borderColor: "", textColor: "" }
-      ],
-      day1: [
-        { phase: "行前準備與抵島接洽（10:00 – 11:30）", time: "10:00", group: "", title: "1. 【東港】電話預訂小蝌蚪起司餅（14:00 取）", image: "", navQuery: "東港碼頭", navLinks: [{ label: "導航", query: "東港碼頭" }], note: "撥打電話預訂小蝌蚪起司餅，預約下午 14:00 取貨。", lat: 22.4682, lng: 120.4472, titleFont: "", titleAlign: "left" },
-        { phase: "", time: "11:00－11:30", group: "", title: "2. 抵達白沙尾觀光港：接洽車行與民宿", image: "", navQuery: "白沙尾觀光港", navLinks: [{ label: "導航", query: "白沙尾觀光港" }], note: "與車行接洽載行李、領取機車共 9 台，並向民宿確認水上活動與晚餐訂位。", lat: 22.3522, lng: 120.3818, titleFont: "", titleAlign: "left" },
-        { phase: "第一階段：全員共同行動（12:00 – 14:15）", time: "12:00－12:45", group: "", title: "3. 小琉球香村滷味麵食館", image: "", navQuery: "小琉球香村滷味麵食館", navLinks: [{ label: "導航", query: "小琉球香村滷味麵食館" }], note: "午餐時間（45分鐘），12:45 準時出發。", lat: 22.3456, lng: 120.3782, titleFont: "", titleAlign: "left" },
-        { phase: "", time: "12:50－13:10", group: "", title: "4. 杉福生態廊道（肚仔坪路61-5號）", image: "", navQuery: "杉福生態廊道", navLinks: [{ label: "導航", query: "杉福生態廊道" }], coordSlots: [{ label: "杉福生態廊道", query: "杉福生態廊道", lat: 22.3418, lng: 120.3632, verified: true }, { label: "肚仔坪潮間帶", query: "肚仔坪潮間帶", lat: 22.3432, lng: 120.3645, verified: true }], activeCoordSlot: 0, note: "地址：屏東縣琉球鄉杉福村肚仔坪路61-5號；外帶鯛魚燒、生態廊道拍照（停留約20分鐘）。", lat: 22.3418, lng: 120.3632, titleFont: "", titleAlign: "left" },
-        { phase: "", time: "13:10－13:25", group: "", title: "5. 回「謐之境」民宿放行李＆換裝", image: "", navQuery: "小琉球謐之境", navLinks: [{ label: "導航", query: "小琉球謐之境" }], note: "12位獨木舟夥伴優先換裝、全員上廁所拿證件。", lat: 22.3396, lng: 120.3665, titleFont: "", titleAlign: "left" },
-        { phase: "", time: "13:30－13:50", group: "", title: "6. 美人沙灘 ＆ 望海亭", image: "", navQuery: "22.35357605153472, 120.3730747103683", navLinks: [{ label: "導航", query: "22.35357605153472, 120.3730747103683" }], coordSlots: [{ label: "小琉球望海亭", query: "22.35357605153472, 120.3730747103683", lat: 22.35357605153472, lng: 120.3730747103683, verified: true }], activeCoordSlot: 0, note: "找海龜拍照，13:50 準時離開。", lat: 22.35357605153472, lng: 120.3730747103683, titleFont: "", titleAlign: "left" },
-        { phase: "", time: "14:00－14:15", group: "", title: "7. 小蝌蚪起司餅（14:00 取餐）", image: "", navQuery: "小蝌蚪起司餅", navLinks: [{ label: "導航", query: "小蝌蚪起司餅" }], note: "領取預訂的小蝌蚪起司餅，隨後前往水上活動集合點。", lat: 22.3508, lng: 120.3806, titleFont: "", titleAlign: "left" },
-        { phase: "第二階段：14:15 水上活動兩批分流", time: "14:20－15:10", group: "A", title: "8. 🚤 A組：玻璃船（5人｜14:30航班）", image: "", navQuery: "白沙尾觀光港", navLinks: [{ label: "導航", query: "白沙尾觀光港" }], note: "14:20 白沙觀光碼頭 15 號攤位報到（必帶證件），14:30 出海。", lat: 22.3522, lng: 120.3818, titleFont: "", titleAlign: "left" },
-        { phase: "", time: "14:30－16:30", group: "B", title: "9. 🛶 B組：獨木舟（12人｜15:00場次）", image: "", navQuery: "小琉球花瓶岩", navLinks: [{ label: "導航", query: "小琉球花瓶岩" }], note: "14:30 報到著裝，15:00 下水 ➔ 16:30 上岸。", lat: 22.3536, lng: 120.3842, titleFont: "", titleAlign: "left" },
-        { phase: "", time: "15:15－16:45", group: "AB", title: "10. 🚤 A組花瓶岩／夯香魚／龍蝦洞／琉冰 ＆ 🛶 B組上岸會合", image: "", navQuery: "小琉球花瓶岩", navLinks: [{ label: "導航", query: "小琉球花瓶岩" }], note: "A組東岸吃喝拍照，B組 16:30 上岸後可同行或回民宿休息。", lat: 22.3554, lng: 120.3812, titleFont: "", titleAlign: "left" },
-        { phase: "第三階段：全體會合、BBQ晚餐與夜間活動", time: "17:00－17:45", group: "", title: "11. 回「謐之境」民宿梳洗休息", image: "", navQuery: "小琉球謐之境", navLinks: [{ label: "導航", query: "小琉球謐之境" }], note: "全員回民宿沖洗換乾爽衣服。", lat: 22.3396, lng: 120.3665, titleFont: "", titleAlign: "left" },
-        { phase: "", time: "18:00－19:30", group: "", title: "12. 晚餐：家興海鮮碳烤自助吧", image: "", navQuery: "家興海鮮碳烤自助吧", navLinks: [{ label: "導航", query: "家興海鮮碳烤自助吧" }], note: "炭火燒烤吃到飽（記得帶現金）。", lat: 22.3458, lng: 120.3752, titleFont: "", titleAlign: "left" },
-        { phase: "", time: "20:00 後", group: "", title: "13. 夜間自由活動（夜遊導覽／包棟民宿聚會）", image: "", navQuery: "小琉球市區", navLinks: [{ label: "導航", query: "小琉球市區" }], note: "夜間生態導覽、市區逛街或包棟聚會。", lat: 22.3495, lng: 120.3802, titleFont: "", titleAlign: "left" }
-      ],
-      day2: [
-        { phase: "上午：水上活動分流（08:15 – 11:15）", time: "08:30－10:30", group: "A", title: "1. 🤿 A組：深潛體驗（6人）", image: "", navQuery: "小琉球花瓶岩", navLinks: [{ label: "導航", query: "小琉球花瓶岩" }], note: "08:30 報到教學 ➔ 下水體驗 ➔ 約 10:30 上岸回民宿。", lat: 22.3532, lng: 120.3826, titleFont: "", titleAlign: "left" },
-        { phase: "", time: "08:30－10:00", group: "B", title: "2. 🥽 B組：浮潛找海龜（9人）", image: "", navQuery: "小琉球美人洞", navLinks: [{ label: "導航", query: "小琉球美人洞" }], note: "08:30 報到著裝 ➔ 下水找海龜 ➔ 約 10:00 上岸回民宿。", lat: 22.3515, lng: 120.3712, titleFont: "", titleAlign: "left" },
-        { phase: "中午：午餐與順時針環島景點", time: "11:30－12:30", group: "", title: "3. 午餐：梨小龍 或 相思麵", image: "", navQuery: "小琉球相思麵", navLinks: [{ label: "導航", query: "小琉球相思麵" }], note: "11:15 兩組會合出發！", lat: 22.3422, lng: 120.3745, titleFont: "", titleAlign: "left" },
-        { phase: "", time: "12:45－13:10", group: "", title: "4. 百年老榕樹（＆ 白燈塔）", image: "", navQuery: "小琉球百年老榕樹", navLinks: [{ label: "導航", query: "小琉球百年老榕樹" }], note: "樹蔭乘涼拍照，順遊白色燈塔。", lat: 22.3338, lng: 120.3748, titleFont: "", titleAlign: "left" },
-        { phase: "", time: "13:15－13:45", group: "", title: "5. 厚石魚澳（拍大合照）", image: "", navQuery: "厚石魚澳", navLinks: [{ label: "導航", query: "厚石魚澳" }], note: "天然礁岩海灣，17人必拍大合照。", lat: 22.3268, lng: 120.3718, titleFont: "", titleAlign: "left" },
-        { phase: "", time: "13:50－14:35", group: "", title: "6. 海找冰", image: "", navQuery: "小琉球海找冰", navLinks: [{ label: "導航", query: "小琉球海找冰" }], note: "海景第一排吃冰休息。", lat: 22.3238, lng: 120.3665, titleFont: "", titleAlign: "left" },
-        { phase: "", time: "14:40－14:50", group: "", title: "7. 紅番石", image: "", navQuery: "小琉球紅番石", navLinks: [{ label: "導航", query: "小琉球紅番石" }], note: "奇岩合影留念。", lat: 22.3248, lng: 120.3618, titleFont: "", titleAlign: "left" },
-        { phase: "", time: "15:00－15:45", group: "", title: "8. 小本愛玉 小琉球旗艦店", image: "", navQuery: "小本愛玉 小琉球旗艦店", navLinks: [{ label: "導航", query: "小琉球小本愛玉 小琉球旗艦店" }], note: "海龜造型愛玉＋吹冷氣。", lat: 22.3315, lng: 120.3622, titleFont: "", titleAlign: "left" },
-        { phase: "", time: "15:50－16:45", group: "", title: "9. 蛤板灣 威尼斯沙灘", image: "", navQuery: "蛤板灣", navLinks: [{ label: "導航", query: "蛤板灣" }], note: "下午光線最美、貝殼沙灘踩水。", lat: 22.3372, lng: 120.3612, titleFont: "", titleAlign: "left" },
-        { phase: "傍晚：夕陽海景晚餐", time: "17:00－17:30", group: "", title: "10. 回「謐之境」稍作整理／換穿搭", image: "", navQuery: "小琉球謐之境", navLinks: [{ label: "導航", query: "小琉球謐之境" }], note: "補防曬、換穿搭準備看夕陽。", lat: 22.3396, lng: 120.3665, titleFont: "", titleAlign: "left" },
-        { phase: "", time: "17:30－19:30", group: "", title: "11. 晚餐：Sea Daze Liuqiu 或 餐海館", image: "", navQuery: "Sea Daze Liuqiu", navLinks: [{ label: "導航", query: "Sea Daze Liuqiu" }], note: "17:30 入座看西岸海景夕陽晚餐。", lat: 22.3435, lng: 120.3642, titleFont: "", titleAlign: "left" }
-      ],
-      day3A: [
-        { phase: "🅰️ 方案A：回東港吃海鮮午餐（搭 12:00 或 12:30 船班）", time: "09:00－09:45", group: "", title: "1. 起床整理、退房寄行李", image: "", navQuery: "小琉球謐之境", navLinks: [{ label: "導航", query: "小琉球謐之境" }], note: "請民宿載行李至碼頭，證件留身上！", lat: 22.3396, lng: 120.3665, titleFont: "", titleAlign: "left" },
-        { phase: "", time: "09:50－10:25", group: "", title: "2. 12花浪捲（取貨）＆ 寶哥麻花捲旗艦店", image: "", navQuery: "寶哥麻花捲旗艦店", navLinks: [{ label: "導航", query: "寶哥麻花捲旗艦店" }], note: "伴手禮取貨與採買。", lat: 22.3452, lng: 120.3775, titleFont: "", titleAlign: "left" },
-        { phase: "", time: "10:35－11:00", group: "", title: "3. 澎坊小琉球白沙港店（免稅店）", image: "", navQuery: "澎坊小琉球白沙港店", navLinks: [{ label: "導航", query: "澎坊小琉球白沙港店" }], note: "⚠️ 務必於「開船前 1 小時」完成結帳！", lat: 22.3518, lng: 120.3812, titleFont: "", titleAlign: "left" },
-        { phase: "", time: "11:00－11:30", group: "", title: "4. 禾豐手撕魷魚 ＆ 還機車、領行李與免稅品", image: "", navQuery: "禾豐手撕魷魚專賣", navLinks: [{ label: "導航", query: "禾豐手撕魷魚專賣" }], note: "還車 ➔ 領行李 ➔ 免稅提貨櫃檯領貨 ➔ 排隊登船。", lat: 22.3495, lng: 120.3802, titleFont: "", titleAlign: "left" },
-        { phase: "", time: "12:00 / 12:30", group: "", title: "5. 搭船返回東港 ➔ 東港華僑市場吃海鮮", image: "", navQuery: "東港華僑市場", navLinks: [{ label: "導航", query: "東港華僑市場" }], note: "生魚片、旗魚黑輪、海鮮熱炒，餐後返程。", lat: 22.4645, lng: 120.4452, titleFont: "", titleAlign: "left" }
-      ],
-      day3B: [
-        { phase: "🅱️ 方案B：在小琉球吃午餐（搭 14:00 或 14:30 船班）", time: "09:30－10:15", group: "", title: "1. 起床整理、退房寄行李", image: "", navQuery: "小琉球謐之境", navLinks: [{ label: "導航", query: "小琉球謐之境" }], note: "請民宿載行李至碼頭，證件留身上！", lat: 22.3396, lng: 120.3665, titleFont: "", titleAlign: "left" },
-        { phase: "", time: "10:20－11:15", group: "", title: "2. 12花浪捲（取貨）＆ 寶哥麻花捲旗艦店", image: "", navQuery: "寶哥麻花捲旗艦店", navLinks: [{ label: "導航", query: "寶哥麻花捲旗艦店" }], note: "伴手禮採買與補拍網美照。", lat: 22.3452, lng: 120.3775, titleFont: "", titleAlign: "left" },
-        { phase: "", time: "11:30－12:40", group: "", title: "3. 小琉球午餐：高記在地小吃（蜂巢蝦）或熱炒", image: "", navQuery: "小琉球高記在地小吃", navLinks: [{ label: "導航", query: "小琉球高記在地小吃" }], note: "在島上享用豐盛海鮮午餐。", lat: 22.3502, lng: 120.3808, titleFont: "", titleAlign: "left" },
-        { phase: "", time: "12:45－13:15", group: "", title: "4. 澎坊小琉球白沙港店（免稅店）", image: "", navQuery: "澎坊小琉球白沙港店", navLinks: [{ label: "導航", query: "澎坊小琉球白沙港店" }], note: "⚠️ 務必於「開船前 1 小時」完成結帳！", lat: 22.3518, lng: 120.3812, titleFont: "", titleAlign: "left" },
-        { phase: "", time: "13:15－13:45", group: "", title: "5. 禾豐手撕魷魚 ＆ 還機車、領行李與免稅品", image: "", navQuery: "禾豐手撕魷魚專賣", navLinks: [{ label: "導航", query: "禾豐手撕魷魚專賣" }], note: "還車 ➔ 領行李 ➔ 免稅提貨櫃檯領貨 ➔ 14:00/14:30 搭船。", lat: 22.3495, lng: 120.3802, titleFont: "", titleAlign: "left" }
-      ]
+          "activeView": "notes",
+          "menuOrder": [
+                "notes",
+                "departure",
+                "day1",
+                "day2",
+                "day3",
+                "stay",
+                "pricing",
+                "poll"
+          ],
+          "hiddenMenus": [
+                "poll"
+          ],
+          "day3Plan": "A",
+          "day3HasPlanB": false,
+          "themePreset": "dark_diver",
+          "fontPreset": "rounded_tc",
+          "boardDecorIcon": "fish",
+          "locationCardConfig": {
+                "swapOrder": false,
+                "compactMode": true,
+                "photoAspectRatio": "compact",
+                "font": "",
+                "size": "normal",
+                "curBg": "amber",
+                "curBorder": "#facc15",
+                "curText": "#082f49",
+                "nextBg": "mint",
+                "nextBorder": "#16a34a",
+                "nextText": ""
+          },
+          "updatedAt": 1797141308846,
+          "currentIndex": {
+                "day1": 0,
+                "day2": 0,
+                "day3A": 0,
+                "day3B": 0
+          },
+          "packingItems": [
+                "身分證／健保卡（搭船、水上活動、免稅店提貨必備）",
+                "現金（家興碳烤、小吃、部分加購項目）",
+                "戲水衣物、海灘拖鞋與換洗衣物",
+                "防曬乳、太陽眼鏡、遮陽帽、防蚊液",
+                "行動電源、充電線、個人常備藥品與暈船藥",
+                "防水袋或手機防水套"
+          ],
+          "contacts": [
+                {
+                      "name": "謐之境海景包棟民宿",
+                      "role": "住宿／船票／玻璃船／晚餐",
+                      "phone": " 0912 220 659",
+                      "note": "⚠️日期接近時會告知如何取票"
+                },
+                {
+                      "name": "艾G租車",
+                      "role": "島上緊急求助",
+                      "phone": "0932 360 088",
+                      "note": "⚠️車子突發狀況請立即通報"
+                }
+          ],
+          "notes": [],
+          "stay": [
+                {
+                      "time": "樓層與房型",
+                      "title": "🏠 謐之境海景包棟民宿｜樓層規劃與包含項目",
+                      "image": "https://raw.githubusercontent.com/momokiki6-monkey/123/main/11.png",
+                      "body": "〔四樓〕\n•雙人房：季漾＆男友\n•四人房：勁仁、至恩、a友\n〔 三樓〕\n•雙人房：邱程＆女友\n•四人房：采緹、a女兒、b友、b女兒\n〔 二樓〕\n•雙人房：至呈夫妻\n•四人房：宜臻、孝親、淑秋、雪玉\n〔一樓〕\n•休閒活動區\n\n※ 住宿包含 2 日早餐送至大廳＆包含來回船票",
+                      "bgColor": "",
+                      "borderColor": "",
+                      "textColor": "",
+                      "photoCrop": {
+                            "panX": 0,
+                            "panY": 0,
+                            "scale": 1,
+                            "rotate": 0
+                      },
+                      "titleIcon": "hotel"
+                }
+          ],
+          "pricing": [
+                {
+                      "time": "旅遊費用",
+                      "title": "費用明細總表",
+                      "image": "https://raw.githubusercontent.com/momokiki6-monkey/123/main/1796988065297.png",
+                      "body": "此圖為這次旅遊各項費用統計",
+                      "bgColor": "",
+                      "borderColor": "",
+                      "textColor": "",
+                      "photoCrop": {
+                            "panX": 0,
+                            "panY": 0,
+                            "scale": 1,
+                            "rotate": 0
+                      }
+                },
+                {
+                      "time": "DAY1｜晚餐價目表",
+                      "title": "家興BBQ",
+                      "image": "",
+                      "body": "•費用：469/1人",
+                      "bgColor": "",
+                      "borderColor": "",
+                      "textColor": ""
+                },
+                {
+                      "time": "DAY1｜租賃機車價目表",
+                      "title": "🛵 島上租賃機車",
+                      "image": "https://raw.githubusercontent.com/momokiki6-monkey/123/main/6.jpg",
+                      "body": "• 費用： 800 元/三天兩夜\n• 參與人數：17 人/9台",
+                      "bgColor": "",
+                      "borderColor": "",
+                      "textColor": "",
+                      "photoCrop": {
+                            "panX": 0,
+                            "panY": 0,
+                            "scale": 1,
+                            "rotate": 0
+                      },
+                      "titleIcon": "scooter"
+                },
+                {
+                      "time": "DAY1｜水上活動價目表",
+                      "title": "🛶 一般獨木舟",
+                      "image": "https://raw.githubusercontent.com/momokiki6-monkey/123/main/1796613451893.jpg",
+                      "body": "• 費用：600 元 / 人\n• 參與人數：12 人/6 艘",
+                      "bgColor": "",
+                      "borderColor": "",
+                      "textColor": "",
+                      "photoCrop": {
+                            "panX": 0,
+                            "panY": 0,
+                            "scale": 1,
+                            "rotate": 0
+                      },
+                      "titleIcon": "kayak"
+                },
+                {
+                      "time": "DAY1｜水上活動價目表",
+                      "title": "🚤 玻璃船潛水艇",
+                      "image": "https://raw.githubusercontent.com/momokiki6-monkey/123/main/5.jpg",
+                      "body": "• 費用：全票 440 元/人 〔含保險票 〕\n• 參與人數：5 人",
+                      "bgColor": "",
+                      "borderColor": "",
+                      "textColor": "",
+                      "photoCrop": {
+                            "panX": 0,
+                            "panY": 0,
+                            "scale": 1,
+                            "rotate": 0
+                      },
+                      "titleIcon": "boat"
+                },
+                {
+                      "time": "DAY2｜水上活動價目表",
+                      "title": "🤿 水肺潛水體驗",
+                      "image": "https://raw.githubusercontent.com/momokiki6-monkey/123/main/3.jpg",
+                      "body": "• 費用：2600 元 / 人\n• 參與人數：7人",
+                      "bgColor": "",
+                      "borderColor": "",
+                      "textColor": "",
+                      "photoCrop": {
+                            "panX": 0,
+                            "panY": 0,
+                            "scale": 1,
+                            "rotate": 0
+                      },
+                      "titleIcon": "diving"
+                },
+                {
+                      "time": "DAY2｜水上活動價目表",
+                      "title": "🤿 精緻浮潛",
+                      "image": "https://raw.githubusercontent.com/momokiki6-monkey/123/main/1796615478334.jpg",
+                      "body": "• 費用：600 元 / 人\n• 參與人數：8人",
+                      "bgColor": "",
+                      "borderColor": "",
+                      "textColor": "",
+                      "photoCrop": {
+                            "panX": 0,
+                            "panY": 0,
+                            "scale": 1,
+                            "rotate": 0
+                      },
+                      "titleIcon": "diving"
+                },
+                {
+                      "time": "尾款結算",
+                      "title": "謐之境海景包棟民宿｜住宿尾款結算",
+                      "image": "",
+                      "body": "• 住宿確定：17 人\n• 總金額：$58,800\n• 扣除已付訂金：$21,700\n• 剩餘尾款：$37,100\n\n【每人整數收費】\n• 原 15 人：每人 $2,010（已扣訂金）\n• 新 2 人：每人 $3,460",
+                      "bgColor": "",
+                      "borderColor": "",
+                      "textColor": ""
+                }
+          ],
+          "polls": [
+                {
+                      "time": "DAY1 夜間",
+                      "title": "第一晚夜間活動想怎麼安排？",
+                      "description": "請先輸入名字再投票；每人限投 1 票，可改投或收回。",
+                      "options": [
+                            {
+                                  "label": "包棟民宿聚會＋小酌聊天",
+                                  "image": "",
+                                  "votes": 0,
+                                  "voters": []
+                            },
+                            {
+                                  "label": "夜間生態導覽看海龜與寄居蟹",
+                                  "image": "",
+                                  "votes": 0,
+                                  "voters": []
+                            },
+                            {
+                                  "label": "市區逛街買宵夜與伴手禮",
+                                  "image": "",
+                                  "votes": 0,
+                                  "voters": []
+                            }
+                      ]
+                },
+                {
+                      "time": "DAY2 午餐",
+                      "title": "第二天中午午餐餐廳投票",
+                      "description": "11:15 兩組會合後前往用餐，請先輸入名字再投票。",
+                      "options": [
+                            {
+                                  "label": "梨小龍（熱炒／合菜）",
+                                  "image": "",
+                                  "votes": 0,
+                                  "voters": []
+                            },
+                            {
+                                  "label": "相思麵（在地麵食小吃）",
+                                  "image": "",
+                                  "votes": 0,
+                                  "voters": []
+                            }
+                      ]
+                },
+                {
+                      "time": "DAY3 回程方案",
+                      "title": "第三天午餐與回程船班偏好",
+                      "description": "投票決定回程節奏，方便抓免稅店結帳與還車時間。",
+                      "options": [
+                            {
+                                  "label": "方案A：回東港吃海鮮午餐（12:00 / 12:30 船班）",
+                                  "image": "",
+                                  "votes": 0,
+                                  "voters": []
+                            },
+                            {
+                                  "label": "方案B：在小琉球吃午餐（14:00 / 14:30 船班）",
+                                  "image": "",
+                                  "votes": 0,
+                                  "voters": []
+                            }
+                      ]
+                }
+          ],
+          "departure": [
+                {
+                      "time": "去程集合（勁仁3人、至呈3人）",
+                      "title": "🚄 07:21高鐵桃園  ➔ 09:00高鐵左營  ➔ 10:00東港碼頭 ",
+                      "image": "https://raw.githubusercontent.com/momokiki6-monkey/123/main/8.png",
+                      "body": "07:00高鐵桃園 提前到(約20分)➔09:00 高鐵左營➔ 10:00東港碼頭",
+                      "bgColor": "",
+                      "borderColor": "",
+                      "textColor": "",
+                      "photoCrop": {
+                            "panX": 0,
+                            "panY": 0,
+                            "scale": 1,
+                            "rotate": 0
+                      }
+                },
+                {
+                      "time": "去程集合（致恩6人）",
+                      "title": "🚄 08:04高鐵台中  ➔09:00 高鐵左營  ➔ 東港碼頭 10:00",
+                      "image": "https://raw.githubusercontent.com/momokiki6-monkey/123/main/9.png",
+                      "body": "07:20高鐵台中提前到(約24分) ➔09:00 高鐵左營➔ 10:00東港碼頭",
+                      "bgColor": "",
+                      "borderColor": "",
+                      "textColor": "",
+                      "photoCrop": {
+                            "panX": 0,
+                            "panY": 0,
+                            "scale": 1,
+                            "rotate": 0
+                      }
+                },
+                {
+                      "time": "去程集合（邱程5人）",
+                      "title": "🚗 05:00 桃園開車 ➔ 中途休息時間➔ 10:00東港碼頭",
+                      "image": "https://raw.githubusercontent.com/momokiki6-monkey/123/main/10.png",
+                      "body": "04:45～05:00｜桃園興仁花園夜市出發\n中途服務區休息（約 20～30 分鐘）\n09:45～09:50｜抵達東港停車場\n09:50～10:00｜抵達東港停車場\n",
+                      "bgColor": "",
+                      "borderColor": "",
+                      "textColor": "",
+                      "photoCrop": {
+                            "panX": 0,
+                            "panY": 0,
+                            "scale": 1,
+                            "rotate": 0
+                      }
+                },
+                {
+                      "time": "登船航程 3/19去程",
+                      "title": "🚢 東港 ➔ 小琉球白沙尾觀光港",
+                      "image": "",
+                      "body": "■ 東琉線聯營處：去程 10:00、10:45\n※ 各家船票不通用，須搭乘同一家船公司往返\n",
+                      "bgColor": "",
+                      "borderColor": "",
+                      "textColor": ""
+                },
+                {
+                      "time": "登船航程3/21回程",
+                      "title": "🚢小琉球白沙尾觀光港➔ 東港 ",
+                      "image": "",
+                      "body": "■ 東琉線聯營處：回程 10:30、12:00\n※ 各家船票不通用，須搭乘同一家船公司往返",
+                      "bgColor": "",
+                      "borderColor": "",
+                      "textColor": ""
+                }
+          ],
+          "day1": [
+                {
+                      "phase": "啟程出發",
+                      "time": "待定",
+                      "group": "",
+                      "title": "1.🥰 心臟噗通跳、前往小琉球~GO!",
+                      "image": "https://raw.githubusercontent.com/momokiki6-monkey/123/main/Xiaoliuqiu1.webp",
+                      "navQuery": "座標1",
+                      "note": "•搭乘高鐵至左營再搭9人座休旅車接送、直達東琉線購票處\n•自行開車直達東琉線購票處",
+                      "lat": null,
+                      "lng": null,
+                      "titleFont": "",
+                      "titleAlign": "left",
+                      "activeCoordSlot": 0,
+                      "coordSlots": [
+                            {
+                                  "label": "座標1",
+                                  "query": "座標1",
+                                  "lat": null,
+                                  "lng": null,
+                                  "verified": false
+                            }
+                      ],
+                      "navLinks": [
+                            {
+                                  "label": "導航",
+                                  "query": "座標1"
+                            }
+                      ],
+                      "photoCrop": {
+                            "panX": 0,
+                            "panY": 0,
+                            "scale": 1,
+                            "rotate": 0
+                      },
+                      "titleIcon": "bag"
+                },
+                {
+                      "phase": "集合點、行前準備與抵島接洽（10:00 – 10:45）",
+                      "time": "10:10－10:45",
+                      "group": "",
+                      "title": "2. 🚢 請再東琉線交通船聯營處集合",
+                      "image": "https://raw.githubusercontent.com/momokiki6-monkey/123/main/Xiaoliuqiu2.jpg",
+                      "navQuery": "東琉線交通船聯營處",
+                      "note": "10:10東琉線購票處集合(30分購票排隊)\n10:45船班\n電話通知車行搭船時間",
+                      "lat": null,
+                      "lng": null,
+                      "titleFont": "",
+                      "titleAlign": "left",
+                      "activeCoordSlot": 0,
+                      "coordSlots": [
+                            {
+                                  "label": "集合：東琉線交通船聯營處",
+                                  "query": "東琉線交通船聯營處",
+                                  "lat": null,
+                                  "lng": null,
+                                  "verified": false
+                            }
+                      ],
+                      "navLinks": [
+                            {
+                                  "label": "導航",
+                                  "query": "東琉線交通船聯營處"
+                            }
+                      ],
+                      "photoCrop": {
+                            "panX": 0,
+                            "panY": 0,
+                            "scale": 1,
+                            "rotate": 0
+                      },
+                      "titleIcon": "ferry"
+                },
+                {
+                      "phase": "",
+                      "time": "11:15－11:50",
+                      "group": "",
+                      "title": "3. 🚢 白沙尾觀光港開始囉！各位～",
+                      "image": "https://raw.githubusercontent.com/momokiki6-monkey/123/main/Xiaoliuqiu.jpg",
+                      "navQuery": "白沙尾渡船碼頭",
+                      "note": "與車行接洽載行李、領取機車共 9 台，\n並向民宿確認水上活動與晚餐訂位。",
+                      "lat": null,
+                      "lng": null,
+                      "titleFont": "",
+                      "titleAlign": "left",
+                      "activeCoordSlot": 0,
+                      "coordSlots": [
+                            {
+                                  "label": "抵達：白沙尾",
+                                  "query": "白沙尾渡船碼頭",
+                                  "lat": null,
+                                  "lng": null,
+                                  "verified": false
+                            }
+                      ],
+                      "navLinks": [
+                            {
+                                  "label": "導航",
+                                  "query": "白沙尾渡船碼頭"
+                            }
+                      ],
+                      "photoCrop": {
+                            "panX": 0,
+                            "panY": 0,
+                            "scale": 1,
+                            "rotate": 0
+                      },
+                      "titleIcon": "ferry"
+                },
+                {
+                      "phase": "第一階段：全員共同行動（12:00 – 14:15）",
+                      "time": "12:00－13:00",
+                      "group": "",
+                      "title": "4. 🍜 午餐吃香村滷味麵食館",
+                      "image": "https://raw.githubusercontent.com/momokiki6-monkey/123/main/222.jpg",
+                      "navQuery": "屏東縣琉球鄉大福村中正路347-2號",
+                      "note": "全員午餐時間（1 小時）。",
+                      "lat": null,
+                      "lng": null,
+                      "titleFont": "",
+                      "titleAlign": "left",
+                      "activeCoordSlot": 0,
+                      "coordSlots": [
+                            {
+                                  "label": "小琉球香村滷味麵食館",
+                                  "query": "屏東縣琉球鄉大福村中正路347-2號",
+                                  "lat": null,
+                                  "lng": null,
+                                  "verified": false
+                            }
+                      ],
+                      "navLinks": [
+                            {
+                                  "label": "導航",
+                                  "query": "屏東縣琉球鄉大福村中正路347-2號"
+                            }
+                      ],
+                      "photoCrop": {
+                            "panX": 0,
+                            "panY": 0,
+                            "scale": 1,
+                            "rotate": 0
+                      },
+                      "titleIcon": "food"
+                },
+                {
+                      "phase": "",
+                      "time": "13:00－13:30",
+                      "group": "",
+                      "title": "5. 🎁買寶哥麻花捲&吃琉冰",
+                      "image": "https://raw.githubusercontent.com/momokiki6-monkey/123/main/Xiaoliuqiu3.jpg",
+                      "navQuery": "屏東縣琉球鄉杉福村肚仔坪路61-5號",
+                      "note": "採買寶哥麻花捲、吃琉冰消暑。",
+                      "lat": null,
+                      "lng": null,
+                      "titleFont": "",
+                      "titleAlign": "left",
+                      "activeCoordSlot": 0,
+                      "coordSlots": [
+                            {
+                                  "label": "杉福生態廊道",
+                                  "query": "屏東縣琉球鄉杉福村肚仔坪路61-5號",
+                                  "lat": null,
+                                  "lng": null,
+                                  "verified": false
+                            },
+                            {
+                                  "label": "鯛魚燒",
+                                  "query": "屏東縣琉球鄉杉福村肚仔坪路61-5號福祿壽囍鯛魚燒 - 小琉球店（杉福總店",
+                                  "lat": null,
+                                  "lng": null,
+                                  "verified": true
+                            }
+                      ],
+                      "navLinks": [
+                            {
+                                  "label": "導航",
+                                  "query": "屏東縣琉球鄉杉福村肚仔坪路61-5號"
+                            }
+                      ],
+                      "photoCrop": {
+                            "panX": 0,
+                            "panY": 0,
+                            "scale": 1,
+                            "rotate": 0
+                      },
+                      "titleIcon": "gift"
+                },
+                {
+                      "phase": "",
+                      "time": "13:30－13:50",
+                      "group": "",
+                      "title": "6. 🏠到 謐之境民宿",
+                      "image": "",
+                      "navQuery": "小琉球謐之境",
+                      "note": "回「謐之境」民宿放行李、換裝、拿證件。",
+                      "lat": 22.3396,
+                      "lng": 120.3665,
+                      "titleFont": "",
+                      "titleAlign": "left",
+                      "activeCoordSlot": 0,
+                      "coordSlots": [
+                            {
+                                  "label": "小琉球謐之境",
+                                  "query": "小琉球謐之境",
+                                  "lat": 22.3396,
+                                  "lng": 120.3665,
+                                  "verified": true
+                            }
+                      ],
+                      "navLinks": [
+                            {
+                                  "label": "導航",
+                                  "query": "小琉球謐之境"
+                            }
+                      ],
+                      "titleIcon": "hotel"
+                },
+                {
+                      "phase": "",
+                      "time": "14:00－14:15",
+                      "group": "",
+                      "title": "7.  ⚠️ 望海亭【準備分組】",
+                      "image": "",
+                      "navQuery": "22.35357605153472, 120.3730747103683",
+                      "note": "望海亭看海龜拍照，14:15 後分成 A 組與 B 組各自行動。",
+                      "lat": 22.35357605153472,
+                      "lng": 120.3730747103683,
+                      "titleFont": "",
+                      "titleAlign": "left",
+                      "activeCoordSlot": 0,
+                      "coordSlots": [
+                            {
+                                  "label": "小琉球望海亭",
+                                  "query": "22.35357605153472, 120.3730747103683",
+                                  "lat": 22.35357605153472,
+                                  "lng": 120.3730747103683,
+                                  "verified": true
+                            }
+                      ],
+                      "navLinks": [
+                            {
+                                  "label": "導航",
+                                  "query": "22.35357605153472, 120.3730747103683"
+                            }
+                      ],
+                      "titleIcon": "warn"
+                },
+                {
+                      "phase": "第二階段：🚤水上活動(【A組】玻璃船5人",
+                      "time": "14:30－15:25",
+                      "group": "A",
+                      "title": "8. 🚤【 A組】玻璃船5人 提前15分14:45班",
+                      "image": "",
+                      "navQuery": "白沙尾觀光港",
+                      "note": "A組 5 人請提前 15 分鐘（14:30）至碼頭報到（必帶證件）\n搭乘 14:45 玻璃船班次",
+                      "lat": 22.3522,
+                      "lng": 120.3818,
+                      "titleFont": "",
+                      "titleAlign": "left",
+                      "activeCoordSlot": 0,
+                      "coordSlots": [
+                            {
+                                  "label": "白沙尾觀光港",
+                                  "query": "白沙尾觀光港",
+                                  "lat": 22.3522,
+                                  "lng": 120.3818,
+                                  "verified": true
+                            }
+                      ],
+                      "navLinks": [
+                            {
+                                  "label": "導航",
+                                  "query": "白沙尾觀光港"
+                            }
+                      ],
+                      "titleIcon": ""
+                },
+                {
+                      "phase": "",
+                      "time": "15:35－16:25",
+                      "group": "AB",
+                      "title": "9. 🚤 【A組】花瓶岩 看看有像嗎？",
+                      "image": "",
+                      "navQuery": "小琉球花瓶岩",
+                      "note": "A組玻璃船上岸後前往花瓶岩拍照\n若時間充裕可順遊龍蝦洞\n16:30 與 B 組會合在免稅商店",
+                      "lat": 22.3536,
+                      "lng": 120.3842,
+                      "titleFont": "",
+                      "titleAlign": "left",
+                      "activeCoordSlot": 0,
+                      "coordSlots": [
+                            {
+                                  "label": "小琉球花瓶岩",
+                                  "query": "小琉球花瓶岩",
+                                  "lat": 22.3536,
+                                  "lng": 120.3842,
+                                  "verified": true
+                            },
+                            {
+                                  "label": "夯香魚",
+                                  "query": "夯香魚",
+                                  "lat": null,
+                                  "lng": null,
+                                  "verified": true
+                            },
+                            {
+                                  "label": "龍蝦洞",
+                                  "query": "龍蝦洞",
+                                  "lat": null,
+                                  "lng": null,
+                                  "verified": true
+                            },
+                            {
+                                  "label": "琉冰",
+                                  "query": "琉冰",
+                                  "lat": null,
+                                  "lng": null,
+                                  "verified": true
+                            }
+                      ],
+                      "navLinks": [
+                            {
+                                  "label": "導航",
+                                  "query": "小琉球花瓶岩"
+                            }
+                      ],
+                      "titleIcon": "boat"
+                },
+                {
+                      "phase": "第二階段：🛶水上活動(【B組】12人",
+                      "time": "14:20－14:40",
+                      "group": "",
+                      "title": "10. 🛶 【B組】花瓶岩 看看有像嗎？",
+                      "image": "",
+                      "navQuery": "小琉球花瓶岩",
+                      "note": "B組先前往花瓶岩拍照；若時間充裕可順遊龍蝦洞。",
+                      "lat": 22.3536,
+                      "lng": 120.3842,
+                      "titleFont": "",
+                      "titleAlign": "left",
+                      "activeCoordSlot": 0,
+                      "coordSlots": [
+                            {
+                                  "label": "小琉球花瓶岩",
+                                  "query": "小琉球花瓶岩",
+                                  "lat": 22.3536,
+                                  "lng": 120.3842,
+                                  "verified": true
+                            }
+                      ],
+                      "navLinks": [
+                            {
+                                  "label": "導航",
+                                  "query": "小琉球花瓶岩"
+                            }
+                      ],
+                      "titleIcon": "kayak"
+                },
+                {
+                      "phase": "",
+                      "time": "14:50－15:00",
+                      "group": "",
+                      "title": "11.🛶 【B組】到謐之境民宿等教練",
+                      "image": "",
+                      "navQuery": "小琉球謐之境",
+                      "note": "B組回「謐之境」民宿換裝準備獨木舟。",
+                      "lat": 22.3396,
+                      "lng": 120.3665,
+                      "titleFont": "",
+                      "titleAlign": "left",
+                      "activeCoordSlot": 0,
+                      "coordSlots": [
+                            {
+                                  "label": "小琉球謐之境",
+                                  "query": "小琉球謐之境",
+                                  "lat": 22.3396,
+                                  "lng": 120.3665,
+                                  "verified": true
+                            }
+                      ],
+                      "navLinks": [
+                            {
+                                  "label": "導航",
+                                  "query": "小琉球謐之境"
+                            }
+                      ],
+                      "titleIcon": "kayak"
+                },
+                {
+                      "phase": "",
+                      "time": "15:00－16:30",
+                      "group": "",
+                      "title": "12. 🛶【B組】獨木舟12人",
+                      "image": "",
+                      "navQuery": "小琉球花瓶岩",
+                      "note": "B組 12 人進行獨木舟體驗（15:00－16:30），結束後與 B 組會合。",
+                      "lat": 22.3536,
+                      "lng": 120.3842,
+                      "titleFont": "",
+                      "titleAlign": "left",
+                      "activeCoordSlot": 0,
+                      "coordSlots": [
+                            {
+                                  "label": "小琉球花瓶岩",
+                                  "query": "小琉球花瓶岩",
+                                  "lat": 22.3536,
+                                  "lng": 120.3842,
+                                  "verified": true
+                            }
+                      ],
+                      "navLinks": [
+                            {
+                                  "label": "導航",
+                                  "query": "小琉球花瓶岩"
+                            }
+                      ]
+                },
+                {
+                      "phase": "全員會合・免稅商店與晚餐（16:30 後）",
+                      "time": "16:30－17:20",
+                      "group": "",
+                      "title": "13. 💰 免稅商店看看、煙品有限購",
+                      "image": "",
+                      "navQuery": "澎坊小琉球白沙港店",
+                      "note": "A、B 兩組會合前往澎坊免稅商店逛街採買（記得攜帶身分證件）。",
+                      "lat": 22.3518,
+                      "lng": 120.3812,
+                      "titleFont": "",
+                      "titleAlign": "left",
+                      "activeCoordSlot": 0,
+                      "coordSlots": [
+                            {
+                                  "label": "澎坊小琉球白沙港店",
+                                  "query": "澎坊小琉球白沙港店",
+                                  "lat": 22.3518,
+                                  "lng": 120.3812,
+                                  "verified": true
+                            }
+                      ],
+                      "navLinks": [
+                            {
+                                  "label": "導航",
+                                  "query": "澎坊小琉球白沙港店"
+                            }
+                      ],
+                      "titleIcon": "money"
+                },
+                {
+                      "phase": "",
+                      "time": "17:30－17:55",
+                      "group": "",
+                      "title": "14. 🏠 回謐之境民宿、不要偷睡喔！",
+                      "image": "",
+                      "navQuery": "小琉球謐之境",
+                      "note": "回「謐之境」民宿梳洗換乾爽衣物。",
+                      "lat": 22.3396,
+                      "lng": 120.3665,
+                      "titleFont": "",
+                      "titleAlign": "left",
+                      "activeCoordSlot": 0,
+                      "coordSlots": [
+                            {
+                                  "label": "小琉球謐之境",
+                                  "query": "小琉球謐之境",
+                                  "lat": 22.3396,
+                                  "lng": 120.3665,
+                                  "verified": true
+                            }
+                      ],
+                      "navLinks": [
+                            {
+                                  "label": "導航",
+                                  "query": "小琉球謐之境"
+                            }
+                      ],
+                      "titleIcon": "hotel"
+                },
+                {
+                      "phase": "",
+                      "time": "18:00－19:30",
+                      "group": "",
+                      "title": "15. 🔥晚餐吃家興BBQ",
+                      "image": "",
+                      "navQuery": "家興海鮮碳烤自助吧",
+                      "note": "家興海鮮碳烤自助吧晚餐（記得帶現金）。",
+                      "lat": 22.3458,
+                      "lng": 120.3752,
+                      "titleFont": "",
+                      "titleAlign": "left",
+                      "activeCoordSlot": 0,
+                      "coordSlots": [
+                            {
+                                  "label": "家興海鮮碳烤自助吧",
+                                  "query": "家興海鮮碳烤自助吧",
+                                  "lat": 22.3458,
+                                  "lng": 120.3752,
+                                  "verified": true
+                            }
+                      ],
+                      "navLinks": [
+                            {
+                                  "label": "導航",
+                                  "query": "家興海鮮碳烤自助吧"
+                            }
+                      ],
+                      "titleIcon": "bbq"
+                },
+                {
+                      "phase": "",
+                      "time": "19:30－20:00",
+                      "group": "",
+                      "title": "16. 🎁 禾豐－手撕魷魚專賣（海龜棒棒糖）",
+                      "image": "",
+                      "navQuery": "禾豐手撕魷魚專賣",
+                      "note": "購買現烤手撕魷魚伴手禮／宵夜。",
+                      "lat": 22.3495,
+                      "lng": 120.3802,
+                      "titleFont": "",
+                      "titleAlign": "left",
+                      "activeCoordSlot": 0,
+                      "coordSlots": [
+                            {
+                                  "label": "禾豐手撕魷魚專賣",
+                                  "query": "禾豐手撕魷魚專賣",
+                                  "lat": 22.3495,
+                                  "lng": 120.3802,
+                                  "verified": true
+                            }
+                      ],
+                      "navLinks": [
+                            {
+                                  "label": "導航",
+                                  "query": "禾豐手撕魷魚專賣"
+                            }
+                      ],
+                      "titleIcon": "gift"
+                },
+                {
+                      "phase": "",
+                      "time": "20:00",
+                      "group": "",
+                      "title": "17. 💰 逛逛市區",
+                      "image": "",
+                      "navQuery": "小琉球市區",
+                      "note": "小琉球市區自由逛街或回包棟民宿聚會。\n可看看小琉球限定啤酒（超市）、餅乾（7-11）",
+                      "lat": 22.3495,
+                      "lng": 120.3802,
+                      "titleFont": "",
+                      "titleAlign": "left",
+                      "activeCoordSlot": 0,
+                      "coordSlots": [
+                            {
+                                  "label": "小琉球市區",
+                                  "query": "小琉球市區",
+                                  "lat": 22.3495,
+                                  "lng": 120.3802,
+                                  "verified": true
+                            }
+                      ],
+                      "navLinks": [
+                            {
+                                  "label": "導航",
+                                  "query": "小琉球市區"
+                            }
+                      ],
+                      "titleIcon": "money"
+                }
+          ],
+          "day2": [
+                {
+                      "phase": "上午：水上活動分流＆伴手禮（08:00 – 11:30）",
+                      "time": "08:00－10:30",
+                      "group": "A",
+                      "title": "1. 🤿 A組：深潛體驗（6人）",
+                      "image": "",
+                      "navQuery": "小琉球花瓶岩",
+                      "note": "等教練帶團出發➔報到教學 ➔ 下水體驗 ➔ 約 10:30 上岸沖洗。",
+                      "lat": 22.3536,
+                      "lng": 120.3842,
+                      "titleFont": "",
+                      "titleAlign": "left",
+                      "activeCoordSlot": 0,
+                      "coordSlots": [
+                            {
+                                  "label": "小琉球花瓶岩",
+                                  "query": "小琉球花瓶岩",
+                                  "lat": 22.3536,
+                                  "lng": 120.3842,
+                                  "verified": true
+                            }
+                      ],
+                      "navLinks": [
+                            {
+                                  "label": "導航",
+                                  "query": "小琉球花瓶岩"
+                            }
+                      ],
+                      "titleIcon": ""
+                },
+                {
+                      "phase": "",
+                      "time": "08:00－10:00",
+                      "group": "B",
+                      "title": "2. 🥽 B組：浮潛找海龜（9人）",
+                      "image": "",
+                      "navQuery": "小琉球美人洞",
+                      "note": "等教練帶團出發➔ 報到著裝 ➔ 下水找海龜 ➔ 約 10:00 上岸沖洗。",
+                      "lat": 22.3515,
+                      "lng": 120.3712,
+                      "titleFont": "",
+                      "titleAlign": "left",
+                      "activeCoordSlot": 0,
+                      "coordSlots": [
+                            {
+                                  "label": "小琉球美人洞",
+                                  "query": "小琉球美人洞",
+                                  "lat": 22.3515,
+                                  "lng": 120.3712,
+                                  "verified": true
+                            }
+                      ],
+                      "navLinks": [
+                            {
+                                  "label": "導航",
+                                  "query": "小琉球美人洞"
+                            }
+                      ],
+                      "titleIcon": ""
+                },
+                {
+                      "phase": "",
+                      "time": "10:40-11:30",
+                      "group": "",
+                      "title": "3. 回謐之境民宿【可去採買12花浪捲】",
+                      "image": "",
+                      "navQuery": "座標1",
+                      "note": "回「謐之境」民宿放換裝\n下午行程有沙灘(自行帶拖鞋)",
+                      "lat": null,
+                      "lng": null,
+                      "titleFont": "",
+                      "titleAlign": "left",
+                      "activeCoordSlot": 0,
+                      "coordSlots": [
+                            {
+                                  "label": "座標1",
+                                  "query": "座標1",
+                                  "lat": null,
+                                  "lng": null,
+                                  "verified": false
+                            }
+                      ],
+                      "navLinks": [
+                            {
+                                  "label": "導航",
+                                  "query": "座標1"
+                            }
+                      ]
+                },
+                {
+                      "phase": "自行前往選購再回民宿",
+                      "time": "10:30-11:30",
+                      "group": "",
+                      "title": "4. 🎁 12花浪捲採買完請回民宿",
+                      "image": "",
+                      "navQuery": "12花浪捲",
+                      "note": "採買伴手禮再回民宿、不要躲貓貓唷！",
+                      "lat": null,
+                      "lng": null,
+                      "titleFont": "",
+                      "titleAlign": "left",
+                      "activeCoordSlot": 0,
+                      "coordSlots": [
+                            {
+                                  "label": "12花浪捲",
+                                  "query": "12花浪捲",
+                                  "lat": null,
+                                  "lng": null,
+                                  "verified": false
+                            }
+                      ],
+                      "navLinks": [
+                            {
+                                  "label": "導航",
+                                  "query": "12花浪捲"
+                            }
+                      ],
+                      "titleIcon": "gift"
+                },
+                {
+                      "phase": "中午：午餐與順時針環島景點",
+                      "time": "11:40－12:40",
+                      "group": "",
+                      "title": "5. 🍜 午餐吃梨小龍、招牌湯包",
+                      "image": "",
+                      "navQuery": "小琉球相思麵",
+                      "note": "全員午餐時間（1 小時）",
+                      "lat": 22.3422,
+                      "lng": 120.3745,
+                      "titleFont": "",
+                      "titleAlign": "left",
+                      "activeCoordSlot": 0,
+                      "coordSlots": [
+                            {
+                                  "label": "小琉球相思麵",
+                                  "query": "小琉球相思麵",
+                                  "lat": 22.3422,
+                                  "lng": 120.3745,
+                                  "verified": true
+                            }
+                      ],
+                      "navLinks": [
+                            {
+                                  "label": "導航",
+                                  "query": "小琉球相思麵"
+                            }
+                      ],
+                      "titleIcon": "food"
+                },
+                {
+                      "phase": "",
+                      "time": "12:45－13:30",
+                      "group": "",
+                      "title": "6. 🪸 百年老榕樹拍拍照",
+                      "image": "",
+                      "navQuery": "小琉球百年老榕樹",
+                      "note": "秘密通道拍照注意安全、採分批制",
+                      "lat": 22.3338,
+                      "lng": 120.3748,
+                      "titleFont": "",
+                      "titleAlign": "left",
+                      "activeCoordSlot": 0,
+                      "coordSlots": [
+                            {
+                                  "label": "小琉球百年老榕樹",
+                                  "query": "小琉球百年老榕樹",
+                                  "lat": 22.3338,
+                                  "lng": 120.3748,
+                                  "verified": true
+                            }
+                      ],
+                      "navLinks": [
+                            {
+                                  "label": "導航",
+                                  "query": "小琉球百年老榕樹"
+                            }
+                      ],
+                      "titleIcon": "coral"
+                },
+                {
+                      "phase": "",
+                      "time": "13:35－14:05",
+                      "group": "",
+                      "title": "7. 📸 厚石魚澳還是拍拍照",
+                      "image": "",
+                      "navQuery": "厚石魚澳",
+                      "note": "天然礁岩海灣，17人必拍大合照。",
+                      "lat": 22.3268,
+                      "lng": 120.3718,
+                      "titleFont": "",
+                      "titleAlign": "left",
+                      "activeCoordSlot": 0,
+                      "coordSlots": [
+                            {
+                                  "label": "厚石魚澳",
+                                  "query": "厚石魚澳",
+                                  "lat": 22.3268,
+                                  "lng": 120.3718,
+                                  "verified": true
+                            }
+                      ],
+                      "navLinks": [
+                            {
+                                  "label": "導航",
+                                  "query": "厚石魚澳"
+                            }
+                      ],
+                      "titleIcon": "camera"
+                },
+                {
+                      "phase": "",
+                      "time": "14:05－14:45",
+                      "group": "",
+                      "title": "8. 🍧 海找冰吃冰、超愛的地點",
+                      "image": "",
+                      "navQuery": "小琉球海找冰",
+                      "note": "海景第一排吃冰休息。",
+                      "lat": 22.3238,
+                      "lng": 120.3665,
+                      "titleFont": "",
+                      "titleAlign": "left",
+                      "activeCoordSlot": 0,
+                      "coordSlots": [
+                            {
+                                  "label": "小琉球海找冰",
+                                  "query": "小琉球海找冰",
+                                  "lat": 22.3238,
+                                  "lng": 120.3665,
+                                  "verified": true
+                            }
+                      ],
+                      "navLinks": [
+                            {
+                                  "label": "導航",
+                                  "query": "小琉球海找冰"
+                            }
+                      ],
+                      "titleIcon": "ice"
+                },
+                {
+                      "phase": "",
+                      "time": "14:50－15:20",
+                      "group": "",
+                      "title": "9. 📸 紅番石拍照、注意路上車輛行經",
+                      "image": "",
+                      "navQuery": "小琉球紅番石",
+                      "note": "奇岩合影留念。",
+                      "lat": 22.3248,
+                      "lng": 120.3618,
+                      "titleFont": "",
+                      "titleAlign": "left",
+                      "activeCoordSlot": 0,
+                      "coordSlots": [
+                            {
+                                  "label": "小琉球紅番石",
+                                  "query": "小琉球紅番石",
+                                  "lat": 22.3248,
+                                  "lng": 120.3618,
+                                  "verified": true
+                            }
+                      ],
+                      "navLinks": [
+                            {
+                                  "label": "導航",
+                                  "query": "小琉球紅番石"
+                            }
+                      ],
+                      "titleIcon": "camera"
+                },
+                {
+                      "phase": "",
+                      "time": "15:30－16:10",
+                      "group": "",
+                      "title": "10. 🍹 小本愛玉喝點冰涼",
+                      "image": "",
+                      "navQuery": "小本愛玉 小琉球旗艦店",
+                      "note": "海龜造型愛玉＋吹冷氣、涼快一下",
+                      "lat": 22.3315,
+                      "lng": 120.3622,
+                      "titleFont": "",
+                      "titleAlign": "left",
+                      "activeCoordSlot": 0,
+                      "coordSlots": [
+                            {
+                                  "label": "小本愛玉 小琉球旗艦店",
+                                  "query": "小本愛玉 小琉球旗艦店",
+                                  "lat": 22.3315,
+                                  "lng": 120.3622,
+                                  "verified": true
+                            }
+                      ],
+                      "navLinks": [
+                            {
+                                  "label": "導航",
+                                  "query": "小本愛玉 小琉球旗艦店"
+                            }
+                      ],
+                      "titleIcon": "drink"
+                },
+                {
+                      "phase": "",
+                      "time": "16:20－16:50",
+                      "group": "",
+                      "title": "11. 🏖️ 蛤板灣 威尼斯沙灘感受美景",
+                      "image": "",
+                      "navQuery": "蛤板灣",
+                      "note": "下午光線最美、貝殼沙灘踩水\n有地方可沖水洗腳、$$",
+                      "lat": 22.3372,
+                      "lng": 120.3612,
+                      "titleFont": "",
+                      "titleAlign": "left",
+                      "activeCoordSlot": 0,
+                      "coordSlots": [
+                            {
+                                  "label": "蛤板灣",
+                                  "query": "蛤板灣",
+                                  "lat": 22.3372,
+                                  "lng": 120.3612,
+                                  "verified": true
+                            }
+                      ],
+                      "navLinks": [
+                            {
+                                  "label": "導航",
+                                  "query": "蛤板灣"
+                            }
+                      ],
+                      "titleIcon": "beach"
+                },
+                {
+                      "phase": "傍晚：夕陽海景晚餐",
+                      "time": "17:00－17:30",
+                      "group": "",
+                      "title": "12. 🏠 回謐之境民宿、不要偷睡著喔！",
+                      "image": "",
+                      "navQuery": "小琉球謐之境",
+                      "note": "稍作整理",
+                      "lat": 22.3396,
+                      "lng": 120.3665,
+                      "titleFont": "",
+                      "titleAlign": "left",
+                      "activeCoordSlot": 0,
+                      "coordSlots": [
+                            {
+                                  "label": "小琉球謐之境",
+                                  "query": "小琉球謐之境",
+                                  "lat": 22.3396,
+                                  "lng": 120.3665,
+                                  "verified": true
+                            }
+                      ],
+                      "navLinks": [
+                            {
+                                  "label": "導航",
+                                  "query": "小琉球謐之境"
+                            }
+                      ],
+                      "titleIcon": "hotel"
+                },
+                {
+                      "phase": "",
+                      "time": "17:30－19:30",
+                      "group": "",
+                      "title": "13. 🍽️ 晚餐吃Sea Daze Liuqiu 不知道怎唸能吃就好",
+                      "image": "",
+                      "navQuery": "Sea Daze Liuqiu",
+                      "note": "17:30 入座看西岸海景夕陽晚餐。",
+                      "lat": 22.3435,
+                      "lng": 120.3642,
+                      "titleFont": "",
+                      "titleAlign": "left",
+                      "activeCoordSlot": 0,
+                      "coordSlots": [
+                            {
+                                  "label": "Sea Daze Liuqiu",
+                                  "query": "Sea Daze Liuqiu",
+                                  "lat": 22.3435,
+                                  "lng": 120.3642,
+                                  "verified": true
+                            }
+                      ],
+                      "navLinks": [
+                            {
+                                  "label": "導航",
+                                  "query": "Sea Daze Liuqiu"
+                            }
+                      ],
+                      "titleIcon": "bbq"
+                }
+          ],
+          "day3A": [
+                {
+                      "phase": "回東港吃海鮮午餐（搭 11:00 或 12:00 船班）",
+                      "time": "08:30－09:00",
+                      "group": "",
+                      "title": "1. 起床整理、退房寄行李要和小琉球說再見了",
+                      "image": "",
+                      "navQuery": "小琉球謐之境",
+                      "note": "請民宿聯絡車行載行李至碼頭，證件留身上！",
+                      "lat": 22.3396,
+                      "lng": 120.3665,
+                      "titleFont": "",
+                      "titleAlign": "left",
+                      "activeCoordSlot": 0,
+                      "coordSlots": [
+                            {
+                                  "label": "小琉球謐之境",
+                                  "query": "小琉球謐之境",
+                                  "lat": 22.3396,
+                                  "lng": 120.3665,
+                                  "verified": true
+                            }
+                      ],
+                      "navLinks": [
+                            {
+                                  "label": "導航",
+                                  "query": "小琉球謐之境"
+                            }
+                      ],
+                      "titleIcon": ""
+                },
+                {
+                      "phase": "",
+                      "time": "09:15－11:00",
+                      "group": "",
+                      "title": "2. 還機車、領行李、碼頭提領免稅品 ➔ 登船返東琉線碼頭",
+                      "image": "",
+                      "navQuery": "白沙尾觀光港",
+                      "note": "提前一小時憑證件提領免稅品後登船。\n預計11:00船班\n確認九人座司機抵達時間",
+                      "lat": 22.3522,
+                      "lng": 120.3818,
+                      "titleFont": "",
+                      "titleAlign": "left",
+                      "activeCoordSlot": 0,
+                      "coordSlots": [
+                            {
+                                  "label": "白沙尾觀光港",
+                                  "query": "白沙尾觀光港",
+                                  "lat": 22.3522,
+                                  "lng": 120.3818,
+                                  "verified": true
+                            }
+                      ],
+                      "navLinks": [
+                            {
+                                  "label": "導航",
+                                  "query": "白沙尾觀光港"
+                            }
+                      ],
+                      "titleIcon": ""
+                },
+                {
+                      "phase": "",
+                      "time": "12:00－13:00",
+                      "group": "",
+                      "title": "3. 午餐到華僑市場、想吃什麼就吃",
+                      "image": "",
+                      "navQuery": "東港華僑市場",
+                      "note": "海鮮都很青、自行選擇午餐",
+                      "lat": 22.4645,
+                      "lng": 120.4452,
+                      "titleFont": "",
+                      "titleAlign": "left",
+                      "activeCoordSlot": 0,
+                      "coordSlots": [
+                            {
+                                  "label": "東港華僑市場",
+                                  "query": "東港華僑市場",
+                                  "lat": 22.4645,
+                                  "lng": 120.4452,
+                                  "verified": true
+                            }
+                      ],
+                      "navLinks": [
+                            {
+                                  "label": "導航",
+                                  "query": "東港華僑市場"
+                            }
+                      ],
+                      "titleIcon": ""
+                },
+                {
+                      "phase": "",
+                      "time": "待定",
+                      "group": "",
+                      "title": "4. 說再見啦～各位！",
+                      "image": "",
+                      "navQuery": "座標1",
+                      "note": "•12人搭九人座休旅車前往左營高鐵\n•5人自行開車回家",
+                      "lat": null,
+                      "lng": null,
+                      "titleFont": "",
+                      "titleAlign": "left",
+                      "activeCoordSlot": 0,
+                      "coordSlots": [
+                            {
+                                  "label": "座標1",
+                                  "query": "座標1",
+                                  "lat": null,
+                                  "lng": null,
+                                  "verified": false
+                            }
+                      ],
+                      "navLinks": [
+                            {
+                                  "label": "導航",
+                                  "query": "座標1"
+                            }
+                      ]
+                }
+          ],
+          "day3B": [
+                {
+                      "phase": "🅱️ 方案B：在小琉球吃午餐（搭 14:00 或 14:30 船班）",
+                      "time": "09:30－10:15",
+                      "group": "",
+                      "title": "1. 起床整理、退房寄行李",
+                      "image": "",
+                      "navQuery": "小琉球謐之境",
+                      "note": "退房寄行李，證件放隨身包包！",
+                      "lat": 22.3396,
+                      "lng": 120.3665,
+                      "titleFont": "",
+                      "titleAlign": "left",
+                      "activeCoordSlot": 0,
+                      "coordSlots": [
+                            {
+                                  "label": "小琉球謐之境",
+                                  "query": "小琉球謐之境",
+                                  "lat": 22.3396,
+                                  "lng": 120.3665,
+                                  "verified": true
+                            }
+                      ],
+                      "navLinks": [
+                            {
+                                  "label": "導航",
+                                  "query": "小琉球謐之境"
+                            }
+                      ],
+                      "titleIcon": ""
+                },
+                {
+                      "phase": "",
+                      "time": "10:20－11:15",
+                      "group": "",
+                      "title": "2. 12花浪捲 ＆ 寶哥麻花捲旗艦店",
+                      "image": "",
+                      "navQuery": "寶哥麻花捲旗艦店",
+                      "note": "採買伴手禮。",
+                      "lat": 22.3452,
+                      "lng": 120.3775,
+                      "titleFont": "",
+                      "titleAlign": "left",
+                      "activeCoordSlot": 0,
+                      "coordSlots": [
+                            {
+                                  "label": "寶哥麻花捲旗艦店",
+                                  "query": "寶哥麻花捲旗艦店",
+                                  "lat": 22.3452,
+                                  "lng": 120.3775,
+                                  "verified": true
+                            }
+                      ],
+                      "navLinks": [
+                            {
+                                  "label": "導航",
+                                  "query": "寶哥麻花捲旗艦店"
+                            }
+                      ],
+                      "titleIcon": ""
+                },
+                {
+                      "phase": "",
+                      "time": "11:30－12:40",
+                      "group": "",
+                      "title": "3. 島上午餐（高記在地小吃／相思麵／合菜）",
+                      "image": "",
+                      "navQuery": "小琉球高記在地小吃",
+                      "note": "享用島上道地午餐。",
+                      "lat": 22.3502,
+                      "lng": 120.3808,
+                      "titleFont": "",
+                      "titleAlign": "left",
+                      "activeCoordSlot": 0,
+                      "coordSlots": [
+                            {
+                                  "label": "小琉球高記在地小吃",
+                                  "query": "小琉球高記在地小吃",
+                                  "lat": 22.3502,
+                                  "lng": 120.3808,
+                                  "verified": true
+                            }
+                      ],
+                      "navLinks": [
+                            {
+                                  "label": "導航",
+                                  "query": "小琉球高記在地小吃"
+                            }
+                      ],
+                      "titleIcon": ""
+                },
+                {
+                      "phase": "",
+                      "time": "12:45－13:15",
+                      "group": "",
+                      "title": "4. 澎坊免稅店（⚠️ 最晚13:00前結帳）＆ 禾豐魷魚",
+                      "image": "",
+                      "navQuery": "澎坊小琉球白沙港店",
+                      "note": "開船前 1 小時完成免稅店結帳！",
+                      "lat": 22.3518,
+                      "lng": 120.3812,
+                      "titleFont": "",
+                      "titleAlign": "left",
+                      "activeCoordSlot": 0,
+                      "coordSlots": [
+                            {
+                                  "label": "澎坊小琉球白沙港店",
+                                  "query": "澎坊小琉球白沙港店",
+                                  "lat": 22.3518,
+                                  "lng": 120.3812,
+                                  "verified": true
+                            }
+                      ],
+                      "navLinks": [
+                            {
+                                  "label": "導航",
+                                  "query": "澎坊小琉球白沙港店"
+                            }
+                      ],
+                      "titleIcon": ""
+                },
+                {
+                      "phase": "",
+                      "time": "13:30－14:00",
+                      "group": "",
+                      "title": "5. 還機車、取行李、碼頭提領免稅品 ➔ 登船返東港",
+                      "image": "",
+                      "navQuery": "白沙尾觀光港",
+                      "note": "14:00 船班返回東港。",
+                      "lat": 22.3522,
+                      "lng": 120.3818,
+                      "titleFont": "",
+                      "titleAlign": "left",
+                      "activeCoordSlot": 0,
+                      "coordSlots": [
+                            {
+                                  "label": "白沙尾觀光港",
+                                  "query": "白沙尾觀光港",
+                                  "lat": 22.3522,
+                                  "lng": 120.3818,
+                                  "verified": true
+                            }
+                      ],
+                      "navLinks": [
+                            {
+                                  "label": "導航",
+                                  "query": "白沙尾觀光港"
+                            }
+                      ],
+                      "titleIcon": ""
+                }
+          ],
+          "_clearedFlags": {
+                "contacts": false,
+                "day1": false,
+                "day2": false,
+                "day3A": false,
+                "day3B": true,
+                "departure": false,
+                "notes": true,
+                "packingItems": false,
+                "polls": true,
+                "pricing": false,
+                "stay": false
+          },
+          "_initialized": true,
+          "_lastSender": "dev_eqgurv23_mxg2grru",
+          "_lastSenderId": "dev_tntyab56_mxiccv1v",
+          "_updatedAt": 1796820762357,
+          "indexUpdatedAt": 1796911064995,
+          "pollsUpdatedAt": 1796911064995,
+          "updatedBy": "dev_zp7gkedj_mxen3tx8"
     };
 
     const VALID_VIEWS = ["day1", "day2", "day3", "poll", "stay", "pricing", "departure", "notes"];
@@ -3412,8 +4891,18 @@
     }
 
     function loadState() {
-      try { const raw = localStorage.getItem(STORAGE_KEY); if (raw) return normalizeStateData(JSON.parse(raw)); } catch (e) {}
-      return normalizeStateData(DEFAULT_DATA);
+      const defState = normalizeStateData(DEFAULT_DATA);
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (raw) {
+          const parsed = normalizeStateData(JSON.parse(raw));
+          if ((defState.updatedAt || 0) >= (parsed.updatedAt || 0)) {
+            return defState;
+          }
+          return parsed;
+        }
+      } catch (e) {}
+      return defState;
     }
 
     let state = loadState();
@@ -4993,7 +6482,7 @@
       container.appendChild(packCard);
 
       const contactCard = document.createElement("div"); contactCard.className = "info-card";
-      contactCard.innerHTML = `<div class="info-time">📞 重要聯絡窗口</div><div class="info-title">民宿、租車緊急聯絡資訊</div>`;
+      contactCard.innerHTML = `<div class="info-time">📞 重要聯絡窗口</div><div class="info-title">民宿、船班與緊急聯絡資訊</div>`;
       const contacts = Array.isArray(state.contacts) ? state.contacts : [];
 
       if (!isEditMode) {
