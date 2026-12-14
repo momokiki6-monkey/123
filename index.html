@@ -195,7 +195,7 @@
     }
     .edit-card-header {
       display: flex; align-items: center; justify-content: space-between; gap: 6px; flex-wrap: wrap;
-      padding-bottom: 7px; margin-bottom: 6px; border-bottom: 1.5px dashed rgba(255, 255, 255, 0.18);
+      padding-bottom: 7px; margin-bottom: 4px; border-bottom: 1.5px dashed rgba(255, 255, 255, 0.18);
     }
     .edit-card-badge {
       display: inline-flex; align-items: center; gap: 5px;
@@ -222,7 +222,7 @@
     .edit-sort-toolbar {
       display: flex; align-items: center; justify-content: space-between; gap: 8px;
       background: var(--card); border: 1.5px solid var(--title-chip-border); border-radius: 10px;
-      padding: 8px 10px; margin: 6px 0 10px;
+      padding: 8px 10px; margin: 6px 0 8px;
     }
     .edit-sort-hint { font-size: 12px; font-weight: 800; color: var(--muted); line-height: 1.35; }
     .edit-sort-btn {
@@ -235,15 +235,18 @@
       overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
     }
 
-    /* 選單順序、名稱與顯示/隱藏調整卡片樣式 */
+    /* 選單順序、顯示/隱藏與文字編輯卡片樣式 */
     .menu-order-list {
-      display: flex; flex-direction: column; gap: 8px; margin-top: 6px;
+      display: flex; flex-direction: column; gap: 7px; margin-top: 6px;
     }
     .menu-order-row {
       display: flex; flex-direction: column; gap: 6px;
       background: #ffffff; color: #0f172a; border: 1.5px solid #cbd5e1;
       border-radius: 10px; padding: 8px 10px;
       transition: transform 0.12s ease, border-color 0.12s ease, background-color 0.12s ease, opacity 0.15s ease;
+    }
+    .menu-order-row-top {
+      display: flex; align-items: center; justify-content: space-between; gap: 6px;
     }
     .menu-order-row.is-hidden-menu {
       background: #f1f5f9; border-color: #cbd5e1; opacity: 0.78;
@@ -253,9 +256,6 @@
     }
     .menu-order-row.drag-over {
       border-color: #0284c7; background: #e0f2fe;
-    }
-    .menu-order-top-line {
-      display: flex; align-items: center; justify-content: space-between; gap: 6px;
     }
     .menu-order-left {
       display: flex; align-items: center; gap: 6px; min-width: 0; flex: 1;
@@ -278,58 +278,147 @@
     .menu-order-row.is-hidden-menu .menu-order-name {
       color: #64748b; text-decoration: line-through;
     }
-    .menu-custom-tag {
-      font-size: 10px; font-weight: 900; padding: 1px 6px; border-radius: 999px;
-      background: #e0f2fe; color: #0369a1; border: 1px solid #7dd3fc; flex-shrink: 0;
-    }
     .menu-order-btns {
       display: inline-flex; align-items: center; gap: 4px; flex-shrink: 0;
     }
-    .menu-name-inputs-row {
-      display: grid; grid-template-columns: 1fr 1.4fr; gap: 6px;
-      padding-top: 4px; border-top: 1px dashed #e2e8f0;
-    }
-    .menu-name-field {
-      display: flex; flex-direction: column; gap: 2px;
-    }
-    .menu-name-field label {
-      font-size: 10.5px; font-weight: 800; color: #475569;
-    }
-    .menu-name-field input {
-      width: 100%; padding: 5px 8px; border: 1.5px solid #cbd5e1; border-radius: 7px;
-      font-size: 12.5px; font-weight: 800; color: #0f172a; background: #f8fafc;
-    }
-    .menu-name-field input:focus {
-      outline: none; border-color: #0284c7; background: #ffffff;
-    }
     .menu-vis-toggle-btn {
-      padding: 4px 8px; border-radius: 7px; font-size: 11px; font-weight: 900; cursor: pointer;
+      padding: 5px 8px; border-radius: 7px; font-size: 11.5px; font-weight: 900; cursor: pointer;
       border: 1px solid #16a34a; background: #dcfce7; color: #15803d; white-space: nowrap;
     }
     .menu-vis-toggle-btn.is-hidden {
       border-color: #94a3b8; background: #e2e8f0; color: #475569;
     }
-    .menu-del-btn {
-      padding: 4px 7px; border-radius: 7px; font-size: 11px; font-weight: 900; cursor: pointer;
-      border: 1px solid #fca5a5; background: #fee2e2; color: #b91c1c; white-space: nowrap;
+    .menu-text-edit-box {
+      display: grid; grid-template-columns: 1fr 1fr; gap: 6px;
+      padding-top: 6px; border-top: 1px dashed #cbd5e1;
     }
-    .menu-add-new-box {
-      background: rgba(255, 255, 255, 0.08); border: 1.5px dashed #38bdf8;
-      border-radius: 10px; padding: 9px 10px; margin-top: 8px;
-      display: flex; flex-direction: column; gap: 6px;
+    .menu-text-field {
+      display: flex; flex-direction: column; gap: 2px;
     }
-    .menu-add-new-title {
-      font-size: 12px; font-weight: 900; color: var(--title-text);
+    .menu-text-field-lbl {
+      font-size: 10.5px; font-weight: 800; color: #475569;
     }
-    .menu-add-new-inputs {
-      display: grid; grid-template-columns: 1fr 1.3fr auto; gap: 6px; align-items: center;
+    .menu-text-input {
+      width: 100%; padding: 5px 7px; border: 1px solid #94a3b8; border-radius: 7px;
+      font-size: 12.5px; font-weight: 800; color: #0f172a; background: #f8fafc;
     }
-    .menu-add-new-inputs input {
-      width: 100%; min-width: 0; padding: 6px 8px; border: 1.5px solid #94a3b8; border-radius: 7px;
-      font-size: 12.5px; font-weight: 800; color: #0f172a; background: #ffffff;
+    .menu-text-input:focus {
+      outline: none; border-color: #0284c7; background: #ffffff;
     }
     .menu-bulk-actions {
       display: flex; align-items: center; gap: 6px; flex-wrap: wrap; margin-top: 8px;
+    }
+
+    /* ========== 價目重排排版樣式 ========== */
+    .pricing-summary-banner {
+      background: linear-gradient(135deg, rgba(15, 118, 110, 0.28) 0%, rgba(3, 105, 161, 0.24) 100%);
+      border: 1.5px solid var(--title-chip-border);
+      border-radius: 12px;
+      padding: 10px 12px;
+      margin-bottom: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .pricing-summary-title {
+      font-size: 14px;
+      font-weight: 900;
+      color: var(--title-text);
+    }
+    .pricing-summary-sub {
+      font-size: 11.5px;
+      font-weight: 700;
+      color: var(--muted);
+      margin-top: 2px;
+    }
+    .pricing-count-pill {
+      background: var(--title-chip-bg);
+      color: var(--title-text);
+      border: 1px solid var(--title-chip-border);
+      border-radius: 999px;
+      padding: 3px 10px;
+      font-size: 11.5px;
+      font-weight: 900;
+      white-space: nowrap;
+    }
+    .pricing-cards-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 10px;
+    }
+    .pricing-item-card {
+      background: var(--card);
+      border: 1.5px solid var(--border);
+      border-radius: 12px;
+      padding: 11px 12px;
+      box-shadow: 0 3px 10px rgba(0, 0, 0, 0.18);
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .pricing-item-card.is-featured {
+      border-color: var(--title-chip-border);
+      box-shadow: 0 4px 14px rgba(0, 0, 0, 0.24);
+    }
+    .pricing-card-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+    .pricing-index-badge {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 2px 8px;
+      border-radius: 999px;
+      font-size: 11px;
+      font-weight: 900;
+      background: rgba(251, 191, 36, 0.2);
+      color: var(--title-text);
+      border: 1px solid rgba(251, 191, 36, 0.5);
+    }
+    .pricing-card-title-bar {
+      background: var(--title-chip-bg);
+      border: 1px solid var(--title-chip-border);
+      border-left: 4px solid var(--title-chip-border);
+      border-radius: 8px;
+      padding: 7px 10px;
+      font-size: 15.5px;
+      font-weight: 900;
+      color: var(--title-text);
+      line-height: 1.38;
+    }
+    .pricing-card-body {
+      font-size: 13.5px;
+      color: var(--muted);
+      line-height: 1.6;
+      white-space: pre-line;
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px dashed var(--border);
+      border-radius: 8px;
+      padding: 8px 10px;
+    }
+    .pricing-edit-theme-card {
+      background: var(--card);
+      border: 2px solid var(--title-chip-border);
+      border-radius: 13px;
+      padding: 11px 12px;
+      margin-bottom: 11px;
+      box-shadow: 0 5px 14px rgba(0, 0, 0, 0.22);
+    }
+    .pricing-edit-theme-hdr {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+      flex-wrap: wrap;
+      padding-bottom: 7px;
+      margin-bottom: 7px;
+      border-bottom: 1.5px dashed rgba(255, 255, 255, 0.18);
     }
 
     .ext-browser-bar {
@@ -411,7 +500,7 @@
     .quick-tab.active { background: #fbbf24; color: #0f172a; border-color: #fde68a; font-weight: 900; }
 
     .nav-dropdown {
-      position: absolute; top: 76px; left: 8px; width: 244px; max-height: 75dvh; overflow-y: auto; background: #ffffff; border-radius: 11px;
+      position: absolute; top: 76px; left: 8px; width: 248px; background: #ffffff; border-radius: 11px;
       box-shadow: 0 12px 28px rgba(0, 0, 0, 0.45); border: 1px solid #cbd5e1; padding: 5px; z-index: 2000; display: none;
     }
     .nav-dropdown.open { display: block; }
@@ -1724,7 +1813,7 @@
   <div class="modal-backdrop" id="confirmResetModal">
     <div class="modal-box">
       <div class="modal-title">↺ 恢復預設行程</div>
-      <div class="modal-desc">確定要將行程、住宿、價目與投票議題還原為內建預設值嗎？<br>（退出編輯前可按「↩️ 取消」復原）</div>
+      <div class="modal-desc">確定要將行程、住宿、價目、選單文字與投票議題還原為內建預設值嗎？<br>（退出編輯前可按「↩️ 取消」復原）</div>
       <div class="modal-btns">
         <button class="modal-btn modal-cancel" id="resetCancelBtn">取消</button>
         <button class="modal-btn modal-danger" id="resetConfirmBtn">確認還原</button>
@@ -1770,16 +1859,15 @@
     const MAX_PHOTO_BYTES = 200 * 1024;
 
     const DEFAULT_MENU_ORDER = ["day1", "day2", "day3", "poll", "stay", "pricing", "departure", "notes"];
-    const BUILTIN_MENU_SET = new Set(DEFAULT_MENU_ORDER);
-    const DEFAULT_MENU_META = {
-      day1: { tabLabel: "3/19 Day1", dropdownLabel: "day1時間排程", headerLabel: "3/19｜day1時間排程", calNum: "19" },
-      day2: { tabLabel: "3/20 Day2", dropdownLabel: "day2時間排程", headerLabel: "3/20｜day2時間排程", calNum: "20" },
-      day3: { tabLabel: "3/21 Day3", dropdownLabel: "day3時間排程", headerLabel: "3/21｜day3時間排程", calNum: "21" },
-      poll: { tabLabel: "🗳️ 投票", dropdownLabel: "🗳️ 活動投票", headerLabel: "🗳️ 活動投票" },
-      stay: { tabLabel: "🏠 住宿", dropdownLabel: "🏠 住宿尾款與房型", headerLabel: "🏠 住宿尾款與房型" },
-      pricing: { tabLabel: "🏍️ 價目", dropdownLabel: "🏍️ 租車與水上活動價目", headerLabel: "🏍️ 租車與水上活動價目" },
-      departure: { tabLabel: "🚄 出發", dropdownLabel: "🚄 當天出發時間排程", headerLabel: "🚄 當天出發時間排程" },
-      notes: { tabLabel: "📋 注意", dropdownLabel: "📋 注意事項＆聯絡", headerLabel: "📋 注意事項＆聯絡" }
+    const DEFAULT_MENU_LABELS = {
+      day1: { tabLabel: "3/19 Day1", dropdownLabel: "day1時間排程", viewTitle: "3/19｜day1時間排程", calNum: "19" },
+      day2: { tabLabel: "3/20 Day2", dropdownLabel: "day2時間排程", viewTitle: "3/20｜day2時間排程", calNum: "20" },
+      day3: { tabLabel: "3/21 Day3", dropdownLabel: "day3時間排程", viewTitle: "3/21｜day3時間排程", calNum: "21" },
+      poll: { tabLabel: "🗳️ 投票", dropdownLabel: "🗳️ 活動投票", viewTitle: "🗳️ 活動投票" },
+      stay: { tabLabel: "🏠 住宿", dropdownLabel: "🏠 住宿尾款與房型", viewTitle: "🏠 住宿尾款與房型" },
+      pricing: { tabLabel: "🏍️ 價目", dropdownLabel: "🏍️ 租車與水上活動價目", viewTitle: "🏍️ 租車與水上活動價目" },
+      departure: { tabLabel: "🚄 出發", dropdownLabel: "🚄 當天出發時間排程", viewTitle: "🚄 當天出發時間排程" },
+      notes: { tabLabel: "📋 注意", dropdownLabel: "📋 注意事項＆聯絡", viewTitle: "📋 注意事項＆聯絡" }
     };
 
     const LIUQIU_ISLAND_CENTER = { lat: 22.342, lng: 120.373 };
@@ -1829,59 +1917,35 @@
       { name: "緊急救援／醫療與消防", role: "島上緊急求助", phone: "119", note: "遇身體不適或海上突發狀況請立即通報" }
     ];
 
-    function normalizeMenuConfig(rawMeta, rawOrder) {
-      const cfg = {};
-      DEFAULT_MENU_ORDER.forEach(id => {
-        const def = DEFAULT_MENU_META[id];
-        const inc = (rawMeta && rawMeta[id]) || {};
-        const tabLabel = (typeof inc.tabLabel === "string" && inc.tabLabel.trim()) ? inc.tabLabel.trim() : def.tabLabel;
-        const dropdownLabel = (typeof inc.dropdownLabel === "string" && inc.dropdownLabel.trim()) ? inc.dropdownLabel.trim() : def.dropdownLabel;
-        cfg[id] = {
-          tabLabel,
-          dropdownLabel,
-          calNum: def.calNum || ""
-        };
-      });
-      const candidateIds = new Set([
-        ...Object.keys(rawMeta || {}),
-        ...(Array.isArray(rawOrder) ? rawOrder : [])
-      ]);
-      candidateIds.forEach(id => {
-        if (!id || BUILTIN_MENU_SET.has(id)) return;
-        const inc = (rawMeta && rawMeta[id]) || {};
-        const tabLabel = (typeof inc.tabLabel === "string" && inc.tabLabel.trim()) ? inc.tabLabel.trim() : "📌 新選單";
-        const dropdownLabel = (typeof inc.dropdownLabel === "string" && inc.dropdownLabel.trim()) ? inc.dropdownLabel.trim() : tabLabel;
-        cfg[id] = {
-          tabLabel,
-          dropdownLabel,
-          calNum: ""
-        };
-      });
-      return cfg;
-    }
-
     function getMenuMeta(viewId) {
-      const cfg = (state && state.menuConfig) || DEFAULT_MENU_META;
-      if (cfg[viewId]) return cfg[viewId];
-      if (DEFAULT_MENU_META[viewId]) return DEFAULT_MENU_META[viewId];
-      return { tabLabel: viewId, dropdownLabel: viewId, calNum: "" };
+      const def = DEFAULT_MENU_LABELS[viewId] || { tabLabel: viewId, dropdownLabel: viewId, viewTitle: viewId };
+      const custom = (state && state.menuLabels && state.menuLabels[viewId]) || {};
+      const tabLabel = (typeof custom.tabLabel === "string" && custom.tabLabel.trim()) ? custom.tabLabel.trim() : def.tabLabel;
+      const dropdownLabel = (typeof custom.dropdownLabel === "string" && custom.dropdownLabel.trim()) ? custom.dropdownLabel.trim() : def.dropdownLabel;
+      const viewTitle = (typeof custom.viewTitle === "string" && custom.viewTitle.trim()) ? custom.viewTitle.trim() : (dropdownLabel || def.viewTitle);
+      return {
+        tabLabel,
+        dropdownLabel,
+        viewTitle,
+        calNum: def.calNum || ""
+      };
     }
 
-    function getViewHeaderLabel(viewId) {
-      const meta = getMenuMeta(viewId);
-      const def = DEFAULT_MENU_META[viewId];
-      if (def && meta.dropdownLabel === def.dropdownLabel && def.headerLabel) {
-        return def.headerLabel;
-      }
-      if (def && def.calNum && !meta.dropdownLabel.startsWith("3/")) {
-        return `3/${def.calNum}｜${meta.dropdownLabel}`;
-      }
-      return meta.dropdownLabel || meta.tabLabel || "";
+    function normalizeMenuLabels(rawLabels) {
+      const result = {};
+      DEFAULT_MENU_ORDER.forEach(id => {
+        const def = DEFAULT_MENU_LABELS[id];
+        const src = (rawLabels && typeof rawLabels === "object" && rawLabels[id] && typeof rawLabels[id] === "object") ? rawLabels[id] : {};
+        const tabLabel = typeof src.tabLabel === "string" ? src.tabLabel : def.tabLabel;
+        const dropdownLabel = typeof src.dropdownLabel === "string" ? src.dropdownLabel : def.dropdownLabel;
+        const viewTitle = typeof src.viewTitle === "string" ? src.viewTitle : dropdownLabel;
+        result[id] = { tabLabel, dropdownLabel, viewTitle };
+      });
+      return result;
     }
 
-    function getAllMenuIds(rawOrder, menuConfig) {
-      const cfg = menuConfig || (state && state.menuConfig) || DEFAULT_MENU_META;
-      const validSet = new Set(Object.keys(cfg));
+    function normalizeMenuOrder(rawOrder) {
+      const validSet = new Set(DEFAULT_MENU_ORDER);
       const res = [];
       if (Array.isArray(rawOrder)) {
         rawOrder.forEach(id => {
@@ -1889,20 +1953,13 @@
         });
       }
       DEFAULT_MENU_ORDER.forEach(id => {
-        if (validSet.has(id) && !res.includes(id)) res.push(id);
-      });
-      Object.keys(cfg).forEach(id => {
         if (!res.includes(id)) res.push(id);
       });
       return res;
     }
 
-    function normalizeMenuOrder(rawOrder) {
-      return getAllMenuIds(rawOrder, state && state.menuConfig);
-    }
-
     function normalizeHiddenMenus(rawHidden, menuOrder) {
-      const order = getAllMenuIds(menuOrder, state && state.menuConfig);
+      const order = normalizeMenuOrder(menuOrder);
       const validSet = new Set(order);
       const hidden = [];
       if (Array.isArray(rawHidden)) {
@@ -1922,12 +1979,6 @@
       const hiddenSet = new Set(normalizeHiddenMenus(state && state.hiddenMenus, order));
       const visible = order.filter(id => !hiddenSet.has(id));
       return visible.length > 0 ? visible : [order[0]];
-    }
-
-    function isValidViewId(viewId) {
-      if (!viewId || typeof viewId !== "string") return false;
-      if (BUILTIN_MENU_SET.has(viewId)) return true;
-      return Boolean(state && state.menuConfig && state.menuConfig[viewId]);
     }
 
     function renderNavigationMenus() {
@@ -3354,17 +3405,16 @@
           "hiddenMenus": [
                 "poll"
           ],
-          "menuConfig": {
-                "day1": { "tabLabel": "3/19 Day1", "dropdownLabel": "day1時間排程" },
-                "day2": { "tabLabel": "3/20 Day2", "dropdownLabel": "day2時間排程" },
-                "day3": { "tabLabel": "3/21 Day3", "dropdownLabel": "day3時間排程" },
-                "poll": { "tabLabel": "🗳️ 投票", "dropdownLabel": "🗳️ 活動投票" },
-                "stay": { "tabLabel": "🏠 住宿", "dropdownLabel": "🏠 住宿尾款與房型" },
-                "pricing": { "tabLabel": "🏍️ 價目", "dropdownLabel": "🏍️ 租車與水上活動價目" },
-                "departure": { "tabLabel": "🚄 出發", "dropdownLabel": "🚄 當天出發時間排程" },
-                "notes": { "tabLabel": "📋 注意", "dropdownLabel": "📋 注意事項＆聯絡" }
+          "menuLabels": {
+                "day1": { "tabLabel": "3/19 Day1", "dropdownLabel": "day1時間排程", "viewTitle": "3/19｜day1時間排程" },
+                "day2": { "tabLabel": "3/20 Day2", "dropdownLabel": "day2時間排程", "viewTitle": "3/20｜day2時間排程" },
+                "day3": { "tabLabel": "3/21 Day3", "dropdownLabel": "day3時間排程", "viewTitle": "3/21｜day3時間排程" },
+                "poll": { "tabLabel": "🗳️ 投票", "dropdownLabel": "🗳️ 活動投票", "viewTitle": "🗳️ 活動投票" },
+                "stay": { "tabLabel": "🏠 住宿", "dropdownLabel": "🏠 住宿尾款與房型", "viewTitle": "🏠 住宿尾款與房型" },
+                "pricing": { "tabLabel": "🏍️ 價目", "dropdownLabel": "🏍️ 租車與水上活動價目", "viewTitle": "🏍️ 租車與水上活動價目" },
+                "departure": { "tabLabel": "🚄 出發", "dropdownLabel": "🚄 當天出發時間排程", "viewTitle": "🚄 當天出發時間排程" },
+                "notes": { "tabLabel": "📋 注意", "dropdownLabel": "📋 注意事項＆聯絡", "viewTitle": "📋 注意事項＆聯絡" }
           },
-          "customPages": {},
           "day3Plan": "A",
           "day3HasPlanB": false,
           "themePreset": "dark_diver",
@@ -3433,10 +3483,10 @@
           ],
           "pricing": [
                 {
-                      "time": "總表｜旅遊費用",
-                      "title": "📊 費用明細總表",
+                      "time": "旅遊費用",
+                      "title": "費用明細總表",
                       "image": "https://raw.githubusercontent.com/momokiki6-monkey/123/main/1796988065297.png",
-                      "body": "此圖為這次旅遊各項費用統計總覽",
+                      "body": "此圖為這次旅遊各項費用統計",
                       "bgColor": "",
                       "borderColor": "",
                       "textColor": "",
@@ -3448,10 +3498,10 @@
                       }
                 },
                 {
-                      "time": "住宿｜尾款結算",
-                      "title": "🏠 謐之境海景包棟民宿｜住宿尾款結算",
+                      "time": "DAY1｜晚餐價目表",
+                      "title": "家興BBQ",
                       "image": "",
-                      "body": "• 住宿確定：17 人\n• 總金額：$58,800\n• 扣除已付訂金：$21,700\n• 剩餘尾款：$37,100\n\n【每人整數收費】\n• 原 15 人：每人 $2,010（已扣訂金）\n• 新 2 人：每人 $3,460",
+                      "body": "•費用：469/1人",
                       "bgColor": "",
                       "borderColor": "",
                       "textColor": ""
@@ -3460,7 +3510,7 @@
                       "time": "DAY1｜租賃機車價目表",
                       "title": "🛵 島上租賃機車",
                       "image": "https://raw.githubusercontent.com/momokiki6-monkey/123/main/6.jpg",
-                      "body": "• 費用：800 元 / 三天兩夜\n• 參與人數：17 人 / 9 台",
+                      "body": "• 費用： 800 元/三天兩夜\n• 參與人數：17 人/9台",
                       "bgColor": "",
                       "borderColor": "",
                       "textColor": "",
@@ -3473,19 +3523,10 @@
                       "titleIcon": "scooter"
                 },
                 {
-                      "time": "DAY1｜晚餐價目表",
-                      "title": "🔥 家興BBQ 海鮮碳烤",
-                      "image": "",
-                      "body": "• 費用：469 元 / 1 人",
-                      "bgColor": "",
-                      "borderColor": "",
-                      "textColor": ""
-                },
-                {
                       "time": "DAY1｜水上活動價目表",
                       "title": "🛶 一般獨木舟",
                       "image": "https://raw.githubusercontent.com/momokiki6-monkey/123/main/1796613451893.jpg",
-                      "body": "• 費用：600 元 / 人\n• 參與人數：12 人 / 6 艘",
+                      "body": "• 費用：600 元 / 人\n• 參與人數：12 人/6 艘",
                       "bgColor": "",
                       "borderColor": "",
                       "textColor": "",
@@ -3501,7 +3542,7 @@
                       "time": "DAY1｜水上活動價目表",
                       "title": "🚤 玻璃船潛水艇",
                       "image": "https://raw.githubusercontent.com/momokiki6-monkey/123/main/5.jpg",
-                      "body": "• 費用：全票 440 元 / 人〔含保險票〕\n• 參與人數：5 人",
+                      "body": "• 費用：全票 440 元/人 〔含保險票 〕\n• 參與人數：5 人",
                       "bgColor": "",
                       "borderColor": "",
                       "textColor": "",
@@ -3517,7 +3558,7 @@
                       "time": "DAY2｜水上活動價目表",
                       "title": "🤿 水肺潛水體驗",
                       "image": "https://raw.githubusercontent.com/momokiki6-monkey/123/main/3.jpg",
-                      "body": "• 費用：2,600 元 / 人\n• 參與人數：7 人",
+                      "body": "• 費用：2600 元 / 人\n• 參與人數：7人",
                       "bgColor": "",
                       "borderColor": "",
                       "textColor": "",
@@ -3533,7 +3574,7 @@
                       "time": "DAY2｜水上活動價目表",
                       "title": "🤿 精緻浮潛",
                       "image": "https://raw.githubusercontent.com/momokiki6-monkey/123/main/1796615478334.jpg",
-                      "body": "• 費用：600 元 / 人\n• 參與人數：8 人",
+                      "body": "• 費用：600 元 / 人\n• 參與人數：8人",
                       "bgColor": "",
                       "borderColor": "",
                       "textColor": "",
@@ -3544,6 +3585,15 @@
                             "rotate": 0
                       },
                       "titleIcon": "diving"
+                },
+                {
+                      "time": "尾款結算",
+                      "title": "謐之境海景包棟民宿｜住宿尾款結算",
+                      "image": "",
+                      "body": "• 住宿確定：17 人\n• 總金額：$58,800\n• 扣除已付訂金：$21,700\n• 剩餘尾款：$37,100\n\n【每人整數收費】\n• 原 15 人：每人 $2,010（已扣訂金）\n• 新 2 人：每人 $3,460",
+                      "bgColor": "",
+                      "borderColor": "",
+                      "textColor": ""
                 }
           ],
           "polls": [
@@ -3689,7 +3739,6 @@
                       "lng": null,
                       "titleFont": "",
                       "titleAlign": "left",
-                      "activeCoordSlot": 0,
                       "coordSlots": [
                             {
                                   "label": "座標1",
@@ -3699,6 +3748,42 @@
                                   "verified": false
                             }
                       ],
+                      "activeCoordSlot": 0,
+                      "navLinks": [
+                            {
+                                  "label": "導航",
+                                  "query": "座標1"
+                            }
+                      ],
+                      "photoCrop": {
+                            "panX": 0,
+                            "panY": 0,
+                            "scale": 1,
+                            "rotate": 0
+                      }
+                },
+                {
+                      "phase": "抵達島上與交車",
+                      "time": "10:50－11:10",
+                      "group": "",
+                      "title": "2. 🛵 白沙尾觀光港 ➔ 租車取車＆放行李",
+                      "image": "https://raw.githubusercontent.com/momokiki6-monkey/123/main/1796581437854.jpg",
+                      "navQuery": "座標1",
+                      "note": "• 抵達小琉球白沙尾觀光港\n• 租車行取機車（17 人／9 台）\n• 建議先將行李放至民宿或車廂，換穿戲水衣物",
+                      "lat": null,
+                      "lng": null,
+                      "titleFont": "",
+                      "titleAlign": "left",
+                      "coordSlots": [
+                            {
+                                  "label": "座標1",
+                                  "query": "座標1",
+                                  "lat": null,
+                                  "lng": null,
+                                  "verified": false
+                            }
+                      ],
+                      "activeCoordSlot": 0,
                       "navLinks": [
                             {
                                   "label": "導航",
@@ -3711,34 +3796,650 @@
                             "scale": 1,
                             "rotate": 0
                       },
-                      "titleIcon": "bag"
+                      "titleIcon": "scooter"
                 },
                 {
-                      "phase": "集合點、行前準備與抵島接洽（10:00 – 10:45）",
-                      "time": "10:10－10:45",
+                      "phase": "第一階段：全員共同行動",
+                      "time": "11:10－11:30",
                       "group": "",
-                      "title": "2. 🚢 請再東琉線交通船聯營處集合",
-                      "image": "https://raw.githubusercontent.com/momokiki6-monkey/123/main/Xiaoliuqiu2.jpg",
-                      "navQuery": "東琉線交通船聯營處",
-                      "note": "• 請再東琉線交通船聯營處集合、核對身分證件與取票（預計搭乘 10:45 船班）。\n• 登船後航程約 25－30 分鐘抵達白沙尾觀光港。",
+                      "title": "3. 🍜 午餐｜小琉球香村滷味麵食館",
+                      "image": "https://raw.githubusercontent.com/momokiki6-monkey/123/main/1796581529500.jpg",
+                      "navQuery": "座標1",
+                      "note": "• 全員集合用餐、補充體力，準備下午行程",
                       "lat": null,
                       "lng": null,
                       "titleFont": "",
                       "titleAlign": "left",
-                      "activeCoordSlot": 0,
                       "coordSlots": [
                             {
-                                  "label": "東琉線交通船聯營處",
-                                  "query": "東琉線交通船聯營處",
+                                  "label": "座標1",
+                                  "query": "座標1",
                                   "lat": null,
                                   "lng": null,
                                   "verified": false
                             }
                       ],
+                      "activeCoordSlot": 0,
                       "navLinks": [
                             {
                                   "label": "導航",
-                                  "query": "東琉線交通船聯營處"
+                                  "query": "座標1"
+                            }
+                      ],
+                      "photoCrop": {
+                            "panX": 0,
+                            "panY": 0,
+                            "scale": 1,
+                            "rotate": 0
+                      },
+                      "titleIcon": "food"
+                },
+                {
+                      "phase": "第二階段：分組活動",
+                      "time": "12:00－14:00",
+                      "group": "",
+                      "title": "4. 🛶〔A組：獨木舟 12人〕杉福生態廊道／肚仔坪潮間帶",
+                      "image": "https://raw.githubusercontent.com/momokiki6-monkey/123/main/1796581658999.jpg",
+                      "navQuery": "座標1",
+                      "note": "• 獨木舟體驗 12 人（6 艘雙人舟）\n• 聽從教練安全講解，注意防曬與補水\n• 依潮汐與現場安排前往杉福生態廊道／肚仔坪水域",
+                      "lat": null,
+                      "lng": null,
+                      "titleFont": "",
+                      "titleAlign": "left",
+                      "coordSlots": [
+                            {
+                                  "label": "座標1",
+                                  "query": "座標1",
+                                  "lat": null,
+                                  "lng": null,
+                                  "verified": false
+                            }
+                      ],
+                      "activeCoordSlot": 0,
+                      "navLinks": [
+                            {
+                                  "label": "導航",
+                                  "query": "座標1"
+                            }
+                      ],
+                      "photoCrop": {
+                            "panX": 0,
+                            "panY": 0,
+                            "scale": 1,
+                            "rotate": 0
+                      },
+                      "titleIcon": "kayak"
+                },
+                {
+                      "phase": "第二階段：分組活動",
+                      "time": "12:00－14:00",
+                      "group": "",
+                      "title": "5. 🚤〔B組：玻璃船 5人〕白沙尾觀光港搭船",
+                      "image": "https://raw.githubusercontent.com/momokiki6-monkey/123/main/1796581800712.jpg",
+                      "navQuery": "座標1",
+                      "note": "• 玻璃船全票 440 元／人（含保險票），共 5 人\n• 從白沙尾觀光港登船，透過船底玻璃觀賞珊瑚與海龜",
+                      "lat": null,
+                      "lng": null,
+                      "titleFont": "",
+                      "titleAlign": "left",
+                      "coordSlots": [
+                            {
+                                  "label": "座標1",
+                                  "query": "座標1",
+                                  "lat": null,
+                                  "lng": null,
+                                  "verified": false
+                            }
+                      ],
+                      "activeCoordSlot": 0,
+                      "navLinks": [
+                            {
+                                  "label": "導航",
+                                  "query": "座標1"
+                            }
+                      ],
+                      "photoCrop": {
+                            "panX": 0,
+                            "panY": 0,
+                            "scale": 1,
+                            "rotate": 0
+                      },
+                      "titleIcon": "boat"
+                },
+                {
+                      "phase": "第三階段：民宿入住",
+                      "time": "14:30－15:00",
+                      "group": "",
+                      "title": "6. 🏠 小琉球謐之境 Check-in ＆ 沖洗休息",
+                      "image": "https://raw.githubusercontent.com/momokiki6-monkey/123/main/1796581866143.jpg",
+                      "navQuery": "座標1",
+                      "note": "• 辦理民宿入住、分配 2～4 樓房間\n• 沖洗換裝、稍作休息，準備下午自由走走",
+                      "lat": null,
+                      "lng": null,
+                      "titleFont": "",
+                      "titleAlign": "left",
+                      "coordSlots": [
+                            {
+                                  "label": "座標1",
+                                  "query": "座標1",
+                                  "lat": null,
+                                  "lng": null,
+                                  "verified": false
+                            }
+                      ],
+                      "activeCoordSlot": 0,
+                      "navLinks": [
+                            {
+                                  "label": "導航",
+                                  "query": "座標1"
+                            }
+                      ],
+                      "photoCrop": {
+                            "panX": 0,
+                            "panY": 0,
+                            "scale": 1,
+                            "rotate": 0
+                      },
+                      "titleIcon": "hotel"
+                },
+                {
+                      "phase": "第四階段：下午景點與點心",
+                      "time": "15:00－16:20",
+                      "group": "",
+                      "title": "7. 🏖️ 美人沙灘 → 望海亭 → 小蝌蚪起司餅",
+                      "image": "https://raw.githubusercontent.com/momokiki6-monkey/123/main/1796581951822.jpg",
+                      "navQuery": "座標1",
+                      "note": "• 走訪美人沙灘、望海亭看海景與拍美照\n• 留意小蝌蚪起司餅預訂／現場排隊時段\n• 下午 16:20 前往花瓶岩",
+                      "lat": null,
+                      "lng": null,
+                      "titleFont": "",
+                      "titleAlign": "left",
+                      "coordSlots": [
+                            {
+                                  "label": "座標1",
+                                  "query": "座標1",
+                                  "lat": null,
+                                  "lng": null,
+                                  "verified": false
+                            }
+                      ],
+                      "activeCoordSlot": 0,
+                      "navLinks": [
+                            {
+                                  "label": "導航",
+                                  "query": "座標1"
+                            }
+                      ],
+                      "photoCrop": {
+                            "panX": 0,
+                            "panY": 0,
+                            "scale": 1,
+                            "rotate": 0
+                      },
+                      "titleIcon": "beach"
+                },
+                {
+                      "phase": "第五階段：夕陽與晚餐",
+                      "time": "16:20－17:30",
+                      "group": "",
+                      "title": "8. 🌅 小琉球花瓶岩（16:20 集合前往）",
+                      "image": "https://raw.githubusercontent.com/momokiki6-monkey/123/main/1796582026341.jpg",
+                      "navQuery": "座標1",
+                      "note": "• 16:20 集合出發前往花瓶岩\n• 捕捉傍晚夕陽餘暉與珊瑚礁地標合照",
+                      "lat": null,
+                      "lng": null,
+                      "titleFont": "",
+                      "titleAlign": "left",
+                      "coordSlots": [
+                            {
+                                  "label": "座標1",
+                                  "query": "座標1",
+                                  "lat": null,
+                                  "lng": null,
+                                  "verified": false
+                            }
+                      ],
+                      "activeCoordSlot": 0,
+                      "navLinks": [
+                            {
+                                  "label": "導航",
+                                  "query": "座標1"
+                            }
+                      ],
+                      "photoCrop": {
+                            "panX": 0,
+                            "panY": 0,
+                            "scale": 1,
+                            "rotate": 0
+                      },
+                      "titleIcon": "sunset"
+                },
+                {
+                      "phase": "第五階段：夕陽與晚餐",
+                      "time": "17:30－19:30",
+                      "group": "",
+                      "title": "9. 🍖 晚餐｜家興海鮮碳烤自助吧",
+                      "image": "https://raw.githubusercontent.com/momokiki6-monkey/123/main/1796582071856.jpg",
+                      "navQuery": "座標1",
+                      "note": "• 17:30 準時前往家興海鮮碳烤\n• 享用海鮮與烤物吃到飽，注意烤網安全與補水",
+                      "lat": null,
+                      "lng": null,
+                      "titleFont": "",
+                      "titleAlign": "left",
+                      "coordSlots": [
+                            {
+                                  "label": "座標1",
+                                  "query": "座標1",
+                                  "lat": null,
+                                  "lng": null,
+                                  "verified": false
+                            }
+                      ],
+                      "activeCoordSlot": 0,
+                      "navLinks": [
+                            {
+                                  "label": "導航",
+                                  "query": "座標1"
+                            }
+                      ],
+                      "photoCrop": {
+                            "panX": 0,
+                            "panY": 0,
+                            "scale": 1,
+                            "rotate": 0
+                      },
+                      "titleIcon": "bbq"
+                },
+                {
+                      "phase": "第六階段：夜間自由活動",
+                      "time": "19:30 後",
+                      "group": "",
+                      "title": "10. 🌙 小琉球市區自由逛街 ＆ 民宿聚會休息",
+                      "image": "https://raw.githubusercontent.com/momokiki6-monkey/123/main/1796582101105.jpg",
+                      "navQuery": "座標1",
+                      "note": "• 市區散步、買宵夜／飲料或回民宿聚會聊天\n• 隔日有潛水／浮潛行程者請早點休息、控制飲酒",
+                      "lat": null,
+                      "lng": null,
+                      "titleFont": "",
+                      "titleAlign": "left",
+                      "coordSlots": [
+                            {
+                                  "label": "座標1",
+                                  "query": "座標1",
+                                  "lat": null,
+                                  "lng": null,
+                                  "verified": false
+                            }
+                      ],
+                      "activeCoordSlot": 0,
+                      "navLinks": [
+                            {
+                                  "label": "導航",
+                                  "query": "座標1"
+                            }
+                      ],
+                      "photoCrop": {
+                            "panX": 0,
+                            "panY": 0,
+                            "scale": 1,
+                            "rotate": 0
+                      },
+                      "titleIcon": "hotel"
+                }
+          ],
+          "day2": [
+                {
+                      "phase": "早餐與整裝",
+                      "time": "08:00－08:40",
+                      "group": "",
+                      "title": "1. 🍳 民宿早餐 ＆ 著潛水／浮潛裝備",
+                      "image": "https://raw.githubusercontent.com/momokiki6-monkey/123/main/1796582143065.jpg",
+                      "navQuery": "座標1",
+                      "note": "• 享用早餐並換穿泳衣／潛水衣\n• 攜帶身分證／健保卡、防曬與換洗衣物",
+                      "lat": null,
+                      "lng": null,
+                      "titleFont": "",
+                      "titleAlign": "left",
+                      "coordSlots": [
+                            {
+                                  "label": "座標1",
+                                  "query": "座標1",
+                                  "lat": null,
+                                  "lng": null,
+                                  "verified": false
+                            }
+                      ],
+                      "activeCoordSlot": 0,
+                      "navLinks": [
+                            {
+                                  "label": "導航",
+                                  "query": "座標1"
+                            }
+                      ],
+                      "photoCrop": {
+                            "panX": 0,
+                            "panY": 0,
+                            "scale": 1,
+                            "rotate": 0
+                      },
+                      "titleIcon": "food"
+                },
+                {
+                      "phase": "上午分組水上活動",
+                      "time": "08:40－11:15",
+                      "group": "",
+                      "title": "2. 🤿〔A組：水肺潛水 7人〕08:40 集合 → 09:00 下水",
+                      "image": "https://raw.githubusercontent.com/momokiki6-monkey/123/main/1796582206127.jpg",
+                      "navQuery": "座標1",
+                      "note": "• 水肺潛水 2,600 元／人，共 7 人\n• 08:40 準時集合聽簡報，09:00 開始潛水\n• 11:15 與 B 組會合前往午餐",
+                      "lat": null,
+                      "lng": null,
+                      "titleFont": "",
+                      "titleAlign": "left",
+                      "coordSlots": [
+                            {
+                                  "label": "座標1",
+                                  "query": "座標1",
+                                  "lat": null,
+                                  "lng": null,
+                                  "verified": false
+                            }
+                      ],
+                      "activeCoordSlot": 0,
+                      "navLinks": [
+                            {
+                                  "label": "導航",
+                                  "query": "座標1"
+                            }
+                      ],
+                      "photoCrop": {
+                            "panX": 0,
+                            "panY": 0,
+                            "scale": 1,
+                            "rotate": 0
+                      },
+                      "titleIcon": "diving"
+                },
+                {
+                      "phase": "上午分組水上活動",
+                      "time": "09:00－11:15",
+                      "group": "",
+                      "title": "3. 🤿〔B組：精緻浮潛 8人〕09:00 集合出發",
+                      "image": "https://raw.githubusercontent.com/momokiki6-monkey/123/main/1796582236700.jpg",
+                      "navQuery": "座標1",
+                      "note": "• 精緻浮潛 600 元／人，共 8 人\n• 09:00 集合出發尋找綠蠵龜與珊瑚礁\n• 11:15 與 A 組會合前往午餐",
+                      "lat": null,
+                      "lng": null,
+                      "titleFont": "",
+                      "titleAlign": "left",
+                      "coordSlots": [
+                            {
+                                  "label": "座標1",
+                                  "query": "座標1",
+                                  "lat": null,
+                                  "lng": null,
+                                  "verified": false
+                            }
+                      ],
+                      "activeCoordSlot": 0,
+                      "navLinks": [
+                            {
+                                  "label": "導航",
+                                  "query": "座標1"
+                            }
+                      ],
+                      "photoCrop": {
+                            "panX": 0,
+                            "panY": 0,
+                            "scale": 1,
+                            "rotate": 0
+                      },
+                      "titleIcon": "diving"
+                },
+                {
+                      "phase": "中午會合用餐",
+                      "time": "11:15－13:00",
+                      "group": "",
+                      "title": "4. 🍜 兩組會合午餐（梨小龍／相思麵／市區小吃）",
+                      "image": "https://raw.githubusercontent.com/momokiki6-monkey/123/main/1796582269553.jpg",
+                      "navQuery": "座標1",
+                      "note": "• 11:15 兩組完成水上活動會合\n• 依現場人數與投票決定前往餐廳用餐",
+                      "lat": null,
+                      "lng": null,
+                      "titleFont": "",
+                      "titleAlign": "left",
+                      "coordSlots": [
+                            {
+                                  "label": "座標1",
+                                  "query": "座標1",
+                                  "lat": null,
+                                  "lng": null,
+                                  "verified": false
+                            }
+                      ],
+                      "activeCoordSlot": 0,
+                      "navLinks": [
+                            {
+                                  "label": "導航",
+                                  "query": "座標1"
+                            }
+                      ],
+                      "photoCrop": {
+                            "panX": 0,
+                            "panY": 0,
+                            "scale": 1,
+                            "rotate": 0
+                      },
+                      "titleIcon": "food"
+                },
+                {
+                      "phase": "下午環島秘境與冰品",
+                      "time": "13:00－14:30",
+                      "group": "",
+                      "title": "5. 🗿 美人洞 → 百年老榕樹 → 厚石魚澳 → 海找冰",
+                      "image": "https://raw.githubusercontent.com/momokiki6-monkey/123/main/1796582297476.jpg",
+                      "navQuery": "座標1",
+                      "note": "• 串聯美人洞、百年老榕樹與厚石魚澳海景\n• 順路吃海找冰消暑降溫",
+                      "lat": null,
+                      "lng": null,
+                      "titleFont": "",
+                      "titleAlign": "left",
+                      "coordSlots": [
+                            {
+                                  "label": "座標1",
+                                  "query": "座標1",
+                                  "lat": null,
+                                  "lng": null,
+                                  "verified": false
+                            }
+                      ],
+                      "activeCoordSlot": 0,
+                      "navLinks": [
+                            {
+                                  "label": "導航",
+                                  "query": "座標1"
+                            }
+                      ],
+                      "photoCrop": {
+                            "panX": 0,
+                            "panY": 0,
+                            "scale": 1,
+                            "rotate": 0
+                      },
+                      "titleIcon": "ice"
+                },
+                {
+                      "phase": "下午點心與海岸夕陽",
+                      "time": "14:30－17:30",
+                      "group": "",
+                      "title": "6. 🍧 紅番石 → 小本愛玉 → 蛤板灣 → Sea Daze",
+                      "image": "https://raw.githubusercontent.com/momokiki6-monkey/123/main/1796582330902.jpg",
+                      "navQuery": "座標1",
+                      "note": "• 紅番石、小本愛玉旗艦店吃冰涼點心\n• 傍晚前往蛤板灣沙灘與 Sea Daze 欣賞海岸景觀",
+                      "lat": null,
+                      "lng": null,
+                      "titleFont": "",
+                      "titleAlign": "left",
+                      "coordSlots": [
+                            {
+                                  "label": "座標1",
+                                  "query": "座標1",
+                                  "lat": null,
+                                  "lng": null,
+                                  "verified": false
+                            }
+                      ],
+                      "activeCoordSlot": 0,
+                      "navLinks": [
+                            {
+                                  "label": "導航",
+                                  "query": "座標1"
+                            }
+                      ],
+                      "photoCrop": {
+                            "panX": 0,
+                            "panY": 0,
+                            "scale": 1,
+                            "rotate": 0
+                      },
+                      "titleIcon": "sunset"
+                },
+                {
+                      "phase": "晚餐與伴手禮採買",
+                      "time": "17:30－19:30",
+                      "group": "",
+                      "title": "7. 🎁 晚餐 ＋ 寶哥麻花捲／市區伴手禮採買",
+                      "image": "https://raw.githubusercontent.com/momokiki6-monkey/123/main/1796582370793.jpg",
+                      "navQuery": "座標1",
+                      "note": "• 安排 Day2 晚餐並順路採買麻花捲等伴手禮\n• 也可提前完成免稅店購物或留至 Day3 登船前",
+                      "lat": null,
+                      "lng": null,
+                      "titleFont": "",
+                      "titleAlign": "left",
+                      "coordSlots": [
+                            {
+                                  "label": "座標1",
+                                  "query": "座標1",
+                                  "lat": null,
+                                  "lng": null,
+                                  "verified": false
+                            }
+                      ],
+                      "activeCoordSlot": 0,
+                      "navLinks": [
+                            {
+                                  "label": "導航",
+                                  "query": "座標1"
+                            }
+                      ],
+                      "photoCrop": {
+                            "panX": 0,
+                            "panY": 0,
+                            "scale": 1,
+                            "rotate": 0
+                      },
+                      "titleIcon": "gift"
+                },
+                {
+                      "phase": "夜間休息",
+                      "time": "19:30 後",
+                      "group": "",
+                      "title": "8. 🏠 返回民宿休息 ＆ 整理 Day3 行李",
+                      "image": "https://raw.githubusercontent.com/momokiki6-monkey/123/main/1796582411573.jpg",
+                      "navQuery": "座標1",
+                      "note": "• 整理隨身行李與退房物品\n• 確認隔天早餐時間與回程船班時段",
+                      "lat": null,
+                      "lng": null,
+                      "titleFont": "",
+                      "titleAlign": "left",
+                      "coordSlots": [
+                            {
+                                  "label": "座標1",
+                                  "query": "座標1",
+                                  "lat": null,
+                                  "lng": null,
+                                  "verified": false
+                            }
+                      ],
+                      "activeCoordSlot": 0,
+                      "navLinks": [
+                            {
+                                  "label": "導航",
+                                  "query": "座標1"
+                            }
+                      ],
+                      "photoCrop": {
+                            "panX": 0,
+                            "panY": 0,
+                            "scale": 1,
+                            "rotate": 0
+                      },
+                      "titleIcon": "hotel"
+                }
+          ],
+          "day3A": [
+                {
+                      "phase": "退房與免稅店採買",
+                      "time": "08:30－10:30",
+                      "group": "",
+                      "title": "1. 🛍️ 民宿早餐＆退房 → 澎坊免稅店／禾豐手撕魷魚",
+                      "image": "https://raw.githubusercontent.com/momokiki6-monkey/123/main/1796582442006.jpg",
+                      "navQuery": "座標1",
+                      "note": "• 用餐、整理行李並辦理退房\n• 安排澎坊免稅店（須於開船前 1 小時完成結帳）與手撕魷魚採買",
+                      "lat": null,
+                      "lng": null,
+                      "titleFont": "",
+                      "titleAlign": "left",
+                      "coordSlots": [
+                            {
+                                  "label": "座標1",
+                                  "query": "座標1",
+                                  "lat": null,
+                                  "lng": null,
+                                  "verified": false
+                            }
+                      ],
+                      "activeCoordSlot": 0,
+                      "navLinks": [
+                            {
+                                  "label": "導航",
+                                  "query": "座標1"
+                            }
+                      ],
+                      "photoCrop": {
+                            "panX": 0,
+                            "panY": 0,
+                            "scale": 1,
+                            "rotate": 0
+                      },
+                      "titleIcon": "gift"
+                },
+                {
+                      "phase": "還車與搭船回東港",
+                      "time": "10:30－12:00",
+                      "group": "",
+                      "title": "2. 🚢 租車行還車 → 白沙尾觀光港搭船回東港",
+                      "image": "https://raw.githubusercontent.com/momokiki6-monkey/123/main/1796582468976.jpg",
+                      "navQuery": "座標1",
+                      "note": "• 提前至租車行還車並取回證件／押金\n• 搭乘 11:30 或 12:00 船班返回東港碼頭",
+                      "lat": null,
+                      "lng": null,
+                      "titleFont": "",
+                      "titleAlign": "left",
+                      "coordSlots": [
+                            {
+                                  "label": "座標1",
+                                  "query": "座標1",
+                                  "lat": null,
+                                  "lng": null,
+                                  "verified": false
+                            }
+                      ],
+                      "activeCoordSlot": 0,
+                      "navLinks": [
+                            {
+                                  "label": "導航",
+                                  "query": "座標1"
                             }
                       ],
                       "photoCrop": {
@@ -3750,66 +4451,31 @@
                       "titleIcon": "ferry"
                 },
                 {
-                      "phase": "",
-                      "time": "11:10－11:45",
+                      "phase": "東港午餐與賦歸",
+                      "time": "12:00－14:00",
                       "group": "",
-                      "title": "3. 抵達白沙尾觀光港與取車",
-                      "image": "https://raw.githubusercontent.com/momokiki6-monkey/123/main/Xiaoliuqiu3.jpg",
-                      "navQuery": "艾G租車",
-                      "note": "抵達小琉球、民宿接洽確認、取機車並檢查車況，行李可先寄放或由民宿載回，若房間提前整理好可直接入住。",
+                      "title": "3. 🦐 方案A午餐：東港華僑市場海鮮 → 返程北上／回家",
+                      "image": "https://raw.githubusercontent.com/momokiki6-monkey/123/main/1796582504215.jpg",
+                      "navQuery": "座標1",
+                      "note": "• 抵達東港後前往華僑市場享用海鮮午餐\n• 餐後搭車前往高鐵左營或自駕北上，平安返家",
                       "lat": null,
                       "lng": null,
                       "titleFont": "",
                       "titleAlign": "left",
-                      "activeCoordSlot": 0,
                       "coordSlots": [
                             {
-                                  "label": "艾G租車",
-                                  "query": "艾G租車",
+                                  "label": "座標1",
+                                  "query": "座標1",
                                   "lat": null,
                                   "lng": null,
                                   "verified": false
                             }
                       ],
-                      "navLinks": [
-                            {
-                                  "label": "導航",
-                                  "query": "艾G租車"
-                            }
-                      ],
-                      "photoCrop": {
-                            "panX": 0,
-                            "panY": 0,
-                            "scale": 1,
-                            "rotate": 0
-                      }
-                },
-                {
-                      "phase": "",
-                      "time": "11:45－12:40",
-                      "group": "",
-                      "title": "4. 午餐時間（二擇一）",
-                      "image": "https://raw.githubusercontent.com/momokiki6-monkey/123/main/Xiaoliuqiu4.jpg",
-                      "navQuery": "小琉球香村滷味麵食館",
-                      "note": "【1】香村滷味麵食館（建議人多可微拆桌，出餐快不拖延下午行程）\n【2】民宿周邊自由覓食（各自解決，確保準時集合）",
-                      "lat": 22.3456,
-                      "lng": 120.3782,
-                      "titleFont": "",
-                      "titleAlign": "left",
                       "activeCoordSlot": 0,
-                      "coordSlots": [
-                            {
-                                  "label": "小琉球香村滷味麵食館",
-                                  "query": "小琉球香村滷味麵食館",
-                                  "lat": 22.3456,
-                                  "lng": 120.3782,
-                                  "verified": true
-                            }
-                      ],
                       "navLinks": [
                             {
                                   "label": "導航",
-                                  "query": "小琉球香村滷味麵食館"
+                                  "query": "座標1"
                             }
                       ],
                       "photoCrop": {
@@ -3817,284 +4483,1928 @@
                             "panY": 0,
                             "scale": 1,
                             "rotate": 0
-                      }
-                },
-                {
-                      "phase": "第一階段：分組生態探索（12:45 – 14:45）",
-                      "time": "12:45－14:45",
-                      "group": "",
-                      "title": "5. 杉福生態廊道＆肚仔坪潮間帶",
-                      "image": "https://raw.githubusercontent.com/momokiki6-monkey/123/main/Xiaoliuqiu5.jpg",
-                      "navQuery": "肚仔坪潮間帶",
-                      "note": "【A組 12 人｜獨木舟客群】12:45–13:35 杉福生態廊道（軍事碉堡、海蝕景觀拍照）➔ 13:35–14:45 肚仔坪潮間帶（平緩礁岩輕鬆探索）。\n【B組 5 人｜玻璃船客群】12:45–13:45 肚仔坪潮間帶 ➔ 13:45–14:45 杉福生態廊道。\n※ 兩組路線完全錯開不塞車！",
-                      "lat": 22.3432,
-                      "lng": 120.3645,
-                      "titleFont": "",
-                      "titleAlign": "left",
-                      "activeCoordSlot": 1,
-                      "coordSlots": [
-                            {
-                                  "label": "杉福生態廊道",
-                                  "query": "杉福生態廊道",
-                                  "lat": 22.3418,
-                                  "lng": 120.3632,
-                                  "verified": true
-                            },
-                            {
-                                  "label": "肚仔坪潮間帶",
-                                  "query": "肚仔坪潮間帶",
-                                  "lat": 22.3432,
-                                  "lng": 120.3645,
-                                  "verified": true
-                            }
-                      ],
-                      "navLinks": [
-                            {
-                                  "label": "導航",
-                                  "query": "肚仔坪潮間帶"
-                            }
-                      ],
-                      "photoCrop": {
-                            "panX": 0,
-                            "panY": 0,
-                            "scale": 1,
-                            "rotate": 0
-                      }
-                },
-                {
-                      "phase": "第二階段：水上活動（14:45 – 16:45）",
-                      "time": "14:45－15:00",
-                      "group": "",
-                      "title": "6. 返抵 謐之境 換裝集合",
-                      "image": "https://raw.githubusercontent.com/momokiki6-monkey/123/main/Xiaoliuqiu6.jpg",
-                      "navQuery": "22.343949807919933, 120.36667794555052",
-                      "note": "15:00 準時辦理入住並放行李；A組 12 人換裝準備下水（請穿防滑鞋或海灘鞋，避免打赤腳走礁岩）。",
-                      "lat": 22.343949807919933,
-                      "lng": 120.36667794555052,
-                      "titleFont": "",
-                      "titleAlign": "left",
-                      "activeCoordSlot": 0,
-                      "coordSlots": [
-                            {
-                                  "label": "小琉球謐之境",
-                                  "query": "22.343949807919933, 120.36667794555052",
-                                  "lat": 22.343949807919933,
-                                  "lng": 120.36667794555052,
-                                  "verified": true
-                            }
-                      ],
-                      "navLinks": [
-                            {
-                                  "label": "導航",
-                                  "query": "22.343949807919933, 120.36667794555052"
-                            }
-                      ],
-                      "photoCrop": {
-                            "panX": 0,
-                            "panY": 0,
-                            "scale": 1,
-                            "rotate": 0
-                      }
-                },
-                {
-                      "phase": "",
-                      "time": "15:00－16:45",
-                      "group": "",
-                      "title": "7. 雙線水上體驗（獨木舟＆玻璃船）",
-                      "image": "https://raw.githubusercontent.com/momokiki6-monkey/123/main/Xiaoliuqiu7.jpg",
-                      "navQuery": "小琉球探索拉美半潛艇",
-                      "note": "【A組 12 人｜獨木舟】15:00 民宿集合出發 ➔ 美人沙灘玩水、獨木舟體驗 ➔ 16:45 回民宿沖洗。\n【B組 5 人｜玻璃船】15:00 民宿出發 ➔ 15:20 搭乘玻璃船欣賞海底珊瑚與海龜 ➔ 16:30 自由活動 ➔ 16:45 回民宿會合。",
-                      "lat": null,
-                      "lng": null,
-                      "titleFont": "",
-                      "titleAlign": "left",
-                      "activeCoordSlot": 1,
-                      "coordSlots": [
-                            {
-                                  "label": "美人沙灘",
-                                  "query": "美人沙灘",
-                                  "lat": 22.3492,
-                                  "lng": 120.3698,
-                                  "verified": true
-                            },
-                            {
-                                  "label": "白沙尾觀光港（玻璃船）",
-                                  "query": "小琉球探索拉美半潛艇",
-                                  "lat": null,
-                                  "lng": null,
-                                  "verified": false
-                            }
-                      ],
-                      "navLinks": [
-                            {
-                                  "label": "導航",
-                                  "query": "小琉球探索拉美半潛艇"
-                            }
-                      ],
-                      "photoCrop": {
-                            "panX": 0,
-                            "panY": 0,
-                            "scale": 1,
-                            "rotate": 0
-                      }
-                },
-                {
-                      "phase": "第三階段：全員黃昏＆晚間聚餐（16:45 – 20:30）",
-                      "time": "16:45－17:50",
-                      "group": "",
-                      "title": "8. 望海亭 夕陽賞海龜",
-                      "image": "https://raw.githubusercontent.com/momokiki6-monkey/123/main/Xiaoliuqiu8.jpg",
-                      "navQuery": "22.35357605153472, 120.3730747103683",
-                      "note": "全員會合一起吹海風、俯瞰海龜浮出水面換氣並欣賞絕美日落（若太陽未完全西下，可就近至附近海岸散步拍照）。",
-                      "lat": 22.35357605153472,
-                      "lng": 120.3730747103683,
-                      "titleFont": "",
-                      "titleAlign": "left",
-                      "activeCoordSlot": 0,
-                      "coordSlots": [
-                            {
-                                  "label": "望海亭",
-                                  "query": "22.35357605153472, 120.3730747103683",
-                                  "lat": 22.35357605153472,
-                                  "lng": 120.3730747103683,
-                                  "verified": true
-                            }
-                      ],
-                      "navLinks": [
-                            {
-                                  "label": "導航",
-                                  "query": "22.35357605153472, 120.3730747103683"
-                            }
-                      ],
-                      "photoCrop": {
-                            "panX": 0,
-                            "panY": 0,
-                            "scale": 1,
-                            "rotate": 0
-                      }
-                },
-                {
-                      "phase": "",
-                      "time": "17:50－18:20",
-                      "group": "",
-                      "title": "9. 小蝌蚪起司餅（提前電話預訂領取）",
-                      "image": "https://raw.githubusercontent.com/momokiki6-monkey/123/main/Xiaoliuqiu9.jpg",
-                      "navQuery": "小蝌蚪起司餅",
-                      "note": "領取預訂的起司餅，並可順遊花瓶岩看黃昏海景。",
-                      "lat": 22.3508,
-                      "lng": 120.3806,
-                      "titleFont": "",
-                      "titleAlign": "left",
-                      "activeCoordSlot": 0,
-                      "coordSlots": [
-                            {
-                                  "label": "小蝌蚪起司餅",
-                                  "query": "小蝌蚪起司餅",
-                                  "lat": 22.3508,
-                                  "lng": 120.3806,
-                                  "verified": true
-                            },
-                            {
-                                  "label": "小琉球花瓶岩",
-                                  "query": "小琉球花瓶岩",
-                                  "lat": 22.3536,
-                                  "lng": 120.3842,
-                                  "verified": true
-                            }
-                      ],
-                      "navLinks": [
-                            {
-                                  "label": "導航",
-                                  "query": "小蝌蚪起司餅"
-                            }
-                      ],
-                      "photoCrop": {
-                            "panX": 0,
-                            "panY": 0,
-                            "scale": 1,
-                            "rotate": 0
-                      }
-                },
-                {
-                      "phase": "",
-                      "time": "18:30－20:30",
-                      "group": "",
-                      "title": "10. 家興海鮮碳烤自助吧",
-                      "image": "https://raw.githubusercontent.com/momokiki6-monkey/123/main/Xiaoliuqiu10.jpg",
-                      "navQuery": "家興海鮮碳烤自助吧",
-                      "note": "17 人大型聚餐，熱鬧開烤！（約 2 小時用餐）。",
-                      "lat": 22.3458,
-                      "lng": 120.3752,
-                      "titleFont": "",
-                      "titleAlign": "left",
-                      "activeCoordSlot": 0,
-                      "coordSlots": [
-                            {
-                                  "label": "家興海鮮碳烤自助吧",
-                                  "query": "家興海鮮碳烤自助吧",
-                                  "lat": 22.3458,
-                                  "lng": 120.3752,
-                                  "verified": true
-                            }
-                      ],
-                      "navLinks": [
-                            {
-                                  "label": "導航",
-                                  "query": "家興海鮮碳烤自助吧"
-                            }
-                      ],
-                      "photoCrop": {
-                            "panX": 0,
-                            "panY": 0,
-                            "scale": 1,
-                            "rotate": 0
-                      }
-                },
-                {
-                      "phase": "",
-                      "time": "20:30 之後",
-                      "group": "",
-                      "title": "11. 自由夜遊 ＆ 謐之境包棟聚會",
-                      "image": "https://raw.githubusercontent.com/momokiki6-monkey/123/main/Xiaoliuqiu11.jpg",
-                      "navQuery": "22.343949807919933, 120.36667794555052",
-                      "note": "逛街買飲料與宵夜、參加夜間導覽（選配），或回到「謐之境」包棟民宿開心聊天休憩。",
-                      "lat": 22.343949807919933,
-                      "lng": 120.36667794555052,
-                      "titleFont": "",
-                      "titleAlign": "left",
-                      "activeCoordSlot": 0,
-                      "coordSlots": [
-                            {
-                                  "label": "小琉球謐之境",
-                                  "query": "22.343949807919933, 120.36667794555052",
-                                  "lat": 22.343949807919933,
-                                  "lng": 120.36667794555052,
-                                  "verified": true
-                            },
-                            {
-                                  "label": "小琉球市區",
-                                  "query": "小琉球市區",
-                                  "lat": 22.3495,
-                                  "lng": 120.3802,
-                                  "verified": true
-                            }
-                      ],
-                      "navLinks": [
-                            {
-                                  "label": "導航",
-                                  "query": "22.343949807919933, 120.36667794555052"
-                            }
-                      ],
-                      "photoCrop": {
-                            "panX": 0,
-                            "panY": 0,
-                            "scale": 1,
-                            "rotate": 0
-                      }
+                      },
+                      "titleIcon": "food"
                 }
           ],
-          "day2": [
+          "day3B": [
                 {
-                      "phase": "第一階段：早餐＆上午雙路線（07:30 – 11:15）",
-                      "time": "07:30－08:15",
-                      "group":
+                      "phase": "退房與上午採買",
+                      "time": "08:30－11:00",
+                      "group": "",
+                      "title": "1. 🛍️ 民宿早餐＆退房 → 免稅店／伴手禮最後補貨",
+                      "image": "https://raw.githubusercontent.com/momokiki6-monkey/123/main/1796582534337.jpg",
+                      "navQuery": "座標1",
+                      "note": "• 早餐後退房並寄放行李\n• 把握上午時間完成免稅店結帳與伴手禮採買",
+                      "lat": null,
+                      "lng": null,
+                      "titleFont": "",
+                      "titleAlign": "left",
+                      "coordSlots": [
+                            {
+                                  "label": "座標1",
+                                  "query": "座標1",
+                                  "lat": null,
+                                  "lng": null,
+                                  "verified": false
+                            }
+                      ],
+                      "activeCoordSlot": 0,
+                      "navLinks": [
+                            {
+                                  "label": "導航",
+                                  "query": "座標1"
+                            }
+                      ],
+                      "photoCrop": {
+                            "panX": 0,
+                            "panY": 0,
+                            "scale": 1,
+                            "rotate": 0
+                      },
+                      "titleIcon": "gift"
+                },
+                {
+                      "phase": "島上午餐",
+                      "time": "11:30－13:00",
+                      "group": "",
+                      "title": "2. 🍜 方案B午餐：小琉球在地小吃／海鮮午餐",
+                      "image": "https://raw.githubusercontent.com/momokiki6-monkey/123/main/1796582557536.jpg",
+                      "navQuery": "座標1",
+                      "note": "• 在小琉球享用最後一頓午餐\n• 預留還車與前往白沙尾觀光港的緩衝時間",
+                      "lat": null,
+                      "lng": null,
+                      "titleFont": "",
+                      "titleAlign": "left",
+                      "coordSlots": [
+                            {
+                                  "label": "座標1",
+                                  "query": "座標1",
+                                  "lat": null,
+                                  "lng": null,
+                                  "verified": false
+                            }
+                      ],
+                      "activeCoordSlot": 0,
+                      "navLinks": [
+                            {
+                                  "label": "導航",
+                                  "query": "座標1"
+                            }
+                      ],
+                      "photoCrop": {
+                            "panX": 0,
+                            "panY": 0,
+                            "scale": 1,
+                            "rotate": 0
+                      },
+                      "titleIcon": "food"
+                },
+                {
+                      "phase": "還車與返程",
+                      "time": "13:30－15:30",
+                      "group": "",
+                      "title": "3. 🚢 還車 → 白沙尾觀光港搭船回東港 → 返程",
+                      "image": "https://raw.githubusercontent.com/momokiki6-monkey/123/main/1796582589477.jpg",
+                      "navQuery": "座標1",
+                      "note": "• 還車後前往白沙尾觀光港搭乘 14:00 或 14:30 船班\n• 抵達東港後搭車前往高鐵左營或北上返家",
+                      "lat": null,
+                      "lng": null,
+                      "titleFont": "",
+                      "titleAlign": "left",
+                      "coordSlots": [
+                            {
+                                  "label": "座標1",
+                                  "query": "座標1",
+                                  "lat": null,
+                                  "lng": null,
+                                  "verified": false
+                            }
+                      ],
+                      "activeCoordSlot": 0,
+                      "navLinks": [
+                            {
+                                  "label": "導航",
+                                  "query": "座標1"
+                            }
+                      ],
+                      "photoCrop": {
+                            "panX": 0,
+                            "panY": 0,
+                            "scale": 1,
+                            "rotate": 0
+                      },
+                      "titleIcon": "ferry"
+                }
+          ]
+    };
+
+    function cloneDefault() {
+      const copy = JSON.parse(JSON.stringify(DEFAULT_DATA));
+      copy.menuOrder = normalizeMenuOrder(copy.menuOrder);
+      copy.hiddenMenus = normalizeHiddenMenus(copy.hiddenMenus, copy.menuOrder);
+      copy.menuLabels = normalizeMenuLabels(copy.menuLabels);
+      copy.day3HasPlanB = Boolean(copy.day3HasPlanB);
+      if (!copy.day3HasPlanB) copy.day3Plan = "A";
+      ["day1", "day2", "day3A", "day3B"].forEach(k => {
+        (copy[k] || []).forEach(stop => {
+          ensureCoordSlots(stop);
+          syncActiveCoordSlotToStop(stop);
+        });
+      });
+      return copy;
+    }
+
+    function normalizeState(raw) {
+      const base = cloneDefault();
+      if (!raw || typeof raw !== "object") return base;
+      const merged = Object.assign({}, base, raw);
+      merged.menuOrder = normalizeMenuOrder(raw.menuOrder);
+      merged.hiddenMenus = normalizeHiddenMenus(raw.hiddenMenus, merged.menuOrder);
+      merged.menuLabels = normalizeMenuLabels(raw.menuLabels);
+      merged.day3HasPlanB = typeof raw.day3HasPlanB === "boolean" ? raw.day3HasPlanB : (Array.isArray(raw.day3B) && raw.day3B.length > 0);
+      merged.day3Plan = merged.day3HasPlanB && raw.day3Plan === "B" ? "B" : "A";
+      const visibleIds = merged.menuOrder.filter(id => !merged.hiddenMenus.includes(id));
+      if (!visibleIds.includes(merged.activeView)) {
+        merged.activeView = visibleIds[0] || merged.menuOrder[0] || "day1";
+      }
+      merged.themePreset = THEME_PRESETS.some(t => t.id === raw.themePreset) ? raw.themePreset : base.themePreset;
+      merged.fontPreset = FONT_PRESETS.some(f => f.id === raw.fontPreset) ? raw.fontPreset : base.fontPreset;
+      merged.boardDecorIcon = DECOR_ICONS.some(i => i.id === (raw.boardDecorIcon || "")) ? (raw.boardDecorIcon || "") : base.boardDecorIcon;
+      merged.locationCardConfig = Object.assign({}, base.locationCardConfig, raw.locationCardConfig || {});
+      merged.currentIndex = Object.assign({}, base.currentIndex, raw.currentIndex || {});
+      merged.packingItems = Array.isArray(raw.packingItems) && raw.packingItems.length > 0 ? raw.packingItems : base.packingItems;
+      merged.contacts = Array.isArray(raw.contacts) && raw.contacts.length > 0 ? raw.contacts : base.contacts;
+      merged.updatedAt = Number(raw.updatedAt) || Date.now();
+      ["day1", "day2", "day3A", "day3B"].forEach(k => {
+        if (!Array.isArray(merged[k])) merged[k] = base[k];
+        merged[k].forEach(stop => {
+          if (stop && typeof stop === "object") {
+            ensureCoordSlots(stop);
+            syncActiveCoordSlotToStop(stop);
+          }
+        });
+      });
+      ["notes", "stay", "pricing", "departure", "polls"].forEach(k => { if (!Array.isArray(merged[k])) merged[k] = base[k]; });
+      return merged;
+    }
+
+    function loadLocalState() {
+      try { const raw = localStorage.getItem(STORAGE_KEY); if (raw) return normalizeState(JSON.parse(raw)); } catch (e) {}
+      return cloneDefault();
+    }
+    function saveLocalState() { try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch (e) {} }
+
+    let state = loadLocalState();
+    let isEditing = false, isUnlocked = false, editSnapshot = null, pendingPinCallback = null, pinVerifiedForSession = false;
+    let isEditControlsVisible = false;
+    let appearanceExpanded = true;
+    let menuOrderExpanded = true;
+    const selectedCardIndexMap = { day1: null, day2: null, day3A: null, day3B: null };
+
+    const syncChannel = ("BroadcastChannel" in window) ? new BroadcastChannel(SYNC_CHANNEL_NAME) : null;
+    const clientInstanceId = "cli_" + Math.random().toString(36).slice(2, 10);
+    let lastBroadcastAt = 0;
+
+    function setSyncStatus(mode, text) {
+      const dot = document.getElementById("syncDot"), label = document.getElementById("syncStatusText");
+      const ppmFb = document.getElementById("ppmFbStatus");
+      if (dot) dot.className = "sync-dot" + (mode === "warn" ? " warn" : mode === "err" ? " err" : "");
+      if (label) { label.className = "sync-status-text" + (mode === "warn" ? " warn" : mode === "err" ? " err" : ""); label.textContent = text; }
+      if (ppmFb) ppmFb.textContent = text;
+    }
+
+    function getFirebaseUrl(subPath = "") {
+      const base = FIREBASE_DB_URL.replace(/\/+$/, "");
+      const root = FIREBASE_ROOT_PATH.replace(/\/+$/, "");
+      const cleanSub = subPath ? (subPath.startsWith("/") ? subPath : `/${subPath}`) : "";
+      return `${base}${root}${cleanSub}.json`;
+    }
+
+    async function pushStateToFirebase(nextState) {
+      try {
+        const res = await fetch(getFirebaseUrl(""), { method: "PUT", headers: { "Content-Type": "application/json" }, body: JSON.stringify(nextState) });
+        if (!res.ok) throw new Error(`HTTP ${res.status}`);
+        setSyncStatus("ok", "Firebase 已同步"); return true;
+      } catch (err) { setSyncStatus("warn", "本機已存（雲端重試中）"); return false; }
+    }
+
+    async function pullStateFromFirebase() {
+      try {
+        const res = await fetch(getFirebaseUrl(""), { cache: "no-store" });
+        if (!res.ok) throw new Error(`HTTP ${res.status}`);
+        const cloudData = await res.json();
+        setSyncStatus("ok", "Firebase 已連線");
+        if (!cloudData || typeof cloudData !== "object") return null;
+        return normalizeState(cloudData);
+      } catch (err) { setSyncStatus("warn", "離線模式（本機同步）"); return null; }
+    }
+
+    function startFirebaseRealtimeStream() {
+      if (!("EventSource" in window)) return;
+      try {
+        const es = new EventSource(getFirebaseUrl(""));
+        es.addEventListener("put", (ev) => {
+          try {
+            const payload = JSON.parse(ev.data);
+            if (!payload || !payload.data || isEditing) return;
+            const incoming = payload.path === "/" ? normalizeState(payload.data) : (() => { const copy = JSON.parse(JSON.stringify(state)); const parts = (payload.path || "").split("/").filter(Boolean); if (parts.length === 1) copy[parts[0]] = payload.data; return normalizeState(copy); })();
+            if (incoming.updatedAt > state.updatedAt) { state = incoming; saveLocalState(); renderAll(); setSyncStatus("ok", "Firebase 即時同步"); }
+          } catch (e) {}
+        });
+        es.onerror = () => { setSyncStatus("warn", "雲端串流重連中"); };
+      } catch (e) {}
+    }
+
+    function broadcastSyncState(toastMessage = "已即時同步") {
+      state.updatedAt = Date.now(); lastBroadcastAt = state.updatedAt; saveLocalState();
+      if (syncChannel) { try { syncChannel.postMessage({ senderId: clientInstanceId, updatedAt: state.updatedAt, state }); } catch (e) {} }
+      pushStateToFirebase(state);
+      if (toastMessage) showToast(toastMessage);
+    }
+
+    if (syncChannel) {
+      syncChannel.onmessage = (event) => {
+        const msg = event.data;
+        if (!msg || msg.senderId === clientInstanceId || isEditing) return;
+        if (msg.state && Number(msg.updatedAt || 0) > Number(state.updatedAt || 0)) {
+          state = normalizeState(msg.state); saveLocalState(); renderAll(); showToast("🔄 已同步最新畫面");
+        }
+      };
+    }
+    window.addEventListener("storage", (e) => {
+      if (e.key === STORAGE_KEY && e.newValue && !isEditing) {
+        try {
+          const parsed = normalizeState(JSON.parse(e.newValue));
+          if (parsed.updatedAt > state.updatedAt && parsed.updatedAt !== lastBroadcastAt) { state = parsed; renderAll(); }
+        } catch (err) {}
+      }
+    });
+
+    const onlinePeers = new Map();
+    const myPresenceId = "peer_" + Math.random().toString(36).slice(2, 9);
+    function updateOnlineCounterUI() {
+      const now = Date.now();
+      for (const [id, ts] of onlinePeers.entries()) { if (now - ts > 15000) onlinePeers.delete(id); }
+      const total = Math.max(1, onlinePeers.size);
+      const btn = document.getElementById("onlineCountBtn");
+      const ppmOnline = document.getElementById("ppmOnlineBadge");
+      if (btn) btn.textContent = `👀 線上 ${total} 人`;
+      if (ppmOnline) ppmOnline.textContent = `● 線上 ${total} 人`;
+    }
+    async function heartbeatPresence() {
+      const now = Date.now(); onlinePeers.set(myPresenceId, now); updateOnlineCounterUI();
+      try {
+        await fetch(getFirebaseUrl(`/presence/${myPresenceId}`), { method: "PUT", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ ts: now, view: state.activeView }) });
+        const res = await fetch(getFirebaseUrl("/presence"), { cache: "no-store" });
+        if (res.ok) {
+          const all = await res.json(); onlinePeers.clear(); onlinePeers.set(myPresenceId, Date.now());
+          if (all && typeof all === "object") {
+            Object.entries(all).forEach(([pid, info]) => { const ts = info && typeof info === "object" ? Number(info.ts || 0) : Number(info || 0); if (Date.now() - ts <= 15000) onlinePeers.set(pid, ts); });
+          }
+          updateOnlineCounterUI();
+        }
+      } catch (e) {}
+    }
+    document.getElementById("onlineCountBtn").addEventListener("click", () => {
+      const total = Math.max(1, onlinePeers.size);
+      showToast(`👀 目前約有 ${total} 位同行夥伴正在查看此行程`);
+    });
+
+    function getActiveScheduleKey() {
+      if (state.activeView === "day1") return "day1";
+      if (state.activeView === "day2") return "day2";
+      if (state.activeView === "day3") return (state.day3HasPlanB && state.day3Plan === "B") ? "day3B" : "day3A";
+      return null;
+    }
+
+    function getEffectiveStopIndex(scheduleKey) {
+      const list = state[scheduleKey] || [];
+      const curIdx = Math.max(0, Math.min(Number(state.currentIndex[scheduleKey] || 0), Math.max(0, list.length - 1)));
+      const sel = selectedCardIndexMap[scheduleKey];
+      if (typeof sel === "number" && sel >= 0 && sel < list.length) return sel;
+      return curIdx;
+    }
+
+    function buildLocationCardHtml(stop, badgeText, isPreview, timeText, customBg, customBorder, customText) {
+      const safeTitle = (stop.title || "").replace(/</g, "&lt;").replace(/>/g, "&gt;");
+      const safeTime = (timeText || "").replace(/</g, "&lt;").replace(/>/g, "&gt;");
+      const slots = ensureCoordSlots(stop);
+      const actSlotIdx = stop.activeCoordSlot || 0;
+
+      const slotChipsHtml = slots.map((sl, sIdx) => {
+        const sName = getSlotDisplayName(sl, sIdx).replace(/</g, "&lt;").replace(/>/g, "&gt;");
+        const activeCls = sIdx === actSlotIdx ? " active" : "";
+        return `<button type="button" class="coord-slot-chip${activeCls}" data-slot-idx="${sIdx}" title="${sName}">${sName}</button>`;
+      }).join("");
+
+      const rawNote = (stop.note || "").trim();
+      let noteHtml = "";
+      if (rawNote) {
+        const lines = rawNote.split(/\r?\n/).map(l => l.trim()).filter(Boolean);
+        const bulletItems = lines.map(line => {
+          const cleaned = line.replace(/^(?:[•・●▪▸\-*]+|\d+[.)、])\s*/, "").trim() || line;
+          const safeLine = cleaned.replace(/</g, "&lt;").replace(/>/g, "&gt;");
+          return `<li class="loc-bullet-item"><span class="loc-bullet-dot">•</span><span class="loc-bullet-text">${safeLine}</span></li>`;
+        }).join("");
+        noteHtml = `<div class="cur-loc-content"><ul class="loc-bullet-list">${bulletItems}</ul></div>`;
+      } else {
+        noteHtml = `<div class="cur-loc-content">（尚無備註，可點「編輯此卡」補充）</div>`;
+      }
+
+      const editBtnHtml = `<button type="button" class="card-mini-edit-btn" title="編輯此位置卡內容與定位座標">✏️ 編輯此卡</button>`;
+      const backBtnHtml = isPreview
+        ? `<button type="button" class="back-to-live-btn" title="回到目前進行中位置">↩ 回目前</button>`
+        : "";
+
+      const html = `
+        <div class="inline-cur-left">
+          <div class="inline-cur-header">
+            <span class="loc-card-badge ${isPreview ? "preview" : ""}">${badgeText}</span>
+            ${safeTime ? `<span class="loc-card-time">⏰ ${safeTime}</span>` : ""}
+          </div>
+          <div class="loc-card-title">${safeTitle}</div>
+          <div class="loc-slot-area ${slots.length > 1 ? "" : "is-empty"}">${slotChipsHtml}</div>
+          ${noteHtml}
+        </div>
+        <div class="inline-cur-right-actions">
+          <button type="button" class="card-action-btn nav-moto" title="使用 Google 地圖進行機車導航">🏍️ 機車<br>導航</button>
+          ${editBtnHtml}
+          ${backBtnHtml}
+        </div>
+      `;
+
+      const temp = document.createElement("div");
+      temp.innerHTML = html.trim();
+      const cardEl = temp.firstElementChild;
+      applyCustomStyleToLocCard(cardEl, customBg, customBorder, customText);
+
+      const navBtn = cardEl.querySelector(".card-action-btn.nav-moto");
+      if (navBtn) {
+        navBtn.addEventListener("click", (ev) => {
+          ev.stopPropagation();
+          openGoogleMotorbikeNavigation(stop);
+        });
+      }
+
+      const miniEditBtn = cardEl.querySelector(".card-mini-edit-btn");
+      if (miniEditBtn) {
+        miniEditBtn.addEventListener("click", (ev) => {
+          ev.stopPropagation();
+          const key = getActiveScheduleKey();
+          if (!key) return;
+          const list = state[key] || [];
+          const realIdx = list.indexOf(stop);
+          if (realIdx >= 0) {
+            openQuickCardEditor(key, realIdx, false);
+          }
+        });
+      }
+
+      const backBtn = cardEl.querySelector(".back-to-live-btn");
+      if (backBtn) {
+        backBtn.addEventListener("click", (ev) => {
+          ev.stopPropagation();
+          const key = getActiveScheduleKey();
+          if (!key) return;
+          selectedCardIndexMap[key] = null;
+          renderAll();
+          showToast("已回到目前進行中位置");
+        });
+      }
+
+      cardEl.querySelectorAll(".coord-slot-chip").forEach(chip => {
+        chip.addEventListener("click", (ev) => {
+          ev.stopPropagation();
+          const sIdx = Number(chip.dataset.slotIdx);
+          if (!Number.isFinite(sIdx) || !stop.coordSlots || !stop.coordSlots[sIdx]) return;
+          stop.activeCoordSlot = sIdx;
+          syncActiveCoordSlotToStop(stop);
+          const sName = getSlotDisplayName(stop.coordSlots[sIdx], sIdx);
+          broadcastSyncState(`已切換座標組：${sName}`);
+          renderAll();
+        });
+      });
+
+      return cardEl;
+    }
+
+    function renderTopPhotoShowcase(key) {
+      const showcase = document.getElementById("topPhotoShowcase");
+      const frame = document.getElementById("topPhotoFrame");
+      if (!showcase || !frame) return;
+
+      if (!key || isEditing) {
+        showcase.style.display = "none";
+        return;
+      }
+      showcase.style.display = "block";
+      const list = state[key] || [];
+      const curIdx = Math.max(0, Math.min(Number(state.currentIndex[key] || 0), Math.max(0, list.length - 1)));
+      const selIdx = selectedCardIndexMap[key];
+      const hasPreview = typeof selIdx === "number" && selIdx >= 0 && selIdx < list.length && selIdx !== curIdx;
+      const targetIdx = hasPreview ? selIdx : curIdx;
+      const targetStop = list[targetIdx];
+
+      frame.innerHTML = "";
+      if (!targetStop) {
+        frame.innerHTML = `<div class="top-photo-empty"><span>📷 尚無位置照片</span></div>`;
+        return;
+      }
+
+      const prefix = hasPreview ? `預覽第 ${targetIdx + 1} 站` : `目前第 ${curIdx + 1} 站`;
+      const caption = `${prefix}｜${(targetStop.title || "").replace(/^\d+\.\s*/, "")}`;
+      const detail = `${targetStop.time ? "時間：" + targetStop.time + "\n" : ""}${targetStop.note || ""}`;
+
+      if (targetStop.image) {
+        const img = document.createElement("img");
+        img.className = "top-photo-img";
+        img.src = targetStop.image;
+        img.alt = caption;
+        img.style.transform = getPhotoTransformCss(targetStop.photoCrop);
+        img.addEventListener("click", () => openLightbox(targetStop.image, caption, detail, targetStop.photoCrop));
+        frame.appendChild(img);
+
+        const bar = document.createElement("div");
+        bar.className = "top-photo-caption-bar";
+        bar.innerHTML = `
+          <span class="top-photo-caption-text">📷 ${caption.replace(/</g, "&lt;").replace(/>/g, "&gt;")}</span>
+          <button type="button" class="top-photo-zoom-pill">🔍 放大</button>
+        `;
+        bar.querySelector(".top-photo-zoom-pill").addEventListener("click", (ev) => {
+          ev.stopPropagation();
+          openLightbox(targetStop.image, caption, detail, targetStop.photoCrop);
+        });
+        frame.appendChild(bar);
+      } else {
+        const emptyBox = document.createElement("div");
+        emptyBox.className = "top-photo-empty";
+        emptyBox.innerHTML = `
+          <div style="font-size:13.5px; color:var(--title-text);">📷 ${(targetStop.title || "此站").replace(/</g, "&lt;").replace(/>/g, "&gt;")} 尚未設定照片</div>
+          <div style="font-size:11px; color:var(--muted);">可點下方卡片「✏️ 編輯此卡」上傳或套用 GitHub 照片</div>
+        `;
+        frame.appendChild(emptyBox);
+      }
+    }
+
+    function renderDualLocationCards() {
+      const key = getActiveScheduleKey();
+      renderTopPhotoShowcase(key);
+      const container = document.getElementById("scheduleListContainer");
+      if (!key || !container) return;
+
+      const list = state[key] || [];
+      if (list.length === 0) return;
+
+      const curIdx = Math.max(0, Math.min(Number(state.currentIndex[key] || 0), list.length - 1));
+      const selIdx = selectedCardIndexMap[key];
+      const hasPreview = typeof selIdx === "number" && selIdx >= 0 && selIdx < list.length && selIdx !== curIdx;
+      const locCfg = applyLocationCardSettings(state.locationCardConfig);
+
+      const curStop = list[curIdx];
+      const curRow = container.querySelector(`.mrt-row[data-stop-index="${curIdx}"]`);
+      if (curRow && curStop) {
+        const existingCurCard = curRow.querySelector(".stop-card");
+        if (existingCurCard) {
+          const badgeTxt = hasPreview ? `🔴 目前進行中（第 ${curIdx + 1}/${list.length} 站）` : `📍 目前位置（第 ${curIdx + 1}/${list.length} 站）`;
+          const newCurCard = buildLocationCardHtml(curStop, badgeTxt, false, curStop.time || "", locCfg.curBg, locCfg.curBorder, locCfg.curText);
+          newCurCard.classList.add("current");
+          if (hasPreview) newCurCard.classList.add("done-stop");
+          newCurCard.addEventListener("click", () => {
+            if (isEditing) return;
+            selectedCardIndexMap[key] = null;
+            renderAll();
+            showToast("已回到目前進行中位置");
+          });
+          existingCurCard.replaceWith(newCurCard);
+        }
+      }
+
+      if (hasPreview) {
+        const prevStop = list[selIdx];
+        const prevRow = container.querySelector(`.mrt-row[data-stop-index="${selIdx}"]`);
+        if (prevRow && prevStop) {
+          const existingPrevCard = prevRow.querySelector(".stop-card");
+          if (existingPrevCard) {
+            const prevBadge = `🟣 預覽查看（第 ${selIdx + 1}/${list.length} 站）`;
+            const newPrevCard = buildLocationCardHtml(prevStop, prevBadge, true, prevStop.time || "", locCfg.nextBg, locCfg.nextBorder, locCfg.nextText);
+            newPrevCard.classList.add("preview-mode", "selected-lit");
+            existingPrevCard.replaceWith(newPrevCard);
+          }
+        }
+      }
+    }
+
+    function renderScheduleView(key) {
+      const list = state[key] || [];
+      if (state.currentIndex[key] >= list.length) state.currentIndex[key] = Math.max(0, list.length - 1);
+      const curIdx = state.currentIndex[key] || 0;
+      const selIdx = selectedCardIndexMap[key];
+      const container = document.getElementById("scheduleListContainer");
+      container.innerHTML = "";
+
+      if (key === "day3A" || key === "day3B") {
+        if (state.day3HasPlanB) {
+          const bar = document.createElement("div"); bar.className = "plan-switch-bar";
+          const bA = document.createElement("button"); bA.className = "plan-btn" + (state.day3Plan === "A" ? " active" : "");
+          bA.textContent = "方案 A｜回東港吃海鮮（12:00前）";
+          bA.addEventListener("click", () => { state.day3Plan = "A"; selectedCardIndexMap.day3A = null; broadcastSyncState("已切換至方案 A"); renderAll(); });
+          const bB = document.createElement("button"); bB.className = "plan-btn" + (state.day3Plan === "B" ? " active" : "");
+          bB.textContent = "方案 B｜小琉球吃午餐（14:00後）";
+          bB.addEventListener("click", () => { state.day3Plan = "B"; selectedCardIndexMap.day3B = null; broadcastSyncState("已切換至方案 B"); renderAll(); });
+          bar.appendChild(bA); bar.appendChild(bB);
+          if (isEditing && isUnlocked) {
+            const delBBtn = document.createElement("button");
+            delBBtn.type = "button";
+            delBBtn.className = "plan-del-b-btn";
+            delBBtn.textContent = "🗑️ 刪B";
+            delBBtn.title = "刪除方案 B，改為單一 Day3 行程";
+            delBBtn.addEventListener("click", () => {
+              document.getElementById("confirmDelPlanBModal").classList.add("open");
+            });
+            bar.appendChild(delBBtn);
+          }
+          container.appendChild(bar);
+        } else if (isEditing && isUnlocked) {
+          const addBBar = document.createElement("div");
+          addBBar.className = "plan-add-b-bar";
+          addBBar.innerHTML = `<span class="plan-add-b-hint">目前 Day3 為單一方案（方案 A）</span>`;
+          const addBBtn = document.createElement("button");
+          addBBtn.type = "button";
+          addBBtn.className = "plan-add-b-btn";
+          addBBtn.textContent = "＋ 新增方案 B";
+          addBBtn.addEventListener("click", () => {
+            if (!Array.isArray(state.day3B) || state.day3B.length === 0) {
+              state.day3B = JSON.parse(JSON.stringify(DEFAULT_DATA.day3B || []));
+            }
+            state.day3HasPlanB = true;
+            state.day3Plan = "B";
+            selectedCardIndexMap.day3B = null;
+            broadcastSyncState("已新增並切換至 Day3 方案 B");
+            renderAll();
+          });
+          addBBar.appendChild(addBBtn);
+          container.appendChild(addBBar);
+        }
+      }
+
+      if (isEditing && isUnlocked) {
+        const sortBar = document.createElement("div");
+        sortBar.className = "edit-sort-toolbar";
+        sortBar.innerHTML = `
+          <div class="edit-sort-hint">🔢 調整順序：可用「⬆ / ⬇」或輸入站號按「跳位」，也可依時間自動排順</div>
+          <button type="button" class="edit-sort-btn" id="autoSortStopsBtn">🔀 依時間排序</button>
+        `;
+        sortBar.querySelector("#autoSortStopsBtn").addEventListener("click", () => {
+          const activeCurStop = list[curIdx];
+          list.sort((a, b) => parseTimeStartMinutes(a.time) - parseTimeStartMinutes(b.time));
+          if (activeCurStop) {
+            const newCurIdx = list.indexOf(activeCurStop);
+            if (newCurIdx >= 0) state.currentIndex[key] = newCurIdx;
+          }
+          selectedCardIndexMap[key] = null;
+          broadcastSyncState("🔀 已依時間自動重新排序");
+          renderAll();
+        });
+        container.appendChild(sortBar);
+      }
+
+      const moveStopToIndex = (fromIdx, toIdx) => {
+        if (fromIdx === toIdx || fromIdx < 0 || fromIdx >= list.length) return;
+        const clampedTo = Math.max(0, Math.min(list.length - 1, toIdx));
+        if (fromIdx === clampedTo) return;
+        const [moved] = list.splice(fromIdx, 1);
+        list.splice(clampedTo, 0, moved);
+        if (curIdx === fromIdx) {
+          state.currentIndex[key] = clampedTo;
+        } else if (fromIdx < curIdx && clampedTo >= curIdx) {
+          state.currentIndex[key] = Math.max(0, curIdx - 1);
+        } else if (fromIdx > curIdx && clampedTo <= curIdx) {
+          state.currentIndex[key] = Math.min(list.length - 1, curIdx + 1);
+        }
+        selectedCardIndexMap[key] = null;
+        broadcastSyncState(`已將行程移至第 ${clampedTo + 1} 站`);
+        renderAll();
+      };
+
+      let lastPhase = "";
+      list.forEach((item, idx) => {
+        const hasPhase = Boolean(item.phase && item.phase !== lastPhase);
+        if (hasPhase) {
+          const pd = document.createElement("div"); pd.className = "phase-divider"; pd.textContent = item.phase;
+          container.appendChild(pd); lastPhase = item.phase;
+        }
+        const nextHasPhase = idx + 1 < list.length && Boolean(list[idx + 1].phase && list[idx + 1].phase !== item.phase);
+        const isCurrent = idx === curIdx, isDone = idx < curIdx, isSelected = selIdx === idx;
+        const row = document.createElement("div");
+        row.className = "mrt-row" + (idx === 0 ? " first-in-list" : "") + (idx === list.length - 1 ? " last-in-list" : "") + (hasPhase ? " after-phase" : "") + (nextHasPhase ? " before-phase" : "") + (isCurrent ? " is-current" : "") + (isSelected ? " is-selected" : "");
+        row.dataset.stopIndex = String(idx);
+        const railCol = document.createElement("div"); railCol.className = "mrt-rail-col";
+        const node = document.createElement("span"); node.className = "mrt-node";
+        railCol.appendChild(node); row.appendChild(railCol);
+
+        const card = document.createElement("div");
+        card.className = "stop-card" + (isEditing && isUnlocked ? " editing-stop-card" : "") + (isDone ? " done-stop" : "") + (isCurrent ? " current" : "") + (isSelected ? " selected-lit" : "");
+        if (item.bgColor) card.style.backgroundColor = item.bgColor;
+        if (item.borderColor) card.style.borderColor = item.borderColor;
+
+        if (isEditing && isUnlocked) {
+          const hdr = document.createElement("div"); hdr.className = "edit-card-header";
+          const badge = document.createElement("span");
+          badge.className = "edit-card-badge" + (isCurrent ? " cur-badge" : "");
+          badge.textContent = isCurrent ? `📍 目前第 ${idx + 1} / ${list.length} 站` : `站點 #${idx + 1} / ${list.length}`;
+
+          const orderWrap = document.createElement("div"); orderWrap.className = "edit-order-wrap";
+          const upBtn = document.createElement("button"); upBtn.type = "button"; upBtn.className = "edit-move-mini-btn";
+          upBtn.textContent = "⬆ 上移"; upBtn.disabled = idx === 0;
+          upBtn.addEventListener("click", (ev) => { ev.stopPropagation(); moveStopToIndex(idx, idx - 1); });
+
+          const downBtn = document.createElement("button"); downBtn.type = "button"; downBtn.className = "edit-move-mini-btn";
+          downBtn.textContent = "⬇ 下移"; downBtn.disabled = idx === list.length - 1;
+          downBtn.addEventListener("click", (ev) => { ev.stopPropagation(); moveStopToIndex(idx, idx + 1); });
+
+          const orderIn = document.createElement("input"); orderIn.type = "number"; orderIn.min = "1"; orderIn.max = String(list.length);
+          orderIn.className = "edit-order-input"; orderIn.value = String(idx + 1);
+          orderIn.title = `輸入 1～${list.length} 調整此站順序`;
+          orderIn.addEventListener("click", (ev) => ev.stopPropagation());
+
+          const applyOrderBtn = document.createElement("button"); applyOrderBtn.type = "button"; applyOrderBtn.className = "edit-order-apply-btn";
+          applyOrderBtn.textContent = "跳位";
+          const commitOrder = (ev) => {
+            if (ev) ev.stopPropagation();
+            const targetPos = parseInt(orderIn.value, 10);
+            if (!Number.isFinite(targetPos) || targetPos < 1 || targetPos > list.length) {
+              orderIn.value = String(idx + 1);
+              showToast(`請輸入 1 到 ${list.length} 之間的站號`);
+              return;
+            }
+            moveStopToIndex(idx, targetPos - 1);
+          };
+          applyOrderBtn.addEventListener("click", commitOrder);
+          orderIn.addEventListener("keydown", (ev) => {
+            if (ev.key === "Enter") { ev.preventDefault(); commitOrder(ev); }
+          });
+
+          orderWrap.appendChild(upBtn); orderWrap.appendChild(downBtn);
+          orderWrap.appendChild(orderIn); orderWrap.appendChild(applyOrderBtn);
+
+          hdr.appendChild(badge); hdr.appendChild(orderWrap);
+          card.appendChild(hdr);
+
+          const editRow = document.createElement("div"); editRow.className = "edit-row";
+          const pIn = document.createElement("input"); pIn.className = "edit-input"; pIn.placeholder = "階段標題（選填）"; pIn.value = item.phase || "";
+          pIn.addEventListener("input", () => { item.phase = pIn.value; });
+          const tmIn = document.createElement("input"); tmIn.className = "edit-input"; tmIn.placeholder = "時間區段"; tmIn.value = item.time || "";
+          tmIn.addEventListener("input", () => { item.time = tmIn.value; });
+          const tIn = document.createElement("input"); tIn.className = "edit-input"; tIn.placeholder = "景點或位置標題"; tIn.value = item.title || "";
+          tIn.addEventListener("input", () => { item.title = tIn.value; });
+
+          const navDestBox = document.createElement("div");
+          navDestBox.className = "nav-dest-box";
+          const slots = ensureCoordSlots(item);
+          const actSlotIdx = item.activeCoordSlot || 0;
+          const actSlot = slots[actSlotIdx] || slots[0];
+          const isVerified = Boolean(actSlot && actSlot.verified && isValidTaiwanCoord(actSlot.lat, actSlot.lng));
+          const verifyUrl = getGoogleVerifyUrl(item, actSlot);
+
+          const navHdr = document.createElement("div");
+          navHdr.className = "nav-dest-header";
+          navHdr.innerHTML = `
+            <span class="nav-dest-label">🗺️ Google 地圖定位經緯度（${slots.length}/${MAX_NAV_SLOTS} 組）</span>
+            <span class="nav-verify-pill ${isVerified ? "" : "unverified"}">${isVerified ? "✅ 已定位經緯度" : "⚠️ 待確認經緯度"}</span>
+          `;
+          navDestBox.appendChild(navHdr);
+
+          const slotSwitcher = document.createElement("div");
+          slotSwitcher.className = "nav-slot-switcher";
+          slots.forEach((sl, sIdx) => {
+            const pBtn = document.createElement("button");
+            pBtn.type = "button";
+            pBtn.className = "nav-slot-pill" + (sIdx === actSlotIdx ? " active" : "");
+            const mark = isValidTaiwanCoord(sl.lat, sl.lng) ? "✓ " : "";
+            pBtn.textContent = `${mark}${getSlotDisplayName(sl, sIdx)}`;
+            pBtn.addEventListener("click", (ev) => {
+              ev.stopPropagation();
+              item.activeCoordSlot = sIdx;
+              syncActiveCoordSlotToStop(item);
+              broadcastSyncState(`已切換至第 ${sIdx + 1} 組座標`);
+              renderAll();
+            });
+            slotSwitcher.appendChild(pBtn);
+          });
+          if (slots.length < MAX_NAV_SLOTS) {
+            const addSlotBtn = document.createElement("button");
+            addSlotBtn.type = "button";
+            addSlotBtn.className = "nav-slot-add-btn";
+            addSlotBtn.textContent = "＋ 新增座標組";
+            addSlotBtn.addEventListener("click", (ev) => {
+              ev.stopPropagation();
+              const nextNum = slots.length + 1;
+              slots.push({ label: `座標${nextNum}`, query: "", lat: null, lng: null, verified: false });
+              item.activeCoordSlot = slots.length - 1;
+              syncActiveCoordSlotToStop(item);
+              broadcastSyncState(`已新增第 ${nextNum} 組座標`);
+              renderAll();
+            });
+            slotSwitcher.appendChild(addSlotBtn);
+          }
+          navDestBox.appendChild(slotSwitcher);
+
+          const slotNameRow = document.createElement("div");
+          slotNameRow.className = "nav-coord-input-row";
+          const slotNameIn = document.createElement("input");
+          slotNameIn.className = "edit-input";
+          slotNameIn.placeholder = `定位點名稱（如：小琉球望海亭）`;
+          slotNameIn.value = (actSlot && actSlot.label) || "";
+          slotNameIn.addEventListener("input", () => {
+            if (actSlot) actSlot.label = slotNameIn.value;
+          });
+          slotNameRow.appendChild(slotNameIn);
+          navDestBox.appendChild(slotNameRow);
+
+          const coordInputRow = document.createElement("div");
+          coordInputRow.className = "nav-coord-input-row";
+          const navIn = document.createElement("input");
+          navIn.className = "edit-input";
+          navIn.placeholder = "貼上經緯度（如 22.35357605153472, 120.3730747103683）或 Google 地圖網址";
+          navIn.value = (actSlot && actSlot.query) || item.navQuery || formatCoordText(item.lat, item.lng);
+
+          const applyCoordBtn = document.createElement("button");
+          applyCoordBtn.type = "button";
+          applyCoordBtn.className = "nav-coord-apply-btn";
+          applyCoordBtn.textContent = "✓ 套用定位";
+
+          const commitCoord = () => {
+            const rawVal = navIn.value.trim();
+            applyNavDestinationToStop(item, rawVal, slotNameIn.value);
+            if (isValidTaiwanCoord(item.lat, item.lng)) {
+              broadcastSyncState(`✅ 已套用經緯度 (${item.lat}, ${item.lng})`);
+            } else if (rawVal) {
+              broadcastSyncState(`已更新定位「${rawVal}」，請點下方按鈕至 Google 地圖確認經緯度`);
+            } else {
+              broadcastSyncState("已清除定位設定");
+            }
+            renderAll();
+          };
+
+          applyCoordBtn.addEventListener("click", (ev) => {
+            ev.stopPropagation();
+            commitCoord();
+          });
+          navIn.addEventListener("keydown", (ev) => {
+            if (ev.key === "Enter") { ev.preventDefault(); commitCoord(); }
+          });
+
+          coordInputRow.appendChild(navIn);
+          coordInputRow.appendChild(applyCoordBtn);
+          navDestBox.appendChild(coordInputRow);
+
+          const verifyRow = document.createElement("div");
+          verifyRow.className = "nav-verify-actions";
+          const gmapCheckBtn = document.createElement("a");
+          gmapCheckBtn.className = "gmap-check-btn";
+          gmapCheckBtn.href = verifyUrl;
+          gmapCheckBtn.target = "_blank";
+          gmapCheckBtn.rel = "noopener";
+          gmapCheckBtn.textContent = "🗺️ 開啟 Google 地圖確認經緯度";
+
+          const confirmBtn = document.createElement("button");
+          confirmBtn.type = "button";
+          confirmBtn.className = "gmap-confirm-btn" + (isVerified ? " confirmed" : "");
+          confirmBtn.textContent = isVerified ? "✅ 經緯度已確認" : "☑️ 確認定位無誤";
+          confirmBtn.addEventListener("click", (ev) => {
+            ev.stopPropagation();
+            if (!actSlot) return;
+            const parsed = parseLatLngFromText(navIn.value.trim());
+            if (parsed) {
+              applyNavDestinationToStop(item, navIn.value.trim(), slotNameIn.value);
+            }
+            actSlot.verified = !actSlot.verified;
+            broadcastSyncState(actSlot.verified ? "✅ 已標記經緯度確認無誤" : "已取消經緯度確認標記");
+            renderAll();
+          });
+          verifyRow.appendChild(gmapCheckBtn);
+          verifyRow.appendChild(confirmBtn);
+
+          if (slots.length > 1) {
+            const delSlotBtn = document.createElement("button");
+            delSlotBtn.type = "button";
+            delSlotBtn.className = "nav-slot-del-btn";
+            delSlotBtn.textContent = "刪除此組";
+            delSlotBtn.addEventListener("click", (ev) => {
+              ev.stopPropagation();
+              slots.splice(actSlotIdx, 1);
+              item.activeCoordSlot = Math.max(0, actSlotIdx - 1);
+              syncActiveCoordSlotToStop(item);
+              broadcastSyncState("已移除此組座標");
+              renderAll();
+            });
+            verifyRow.appendChild(delSlotBtn);
+          }
+          navDestBox.appendChild(verifyRow);
+
+          const navHint = document.createElement("div");
+          navHint.className = "nav-dest-hint";
+          if (isValidTaiwanCoord(item.lat, item.lng)) {
+            navHint.textContent = `目前精準座標：${item.lat}, ${item.lng}（點「機車導航」將直接精準定位至此經緯度）`;
+          } else {
+            navHint.textContent = "操作方式：1. 點「開啟 Google 地圖確認經緯度」長按／複製座標 → 2. 貼入上方欄位並按「✓ 套用定位」。";
+          }
+          navDestBox.appendChild(navHint);
+
+          const nIn = document.createElement("textarea"); nIn.className = "edit-textarea"; nIn.placeholder = "備註說明"; nIn.value = item.note || "";
+          nIn.addEventListener("input", () => { item.note = nIn.value; });
+          const photoBar = buildPhotoEditorBar(item, item.title || "", item.note || "", () => renderAll());
+          const titleStylePanel = buildTitleStylePanel(item, () => renderAll());
+          const colorPanel = buildColorPickerPanel(item, () => renderAll());
+
+          const act = document.createElement("div"); act.className = "edit-actions";
+          const pinB = document.createElement("button"); pinB.className = "mini-btn pin"; pinB.textContent = "📍 設為目前";
+          pinB.addEventListener("click", () => { state.currentIndex[key] = idx; selectedCardIndexMap[key] = null; broadcastSyncState(`已切換至第 ${idx + 1} 站`); renderAll(); });
+          const delB = document.createElement("button"); delB.className = "mini-btn del"; delB.textContent = "🗑️ 刪除";
+          delB.addEventListener("click", () => { list.splice(idx, 1); if (state.currentIndex[key] >= list.length) state.currentIndex[key] = Math.max(0, list.length - 1); selectedCardIndexMap[key] = null; broadcastSyncState("已刪除行程"); renderAll(); });
+          act.appendChild(pinB); act.appendChild(delB);
+
+          editRow.appendChild(pIn); editRow.appendChild(tmIn); editRow.appendChild(tIn);
+          editRow.appendChild(navDestBox); editRow.appendChild(nIn);
+          editRow.appendChild(photoBar); editRow.appendChild(titleStylePanel); editRow.appendChild(colorPanel); editRow.appendChild(act);
+          card.appendChild(editRow);
+        } else {
+          const top = document.createElement("div"); top.className = "stop-top";
+          const main = document.createElement("div"); main.className = "stop-main";
+          const titleBox = document.createElement("div"); titleBox.className = "stop-title-box";
+          const titleEl = document.createElement("div"); titleEl.className = "stop-title"; titleEl.textContent = item.title || "";
+          const fontCss = getStopTitleFontCss(item.titleFont);
+          if (fontCss) titleEl.style.fontFamily = fontCss;
+          const alignVal = item.titleAlign || "left";
+          titleEl.style.textAlign = alignVal;
+          if (alignVal === "center") titleBox.style.justifyContent = "center";
+          else if (alignVal === "right") titleBox.style.justifyContent = "flex-end";
+          else titleBox.style.justifyContent = "space-between";
+          if (item.textColor) titleEl.style.color = item.textColor;
+
+          const litBadge = document.createElement("span"); litBadge.className = "stop-lit-badge"; litBadge.textContent = "✨ 預覽中";
+          titleBox.appendChild(titleEl);
+          titleBox.appendChild(litBadge);
+          main.appendChild(titleBox);
+          top.appendChild(main);
+
+          const rowEditBtn = document.createElement("button");
+          rowEditBtn.type = "button";
+          rowEditBtn.className = "stop-row-mini-edit-btn";
+          rowEditBtn.textContent = "✏️";
+          rowEditBtn.title = "編輯此位置卡內容與定位座標";
+          rowEditBtn.addEventListener("click", (ev) => {
+            ev.stopPropagation();
+            openQuickCardEditor(key, idx, false);
+          });
+          top.appendChild(rowEditBtn);
+
+          card.appendChild(top);
+          card.addEventListener("click", () => {
+            if (idx === curIdx) {
+              selectedCardIndexMap[key] = null;
+              renderAll();
+              showToast(`📍 第 ${idx + 1} 站為目前進行中位置`);
+              return;
+            }
+            selectedCardIndexMap[key] = idx;
+            renderAll();
+            showToast(`🟣 預覽第 ${idx + 1} 站：${(item.title || "").replace(/^\d+\.\s*/, "")}`);
+          });
+        }
+        row.appendChild(card); container.appendChild(row);
+      });
+
+      renderDualLocationCards();
+
+      if (isEditing && isUnlocked) {
+        const addBtn = document.createElement("button"); addBtn.className = "add-item-btn"; addBtn.textContent = "＋ 新增行程站點";
+        addBtn.addEventListener("click", () => { list.push({ phase: "", time: "待定", group: "", title: `${list.length + 1}. 新行程站點`, image: "", navQuery: "", navLinks: [{ label: "導航", query: "" }], coordSlots: [{ label: "座標1", query: "", lat: null, lng: null, verified: false }], activeCoordSlot: 0, note: "", lat: null, lng: null, titleFont: "", titleAlign: "left" }); broadcastSyncState("已新增站點"); renderAll(); });
+        container.appendChild(addBtn);
+      } else {
+        const quickAddLocBtn = document.createElement("button");
+        quickAddLocBtn.type = "button";
+        quickAddLocBtn.className = "quick-add-loc-btn";
+        quickAddLocBtn.textContent = "＋ 新增位置卡（含 Google 地圖定位座標）";
+        quickAddLocBtn.addEventListener("click", () => {
+          openQuickCardEditor(key, list.length, true);
+        });
+        container.appendChild(quickAddLocBtn);
+      }
+    }
+
+    function renderPollView(container) {
+      const card = document.createElement("div"); card.className = "info-card";
+      card.innerHTML = `<div class="poll-header-row"><span class="info-time">🗳️ 團員投票專區</span><span class="poll-total-badge">共 ${state.polls.length} 題</span></div><div class="info-title">小琉球行程偏好投票</div><div class="info-body">輸入姓名即可投票、改投或收回；已投名單即時同步。</div>`;
+      container.appendChild(card);
+
+      const voterBox = document.createElement("div"); voterBox.className = "voter-name-box";
+      const voterLbl = document.createElement("label"); voterLbl.className = "voter-name-label"; voterLbl.htmlFor = "voterNameInput"; voterLbl.textContent = "🙋 投票人姓名：";
+      const voterInp = document.createElement("input"); voterInp.type = "text"; voterInp.id = "voterNameInput"; voterInp.className = "voter-name-input"; voterInp.placeholder = "請輸入你的名字（例如：小美、阿明）"; voterInp.maxLength = 20; voterInp.value = getSavedVoterName();
+      voterInp.addEventListener("input", () => { setSavedVoterName(voterInp.value); renderAll(); });
+      voterBox.appendChild(voterLbl); voterBox.appendChild(voterInp); container.appendChild(voterBox);
+
+      const curVoterName = voterInp.value.trim();
+      const statusHint = document.createElement("div"); statusHint.className = "poll-status-hint";
+      statusHint.textContent = curVoterName ? `目前身分「${curVoterName}」：點選選項即可投票，再次點選已投選項可收回。` : "💡 尚未輸入姓名：請先在上方輸入名字再投票。";
+      container.appendChild(statusHint);
+
+      state.polls.forEach((poll, pIdx) => {
+        if (!Array.isArray(poll.options)) poll.options = [];
+        const pCard = document.createElement("div"); pCard.className = "poll-opt-edit-card";
+        if (isEditing && isUnlocked) {
+          const tIn = document.createElement("input"); tIn.className = "edit-input"; tIn.placeholder = "投票題目"; tIn.value = poll.title || ""; tIn.addEventListener("input", () => { poll.title = tIn.value; });
+          const dIn = document.createElement("textarea"); dIn.className = "edit-textarea"; dIn.placeholder = "投票說明"; dIn.value = poll.description || ""; dIn.addEventListener("input", () => { poll.description = dIn.value; });
+          pCard.appendChild(tIn); pCard.appendChild(dIn);
+          poll.options.forEach((opt, oIdx) => {
+            if (typeof opt === "string") poll.options[oIdx] = { label: opt, image: "", votes: 0, voters: [] };
+            if (!Array.isArray(poll.options[oIdx].voters)) poll.options[oIdx].voters = [];
+            const row = document.createElement("div"); row.className = "poll-opt-edit-row";
+            const oIn = document.createElement("input"); oIn.className = "edit-input"; oIn.placeholder = `選項 ${oIdx + 1}`; oIn.value = poll.options[oIdx].label || "";
+            oIn.addEventListener("input", () => { poll.options[oIdx].label = oIn.value; });
+            const delOB = document.createElement("button"); delOB.className = "mini-btn del"; delOB.textContent = "✕";
+            delOB.addEventListener("click", () => { poll.options.splice(oIdx, 1); broadcastSyncState("已刪除選項"); renderAll(); });
+            row.appendChild(oIn); row.appendChild(delOB); pCard.appendChild(row);
+            pCard.appendChild(buildPhotoEditorBar(poll.options[oIdx], poll.options[oIdx].label || `選項 ${oIdx + 1}`, poll.title || "", () => renderAll()));
+          });
+          const act = document.createElement("div"); act.className = "edit-actions";
+          const addOB = document.createElement("button"); addOB.className = "mini-btn"; addOB.textContent = "＋ 新增選項";
+          addOB.addEventListener("click", () => { poll.options.push({ label: `新選項 ${poll.options.length + 1}`, image: "", votes: 0, voters: [] }); broadcastSyncState("已新增選項"); renderAll(); });
+          const delPB = document.createElement("button"); delPB.className = "mini-btn del"; delPB.textContent = "🗑️ 刪除題目";
+          delPB.addEventListener("click", () => { state.polls.splice(pIdx, 1); broadcastSyncState("已刪除投票題目"); renderAll(); });
+          act.appendChild(addOB); act.appendChild(delPB); pCard.appendChild(act); container.appendChild(pCard); return;
+        }
+
+        const optEntries = poll.options.map((opt, oIdx) => {
+          const obj = typeof opt === "string" ? { label: opt, image: "", votes: 0, voters: [] } : Object.assign({ label: "", image: "", votes: 0, voters: [] }, opt);
+          const list = Array.isArray(obj.voters) ? obj.voters.map(v => typeof v === "string" ? { key: v, name: v } : v) : [];
+          return { oIdx, label: obj.label || `選項 ${oIdx + 1}`, image: obj.image || "", photoCrop: obj.photoCrop || null, voters: list, count: list.length > 0 ? list.length : Number(obj.votes || 0) };
+        });
+        const totalVotes = optEntries.reduce((s, x) => s + x.count, 0);
+        const maxVotes = Math.max(0, ...optEntries.map(x => x.count));
+        const myKey = curVoterName ? buildVoterKey(curVoterName) : "";
+
+        const hdr = document.createElement("div"); hdr.className = "poll-header-row";
+        hdr.innerHTML = `<span class="info-time">${(poll.time || "團員投票").replace(/</g, "&lt;")}</span><div class="poll-header-right"><span class="poll-total-badge">共 ${totalVotes} 票</span></div>`;
+        const tEl = document.createElement("div"); tEl.className = "info-title"; tEl.textContent = poll.title || "";
+        const dEl = document.createElement("div"); dEl.className = "poll-desc"; dEl.textContent = poll.description || "";
+        pCard.appendChild(hdr); pCard.appendChild(tEl); if (poll.description) pCard.appendChild(dEl);
+
+        const optList = document.createElement("div"); optList.className = "poll-opt-list";
+        optEntries.forEach((entry) => {
+          const pct = totalVotes > 0 ? Math.round((entry.count / totalVotes) * 100) : 0;
+          const isMyVote = Boolean(myKey && entry.voters.some(v => v.key === myKey || v.name === curVoterName));
+          const isLeading = maxVotes > 0 && entry.count === maxVotes;
+          const btn = document.createElement("button"); btn.type = "button";
+          btn.className = "poll-opt-btn" + (isMyVote ? " my-vote" : "") + (isLeading ? " leading" : "");
+
+          const top = document.createElement("div"); top.className = "poll-opt-top";
+          const lblSpan = document.createElement("span"); lblSpan.className = "poll-opt-label"; lblSpan.textContent = (isMyVote ? "✓ " : "") + entry.label;
+          const metaSpan = document.createElement("span"); metaSpan.className = "poll-opt-right-meta";
+          const statSpan = document.createElement("span"); statSpan.className = "poll-opt-stat"; statSpan.textContent = `${entry.count} 票 (${pct}%)`;
+          metaSpan.appendChild(statSpan);
+
+          if (entry.image) {
+            const zoomBtn = document.createElement("button");
+            zoomBtn.type = "button";
+            zoomBtn.className = "poll-opt-zoom-btn";
+            zoomBtn.textContent = "🔍 放大看圖";
+            zoomBtn.addEventListener("click", (ev) => {
+              ev.stopPropagation();
+              openLightbox(entry.image, `${poll.title || ""}｜${entry.label}`, `${entry.count} 票 (${pct}%)`, entry.photoCrop);
+            });
+            metaSpan.appendChild(zoomBtn);
+          }
+
+          top.appendChild(lblSpan); top.appendChild(metaSpan);
+
+          const track = document.createElement("div"); track.className = "poll-bar-track";
+          const fill = document.createElement("div"); fill.className = "poll-bar-fill"; fill.style.width = `${pct}%`; track.appendChild(fill);
+          const vLine = document.createElement("div"); vLine.className = "poll-voters-line";
+          const names = entry.voters.map(v => v.name).filter(Boolean);
+          vLine.textContent = names.length > 0 ? `已投票（${names.length}人）：${names.join("、")}` : (entry.count > 0 ? `已累積 ${entry.count} 票` : "尚無人投票");
+
+          btn.appendChild(top); btn.appendChild(track); btn.appendChild(vLine);
+          btn.addEventListener("click", () => {
+            const latestName = (document.getElementById("voterNameInput") ? document.getElementById("voterNameInput").value : getSavedVoterName()).trim();
+            if (!latestName) { showToast("⚠️ 請先輸入你的名字再投票！"); const inp = document.getElementById("voterNameInput"); if (inp) inp.focus(); return; }
+            setSavedVoterName(latestName);
+            const activeKey = buildVoterKey(latestName);
+            const normalizedOpts = poll.options.map((o, idx) => {
+              const baseObj = typeof o === "string" ? { label: o, image: "", votes: 0, voters: [] } : Object.assign({ label: "", image: "", votes: 0, voters: [] }, o);
+              const vList = Array.isArray(baseObj.voters) ? baseObj.voters.map(v => typeof v === "string" ? { key: v, name: v } : Object.assign({}, v)) : [];
+              if (vList.length === 0 && Number(baseObj.votes || 0) > 0 && idx === entry.oIdx) { for (let k = 0; k < Number(baseObj.votes); k++) vList.push({ key: `legacy_${k}`, name: `團員${k + 1}` }); }
+              return { label: baseObj.label, image: baseObj.image || "", photoCrop: baseObj.photoCrop || null, voters: vList, votes: vList.length };
+            });
+            const targetOpt = normalizedOpts[entry.oIdx];
+            const alreadyVotedThis = targetOpt.voters.some(v => v.key === activeKey || v.name === latestName);
+            normalizedOpts.forEach(o => { o.voters = o.voters.filter(v => v.key !== activeKey && v.name !== latestName); });
+            let msg = "";
+            if (alreadyVotedThis) { msg = `已收回「${targetOpt.label}」的投票`; }
+            else { targetOpt.voters.push({ key: activeKey, name: latestName }); msg = `已代表「${latestName}」投給「${targetOpt.label}」`; }
+            normalizedOpts.forEach(o => { o.votes = o.voters.length; });
+            poll.options = normalizedOpts;
+            broadcastSyncState(msg); renderAll();
+          });
+          optList.appendChild(btn);
+        });
+        pCard.appendChild(optList); container.appendChild(pCard);
+      });
+
+      if (isEditing && isUnlocked) {
+        const addPB = document.createElement("button"); addPB.className = "add-item-btn"; addPB.textContent = "＋ 新增投票題目";
+        addPB.addEventListener("click", () => { state.polls.push({ time: "新投票", title: `新投票題目 ${state.polls.length + 1}`, description: "請先輸入名字再投票。", options: [{ label: "選項 A", image: "", votes: 0, voters: [] }, { label: "選項 B", image: "", votes: 0, voters: [] }] }); broadcastSyncState("已新增投票題目"); renderAll(); });
+        container.appendChild(addPB);
+      }
+    }
+
+    function parseTimeStartMinutes(timeStr) {
+      const s = (timeStr || "").trim();
+      const m = s.match(/(\d{1,2})\s*[:：]\s*(\d{2})/);
+      if (m) {
+        const h = Number(m[1]);
+        const min = Number(m[2]);
+        if (Number.isFinite(h) && Number.isFinite(min)) return h * 60 + min;
+      }
+      return 9999;
+    }
+
+    function renderPricingView(container) {
+      const list = state.pricing || [];
+
+      if (isEditing && isUnlocked) {
+        const sortBar = document.createElement("div");
+        sortBar.className = "edit-sort-toolbar";
+        sortBar.innerHTML = `
+          <div class="edit-sort-hint">🏍️ 調整價目主題卡：可用「⬆ / ⬇」、輸入卡號「跳位」，或依時段自動排序</div>
+          <button type="button" class="edit-sort-btn" id="autoSortPricingBtn">🔀 依時段排序</button>
+        `;
+        sortBar.querySelector("#autoSortPricingBtn").addEventListener("click", () => {
+          list.sort((a, b) => parseTimeStartMinutes(a.time) - parseTimeStartMinutes(b.time));
+          broadcastSyncState("🔀 已依時段自動排序價目主題卡");
+          renderAll();
+        });
+        container.appendChild(sortBar);
+      }
+
+      const summaryBanner = document.createElement("div");
+      summaryBanner.className = "pricing-summary-banner";
+      summaryBanner.innerHTML = `
+        <div>
+          <div class="pricing-summary-title">🏍️ 租車、水上活動與費用明細總覽</div>
+          <div class="pricing-summary-sub">點選照片可放大查看明細圖表，各項目皆支援即時同步</div>
+        </div>
+        <span class="pricing-count-pill">共 ${list.length} 張主題卡</span>
+      `;
+      container.appendChild(summaryBanner);
+
+      const movePricingCardToIndex = (fromIdx, toIdx) => {
+        if (fromIdx === toIdx || fromIdx < 0 || fromIdx >= list.length) return;
+        const clampedTo = Math.max(0, Math.min(list.length - 1, toIdx));
+        if (fromIdx === clampedTo) return;
+        const [moved] = list.splice(fromIdx, 1);
+        list.splice(clampedTo, 0, moved);
+        broadcastSyncState(`已將價目主題卡移至第 ${clampedTo + 1} 張`);
+        renderAll();
+      };
+
+      const cardsGrid = document.createElement("div");
+      cardsGrid.className = "pricing-cards-grid";
+
+      list.forEach((item, idx) => {
+        if (isEditing && isUnlocked) {
+          const editCard = document.createElement("div");
+          editCard.className = "pricing-edit-theme-card";
+          if (item.bgColor) editCard.style.backgroundColor = item.bgColor;
+          if (item.borderColor) editCard.style.borderColor = item.borderColor;
+
+          const hdr = document.createElement("div");
+          hdr.className = "pricing-edit-theme-hdr";
+          const badge = document.createElement("span");
+          badge.className = "edit-card-badge";
+          badge.textContent = `價目主題卡 #${idx + 1} / ${list.length}`;
+
+          const orderWrap = document.createElement("div");
+          orderWrap.className = "edit-order-wrap";
+
+          const upBtn = document.createElement("button");
+          upBtn.type = "button";
+          upBtn.className = "edit-move-mini-btn";
+          upBtn.textContent = "⬆ 上移";
+          upBtn.disabled = idx === 0;
+          upBtn.addEventListener("click", () => movePricingCardToIndex(idx, idx - 1));
+
+          const downBtn = document.createElement("button");
+          downBtn.type = "button";
+          downBtn.className = "edit-move-mini-btn";
+          downBtn.textContent = "⬇ 下移";
+          downBtn.disabled = idx === list.length - 1;
+          downBtn.addEventListener("click", () => movePricingCardToIndex(idx, idx + 1));
+
+          const orderIn = document.createElement("input");
+          orderIn.type = "number";
+          orderIn.min = "1";
+          orderIn.max = String(list.length);
+          orderIn.className = "edit-order-input";
+          orderIn.value = String(idx + 1);
+          orderIn.title = `輸入 1～${list.length} 調整此價目卡位置`;
+
+          const jumpBtn = document.createElement("button");
+          jumpBtn.type = "button";
+          jumpBtn.className = "edit-order-apply-btn";
+          jumpBtn.textContent = "跳位";
+          const doJump = () => {
+            const targetPos = parseInt(orderIn.value, 10);
+            if (!Number.isFinite(targetPos) || targetPos < 1 || targetPos > list.length) {
+              orderIn.value = String(idx + 1);
+              showToast(`請輸入 1 到 ${list.length} 之間的卡片編號`);
+              return;
+            }
+            movePricingCardToIndex(idx, targetPos - 1);
+          };
+          jumpBtn.addEventListener("click", doJump);
+          orderIn.addEventListener("keydown", (ev) => {
+            if (ev.key === "Enter") { ev.preventDefault(); doJump(); }
+          });
+
+          orderWrap.appendChild(upBtn);
+          orderWrap.appendChild(downBtn);
+          orderWrap.appendChild(orderIn);
+          orderWrap.appendChild(jumpBtn);
+
+          hdr.appendChild(badge);
+          hdr.appendChild(orderWrap);
+          editCard.appendChild(hdr);
+
+          const editRow = document.createElement("div");
+          editRow.className = "edit-row";
+          const tmIn = document.createElement("input");
+          tmIn.className = "edit-input";
+          tmIn.placeholder = "時段或分類標籤（例：DAY1｜水上活動價目表）";
+          tmIn.value = item.time || "";
+          tmIn.addEventListener("input", () => { item.time = tmIn.value; });
+
+          const tIn = document.createElement("input");
+          tIn.className = "edit-input";
+          tIn.placeholder = "價目主題標題";
+          tIn.value = item.title || "";
+          tIn.addEventListener("input", () => { item.title = tIn.value; });
+
+          const bIn = document.createElement("textarea");
+          bIn.className = "edit-textarea";
+          bIn.placeholder = "費用與人數明細";
+          bIn.value = item.body || "";
+          bIn.addEventListener("input", () => { item.body = bIn.value; });
+
+          const photoBar = buildPhotoEditorBar(item, item.title || "", item.body || "", () => renderAll());
+          const titleStylePanel = buildTitleStylePanel(item, () => renderAll());
+          const colorPanel = buildColorPickerPanel(item, () => renderAll());
+
+          const act = document.createElement("div");
+          act.className = "edit-actions";
+          const delB = document.createElement("button");
+          delB.className = "mini-btn del";
+          delB.textContent = "🗑️ 刪除此主題卡";
+          delB.addEventListener("click", () => {
+            list.splice(idx, 1);
+            broadcastSyncState("已刪除價目主題卡");
+            renderAll();
+          });
+          act.appendChild(delB);
+
+          editRow.appendChild(tmIn);
+          editRow.appendChild(tIn);
+          editRow.appendChild(bIn);
+          editRow.appendChild(photoBar);
+          editRow.appendChild(titleStylePanel);
+          editRow.appendChild(colorPanel);
+          editRow.appendChild(act);
+          editCard.appendChild(editRow);
+          cardsGrid.appendChild(editCard);
+          return;
+        }
+
+        const pCard = document.createElement("div");
+        pCard.className = "pricing-item-card" + (item.image ? " is-featured" : "");
+        if (item.bgColor) pCard.style.backgroundColor = item.bgColor;
+        if (item.borderColor) pCard.style.borderColor = item.borderColor;
+
+        const topRow = document.createElement("div");
+        topRow.className = "pricing-card-top";
+        if (item.time) {
+          const timeBadge = document.createElement("span");
+          timeBadge.className = "info-time";
+          timeBadge.style.marginBottom = "0";
+          timeBadge.textContent = item.time;
+          topRow.appendChild(timeBadge);
+        }
+        const idxBadge = document.createElement("span");
+        idxBadge.className = "pricing-index-badge";
+        idxBadge.textContent = `#${idx + 1}`;
+        topRow.appendChild(idxBadge);
+        pCard.appendChild(topRow);
+
+        if (item.image) {
+          const pWrap = document.createElement("div");
+          pWrap.className = "info-photo-wrap";
+          pWrap.style.height = "190px";
+          pWrap.style.marginBottom = "0";
+          const img = document.createElement("img");
+          img.className = "info-photo";
+          img.src = item.image;
+          img.alt = item.title || "";
+          img.style.transform = getPhotoTransformCss(item.photoCrop);
+          img.addEventListener("click", () => openLightbox(item.image, item.title || "", item.body || "", item.photoCrop));
+          pWrap.appendChild(img);
+          pCard.appendChild(pWrap);
+        }
+
+        const titleBar = document.createElement("div");
+        titleBar.className = "pricing-card-title-bar";
+        titleBar.textContent = item.title || "";
+        const fontCss = getStopTitleFontCss(item.titleFont);
+        if (fontCss) titleBar.style.fontFamily = fontCss;
+        if (item.titleAlign) titleBar.style.textAlign = item.titleAlign;
+        if (item.textColor) titleBar.style.color = item.textColor;
+        pCard.appendChild(titleBar);
+
+        if (item.body) {
+          const bodyBox = document.createElement("div");
+          bodyBox.className = "pricing-card-body";
+          bodyBox.textContent = item.body;
+          if (item.textColor) bodyBox.style.color = item.textColor;
+          pCard.appendChild(bodyBox);
+        }
+
+        cardsGrid.appendChild(pCard);
+      });
+
+      container.appendChild(cardsGrid);
+
+      if (isEditing && isUnlocked) {
+        const addB = document.createElement("button");
+        addB.className = "add-item-btn";
+        addB.textContent = "＋ 新增價目主題卡";
+        addB.addEventListener("click", () => {
+          list.push({ time: "新項目", title: "新費用項目", image: "", body: "• 費用：0 元 / 人", bgColor: "", borderColor: "", textColor: "" });
+          broadcastSyncState("已新增價目主題卡");
+          renderAll();
+        });
+        container.appendChild(addB);
+      }
+    }
+
+    function renderInfoPage(viewName) {
+      const container = document.getElementById("infoPageContainer"); container.innerHTML = "";
+      if (viewName === "poll") { renderPollView(container); return; }
+      if (viewName === "pricing") { renderPricingView(container); return; }
+
+      if (viewName === "notes") {
+        const packCard = document.createElement("div"); packCard.className = "info-card";
+        packCard.innerHTML = `<div class="info-time">🎒 出發前準備</div><div class="info-title">隨身攜帶與行前確認清單</div>`;
+        (state.packingItems || []).forEach((txt, pIdx) => {
+          const item = document.createElement("div"); item.className = "pack-list-item";
+          if (isEditing && isUnlocked) {
+            const pIn = document.createElement("input"); pIn.className = "edit-input"; pIn.style.flex = "1"; pIn.style.minWidth = "160px"; pIn.value = txt; pIn.addEventListener("input", () => { state.packingItems[pIdx] = pIn.value; });
+            const delP = document.createElement("button"); delP.className = "mini-btn del"; delP.textContent = "✕"; delP.addEventListener("click", () => { state.packingItems.splice(pIdx, 1); broadcastSyncState("已移除準備項目"); renderAll(); });
+            item.appendChild(pIn); item.appendChild(delP);
+          } else { const t = document.createElement("div"); t.className = "pack-item-text"; t.textContent = `• ${txt}`; item.appendChild(t); }
+          packCard.appendChild(item);
+        });
+        if (isEditing && isUnlocked) {
+          const addBox = document.createElement("div"); addBox.className = "editor-add-box"; addBox.innerHTML = `<div class="editor-add-title">＋ 新增攜帶或提醒項目</div>`;
+          const bar = document.createElement("div"); bar.className = "check-add-bar";
+          const nIn = document.createElement("input"); nIn.className = "edit-input"; nIn.placeholder = "例如：防水手機袋、暈船藥...";
+          const aBtn = document.createElement("button"); aBtn.className = "mini-btn pin"; aBtn.textContent = "＋ 加入";
+          const addPack = () => { const v = nIn.value.trim(); if (!v) { showToast("請先輸入項目內容"); return; } state.packingItems.push(v); nIn.value = ""; broadcastSyncState("已加入攜帶項目"); renderAll(); };
+          aBtn.addEventListener("click", addPack); nIn.addEventListener("keydown", (e) => { if (e.key === "Enter") { e.preventDefault(); addPack(); } });
+          bar.appendChild(nIn); bar.appendChild(aBtn); addBox.appendChild(bar); packCard.appendChild(addBox);
+        }
+        container.appendChild(packCard);
+
+        const cCard = document.createElement("div"); cCard.className = "info-card";
+        cCard.innerHTML = `<div class="info-time">📞 重要聯絡與緊急求助</div><div class="info-title">民宿、船班與島上緊急電話</div>`;
+        (state.contacts || []).forEach((ct, cIdx) => {
+          if (isEditing && isUnlocked) {
+            const eCard = document.createElement("div"); eCard.className = "contact-edit-card";
+            eCard.innerHTML = `<div class="contact-edit-top"><span class="contact-edit-label">聯絡人 #${cIdx + 1}</span></div>`;
+            const delC = document.createElement("button"); delC.className = "mini-btn del"; delC.textContent = "🗑️ 刪除"; delC.addEventListener("click", () => { state.contacts.splice(cIdx, 1); broadcastSyncState("已刪除聯絡人"); renderAll(); });
+            eCard.querySelector(".contact-edit-top").appendChild(delC);
+            const nmIn = document.createElement("input"); nmIn.className = "edit-input"; nmIn.placeholder = "單位或聯絡人名稱"; nmIn.value = ct.name || ""; nmIn.addEventListener("input", () => { ct.name = nmIn.value; });
+            const rlIn = document.createElement("input"); rlIn.className = "edit-input"; rlIn.placeholder = "負責項目"; rlIn.value = ct.role || ""; rlIn.addEventListener("input", () => { ct.role = rlIn.value; });
+            const phIn = document.createElement("input"); phIn.className = "edit-input"; phIn.type = "tel"; phIn.placeholder = "電話號碼"; phIn.value = ct.phone || ""; phIn.addEventListener("input", () => { ct.phone = phIn.value; });
+            const ntIn = document.createElement("input"); ntIn.className = "edit-input"; ntIn.placeholder = "備註說明"; ntIn.value = ct.note || ""; ntIn.addEventListener("input", () => { ct.note = ntIn.value; });
+            eCard.appendChild(nmIn); eCard.appendChild(rlIn); eCard.appendChild(phIn); eCard.appendChild(ntIn); cCard.appendChild(eCard);
+          } else {
+            const row = document.createElement("div"); row.className = "contact-row";
+            const info = document.createElement("div"); info.className = "contact-info";
+            info.innerHTML = `<div class="contact-name">${(ct.name || "").replace(/</g, "&lt;")}</div><div class="contact-sub">${(ct.role || "").replace(/</g, "&lt;")}${(ct.phone || "").trim() ? "｜" + (ct.phone || "").trim() : ""}</div>${ct.note ? `<div class="contact-sub">${ct.note.replace(/</g, "&lt;")}</div>` : ""}`;
+            const acts = document.createElement("div"); acts.className = "contact-actions";
+            const cleanPhone = (ct.phone || "").replace(/[^\d+]/g, "");
+            if (cleanPhone) { const telA = document.createElement("a"); telA.className = "action-chip-btn"; telA.href = `tel:${cleanPhone}`; telA.textContent = "📞 撥號"; acts.appendChild(telA); }
+            const copyB = document.createElement("button"); copyB.type = "button"; copyB.className = "action-chip-btn secondary"; copyB.textContent = "複製";
+            copyB.addEventListener("click", () => { const txt = `${ct.name || ""} ${(ct.phone || "").trim()}`.trim(); if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(txt).catch(() => {}); showToast(`已複製：${txt}`); });
+            acts.appendChild(copyB); row.appendChild(info); row.appendChild(acts); cCard.appendChild(row);
+          }
+        });
+        if (isEditing && isUnlocked) {
+          const addCBox = document.createElement("div"); addCBox.className = "editor-add-box"; addCBox.innerHTML = `<div class="editor-add-title">＋ 新增聯絡單位或電話</div>`;
+          const nmIn = document.createElement("input"); nmIn.className = "edit-input"; nmIn.placeholder = "名稱（例如：租車行、潛水店）";
+          const rlIn = document.createElement("input"); rlIn.className = "edit-input"; rlIn.placeholder = "負責項目";
+          const phIn = document.createElement("input"); phIn.className = "edit-input"; phIn.type = "tel"; phIn.placeholder = "電話號碼";
+          const ntIn = document.createElement("input"); ntIn.className = "edit-input"; ntIn.placeholder = "備註";
+          const addCB = document.createElement("button"); addCB.type = "button"; addCB.className = "mini-btn pin"; addCB.textContent = "＋ 加入聯絡人";
+          addCB.addEventListener("click", () => { if (!nmIn.value.trim() && !phIn.value.trim()) { showToast("請至少輸入名稱或電話"); return; } state.contacts.push({ name: nmIn.value.trim() || "未命名聯絡人", role: rlIn.value.trim(), phone: phIn.value.trim(), note: ntIn.value.trim() }); nmIn.value = ""; rlIn.value = ""; phIn.value = ""; ntIn.value = ""; broadcastSyncState("已新增聯絡人"); renderAll(); });
+          addCBox.appendChild(nmIn); addCBox.appendChild(rlIn); addCBox.appendChild(phIn); addCBox.appendChild(ntIn); addCBox.appendChild(addCB); cCard.appendChild(addCBox);
+        }
+        container.appendChild(cCard);
+      }
+
+      const list = state[viewName] || [];
+      list.forEach((item, idx) => {
+        const card = document.createElement("div"); card.className = "info-card";
+        if (item.bgColor) card.style.backgroundColor = item.bgColor;
+        if (item.borderColor) card.style.borderColor = item.borderColor;
+        if (isEditing && isUnlocked) {
+          const row = document.createElement("div"); row.className = "edit-row";
+          const tmIn = document.createElement("input"); tmIn.className = "edit-input"; tmIn.placeholder = "時間或標籤"; tmIn.value = item.time || ""; tmIn.addEventListener("input", () => { item.time = tmIn.value; });
+          const tIn = document.createElement("input"); tIn.className = "edit-input"; tIn.placeholder = "標題"; tIn.value = item.title || ""; tIn.addEventListener("input", () => { item.title = tIn.value; });
+          const bIn = document.createElement("textarea"); bIn.className = "edit-textarea"; bIn.placeholder = "詳細內容"; bIn.value = item.body || ""; bIn.addEventListener("input", () => { item.body = bIn.value; });
+          const photoBar = buildPhotoEditorBar(item, item.title || "", item.body || "", () => renderAll());
+          const titleStylePanel = buildTitleStylePanel(item, () => renderAll());
+          const colorPanel = buildColorPickerPanel(item, () => renderAll());
+          const act = document.createElement("div"); act.className = "edit-actions";
+          const delB = document.createElement("button"); delB.className = "mini-btn del"; delB.textContent = "🗑️ 刪除"; delB.addEventListener("click", () => { list.splice(idx, 1); broadcastSyncState("已刪除項目"); renderAll(); });
+          act.appendChild(delB);
+          row.appendChild(tmIn); row.appendChild(tIn); row.appendChild(bIn); row.appendChild(photoBar); row.appendChild(titleStylePanel); row.appendChild(colorPanel); row.appendChild(act); card.appendChild(row);
+        } else {
+          if (item.image) {
+            const pWrap = document.createElement("div"); pWrap.className = "info-photo-wrap";
+            const img = document.createElement("img"); img.className = "info-photo"; img.src = item.image; img.alt = item.title || "";
+            img.style.transform = getPhotoTransformCss(item.photoCrop);
+            img.addEventListener("click", () => openLightbox(item.image, item.title || "", item.body || "", item.photoCrop));
+            pWrap.appendChild(img); card.appendChild(pWrap);
+          }
+          const tBadge = document.createElement("div"); tBadge.className = "info-time"; tBadge.textContent = item.time || "";
+          const tEl = document.createElement("div"); tEl.className = "info-title"; tEl.textContent = item.title || "";
+          const fontCss = getStopTitleFontCss(item.titleFont);
+          if (fontCss) tEl.style.fontFamily = fontCss;
+          if (item.titleAlign) tEl.style.textAlign = item.titleAlign;
+          if (item.textColor) tEl.style.color = item.textColor;
+          const bEl = document.createElement("div"); bEl.className = "info-body"; bEl.textContent = item.body || "";
+          if (item.textColor) bEl.style.color = item.textColor;
+          card.appendChild(tBadge); card.appendChild(tEl); card.appendChild(bEl);
+        }
+        container.appendChild(card);
+      });
+
+      if (isEditing && isUnlocked) {
+        const addB = document.createElement("button"); addB.className = "add-item-btn"; addB.textContent = "＋ 新增項目";
+        addB.addEventListener("click", () => { list.push({ time: "新項目", title: "新內容標題", image: "", body: "請輸入詳細說明...", bgColor: "", borderColor: "", textColor: "" }); broadcastSyncState("已新增項目"); renderAll(); });
+        container.appendChild(addB);
+      }
+    }
+
+    function renderAppearancePanel() {
+      const container = document.getElementById("infoPageContainer"); if (!container || !isEditing || !isUnlocked) return;
+      const box = document.createElement("div"); box.className = "edit-appearance-box";
+      const curFont = FONT_PRESETS.find(f => f.id === state.fontPreset) || FONT_PRESETS[0];
+      const curTheme = THEME_PRESETS.find(t => t.id === state.themePreset) || THEME_PRESETS[0];
+      const locCfg = applyLocationCardSettings(state.locationCardConfig);
+      const curLocFont = LOC_CARD_FONTS.find(f => f.id === locCfg.font) || LOC_CARD_FONTS[0];
+      const curLocSize = LOC_CARD_SIZES.find(s => s.id === locCfg.size) || LOC_CARD_SIZES[0];
+      const curRatioObj = PHOTO_ASPECT_RATIOS.find(r => r.id === locCfg.photoAspectRatio) || PHOTO_ASPECT_RATIOS[2];
+      const curDecor = DECOR_ICONS.find(i => i.id === (state.boardDecorIcon || "")) || DECOR_ICONS[0];
+
+      const toggleBtn = document.createElement("button"); toggleBtn.type = "button"; toggleBtn.className = "edit-appearance-toggle";
+      toggleBtn.innerHTML = `<div><div>🎨 選單、字體與版面主題設定</div><div class="edit-appearance-sub">字體：${curFont.name}｜主題：${curTheme.name}｜比例：${curRatioObj.label}</div></div><span>${appearanceExpanded ? "▾ 收合" : "▸ 展開"}</span>`;
+      toggleBtn.addEventListener("click", () => { appearanceExpanded = !appearanceExpanded; renderAll(); });
+      box.appendChild(toggleBtn);
+      if (!appearanceExpanded) { container.prepend(box); return; }
+
+      const body = document.createElement("div"); body.className = "edit-appearance-body";
+
+      /* ========== 1. 選單分頁順序、顯示/隱藏與文字自訂 ========== */
+      const menuOrderSection = document.createElement("div");
+      menuOrderSection.style.marginBottom = "12px";
+      menuOrderSection.style.paddingBottom = "10px";
+      menuOrderSection.style.borderBottom = "1px dashed var(--border)";
+
+      state.menuOrder = normalizeMenuOrder(state.menuOrder);
+      state.hiddenMenus = normalizeHiddenMenus(state.hiddenMenus, state.menuOrder);
+      state.menuLabels = normalizeMenuLabels(state.menuLabels);
+      const hiddenSet = new Set(state.hiddenMenus);
+      const visibleCount = state.menuOrder.length - state.hiddenMenus.length;
+
+      const menuHdr = document.createElement("button");
+      menuHdr.type = "button";
+      menuHdr.className = "edit-appearance-toggle";
+      menuHdr.innerHTML = `<div><div>🧭 選單順序、顯示與文字編輯</div><div class="edit-appearance-sub">顯示 ${visibleCount} 項／隱藏 ${state.hiddenMenus.length} 項｜可改選單文字、拖曳或按上下鍵排序</div></div><span>${menuOrderExpanded ? "▾" : "▸"}</span>`;
+      menuHdr.addEventListener("click", () => {
+        menuOrderExpanded = !menuOrderExpanded;
+        renderAll();
+      });
+      menuOrderSection.appendChild(menuHdr);
+
+      if (menuOrderExpanded) {
+        const listEl = document.createElement("div");
+        listEl.className = "menu-order-list";
+
+        const moveMenuItem = (fromIdx, toIdx) => {
+          if (fromIdx === toIdx || fromIdx < 0 || fromIdx >= state.menuOrder.length) return;
+          const clampedTo = Math.max(0, Math.min(state.menuOrder.length - 1, toIdx));
+          if (fromIdx === clampedTo) return;
+          const [moved] = state.menuOrder.splice(fromIdx, 1);
+          state.menuOrder.splice(clampedTo, 0, moved);
+          broadcastSyncState("已調整選單分頁順序");
+          renderAll();
+        };
+
+        const toggleMenuVisibility = (menuId) => {
+          const isCurrentlyHidden = hiddenSet.has(menuId);
+          if (!isCurrentlyHidden) {
+            if (visibleCount <= 1) {
+              showToast("⚠️ 至少需保留 1 個顯示中的選單分頁");
+              return;
+            }
+            state.hiddenMenus.push(menuId);
+            state.hiddenMenus = normalizeHiddenMenus(state.hiddenMenus, state.menuOrder);
+            const meta = getMenuMeta(menuId);
+            broadcastSyncState(`已隱藏選單「${meta.tabLabel}」`);
+          } else {
+            state.hiddenMenus = state.hiddenMenus.filter(id => id !== menuId);
+            const meta = getMenuMeta(menuId);
+            broadcastSyncState(`已顯示選單「${meta.tabLabel}」`);
+          }
+          renderAll();
+        };
+
+        let draggedMenuIdx = null;
+
+        state.menuOrder.forEach((menuId, mIdx) => {
+          const meta = getMenuMeta(menuId);
+          const defMeta = DEFAULT_MENU_LABELS[menuId] || { tabLabel: menuId, dropdownLabel: menuId };
+          const isHidden = hiddenSet.has(menuId);
+          const row = document.createElement("div");
+          row.className = "menu-order-row" + (isHidden ? " is-hidden-menu" : "");
+          row.draggable = true;
+          row.dataset.menuIdx = String(mIdx);
+
+          row.addEventListener("dragstart", (e) => {
+            draggedMenuIdx = mIdx;
+            row.classList.add("dragging");
+            if (e.dataTransfer) {
+              e.dataTransfer.effectAllowed = "move";
+              e.dataTransfer.setData("text/plain", String(mIdx));
+            }
+          });
+          row.addEventListener("dragover", (e) => {
+            e.preventDefault();
+            if (draggedMenuIdx !== null && draggedMenuIdx !== mIdx) {
+              row.classList.add("drag-over");
+            }
+          });
+          row.addEventListener("dragleave", () => {
+            row.classList.remove("drag-over");
+          });
+          row.addEventListener("drop", (e) => {
+            e.preventDefault();
+            row.classList.remove("drag-over");
+            const fromIdx = draggedMenuIdx !== null ? draggedMenuIdx : Number(e.dataTransfer ? e.dataTransfer.getData("text/plain") : -1);
+            if (Number.isFinite(fromIdx) && fromIdx >= 0 && fromIdx !== mIdx) {
+              moveMenuItem(fromIdx, mIdx);
+            }
+            draggedMenuIdx = null;
+          });
+          row.addEventListener("dragend", () => {
+            draggedMenuIdx = null;
+            listEl.querySelectorAll(".menu-order-row").forEach(el => el.classList.remove("dragging", "drag-over"));
+          });
+
+          const topRow = document.createElement("div");
+          topRow.className = "menu-order-row-top";
+
+          const left = document.createElement("div");
+          left.className = "menu-order-left";
+          left.innerHTML = `<span class="menu-drag-handle" title="拖曳調整順序">⋮⋮</span><span class="menu-order-num">${mIdx + 1}</span><span class="menu-order-name">${meta.tabLabel}（${meta.dropdownLabel}）</span>`;
+
+          const btns = document.createElement("div");
+          btns.className = "menu-order-btns";
+
+          const upBtn = document.createElement("button");
+          upBtn.type = "button";
+          upBtn.className = "mini-btn";
+          upBtn.textContent = "⬆";
+          upBtn.title = "上移此選單";
+          upBtn.disabled = mIdx === 0;
+          upBtn.addEventListener("click", (ev) => { ev.stopPropagation(); moveMenuItem(mIdx, mIdx - 1); });
+
+          const downBtn = document.createElement("button");
+          downBtn.type = "button";
+          downBtn.className = "mini-btn";
+          downBtn.textContent = "⬇";
+          downBtn.title = "下移此選單";
+          downBtn.disabled = mIdx === state.menuOrder.length - 1;
+          downBtn.addEventListener("click", (ev) => { ev.stopPropagation(); moveMenuItem(mIdx, mIdx + 1); });
+
+          const visBtn = document.createElement("button");
+          visBtn.type = "button";
+          visBtn.className = "menu-vis-toggle-btn" + (isHidden ? " is-hidden" : "");
+          visBtn.textContent = isHidden ? "🙈 已隱藏" : "👁️ 顯示中";
+          visBtn.title = isHidden ? "點擊顯示此選單" : "點擊隱藏此選單";
+          visBtn.addEventListener("click", (ev) => { ev.stopPropagation(); toggleMenuVisibility(menuId); });
+
+          btns.appendChild(upBtn);
+          btns.appendChild(downBtn);
+          btns.appendChild(visBtn);
+
+          topRow.appendChild(left);
+          topRow.appendChild(btns);
+          row.appendChild(topRow);
+
+          const textEditBox = document.createElement("div");
+          textEditBox.className = "menu-text-edit-box";
+
+          const tabField = document.createElement("div");
+          tabField.className = "menu-text-field";
+          tabField.innerHTML = `<span class="menu-text-field-lbl">橫列分頁文字</span>`;
+          const tabInput = document.createElement("input");
+          tabInput.type = "text";
+          tabInput.className = "menu-text-input";
+          tabInput.placeholder = defMeta.tabLabel;
+          tabInput.value = (state.menuLabels[menuId] && state.menuLabels[menuId].tabLabel) || "";
+          tabInput.addEventListener("input", () => {
+            if (!state.menuLabels[menuId]) state.menuLabels[menuId] = { tabLabel: "", dropdownLabel: "", viewTitle: "" };
+            state.menuLabels[menuId].tabLabel = tabInput.value;
+            renderNavigationMenus();
+          });
+          tabField.appendChild(tabInput);
+
+          const dropField = document.createElement("div");
+          dropField.className = "menu-text-field";
+          dropField.innerHTML = `<span class="menu-text-field-lbl">☰ 選單與標題文字</span>`;
+          const dropInput = document.createElement("input");
+          dropInput.type = "text";
+          dropInput.className = "menu-text-input";
+          dropInput.placeholder = defMeta.dropdownLabel;
+          dropInput.value = (state.menuLabels[menuId] && state.menuLabels[menuId].dropdownLabel) || "";
+          dropInput.addEventListener("input", () => {
+            if (!state.menuLabels[menuId]) state.menuLabels[menuId] = { tabLabel: "", dropdownLabel: "", viewTitle: "" };
+            state.menuLabels[menuId].dropdownLabel = dropInput.value;
+            state.menuLabels[menuId].viewTitle = dropInput.value;
+            renderNavigationMenus();
+            if (state.activeView === menuId) {
+              const lbl = document.getElementById("currentViewLabel");
+              if (lbl) lbl.textContent = getMenuMeta(menuId).viewTitle;
+            }
+          });
+          dropField.appendChild(dropInput);
+
+          textEditBox.appendChild(tabField);
+          textEditBox.appendChild(dropField);
+          row.appendChild(textEditBox);
+
+          listEl.appendChild(row);
+        });
+
+        menuOrderSection.appendChild(listEl);
+
+        const bulkBar = document.createElement("div");
+        bulkBar.className = "menu-bulk-actions";
+
+        const saveLabelsBtn = document.createElement("button");
+        saveLabelsBtn.type = "button";
+        saveLabelsBtn.className = "mini-btn pin";
+        saveLabelsBtn.textContent = "💾 儲存選單文字";
+        saveLabelsBtn.addEventListener("click", () => {
+          broadcastSyncState("✅ 已儲存各選單自訂文字");
+          renderAll();
+        });
+
+        const showAllBtn = document.createElement("button");
+        showAllBtn.type = "button";
+        showAllBtn.className = "mini-btn";
+        showAllBtn.textContent = "👁️ 全部顯示";
+        showAllBtn.addEventListener("click", () => {
+          state.hiddenMenus = [];
+          broadcastSyncState("已顯示所有選單分頁");
+          renderAll();
+        });
+
+        const resetMenuBtn = document.createElement("button");
+        resetMenuBtn.type = "button";
+        resetMenuBtn.className = "mini-btn";
+        resetMenuBtn.textContent = "↺ 還原預設順序與文字";
+        resetMenuBtn.addEventListener("click", () => {
+          state.menuOrder = DEFAULT_MENU_ORDER.slice();
+          state.hiddenMenus = [];
+          state.menuLabels = normalizeMenuLabels(null);
+          broadcastSyncState("已還原預設選單順序與文字");
+          renderAll();
+        });
+
+        bulkBar.appendChild(saveLabelsBtn);
+        bulkBar.appendChild(showAllBtn);
+        bulkBar.appendChild(resetMenuBtn);
+        menuOrderSection.appendChild(bulkBar);
+      }
+
+      body.appendChild(menuOrderSection);
+
+      const fontHeading = document.createElement("div"); fontHeading.className = "theme-group-heading"; fontHeading.textContent = "🔤 全站字體樣式"; body.appendChild(fontHeading);
+      const fontGrid = document.createElement("div"); fontGrid.className = "font-grid";
+      FONT_PRESETS.forEach(fp => {
+        const fCard = document.createElement("button"); fCard.type = "button"; fCard.className = "font-option-card" + (state.fontPreset === fp.id ? " selected" : "");
+        fCard.innerHTML = `<div class="font-option-name" style="font-family:${fp.css}">${fp.name}</div><div class="font-option-sample" style="font-family:${fp.css}">${fp.sample}</div>${fp.badge ? `<span class="font-option-badge">${fp.badge}</span>` : ""}`;
+        fCard.addEventListener("click", () => { state.fontPreset = applyFontPreset(fp.id); broadcastSyncState(`已切換字體：${fp.name}`); renderAll(); });
+        fontGrid.appendChild(fCard);
+      });
+      body.appendChild(fontGrid);
+
+      const locHeading = document.createElement("div"); locHeading.className = "theme-group-heading"; locHeading.textContent = "📍 位置卡與上方照片顯示設定"; body.appendChild(locHeading);
+
+      const locGrid = document.createElement("div"); locGrid.className = "loc-edit-grid";
+      const orderBtn = document.createElement("button"); orderBtn.type = "button";
+      orderBtn.className = "loc-edit-btn" + (locCfg.swapOrder ? " selected" : "");
+      orderBtn.innerHTML = `<div class="loc-edit-btn-title">🔄 卡片上下順序</div><div class="loc-edit-btn-sub">${locCfg.swapOrder ? "目前：下一站在上" : "目前：目前位置在上"}</div>`;
+      orderBtn.addEventListener("click", () => { state.locationCardConfig.swapOrder = !state.locationCardConfig.swapOrder; broadcastSyncState("已切換位置卡上下順序"); renderAll(); });
+
+      const modeBtn = document.createElement("button"); modeBtn.type = "button";
+      modeBtn.className = "loc-edit-btn" + (locCfg.compactMode ? " selected" : "");
+      modeBtn.innerHTML = `<div class="loc-edit-btn-title">📐 精簡顯示模式</div><div class="loc-edit-btn-sub">${locCfg.compactMode ? "已開啟（140px 精簡橫幅）" : "標準寬屏比例"}</div>`;
+      modeBtn.addEventListener("click", () => {
+        state.locationCardConfig.compactMode = !state.locationCardConfig.compactMode;
+        state.locationCardConfig.photoAspectRatio = state.locationCardConfig.compactMode ? "compact" : "16:9";
+        broadcastSyncState(state.locationCardConfig.compactMode ? "已切換為精簡模式" : "已切換為 16:9 標準寬屏");
+        renderAll();
+      });
+      locGrid.appendChild(orderBtn); locGrid.appendChild(modeBtn);
+      body.appendChild(locGrid);
+
+      const ratioTitle = document.createElement("div"); ratioTitle.className = "title-style-label"; ratioTitle.style.marginBottom = "4px"; ratioTitle.textContent = `🖼️ 上方照片框比例（目前：${curRatioObj.label}）`;
+      body.appendChild(ratioTitle);
+      const ratioBar = document.createElement("div"); ratioBar.className = "loc-chip-bar";
+      PHOTO_ASPECT_RATIOS.forEach(r => {
+        const b = document.createElement("button"); b.type = "button";
+        b.className = "loc-chip-opt" + (locCfg.photoAspectRatio === r.id ? " selected" : "");
+        b.textContent = r.label;
+        b.addEventListener("click", () => {
+          state.locationCardConfig.photoAspectRatio = r.id;
+          state.locationCardConfig.compactMode = (r.id === "compact");
+          broadcastSyncState(`照片框比例：${r.label}`);
+          renderAll();
+        });
+        ratioBar.appendChild(b);
+      });
+      body.appendChild(ratioBar);
+
+      const locFontTitle = document.createElement("div"); locFontTitle.className = "title-style-label"; locFontTitle.style.marginBottom = "4px"; locFontTitle.textContent = `🔤 位置卡字體（目前：${curLocFont.label}）`;
+      body.appendChild(locFontTitle);
+      const locFontBar = document.createElement("div"); locFontBar.className = "loc-chip-bar";
+      LOC_CARD_FONTS.forEach(lf => {
+        const b = document.createElement("button"); b.type = "button"; b.className = "loc-chip-opt" + (locCfg.font === lf.id ? " selected" : "");
+        b.textContent = lf.label; if (lf.css) b.style.fontFamily = lf.css;
+        b.addEventListener("click", () => { state.locationCardConfig.font = lf.id; broadcastSyncState(`位置卡字體：${lf.label}`); renderAll(); });
+        locFontBar.appendChild(b);
+      });
+      body.appendChild(locFontBar);
+
+      const locSizeTitle = document.createElement("div"); locSizeTitle.className = "title-style-label"; locSizeTitle.style.marginBottom = "4px"; locSizeTitle.textContent = `🔍 位置卡字級（目前：${curLocSize.label}）`;
+      body.appendChild(locSizeTitle);
+      const locSizeBar = document.createElement("div"); locSizeBar.className = "loc-chip-bar";
+      LOC_CARD_SIZES.forEach(ls => {
+        const b = document.createElement("button"); b.type = "button"; b.className = "loc-chip-opt" + (locCfg.size === ls.id ? " selected" : "");
+        b.textContent = ls.label;
+        b.addEventListener("click", () => { state.locationCardConfig.size = ls.id; broadcastSyncState(`位置卡字級：${ls.label}`); renderAll(); });
+        locSizeBar.appendChild(b);
+      });
+      body.appendChild(locSizeBar);
+
+      const decorTitle = document.createElement("div");
+      decorTitle.className = "title-style-label";
+      decorTitle.style.marginBottom = "4px";
+      decorTitle.textContent = `✨ 佈告欄小圖案（目前：${curDecor.label}）`;
+      body.appendChild(decorTitle);
+
+      const decorBar = document.createElement("div");
+      decorBar.className = "loc-chip-bar";
+      DECOR_ICONS.forEach(ic => {
+        const b = document.createElement("button");
+        b.type = "button";
+        b.className = "loc-chip-opt" + ((state.boardDecorIcon || "") === ic.id ? " selected" : "");
+        b.textContent = ic.label;
+        b.addEventListener("click", () => {
+          state.boardDecorIcon = applyBoardDecorIcon(ic.id);
+          broadcastSyncState(ic.id ? `佈告欄小圖：${ic.label}` : "已清除佈告欄小圖");
+          renderAll();
+        });
+        decorBar.appendChild(b);
+      });
+      body.appendChild(decorBar);
+
+      const buildTargetCardStyleEditor = (headingText, bgKey, borderKey, textKey) => {
+        const subHdr = document.createElement("div");
+        subHdr.className = "title-style-label";
+        subHdr.style.margin = "6px 0 4px";
+        subHdr.textContent = headingText;
+        body.appendChild(subHdr);
+
+        const panel = document.createElement("div");
+        panel.className = "color-picker-panel";
+
+        const bgRow = document.createElement("div");
+        bgRow.className = "color-picker-row";
+        bgRow.innerHTML = `<span class="color-picker-label">🎨 卡片底色</span>`;
+        const bgWrap = document.createElement("div");
+        bgWrap.className = "loc-chip-bar";
+        bgWrap.style.marginBottom = "0";
+        LOC_CARD_BG_PRESETS.forEach(p => {
+          const btn = document.createElement("button");
+          btn.type = "button";
+          btn.className = "loc-chip-opt" + ((locCfg[bgKey] || "") === p.id ? " selected" : "");
+          btn.textContent = p.label;
+          if (p.css) {
+            btn.style.background = p.css;
+            btn.style.color = (p.id === "dark_teal" || p.id === "dark_navy") ? "#f8fafc" : "#0f172a";
+          }
+          btn.addEventListener("click", () => {
+            state.locationCardConfig[bgKey] = p.id;
+            broadcastSyncState(`已更新底色：${p.label}`);
+            renderAll();
+          });
+          bgWrap.appendChild(btn);
+        });
+        bgRow.appendChild(bgWrap);
+        panel.appendChild(bgRow);
+
+        const bdRow = document.createElement("div");
+        bdRow.className = "color-picker-row";
+        bdRow.innerHTML = `<span class="color-picker-label">🖍️ 邊框顏色</span>`;
+        const bdSw = document.createElement("div");
+        bdSw.className = "color-swatches";
+        LOC_CARD_BORDER_PRESETS.forEach(p => {
+          const btn = document.createElement("button");
+          btn.type = "button";
+          btn.className = "swatch-btn" + ((locCfg[borderKey] || "") === p.id ? " selected" : "");
+          btn.style.background = p.color || "#ffffff";
+          btn.title = p.label;
+          if (!p.color) { btn.textContent = "無"; btn.style.color = "#475569"; }
+          btn.addEventListener("click", () => {
+            state.locationCardConfig[borderKey] = p.id;
+            broadcastSyncState(`已更新邊框顏色：${p.label}`);
+            renderAll();
+          });
+          bdSw.appendChild(btn);
+        });
+        bdRow.appendChild(bdSw);
+        panel.appendChild(bdRow);
+
+        const txRow = document.createElement("div");
+        txRow.className = "color-picker-row";
+        txRow.innerHTML = `<span class="color-picker-label">✒️ 文字顏色</span>`;
+        const txSw = document.createElement("div");
+        txSw.className = "color-swatches";
+        LOC_CARD_TEXT_PRESETS.forEach(p => {
+          const btn = document.createElement("button");
+          btn.type = "button";
+          btn.className = "swatch-btn" + ((locCfg[textKey] || "") === p.id ? " selected" : "");
+          btn.style.background = p.color === "#ffffff" ? "#1e293b" : "#ffffff";
+          btn.style.color = p.color || "#0f172a";
+          btn.textContent = p.color ? "A" : "無";
+          btn.title = p.label;
+          btn.addEventListener("click", () => {
+            state.locationCardConfig[textKey] = p.id;
+            broadcastSyncState(`已更新文字顏色：${p.label}`);
+            renderAll();
+          });
+          txSw.appendChild(btn);
+        });
+        txRow.appendChild(txSw);
+        panel.appendChild(txRow);
+
+        body.appendChild(panel);
+      };
+
+      buildTargetCardStyleEditor("🔴 目前位置卡配色（底色／邊框／文字）", "curBg", "curBorder", "curText");
+      buildTargetCardStyleEditor("🟣 預覽位置卡配色（底色／邊框／文字）", "nextBg", "nextBorder", "nextText");
+
+      const appendGroup = (groupKey, labelText) => {
+        const gHead = document.createElement("div"); gHead.className = "theme-group-heading"; gHead.textContent = labelText; body.appendChild(gHead);
+        THEME_PRESETS.filter(t => t.group === groupKey).forEach(tp => {
+          const isSel = state.themePreset === tp.id;
+          const tCard = document.createElement("div"); tCard.className = "theme-option-card" + (isSel ? " selected" : "");
+          tCard.innerHTML = `<div class="theme-option-main"><div class="theme-option-top"><span class="theme-option-name">${tp.name}</span>${isSel ? `<span class="theme-badge-active">目前使用中</span>` : ""}</div><div class="theme-option-desc">${tp.desc}</div></div><div class="theme-art-preview" style="background:${tp.artBg};">${tp.artSvg}</div>`;
+          tCard.addEventListener("click", () => { state.themePreset = applyThemePreset(tp.id); broadcastSyncState(`已套用主題：${tp.name}`); renderAll(); });
+          body.appendChild(tCard);
+        });
+      };
+      appendGroup("dark", "🌙 夜間／深色護眼主題（低藍光）");
+      appendGroup("light", "☀️ 日間／明亮主題");
+
+      const backupBar = document.createElement("div"); backupBar.className = "backup-bar";
+      const expBtn = document.createElement("button"); expBtn.type = "button"; expBtn.className = "backup-btn"; expBtn.textContent = "📤 匯出資料備份";
+      expBtn.addEventListener("click", () => { const blob = new Blob([JSON.stringify(state, null, 2)], { type: "application/json" }); const url = URL.createObjectURL(blob); const a = document.createElement("a"); a.href = url; a.download = "小琉球17人團_行程備份.json"; a.click(); URL.revokeObjectURL(url); showToast("已下載 JSON 行程備份"); });
+      const impBtn = document.createElement("button"); impBtn.type = "button"; impBtn.className = "backup-btn"; impBtn.textContent = "📥 匯入資料還原";
+      impBtn.addEventListener("click", () => document.getElementById("importJsonFileInput").click());
+      backupBar.appendChild(expBtn); backupBar.appendChild(impBtn); body.appendChild(backupBar);
+
+      const rstBtn = document.createElement("button"); rstBtn.type = "button"; rstBtn.className = "reset-default-btn"; rstBtn.textContent = "↺ 恢復內建預設行程";
+      rstBtn.addEventListener("click", () => document.getElementById("confirmResetModal").classList.add("open"));
+      body.appendChild(rstBtn);
+
+      box.appendChild(body); container.prepend(box);
+    }
+
+    document.getElementById("importJsonFileInput").addEventListener("change", (e) => {
+      const f = e.target.files && e.target.files[0]; e.target.value = ""; if (!f) return;
+      const r = new FileReader();
+      r.onload = (ev) => { try { state = normalizeState(JSON.parse(ev.target.result)); broadcastSyncState("✅ 已匯入備份資料並同步"); renderAll(); } catch (err) { showToast("❌ 備份檔案格式不正確"); } };
+      r.readAsText(f);
+    });
+
+    function syncEditControlsVisibility() {
+      document.body.classList.toggle("hide-edit-controls", !isEditControlsVisible);
+      const visBtn = document.getElementById("toggleEditVisBtn");
+      if (visBtn) {
+        visBtn.classList.toggle("shown", isEditControlsVisible);
+        visBtn.textContent = isEditControlsVisible ? "🙈 隱藏編輯" : "👁️ 顯示編輯";
+        visBtn.title = isEditControlsVisible ? "點擊隱藏所有編輯按鈕" : "點擊顯示編輯按鈕（需輸入管理密碼）";
+      }
+      if (!isEditControlsVisible && isEditing) {
+        isEditing = false;
+        editSnapshot = null;
+      }
+      const editBtn = document.getElementById("editToggleBtn");
+      const cancelBtn = document.getElementById("cancelEditBtn");
+      document.body.classList.toggle("fullscreen-editing", Boolean(isEditing && isUnlocked));
+      if (editBtn) {
+        editBtn.classList.toggle("active", Boolean(isEditing && isUnlocked));
+        editBtn.textContent = (isEditing && isUnlocked) ? "💾 完成" : "✏️ 編輯";
+      }
+      if (cancelBtn) cancelBtn.classList.toggle("show", Boolean(isEditing && isUnlocked));
+    }
+
+    function renderAll() {
+      state.menuOrder = normalizeMenuOrder(state.menuOrder);
+      state.hiddenMenus = normalizeHiddenMenus(state.hiddenMenus, state.menuOrder);
+      state.menuLabels = normalizeMenuLabels(state.menuLabels);
+      const visibleIds = getVisibleMenuIds();
+      if (!visibleIds.includes(state.activeView)) {
+        state.activeView = visibleIds[0] || state.menuOrder[0] || "day1";
+      }
+
+      applyThemePreset(state.themePreset); applyFontPreset(state.fontPreset);
+      state.boardDecorIcon = applyBoardDecorIcon(state.boardDecorIcon);
+      applyLocationCardSettings(state.locationCardConfig);
+      syncEditControlsVisibility();
+      renderNavigationMenus();
+
+      const viewMeta = getMenuMeta(state.activeView);
+      const isSched = ["day1", "day2", "day3"].includes(state.activeView);
+      document.getElementById("scheduleWrap").style.display = isSched ? "flex" : "none";
+      document.getElementById("infoPageContainer").classList.toggle("active", !isSched);
+      document.getElementById("prevStopBtn").style.display = isSched ? "inline-flex" : "none";
+      document.getElementById("nextStopBtn").style.display = isSched ? "inline-flex" : "none";
+      document.getElementById("currentViewLabel").textContent = state.activeView === "day3" && state.day3HasPlanB
+        ? `${viewMeta.viewTitle}（方案${state.day3Plan}）`
+        : viewMeta.viewTitle;
+
+      if (isSched) renderScheduleView(getActiveScheduleKey());
+      else { renderInfoPage(state.activeView); renderAppearancePanel(); }
+    }
+
+    function switchToView(viewName) {
+      const order = normalizeMenuOrder(state.menuOrder);
+      const hidden = new Set(normalizeHiddenMenus(state.hiddenMenus, order));
+      if (hidden.has(viewName)) {
+        state.hiddenMenus = state.hiddenMenus.filter(id => id !== viewName);
+      }
+      state.activeView = viewName;
+      document.getElementById("navDropdown").classList.remove("open");
+      if (isEditing && isUnlocked && !editSnapshot) editSnapshot = JSON.parse(JSON.stringify(state));
+      broadcastSyncState(""); renderAll();
+    }
+
+    document.getElementById("menuToggleBtn").addEventListener("click", (e) => { e.stopPropagation(); document.getElementById("navDropdown").classList.toggle("open"); });
+    document.addEventListener("click", (e) => { const dd = document.getElementById("navDropdown"), mb = document.getElementById("menuToggleBtn"); if (!dd.contains(e.target) && !mb.contains(e.target)) dd.classList.remove("open"); });
+
+    function openPinModal(desc, onSuccess) {
+      pendingPinCallback = onSuccess;
+      document.getElementById("pinModalDesc").textContent = desc;
+      document.getElementById("pinInput").value = ""; document.getElementById("pinError").textContent = "";
+      document.getElementById("pinModal").classList.add("open");
+      setTimeout(() => document.getElementById("pinInput").focus(), 60);
+    }
+    function closePinModal() { document.getElementById("pinModal").classList.remove("open"); pendingPinCallback = null; }
+    function submitPin() {
+      const val = document.getElementById("pinInput").value.trim();
+      if (val === EDIT_PIN) {
+        isUnlocked = true; pinVerifiedForSession = true;
+        const cb = pendingPinCallback; closePinModal(); if (typeof cb === "function") cb();
+      } else {
+        document.getElementById("pinError").textContent = "密碼錯誤，請重新輸入";
+        document.getElementById("pinInput").value = ""; document.getElementById("pinInput").focus();
+      }
+    }
+    document.getElementById("pinCancel
