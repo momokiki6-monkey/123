@@ -194,6 +194,36 @@
     body.fullscreen-editing .stop-card.editing-stop-card.current {
       border: 2.5px solid #fbbf24; box-shadow: 0 0 0 2px rgba(251, 191, 36, 0.25), 0 8px 20px rgba(0, 0, 0, 0.38);
     }
+    .sortable-edit-card {
+      position: relative;
+      transition: transform 0.16s ease, box-shadow 0.16s ease, border-color 0.16s ease, opacity 0.16s ease;
+    }
+    .sortable-edit-card.card-dragging {
+      opacity: 0.48;
+      border: 2px dashed #fbbf24 !important;
+      box-shadow: 0 10px 24px rgba(0, 0, 0, 0.42) !important;
+      transform: scale(0.985);
+    }
+    .sortable-edit-card.card-drag-over {
+      border: 2px solid #38bdf8 !important;
+      box-shadow: 0 0 0 3px rgba(56, 189, 248, 0.35), 0 10px 24px rgba(2, 132, 199, 0.32) !important;
+    }
+    .card-drag-handle {
+      display: inline-flex; align-items: center; justify-content: center;
+      padding: 2px 7px; border-radius: 7px;
+      background: rgba(251, 191, 36, 0.16); border: 1px solid rgba(251, 191, 36, 0.55);
+      color: #fbbf24; font-size: 13px; font-weight: 900;
+      cursor: grab; user-select: none; touch-action: none; flex-shrink: 0;
+    }
+    .card-drag-handle:active { cursor: grabbing; background: rgba(251, 191, 36, 0.3); }
+    .touch-drag-ghost {
+      position: fixed; z-index: 99999; pointer-events: none;
+      background: #1e293b; color: #fef08a; border: 2px solid #fbbf24;
+      border-radius: 12px; padding: 9px 14px; font-size: 13.5px; font-weight: 900;
+      box-shadow: 0 12px 28px rgba(0, 0, 0, 0.5); max-width: 82vw;
+      white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+      transform: translate(-50%, -120%);
+    }
     .edit-card-header {
       display: flex; align-items: center; justify-content: space-between; gap: 6px; flex-wrap: wrap;
       padding-bottom: 7px; margin-bottom: 4px; border-bottom: 1.5px dashed rgba(255, 255, 255, 0.18);
@@ -241,10 +271,29 @@
       display: flex; flex-direction: column; gap: 6px; margin-top: 6px;
     }
     .menu-order-row {
-      display: flex; align-items: center; justify-content: space-between; gap: 6px;
+      display: flex; flex-direction: column; gap: 6px;
       background: #ffffff; color: #0f172a; border: 1.5px solid #cbd5e1;
-      border-radius: 9px; padding: 7px 9px;
+      border-radius: 9px; padding: 8px 9px;
       transition: transform 0.12s ease, border-color 0.12s ease, background-color 0.12s ease, opacity 0.15s ease;
+    }
+    .menu-order-top-row {
+      display: flex; align-items: center; justify-content: space-between; gap: 6px; width: 100%;
+    }
+    .menu-rename-inputs {
+      display: grid; grid-template-columns: 1fr 1.35fr; gap: 6px; width: 100%;
+    }
+    .menu-rename-field {
+      display: flex; flex-direction: column; gap: 2px; min-width: 0;
+    }
+    .menu-rename-lbl {
+      font-size: 10px; font-weight: 800; color: #475569;
+    }
+    .menu-rename-input {
+      width: 100%; padding: 5px 7px; border: 1px solid #cbd5e1; border-radius: 6px;
+      font-size: 12.5px; font-weight: 800; color: #0f172a; background: #f8fafc;
+    }
+    .menu-rename-input:focus {
+      outline: none; border-color: #0284c7; background: #ffffff;
     }
     .menu-order-row.is-hidden-menu {
       background: #f1f5f9; border-color: #cbd5e1; opacity: 0.72;
@@ -1517,6 +1566,111 @@
     .share-action-btn { width: 100%; padding: 10px; border-radius: 10px; border: none; font-size: 14.5px; font-weight: 800; cursor: pointer; text-decoration: none; display: flex; align-items: center; justify-content: center; }
     .share-line { background: #06c755; color: #fff; }
     .share-copy { background: #0f766e; color: #fff; }
+  
+    /* <!-- 水上活動注意事項區塊開始 --> */
+    .water-safety-container {
+      font-family: "Microsoft JhengHei", "PingFang TC", sans-serif;
+      max-width: 900px;
+      margin: 14px auto;
+      padding: 18px;
+      background-color: #f0f8ff; /* 淺海洋藍背景 */
+      border-radius: 12px;
+      box-shadow: 0 4px 12px rgba(0, 119, 182, 0.1);
+      color: #333;
+      line-height: 1.6;
+    }
+
+    .water-safety-header {
+      text-align: center;
+      margin-bottom: 18px;
+      border-bottom: 2px solid #0077b6;
+      padding-bottom: 12px;
+    }
+
+    .water-safety-header h2 {
+      color: #0077b6;
+      margin: 0 0 6px 0;
+      font-size: 20px;
+    }
+
+    .water-safety-header p {
+      margin: 0;
+      color: #555;
+      font-size: 13.5px;
+    }
+
+    .water-safety-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 14px;
+      margin-bottom: 16px;
+    }
+
+    .water-safety-card {
+      background: #ffffff;
+      padding: 16px;
+      border-radius: 8px;
+      border-top: 4px solid #0096c7;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.05);
+    }
+
+    /* 紅色警告卡片樣式 */
+    .water-safety-card.danger {
+      border-top-color: #e63946;
+      background-color: #fffafa;
+    }
+
+    .water-safety-card h3 {
+      margin-top: 0;
+      font-size: 16.5px;
+      color: #023e8a;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .water-safety-card.danger h3 {
+      color: #d90429;
+    }
+
+    .water-safety-list {
+      padding-left: 20px;
+      margin: 0;
+      font-size: 14px;
+      color: #333;
+    }
+
+    .water-safety-list li {
+      margin-bottom: 7px;
+    }
+
+    .water-safety-badge-no {
+      background-color: #ffe3e3;
+      color: #c92a2a;
+      padding: 2px 6px;
+      border-radius: 4px;
+      font-weight: bold;
+      font-size: 12px;
+    }
+
+    .water-safety-footer {
+      background-color: #023e8a;
+      color: #ffffff;
+      padding: 12px 16px;
+      border-radius: 8px;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 13.5px;
+      gap: 8px;
+    }
+
+    .water-safety-footer strong {
+      color: #ffd166;
+    }
+    /* <!-- 水上活動注意事項區塊結束 --> */
+
   </style>
 </head>
 <body class="hide-edit-controls" data-theme="dark_diver" data-font="rounded_tc" data-loc-font="" data-loc-size="normal">
@@ -1529,7 +1683,7 @@
       <div class="topbar-title-row">
         <div class="app-title">
           <span class="sync-dot" id="syncDot" title="Firebase 即時同步"></span>
-          <span>趣小琉球Hi三天二夜(17人團)</span>
+          <span id="boardMainTitleText">趣小琉球Hi三天二夜(17人團)</span>
         </div>
         <div class="topbar-status-group">
           <button type="button" class="online-count-pill" id="onlineCountBtn" title="查看目前在線裝置詳情">👀 線上 1 人</button>
@@ -1591,7 +1745,7 @@
     <div class="ppm-topbar">
       <button type="button" class="ppm-back-btn" id="ppmBackBtn" aria-label="返回">←</button>
       <div class="ppm-top-info">
-        <div class="ppm-top-title">趣小琉球Hi三天二夜(17人團)</div>
+        <div class="ppm-top-title" id="ppmBoardTitleText">趣小琉球Hi三天二夜(17人團)</div>
         <div class="ppm-top-sub">Adjust Photo Position</div>
       </div>
       <div class="ppm-top-status">
@@ -1720,6 +1874,26 @@
     const FIREBASE_DB_URL = "https://project-4310350545072047895-default-rtdb.asia-southeast1.firebasedatabase.app";
     const FIREBASE_ROOT_PATH = "/xlq_17_trip_v58";
     const EDIT_PIN = "3701";
+
+    const DEFAULT_SITE_CONFIG = {
+      boardTitle: "趣小琉球Hi三天二夜(17人團)",
+      pageTitle: "趣小琉球Hi三天二夜｜即時路線同步",
+      packTag: "🎒 行前檢查清單",
+      packTitle: "必帶物品與證件提醒",
+      showPackSection: true,
+      contactTag: "📞 重要聯絡窗口",
+      contactTitle: "民宿、船班與緊急聯絡資訊",
+      showContactSection: true,
+      pollBannerTag: "🗳️ 17人即時投票（每人限投 1 票）",
+      pollNameLabel: "👤 你的名字",
+      pollNamePlaceholder: "請先輸入名字（例：勁仁）",
+      navBtnText: "機車導航",
+      prevStopText: "⬅ 上一站",
+      nextStopText: "下一站 ➔",
+      customPin: ""
+    };
+    let isSiteConfigOpen = false;
+
     const STORAGE_KEY = "xlq_17_trip_sync_v58";
     const SYNC_CHANNEL_NAME = "xlq_17_trip_realtime_sync";
     const VOTER_NAME_KEY = "xlq_17_voter_name";
@@ -1729,15 +1903,41 @@
 
     const DEFAULT_MENU_ORDER = ["day1", "day2", "day3", "poll", "stay", "pricing", "departure", "notes"];
     const MENU_META = {
-      day1: { tabLabel: "3/19 Day1", dropdownLabel: "day1時間排程", calNum: "19" },
-      day2: { tabLabel: "3/20 Day2", dropdownLabel: "day2時間排程", calNum: "20" },
-      day3: { tabLabel: "3/21 Day3", dropdownLabel: "day3時間排程", calNum: "21" },
-      poll: { tabLabel: "🗳️ 投票", dropdownLabel: "🗳️ 活動投票" },
-      stay: { tabLabel: "🏠 住宿", dropdownLabel: "🏠 住宿尾款與房型" },
-      pricing: { tabLabel: "🏍️ 價目", dropdownLabel: "🏍️ 租車與水上活動價目" },
-      departure: { tabLabel: "🚄 出發", dropdownLabel: "🚄 當天出發時間排程" },
-      notes: { tabLabel: "📋 注意", dropdownLabel: "📋 注意事項＆聯絡" }
+      day1: { tabLabel: "3/19 Day1", dropdownLabel: "day1時間排程", viewTitle: "3/19｜day1時間排程", calNum: "19" },
+      day2: { tabLabel: "3/20 Day2", dropdownLabel: "day2時間排程", viewTitle: "3/20｜day2時間排程", calNum: "20" },
+      day3: { tabLabel: "3/21 Day3", dropdownLabel: "day3時間排程", viewTitle: "3/21｜day3時間排程", calNum: "21" },
+      poll: { tabLabel: "🗳️ 投票", dropdownLabel: "🗳️ 活動投票", viewTitle: "🗳️ 活動投票" },
+      stay: { tabLabel: "🏠 住宿", dropdownLabel: "🏠 住宿尾款與房型", viewTitle: "🏠 住宿尾款與房型" },
+      pricing: { tabLabel: "🏍️ 價目", dropdownLabel: "🏍️ 租車與水上活動價目", viewTitle: "🏍️ 租車與水上活動價目" },
+      departure: { tabLabel: "🚄 出發", dropdownLabel: "🚄 當天出發時間排程", viewTitle: "🚄 當天出發時間排程" },
+      notes: { tabLabel: "📋 注意", dropdownLabel: "📋 注意事項＆聯絡", viewTitle: "📋 注意事項＆聯絡" }
     };
+
+    function normalizeMenuLabels(rawLabels) {
+      const res = {};
+      DEFAULT_MENU_ORDER.forEach(id => {
+        const src = (rawLabels && typeof rawLabels === "object" && rawLabels[id]) || {};
+        res[id] = {
+          tabLabel: typeof src.tabLabel === "string" ? src.tabLabel : "",
+          dropdownLabel: typeof src.dropdownLabel === "string" ? src.dropdownLabel : ""
+        };
+      });
+      return res;
+    }
+
+    function getMenuDisplayMeta(viewId) {
+      const base = MENU_META[viewId] || { tabLabel: viewId, dropdownLabel: viewId, viewTitle: viewId };
+      const custom = (state && state.menuLabels && state.menuLabels[viewId]) || {};
+      const tabLabel = (custom.tabLabel || "").trim() || base.tabLabel;
+      const dropdownLabel = (custom.dropdownLabel || "").trim() || base.dropdownLabel;
+      const viewTitle = (custom.dropdownLabel || "").trim() || base.viewTitle || dropdownLabel;
+      return {
+        tabLabel,
+        dropdownLabel,
+        viewTitle,
+        calNum: base.calNum || ""
+      };
+    }
 
     const LIUQIU_ISLAND_CENTER = { lat: 22.342, lng: 120.373 };
 
@@ -1786,6 +1986,46 @@
       { name: "緊急救援／醫療與消防", role: "島上緊急求助", phone: "119", note: "遇身體不適或海上突發狀況請立即通報" }
     ];
 
+    const DEFAULT_WATER_SAFETY = {
+      title: "🌊 水上活動安全與行前注意事項",
+      subtitle: "為了確保您的安全與最佳體驗，報名及下水前請務必詳閱以下規範",
+      cards: [
+        {
+          title: "🎒 穿著與裝備建議",
+          isDanger: false,
+          items: [
+            "建議穿著：泳衣、水母衣、快乾排汗衣物或海灘褲。",
+            "嚴禁穿著：牛仔褲、棉質長褲或厚重衣物（吸水後極重易發生危險）。",
+            "配件固定：戴眼鏡者請務必加裝「眼鏡浮力帶」；長髮者請綁好頭髮。",
+            "海洋友善：防曬請選用「海洋友善防曬乳」，並於下水前 30 分鐘塗抹。"
+          ]
+        },
+        {
+          title: "⚠️ 安全紅線（嚴格執行）",
+          isDanger: true,
+          items: [
+            "全程穿救生衣：活動期間必須穿著救生衣並扣好胯下帶，嚴禁擅自脫下。",
+            "禁止下水狀態：飲酒後、熬夜、空腹或吃太飽（需間隔 1 小時）嚴禁下水。",
+            "健康評估：患有心臟病、高血壓、氣喘、癲癇或孕婦，請務必提前告知教練評估。",
+            "團隊行動：聽從教練指示，切勿超越警戒線或單獨脫隊。"
+          ]
+        },
+        {
+          title: "🐢 生態保護與天候機制",
+          isDanger: false,
+          items: [
+            "守護海洋：嚴禁踩踏珊瑚礁、觸摸或抓捕任何海洋生物。",
+            "無痕旅遊：個人隨身垃圾請務必帶走，勿遺留於沙灘或海域。",
+            "天候取消：如遇颱風、打雷或風浪過大，主辦方有權基於安全考量延期或取消活動。",
+            "自備物品：建議攜帶換洗衣物、大毛巾、防水袋及個人暈船藥。"
+          ]
+        }
+      ],
+      footerContact: "📞 現場緊急聯絡人：王教練 0912-345-678",
+      footerEmergency: "🚨 緊急救援專線：海巡署 118 ｜ 消防救護 119"
+    };
+
+
     function normalizeMenuOrder(rawOrder) {
       const validSet = new Set(DEFAULT_MENU_ORDER);
       const res = [];
@@ -1832,8 +2072,8 @@
       if (quickBar) {
         quickBar.innerHTML = "";
         visibleIds.forEach(viewId => {
-          const meta = MENU_META[viewId];
-          if (!meta) return;
+          if (!MENU_META[viewId]) return;
+          const meta = getMenuDisplayMeta(viewId);
           const btn = document.createElement("button");
           btn.type = "button";
           btn.className = "quick-tab" + (state.activeView === viewId ? " active" : "");
@@ -1862,8 +2102,8 @@
         dropdown.appendChild(div);
 
         visibleIds.forEach(viewId => {
-          const meta = MENU_META[viewId];
-          if (!meta) return;
+          if (!MENU_META[viewId]) return;
+          const meta = getMenuDisplayMeta(viewId);
           const itemBtn = document.createElement("button");
           itemBtn.type = "button";
           itemBtn.className = "nav-item" + (state.activeView === viewId ? " active" : "");
@@ -3248,6 +3488,7 @@
           "hiddenMenus": [
                 "poll"
           ],
+          "menuLabels": {},
           "day3Plan": "A",
           "day3HasPlanB": false,
           "themePreset": "dark_diver",
@@ -3266,7 +3507,7 @@
                 "nextBorder": "#16a34a",
                 "nextText": ""
           },
-          "updatedAt": 1797141308846,
+          "updatedAt": 1797141308847,
           "currentIndex": {
                 "day1": 0,
                 "day2": 0,
@@ -3295,7 +3536,18 @@
                       "note": "⚠️車子突發狀況請立即通報"
                 }
           ],
-          "notes": [],
+          "waterSafety": JSON.parse(JSON.stringify(DEFAULT_WATER_SAFETY)),
+          "notes": [
+                {
+                      "time": "🤿 水上活動｜體驗潛水",
+                      "title": "🤿 體驗潛水注意事項",
+                      "image": "",
+                      "body": "1. 潛水當天如需取消活動，需支付教練費 1,500 元。\n2. 教練於上課期間皆會確認學員狀況；下水後若因緊張而自行放棄潛水，恕無法取消或退費。\n3. 患有心臟病、高血壓、呼吸道疾病或重大疾病者，不適合參加潛水活動。\n4. 潛水屬於體能活動，潛水前一晚請盡量避免飲酒。\n5. 若有感冒、鼻塞或過敏症狀，可能導致耳壓無法平衡，請務必事先詢問並提早告知（有感冒症狀亦不建議下水，最晚請於活動前一天 19:00 前通知）。\n6. 請自備並穿著泳裝，同時攜帶水瓶，方便上岸後隨時補充水分。",
+                      "bgColor": "",
+                      "borderColor": "",
+                      "textColor": ""
+                }
+          ],
           "stay": [
                 {
                       "time": "樓層與房型",
@@ -4799,7 +5051,7 @@
                 "day3A": false,
                 "day3B": true,
                 "departure": false,
-                "notes": true,
+                "notes": false,
                 "packingItems": false,
                 "polls": true,
                 "pricing": false,
@@ -4844,6 +5096,7 @@
       const merged = Object.assign(base, raw);
       merged.menuOrder = normalizeMenuOrder(raw.menuOrder);
       merged.hiddenMenus = normalizeHiddenMenus(raw.hiddenMenus, merged.menuOrder);
+      merged.menuLabels = normalizeMenuLabels(raw.menuLabels);
       const visibleIds = merged.menuOrder.filter(id => !merged.hiddenMenus.includes(id));
       const fallbackView = visibleIds.length > 0 ? visibleIds[0] : "day1";
       merged.activeView = (VALID_VIEWS.includes(raw.activeView) && visibleIds.includes(raw.activeView)) ? raw.activeView : fallbackView;
@@ -4853,6 +5106,10 @@
       merged.fontPreset = FONT_PRESETS.some(f => f.id === raw.fontPreset) ? raw.fontPreset : "sans_tc";
       merged.boardDecorIcon = DECOR_ICONS.some(i => i.id === raw.boardDecorIcon) ? raw.boardDecorIcon : "";
       merged.locationCardConfig = applyLocationCardSettings(raw.locationCardConfig);
+      merged.siteConfig = Object.assign({}, DEFAULT_SITE_CONFIG, (raw.siteConfig && typeof raw.siteConfig === "object") ? raw.siteConfig : {});
+      merged.siteConfig.showPackSection = merged.siteConfig.showPackSection !== false;
+      merged.siteConfig.showContactSection = merged.siteConfig.showContactSection !== false;
+
       merged.updatedAt = typeof raw.updatedAt === "number" ? raw.updatedAt : 0;
       merged.currentIndex = Object.assign({ day1: 0, day2: 0, day3A: 0, day3B: 0 }, raw.currentIndex || {});
       ["day1", "day2", "day3A", "day3B"].forEach(k => {
@@ -4867,6 +5124,18 @@
         phone: String((c && c.phone) || ""),
         note: String((c && c.note) || "")
       })) : DEFAULT_CONTACTS.slice();
+      const rawWs = (raw.waterSafety && typeof raw.waterSafety === "object") ? raw.waterSafety : DEFAULT_WATER_SAFETY;
+      merged.waterSafety = {
+        title: typeof rawWs.title === "string" ? rawWs.title : DEFAULT_WATER_SAFETY.title,
+        subtitle: typeof rawWs.subtitle === "string" ? rawWs.subtitle : DEFAULT_WATER_SAFETY.subtitle,
+        cards: Array.isArray(rawWs.cards) ? rawWs.cards.map(card => ({
+          title: String((card && card.title) || ""),
+          isDanger: Boolean(card && card.isDanger),
+          items: Array.isArray(card && card.items) ? card.items.map(it => String(it || "")).filter(Boolean) : []
+        })) : JSON.parse(JSON.stringify(DEFAULT_WATER_SAFETY.cards)),
+        footerContact: typeof rawWs.footerContact === "string" ? rawWs.footerContact : DEFAULT_WATER_SAFETY.footerContact,
+        footerEmergency: typeof rawWs.footerEmergency === "string" ? rawWs.footerEmergency : DEFAULT_WATER_SAFETY.footerEmergency
+      };
       ["stay", "pricing", "departure", "notes"].forEach(k => {
         merged[k] = Array.isArray(raw[k]) ? raw[k].map(x => {
           const item = Object.assign({ time: "", title: "", image: "", body: "", bgColor: "", borderColor: "", textColor: "" }, x || {});
@@ -4975,7 +5244,7 @@
     }
     async function sendPresenceHeartbeat() {
       const myId = getVoterDeviceId();
-      const payload = { lastSeen: Date.now(), name: getSavedVoterName() || "團員", device: getDeviceSummary(), view: VIEW_LABELS[state.activeView] || "行程中" };
+      const payload = { lastSeen: Date.now(), name: getSavedVoterName() || "團員", device: getDeviceSummary(), view: getMenuDisplayMeta(state.activeView).viewTitle || "行程中" };
       onlinePeersCache[myId] = payload; refreshOnlineCountUI();
       try {
         await fetch(`${FIREBASE_DB_URL}${FIREBASE_ROOT_PATH}/presence/${encodeURIComponent(myId)}.json`, { method: "PUT", headers: { "Content-Type": "application/json" }, body: JSON.stringify(payload) });
@@ -4990,7 +5259,7 @@
     document.getElementById("onlineCountBtn").addEventListener("click", () => {
       const now = Date.now(), myId = getVoterDeviceId();
       const entries = Object.entries(onlinePeersCache).filter(([id, info]) => id === myId || (info && (now - (info.lastSeen || 0)) <= 65000));
-      const lines = (entries.length ? entries : [[myId, { name: getSavedVoterName() || "我", device: getDeviceSummary(), view: VIEW_LABELS[state.activeView] }]]).map(([id, info], i) => {
+      const lines = (entries.length ? entries : [[myId, { name: getSavedVoterName() || "我", device: getDeviceSummary(), view: getMenuDisplayMeta(state.activeView).viewTitle }]]).map(([id, info], i) => {
         const tag = id === myId ? "（本機）" : "";
         return `${i + 1}. ${(info && info.name) || "團員"}${tag}｜${(info && info.device) || "裝置"}・正在看「${(info && info.view) || "行程"}」`;
       });
@@ -5095,8 +5364,12 @@
       setTimeout(() => document.getElementById("pinInput").focus(), 80);
     }
     function closePinModal() { document.getElementById("pinModal").classList.remove("open"); pendingPinCallback = null; }
+    function getActiveEditPin() {
+      const cp = (state && state.siteConfig && state.siteConfig.customPin || "").trim();
+      return cp || EDIT_PIN;
+    }
     function submitPin() {
-      if (document.getElementById("pinInput").value.trim() === EDIT_PIN) {
+      if (document.getElementById("pinInput").value.trim() === getActiveEditPin()) {
         isUnlocked = true; const cb = pendingPinCallback; closePinModal(); if (cb) cb();
       } else { document.getElementById("pinError").textContent = "❌ 密碼錯誤"; document.getElementById("pinInput").value = ""; }
     }
@@ -5121,7 +5394,7 @@
       const shareUrl = buildBrowserReadyUrl(window.location.href);
       document.getElementById("shareUrlInput").value = shareUrl;
       const key = activeScheduleKey(), list = state[key] || [], curStop = list[state.currentIndex[key]];
-      const shareText = `【趣小琉球Hi三天二夜(17人團)｜即時路線】\n目前進度：${VIEW_LABELS[state.activeView]}${curStop ? ` ➔ ${curStop.title}` : ""}\n點開查看同步行程與導航：\n${shareUrl}`;
+      const shareText = `【${(state.siteConfig && state.siteConfig.boardTitle) || DEFAULT_SITE_CONFIG.boardTitle}｜即時路線】\n目前進度：${getMenuDisplayMeta(state.activeView).viewTitle}${curStop ? ` ➔ ${curStop.title}` : ""}\n點開查看同步行程與導航：\n${shareUrl}`;
       document.getElementById("lineShareLink").href = `https://line.me/R/msg/text/?${encodeURIComponent(shareText)}`;
       document.getElementById("shareModal").classList.add("open");
     }
@@ -5129,7 +5402,7 @@
     document.getElementById("copyShareBtn").addEventListener("click", async () => {
       const shareUrl = buildBrowserReadyUrl(window.location.href);
       const key = activeScheduleKey(), list = state[key] || [], curStop = list[state.currentIndex[key]];
-      const shareText = `【趣小琉球Hi三天二夜(17人團)｜即時路線】\n目前進度：${VIEW_LABELS[state.activeView]}${curStop ? ` ➔ ${curStop.title}` : ""}\n${shareUrl}`;
+      const shareText = `【${(state.siteConfig && state.siteConfig.boardTitle) || DEFAULT_SITE_CONFIG.boardTitle}｜即時路線】\n目前進度：${getMenuDisplayMeta(state.activeView).viewTitle}${curStop ? ` ➔ ${curStop.title}` : ""}\n${shareUrl}`;
       try { await navigator.clipboard.writeText(shareText); } catch (e) { const inp = document.getElementById("shareUrlInput"); inp.select(); document.execCommand("copy"); }
       showToast("📋 已複製行程連結與目前進度！");
     });
@@ -5371,7 +5644,7 @@
       const motoBtn = document.createElement("button");
       motoBtn.type = "button";
       motoBtn.className = "card-action-btn nav-moto";
-      motoBtn.innerHTML = `<span style="font-size:15px;">🏍️</span><span>機車導航</span>`;
+      motoBtn.innerHTML = `<span style="font-size:15px;">🏍️</span><span>${(state.siteConfig && state.siteConfig.navBtnText) || "機車導航"}</span>`;
       motoBtn.addEventListener("click", (e) => {
         e.stopPropagation();
         openGoogleMotorbikeNavigation(stop);
@@ -5410,6 +5683,187 @@
       }
 
       return card;
+    }
+
+    function attachCardSortableControls({ cardEl, list, idx, badgeText, isCurBadge, titleText, onReorder }) {
+      cardEl.classList.add("sortable-edit-card");
+      cardEl.dataset.sortIdx = String(idx);
+
+      const header = document.createElement("div");
+      header.className = "edit-card-header";
+
+      const dragHandle = document.createElement("span");
+      dragHandle.className = "card-drag-handle";
+      dragHandle.textContent = "☰ 拖曳";
+      dragHandle.title = "按住拖曳移動卡片順序（支援滑鼠與手機觸控）";
+
+      const badge = document.createElement("span");
+      badge.className = "edit-card-badge" + (isCurBadge ? " cur-badge" : "");
+      badge.textContent = badgeText;
+
+      const sub = document.createElement("span");
+      sub.className = "edit-card-sub";
+      sub.style.flex = "1";
+      sub.textContent = titleText;
+
+      const orderWrap = document.createElement("div");
+      orderWrap.className = "edit-order-wrap";
+
+      const upBtn = document.createElement("button");
+      upBtn.type = "button";
+      upBtn.className = "edit-move-mini-btn";
+      upBtn.textContent = "⬆ 上移";
+      upBtn.disabled = idx === 0;
+      upBtn.addEventListener("click", () => {
+        if (idx <= 0) return;
+        onReorder(idx, idx - 1);
+      });
+
+      const downBtn = document.createElement("button");
+      downBtn.type = "button";
+      downBtn.className = "edit-move-mini-btn";
+      downBtn.textContent = "⬇ 下移";
+      downBtn.disabled = idx >= list.length - 1;
+      downBtn.addEventListener("click", () => {
+        if (idx >= list.length - 1) return;
+        onReorder(idx, idx + 1);
+      });
+
+      const orderInput = document.createElement("input");
+      orderInput.type = "number";
+      orderInput.min = "1";
+      orderInput.max = String(list.length);
+      orderInput.value = String(idx + 1);
+      orderInput.className = "edit-order-input";
+      orderInput.title = "輸入要移動到的順序編號";
+
+      const applyOrderBtn = document.createElement("button");
+      applyOrderBtn.type = "button";
+      applyOrderBtn.className = "edit-order-apply-btn";
+      applyOrderBtn.textContent = "跳位";
+
+      const moveToPos = () => {
+        const targetPos = parseInt(orderInput.value, 10);
+        if (isNaN(targetPos) || targetPos < 1 || targetPos > list.length) {
+          showToast(`請輸入 1 到 ${list.length} 的順序編號`);
+          orderInput.value = String(idx + 1);
+          return;
+        }
+        const targetIdx = targetPos - 1;
+        if (targetIdx === idx) return;
+        onReorder(idx, targetIdx);
+      };
+      applyOrderBtn.addEventListener("click", moveToPos);
+      orderInput.addEventListener("keydown", (ev) => {
+        if (ev.key === "Enter") { ev.preventDefault(); moveToPos(); }
+      });
+
+      orderWrap.append(upBtn, downBtn, orderInput, applyOrderBtn);
+      header.append(dragHandle, badge, sub, orderWrap);
+
+      // Desktop HTML5 Drag & Drop (only initiated from drag handle so inputs remain selectable)
+      let allowDrag = false;
+      dragHandle.addEventListener("pointerdown", () => { allowDrag = true; cardEl.draggable = true; });
+      window.addEventListener("pointerup", () => { allowDrag = false; cardEl.draggable = false; }, { once: false });
+
+      cardEl.addEventListener("dragstart", (e) => {
+        if (!allowDrag) { e.preventDefault(); return; }
+        window.__cardDragSrcIdx = idx;
+        window.__cardDragContainer = cardEl.parentElement;
+        cardEl.classList.add("card-dragging");
+        if (e.dataTransfer) {
+          e.dataTransfer.effectAllowed = "move";
+          e.dataTransfer.setData("text/plain", String(idx));
+        }
+      });
+      cardEl.addEventListener("dragend", () => {
+        allowDrag = false;
+        cardEl.draggable = false;
+        cardEl.classList.remove("card-dragging");
+        const p = cardEl.parentElement;
+        if (p) p.querySelectorAll(".sortable-edit-card").forEach(el => el.classList.remove("card-drag-over"));
+      });
+      cardEl.addEventListener("dragover", (e) => {
+        if (window.__cardDragContainer !== cardEl.parentElement) return;
+        e.preventDefault();
+        if (window.__cardDragSrcIdx === null || window.__cardDragSrcIdx === undefined || window.__cardDragSrcIdx === idx) return;
+        cardEl.classList.add("card-drag-over");
+      });
+      cardEl.addEventListener("dragleave", () => {
+        cardEl.classList.remove("card-drag-over");
+      });
+      cardEl.addEventListener("drop", (e) => {
+        if (window.__cardDragContainer !== cardEl.parentElement) return;
+        e.preventDefault();
+        cardEl.classList.remove("card-drag-over");
+        const fromIdx = window.__cardDragSrcIdx;
+        window.__cardDragSrcIdx = null;
+        window.__cardDragContainer = null;
+        if (fromIdx === null || fromIdx === undefined || fromIdx === idx) return;
+        onReorder(fromIdx, idx);
+      });
+
+      // Touch drag-and-drop support for mobile/tablet
+      let touchDragging = false;
+      let ghostEl = null;
+      let hoverTargetIdx = null;
+
+      dragHandle.addEventListener("touchstart", (e) => {
+        if (e.touches.length !== 1) return;
+        touchDragging = true;
+        hoverTargetIdx = null;
+        cardEl.classList.add("card-dragging");
+        const t = e.touches[0];
+        ghostEl = document.createElement("div");
+        ghostEl.className = "touch-drag-ghost";
+        ghostEl.textContent = `↕️ 移動：${badgeText} ${titleText}`;
+        ghostEl.style.left = `${t.clientX}px`;
+        ghostEl.style.top = `${t.clientY}px`;
+        document.body.appendChild(ghostEl);
+      }, { passive: true });
+
+      dragHandle.addEventListener("touchmove", (e) => {
+        if (!touchDragging || e.touches.length !== 1) return;
+        e.preventDefault();
+        const t = e.touches[0];
+        if (ghostEl) {
+          ghostEl.style.left = `${t.clientX}px`;
+          ghostEl.style.top = `${t.clientY}px`;
+        }
+        const parent = cardEl.parentElement;
+        if (!parent) return;
+        const siblings = Array.from(parent.querySelectorAll(".sortable-edit-card"));
+        siblings.forEach(s => s.classList.remove("card-drag-over"));
+        hoverTargetIdx = null;
+        for (const sib of siblings) {
+          const sIdx = parseInt(sib.dataset.sortIdx, 10);
+          if (sIdx === idx) continue;
+          const rect = sib.getBoundingClientRect();
+          if (t.clientY >= rect.top && t.clientY <= rect.bottom) {
+            sib.classList.add("card-drag-over");
+            hoverTargetIdx = sIdx;
+            break;
+          }
+        }
+      }, { passive: false });
+
+      const endTouchDrag = () => {
+        if (!touchDragging) return;
+        touchDragging = false;
+        cardEl.classList.remove("card-dragging");
+        if (ghostEl) { ghostEl.remove(); ghostEl = null; }
+        const parent = cardEl.parentElement;
+        if (parent) parent.querySelectorAll(".sortable-edit-card").forEach(s => s.classList.remove("card-drag-over"));
+        if (hoverTargetIdx !== null && hoverTargetIdx !== idx) {
+          const toIdx = hoverTargetIdx;
+          hoverTargetIdx = null;
+          onReorder(idx, toIdx);
+        }
+      };
+      dragHandle.addEventListener("touchend", endTouchDrag);
+      dragHandle.addEventListener("touchcancel", endTouchDrag);
+
+      return header;
     }
 
     function renderSchedule() {
@@ -5472,7 +5926,7 @@
       if (isEditMode && list.length > 1) {
         const sortBar = document.createElement("div");
         sortBar.className = "edit-sort-toolbar";
-        sortBar.innerHTML = `<span class="edit-sort-hint">↕️ 可直接按「⬆上移 / ⬇下移」或輸入位置編號調整順序</span>`;
+        sortBar.innerHTML = `<span class="edit-sort-hint">↕️ 可按住「☰ 拖曳」卡片、按「⬆ / ⬇」或輸入位置編號調整順序</span>`;
         const sortTimeBtn = document.createElement("button");
         sortTimeBtn.type = "button";
         sortTimeBtn.className = "edit-sort-btn";
@@ -5556,87 +6010,24 @@
           row.innerHTML = `<div class="mrt-rail-col"><span class="mrt-node"></span></div>`;
           row.appendChild(card); container.appendChild(row);
         } else {
-          const cardHdr = document.createElement("div");
-          cardHdr.className = "edit-card-header";
           const cleanTitle = (stop.title || "").replace(/^\d+\.\s*/, "") || "未命名位置";
-          cardHdr.innerHTML = `
-            <span class="edit-card-badge ${isCur ? "cur-badge" : ""}">${isCur ? `📍 當前 #${idx + 1}` : `位置 #${idx + 1}`}</span>
-            <span class="edit-card-sub" style="flex:1;">${cleanTitle}</span>
-          `;
-
-          const orderWrap = document.createElement("div");
-          orderWrap.className = "edit-order-wrap";
-
-          const upMiniBtn = document.createElement("button");
-          upMiniBtn.type = "button";
-          upMiniBtn.className = "edit-move-mini-btn";
-          upMiniBtn.textContent = "⬆ 上移";
-          upMiniBtn.disabled = idx === 0;
-          upMiniBtn.addEventListener("click", () => {
-            if (idx <= 0) return;
-            const curItem = list[state.currentIndex[key]];
-            [list[idx - 1], list[idx]] = [list[idx], list[idx - 1]];
-            const newCurIdx = curItem ? list.indexOf(curItem) : 0;
-            state.currentIndex[key] = newCurIdx >= 0 ? newCurIdx : 0;
-            renderAll();
-            showToast(`已上移至第 ${idx} 位`);
-          });
-
-          const downMiniBtn = document.createElement("button");
-          downMiniBtn.type = "button";
-          downMiniBtn.className = "edit-move-mini-btn";
-          downMiniBtn.textContent = "⬇ 下移";
-          downMiniBtn.disabled = idx >= list.length - 1;
-          downMiniBtn.addEventListener("click", () => {
-            if (idx >= list.length - 1) return;
-            const curItem = list[state.currentIndex[key]];
-            [list[idx + 1], list[idx]] = [list[idx], list[idx + 1]];
-            const newCurIdx = curItem ? list.indexOf(curItem) : 0;
-            state.currentIndex[key] = newCurIdx >= 0 ? newCurIdx : 0;
-            renderAll();
-            showToast(`已下移至第 ${idx + 2} 位`);
-          });
-
-          const orderInput = document.createElement("input");
-          orderInput.type = "number";
-          orderInput.min = "1";
-          orderInput.max = String(list.length);
-          orderInput.value = String(idx + 1);
-          orderInput.className = "edit-order-input";
-          orderInput.title = "輸入要移動到的順序編號";
-
-          const applyOrderBtn = document.createElement("button");
-          applyOrderBtn.type = "button";
-          applyOrderBtn.className = "edit-order-apply-btn";
-          applyOrderBtn.textContent = "跳位";
-
-          const moveToPos = () => {
-            const targetPos = parseInt(orderInput.value, 10);
-            if (isNaN(targetPos) || targetPos < 1 || targetPos > list.length) {
-              showToast(`請輸入 1 到 ${list.length} 的順序編號`);
-              orderInput.value = String(idx + 1);
-              return;
+          const cardHdr = attachCardSortableControls({
+            cardEl: card,
+            list,
+            idx,
+            badgeText: isCur ? `📍 當前 #${idx + 1}` : `位置 #${idx + 1}`,
+            isCurBadge: isCur,
+            titleText: cleanTitle,
+            onReorder: (fromIdx, toIdx) => {
+              const curItem = list[state.currentIndex[key]];
+              const [moved] = list.splice(fromIdx, 1);
+              list.splice(toIdx, 0, moved);
+              const newCurIdx = curItem ? list.indexOf(curItem) : 0;
+              state.currentIndex[key] = newCurIdx >= 0 ? newCurIdx : 0;
+              renderAll();
+              showToast(`✅ 已移動至第 ${toIdx + 1} 位`);
             }
-            const targetIdx = targetPos - 1;
-            if (targetIdx === idx) return;
-            const curItem = list[state.currentIndex[key]];
-            const [moved] = list.splice(idx, 1);
-            list.splice(targetIdx, 0, moved);
-            const newCurIdx = curItem ? list.indexOf(curItem) : 0;
-            state.currentIndex[key] = newCurIdx >= 0 ? newCurIdx : 0;
-            renderAll();
-            showToast(`已將「${cleanTitle}」移至第 ${targetPos} 位`);
-          };
-          applyOrderBtn.addEventListener("click", moveToPos);
-          orderInput.addEventListener("keydown", (ev) => {
-            if (ev.key === "Enter") { ev.preventDefault(); moveToPos(); }
           });
-
-          orderWrap.appendChild(upMiniBtn);
-          orderWrap.appendChild(downMiniBtn);
-          orderWrap.appendChild(orderInput);
-          orderWrap.appendChild(applyOrderBtn);
-          cardHdr.appendChild(orderWrap);
           card.appendChild(cardHdr);
 
           const editBox = document.createElement("div"); editBox.className = "edit-row";
@@ -5835,6 +6226,101 @@
 
     function buildAppearanceBox(onRefresh) {
       const box = document.createElement("div"); box.className = "edit-appearance-box";
+
+      if (!state.siteConfig || typeof state.siteConfig !== "object") {
+        state.siteConfig = Object.assign({}, DEFAULT_SITE_CONFIG);
+      }
+      const sc = state.siteConfig;
+      const siteToggleBtn = document.createElement("button");
+      siteToggleBtn.type = "button";
+      siteToggleBtn.className = "edit-appearance-toggle";
+      siteToggleBtn.style.marginBottom = "8px";
+      siteToggleBtn.style.paddingBottom = "8px";
+      siteToggleBtn.style.borderBottom = "1px dashed var(--border)";
+      siteToggleBtn.innerHTML = `
+        <div>
+          <div>📝 全站主標題、固定區塊與系統文案編輯</div>
+          <div class="edit-appearance-sub">看板標題：${sc.boardTitle || DEFAULT_SITE_CONFIG.boardTitle}</div>
+        </div>
+        <span style="font-size:15px;">${isSiteConfigOpen ? "▲ 收合" : "▼ 編輯"}</span>
+      `;
+      siteToggleBtn.addEventListener("click", () => { isSiteConfigOpen = !isSiteConfigOpen; onRefresh(); });
+      box.appendChild(siteToggleBtn);
+
+      if (isSiteConfigOpen) {
+        const scBody = document.createElement("div");
+        scBody.className = "edit-appearance-body";
+        scBody.style.marginBottom = "10px";
+
+        const makeField = (label, key, placeholder, onAfterInput) => {
+          const wrap = document.createElement("div");
+          wrap.style.cssText = "display:flex; flex-direction:column; gap:3px; margin-bottom:6px;";
+          const lbl = document.createElement("div");
+          lbl.style.cssText = "font-size:11.5px; font-weight:900; color:var(--muted);";
+          lbl.textContent = label;
+          const inp = document.createElement("input");
+          inp.className = "edit-input";
+          inp.placeholder = placeholder || "";
+          inp.value = sc[key] !== undefined ? sc[key] : (DEFAULT_SITE_CONFIG[key] || "");
+          inp.addEventListener("input", () => {
+            sc[key] = inp.value;
+            if (onAfterInput) onAfterInput(inp.value);
+          });
+          wrap.append(lbl, inp);
+          return wrap;
+        };
+
+        scBody.appendChild(makeField("🏷️ 看板頂部主標題", "boardTitle", "例：趣小琉球Hi三天二夜(17人團)", (v) => {
+          const el = document.getElementById("boardMainTitleText");
+          if (el) el.textContent = v || DEFAULT_SITE_CONFIG.boardTitle;
+          const ppmEl = document.getElementById("ppmBoardTitleText");
+          if (ppmEl) ppmEl.textContent = v || DEFAULT_SITE_CONFIG.boardTitle;
+        }));
+        scBody.appendChild(makeField("🌐 瀏覽器分頁標題", "pageTitle", "例：趣小琉球Hi三天二夜｜即時路線同步", (v) => {
+          document.title = v || DEFAULT_SITE_CONFIG.pageTitle;
+        }));
+
+        const packVisRow = document.createElement("div");
+        packVisRow.style.cssText = "display:flex; justify-content:space-between; align-items:center; margin:6px 0 4px;";
+        packVisRow.innerHTML = `<span style="font-size:12px; font-weight:900; color:var(--title-text);">🎒 注意事項頁「行前檢查區塊」</span>`;
+        const packVisBtn = document.createElement("button");
+        packVisBtn.type = "button";
+        packVisBtn.className = "mini-btn" + (sc.showPackSection === false ? " del" : " pin");
+        packVisBtn.textContent = sc.showPackSection === false ? "🙈 目前隱藏（點此顯示）" : "👁️ 目前顯示（點此隱藏）";
+        packVisBtn.addEventListener("click", () => { sc.showPackSection = sc.showPackSection === false; onRefresh(); });
+        packVisRow.appendChild(packVisBtn);
+        scBody.appendChild(packVisRow);
+        scBody.appendChild(makeField("行前檢查小標籤", "packTag", "🎒 行前檢查清單"));
+        scBody.appendChild(makeField("行前檢查大標題", "packTitle", "必帶物品與證件提醒"));
+
+        const contactVisRow = document.createElement("div");
+        contactVisRow.style.cssText = "display:flex; justify-content:space-between; align-items:center; margin:6px 0 4px;";
+        contactVisRow.innerHTML = `<span style="font-size:12px; font-weight:900; color:var(--title-text);">📞 注意事項頁「聯絡窗口區塊」</span>`;
+        const contactVisBtn = document.createElement("button");
+        contactVisBtn.type = "button";
+        contactVisBtn.className = "mini-btn" + (sc.showContactSection === false ? " del" : " pin");
+        contactVisBtn.textContent = sc.showContactSection === false ? "🙈 目前隱藏（點此顯示）" : "👁️ 目前顯示（點此隱藏）";
+        contactVisBtn.addEventListener("click", () => { sc.showContactSection = sc.showContactSection === false; onRefresh(); });
+        contactVisRow.appendChild(contactVisBtn);
+        scBody.appendChild(contactVisRow);
+        scBody.appendChild(makeField("聯絡窗口小標籤", "contactTag", "📞 重要聯絡窗口"));
+        scBody.appendChild(makeField("聯絡窗口大標題", "contactTitle", "民宿、船班與緊急聯絡資訊"));
+
+        scBody.appendChild(makeField("🗳️ 投票頁頂部說明標題", "pollBannerTag", "🗳️ 17人即時投票（每人限投 1 票）"));
+        scBody.appendChild(makeField("👤 投票頁姓名欄位標籤", "pollNameLabel", "👤 你的名字"));
+        scBody.appendChild(makeField("💬 投票頁姓名輸入框提示字", "pollNamePlaceholder", "請先輸入名字（例：勁仁）"));
+        scBody.appendChild(makeField("🏍️ 位置卡導航按鈕文字", "navBtnText", "機車導航"));
+        scBody.appendChild(makeField("⬅ 上一站按鈕文字", "prevStopText", "⬅ 上一站", (v) => {
+          const b = document.getElementById("prevStopBtn"); if (b) b.textContent = v || DEFAULT_SITE_CONFIG.prevStopText;
+        }));
+        scBody.appendChild(makeField("下一站 ➔ 按鈕文字", "nextStopText", "下一站 ➔", (v) => {
+          const b = document.getElementById("nextStopBtn"); if (b) b.textContent = v || DEFAULT_SITE_CONFIG.nextStopText;
+        }));
+        scBody.appendChild(makeField("🔒 自訂管理密碼（留空維持預設 3701）", "customPin", "輸入 4~8 碼新管理密碼"));
+
+        box.appendChild(scBody);
+      }
+
       const curTheme = THEME_PRESETS.find(t => t.id === state.themePreset) || THEME_PRESETS[0];
       const curFont = FONT_PRESETS.find(f => f.id === state.fontPreset) || FONT_PRESETS[0];
       const curIcon = DECOR_ICONS.find(i => i.id === (state.boardDecorIcon || "")) || DECOR_ICONS[0];
@@ -5847,14 +6333,14 @@
       const hiddenMenus = normalizeHiddenMenus(state.hiddenMenus, menuOrder);
       const hiddenSet = new Set(hiddenMenus);
       const visibleCount = menuOrder.length - hiddenSet.size;
-      const orderSummary = menuOrder.filter(id => !hiddenSet.has(id)).map(id => (MENU_META[id] && MENU_META[id].tabLabel) || id).join(" ➔ ");
+      const orderSummary = menuOrder.filter(id => !hiddenSet.has(id)).map(id => getMenuDisplayMeta(id).tabLabel).join(" ➔ ");
 
       const menuOrderToggleBtn = document.createElement("button");
       menuOrderToggleBtn.type = "button";
       menuOrderToggleBtn.className = "edit-appearance-toggle";
       menuOrderToggleBtn.innerHTML = `
         <div>
-          <div>🧭 選單分頁順序與顯示設定（顯示 ${visibleCount}/${menuOrder.length} 項）</div>
+          <div>🧭 選單名稱、順序與顯示設定（顯示 ${visibleCount}/${menuOrder.length} 項）</div>
           <div class="edit-appearance-sub">目前顯示：${orderSummary}</div>
         </div>
         <span style="font-size:15px;">${isMenuOrderOpen ? "▲ 收合" : "▼ 調整"}</span>
@@ -5869,27 +6355,36 @@
 
         const moHint = document.createElement("div");
         moHint.style.cssText = "font-size:12px; font-weight:800; color:var(--muted); line-height:1.4; margin-bottom:6px;";
-        moHint.textContent = "💡 可切換「👁️ 顯示／🙈 隱藏」決定是否出現在頂部快速列與左上角選單中，並可用拖曳或「⬆上移 / ⬇下移」調整順序：";
+        moHint.textContent = "💡 可直接修改每個分頁的「快速列短名」與「選單／標題全名」，也能切換顯示/隱藏或拖曳調整順序：";
         moBody.appendChild(moHint);
 
         const listWrap = document.createElement("div");
         listWrap.className = "menu-order-list";
 
+        if (!state.menuLabels || typeof state.menuLabels !== "object") {
+          state.menuLabels = normalizeMenuLabels({});
+        }
+
         let dragSrcIdx = null;
         menuOrder.forEach((viewId, mIdx) => {
-          const meta = MENU_META[viewId] || { tabLabel: viewId, dropdownLabel: viewId };
+          const baseMeta = MENU_META[viewId] || { tabLabel: viewId, dropdownLabel: viewId };
+          const curMeta = getMenuDisplayMeta(viewId);
           const isHidden = hiddenSet.has(viewId);
           const row = document.createElement("div");
           row.className = "menu-order-row" + (isHidden ? " is-hidden-menu" : "");
           row.draggable = true;
 
-          row.innerHTML = `
-            <div class="menu-order-left">
-              <span class="menu-drag-handle" title="按住拖曳調整順序">☰</span>
-              <span class="menu-order-num">${mIdx + 1}</span>
-              <span class="menu-order-name">${meta.tabLabel}（${meta.dropdownLabel}）</span>
-            </div>
-          `;
+          const topRow = document.createElement("div");
+          topRow.className = "menu-order-top-row";
+
+          const leftDiv = document.createElement("div");
+          leftDiv.className = "menu-order-left";
+          const nameSpan = document.createElement("span");
+          nameSpan.className = "menu-order-name";
+          nameSpan.textContent = `${curMeta.tabLabel}（${curMeta.dropdownLabel}）`;
+          leftDiv.innerHTML = `<span class="menu-drag-handle" title="按住拖曳調整順序">☰</span><span class="menu-order-num">${mIdx + 1}</span>`;
+          leftDiv.appendChild(nameSpan);
+          topRow.appendChild(leftDiv);
 
           const btns = document.createElement("div");
           btns.className = "menu-order-btns";
@@ -5901,12 +6396,13 @@
           visBtn.title = isHidden ? "點擊開啟顯示此選單" : "點擊隱藏此選單";
           visBtn.addEventListener("click", () => {
             const curHidden = new Set(normalizeHiddenMenus(state.hiddenMenus, menuOrder));
+            const latestLabel = getMenuDisplayMeta(viewId).tabLabel;
             if (curHidden.has(viewId)) {
               curHidden.delete(viewId);
               state.hiddenMenus = Array.from(curHidden);
               renderNavigationMenus();
               onRefresh();
-              showToast(`👁️ 已顯示「${meta.tabLabel}」選單`);
+              showToast(`👁️ 已顯示「${latestLabel}」選單`);
             } else {
               if (menuOrder.length - curHidden.size <= 1) {
                 showToast("⚠️ 至少需保留 1 個顯示中的選單分頁");
@@ -5916,7 +6412,7 @@
               state.hiddenMenus = Array.from(curHidden);
               renderNavigationMenus();
               onRefresh();
-              showToast(`🙈 已隱藏「${meta.tabLabel}」選單`);
+              showToast(`🙈 已隱藏「${latestLabel}」選單`);
             }
           });
 
@@ -5953,7 +6449,54 @@
           btns.appendChild(visBtn);
           btns.appendChild(upBtn);
           btns.appendChild(downBtn);
-          row.appendChild(btns);
+          topRow.appendChild(btns);
+          row.appendChild(topRow);
+
+          const renameWrap = document.createElement("div");
+          renameWrap.className = "menu-rename-inputs";
+
+          const tabField = document.createElement("div");
+          tabField.className = "menu-rename-field";
+          tabField.innerHTML = `<span class="menu-rename-lbl">頂部快速列短名</span>`;
+          const tabIn = document.createElement("input");
+          tabIn.type = "text";
+          tabIn.className = "menu-rename-input";
+          tabIn.placeholder = baseMeta.tabLabel;
+          tabIn.value = (state.menuLabels[viewId] && state.menuLabels[viewId].tabLabel) || "";
+
+          const ddField = document.createElement("div");
+          ddField.className = "menu-rename-field";
+          ddField.innerHTML = `<span class="menu-rename-lbl">下拉選單＆頁面標題全名</span>`;
+          const ddIn = document.createElement("input");
+          ddIn.type = "text";
+          ddIn.className = "menu-rename-input";
+          ddIn.placeholder = baseMeta.dropdownLabel;
+          ddIn.value = (state.menuLabels[viewId] && state.menuLabels[viewId].dropdownLabel) || "";
+
+          const syncLabelPreview = () => {
+            if (!state.menuLabels[viewId]) state.menuLabels[viewId] = { tabLabel: "", dropdownLabel: "" };
+            state.menuLabels[viewId].tabLabel = tabIn.value;
+            state.menuLabels[viewId].dropdownLabel = ddIn.value;
+            const latest = getMenuDisplayMeta(viewId);
+            nameSpan.textContent = `${latest.tabLabel}（${latest.dropdownLabel}）`;
+            renderNavigationMenus();
+            if (state.activeView === viewId) {
+              document.getElementById("currentViewLabel").textContent = latest.viewTitle;
+            }
+          };
+          tabIn.addEventListener("input", syncLabelPreview);
+          ddIn.addEventListener("input", syncLabelPreview);
+
+          [tabIn, ddIn].forEach(inp => {
+            inp.addEventListener("focus", () => { row.draggable = false; });
+            inp.addEventListener("blur", () => { row.draggable = true; });
+          });
+
+          tabField.appendChild(tabIn);
+          ddField.appendChild(ddIn);
+          renameWrap.appendChild(tabField);
+          renameWrap.appendChild(ddField);
+          row.appendChild(renameWrap);
 
           row.addEventListener("dragstart", (e) => {
             dragSrcIdx = mIdx;
@@ -6010,13 +6553,27 @@
         const resetMenuOrderBtn = document.createElement("button");
         resetMenuOrderBtn.type = "button";
         resetMenuOrderBtn.className = "mini-btn";
-        resetMenuOrderBtn.textContent = "↺ 還原預設順序與顯示";
+        resetMenuOrderBtn.textContent = "↺ 還原預設名稱、順序與顯示";
         resetMenuOrderBtn.addEventListener("click", () => {
           state.menuOrder = DEFAULT_MENU_ORDER.slice();
           state.hiddenMenus = [];
+          state.menuLabels = normalizeMenuLabels({});
           renderNavigationMenus();
+          document.getElementById("currentViewLabel").textContent = getMenuDisplayMeta(state.activeView).viewTitle || "";
+
+      const scAll = Object.assign({}, DEFAULT_SITE_CONFIG, state.siteConfig || {});
+      const mainTitleEl = document.getElementById("boardMainTitleText");
+      if (mainTitleEl) mainTitleEl.textContent = scAll.boardTitle || DEFAULT_SITE_CONFIG.boardTitle;
+      const ppmTitleEl = document.getElementById("ppmBoardTitleText");
+      if (ppmTitleEl) ppmTitleEl.textContent = scAll.boardTitle || DEFAULT_SITE_CONFIG.boardTitle;
+      document.title = scAll.pageTitle || DEFAULT_SITE_CONFIG.pageTitle;
+      const prevBtnEl = document.getElementById("prevStopBtn");
+      if (prevBtnEl) prevBtnEl.textContent = scAll.prevStopText || DEFAULT_SITE_CONFIG.prevStopText;
+      const nextBtnEl = document.getElementById("nextStopBtn");
+      if (nextBtnEl) nextBtnEl.textContent = scAll.nextStopText || DEFAULT_SITE_CONFIG.nextStopText;
+
           onRefresh();
-          showToast("✅ 已還原預設選單順序與顯示狀態");
+          showToast("✅ 已還原預設選單名稱、順序與顯示狀態");
         });
 
         bulkBar.appendChild(showAllBtn);
@@ -6251,10 +6808,17 @@
       const myName = getSavedVoterName(), myKey = myName ? buildVoterKey(myName) : "";
       if (!isEditMode) {
         const nameCard = document.createElement("div"); nameCard.className = "info-card";
-        nameCard.innerHTML = `<div class="info-time">🗳️ 17人即時投票（每人限投 1 票）</div><div class="voter-name-box"><span class="voter-name-label">👤 你的名字</span><input type="text" class="voter-name-input" id="pollVoterNameInput" placeholder="請先輸入名字（例：勁仁）" value="${myName.replace(/"/g, "&quot;")}" /></div><div class="poll-status-hint">${myName ? `✅ 已登入「${myName}」，點擊選項投票` : "⚠️ 請先輸入你的名字再點擊選項"}</div>`;
+        const scPoll = Object.assign({}, DEFAULT_SITE_CONFIG, state.siteConfig || {});
+        nameCard.innerHTML = `<div class="info-time">${scPoll.pollBannerTag}</div><div class="voter-name-box"><span class="voter-name-label">${scPoll.pollNameLabel}</span><input type="text" class="voter-name-input" id="pollVoterNameInput" placeholder="${scPoll.pollNamePlaceholder.replace(/"/g, "&quot;")}" value="${myName.replace(/"/g, "&quot;")}" /></div><div class="poll-status-hint">${myName ? `✅ 已登入「${myName}」，點擊選項投票` : "⚠️ 請先輸入你的名字再點擊選項"}</div>`;
         nameCard.querySelector("#pollVoterNameInput").addEventListener("input", (e) => setSavedVoterName(e.target.value));
         nameCard.querySelector("#pollVoterNameInput").addEventListener("change", () => renderInfoPage());
         container.appendChild(nameCard);
+      }
+      if (isEditMode && (state.polls || []).length > 1) {
+        const sortBar = document.createElement("div");
+        sortBar.className = "edit-sort-toolbar";
+        sortBar.innerHTML = `<span class="edit-sort-hint">↕️ 可按住「☰ 拖曳」卡片、按「⬆ / ⬇」或輸入編號調整投票卡片順序</span>`;
+        container.appendChild(sortBar);
       }
       (state.polls || []).forEach((poll, pIdx) => {
         const card = document.createElement("div"); card.className = "info-card";
@@ -6339,6 +6903,23 @@
           });
           card.appendChild(optList);
         } else {
+          card.classList.add("editing-stop-card");
+          const pollTitlePreview = (poll.title || "").trim() || "未命名投票";
+          const pollHdr = attachCardSortableControls({
+            cardEl: card,
+            list: state.polls,
+            idx: pIdx,
+            badgeText: `投票 #${pIdx + 1}`,
+            isCurBadge: false,
+            titleText: pollTitlePreview,
+            onReorder: (fromIdx, toIdx) => {
+              const [moved] = state.polls.splice(fromIdx, 1);
+              state.polls.splice(toIdx, 0, moved);
+              renderInfoPage();
+              showToast(`✅ 已將投票卡片移至第 ${toIdx + 1} 位`);
+            }
+          });
+          card.appendChild(pollHdr);
           const editBox = document.createElement("div"); editBox.className = "edit-row";
           const tmIn = document.createElement("input"); tmIn.className = "edit-input"; tmIn.value = poll.time || ""; tmIn.placeholder = "時段標籤（例：DAY1 夜間）";
           const tIn = document.createElement("input"); tIn.className = "edit-input"; tIn.value = poll.title || ""; tIn.placeholder = "投票主題標題";
@@ -6358,15 +6939,39 @@
             oIn.value = opt.label || "";
             oIn.addEventListener("input", () => { opt.label = oIn.value; });
 
+            const upO = document.createElement("button");
+            upO.type = "button";
+            upO.className = "mini-btn";
+            upO.textContent = "⬆";
+            upO.title = "選項上移";
+            upO.disabled = oIdx === 0;
+            upO.addEventListener("click", () => {
+              if (oIdx <= 0) return;
+              [poll.options[oIdx - 1], poll.options[oIdx]] = [poll.options[oIdx], poll.options[oIdx - 1]];
+              renderInfoPage();
+            });
+
+            const dnO = document.createElement("button");
+            dnO.type = "button";
+            dnO.className = "mini-btn";
+            dnO.textContent = "⬇";
+            dnO.title = "選項下移";
+            dnO.disabled = oIdx >= poll.options.length - 1;
+            dnO.addEventListener("click", () => {
+              if (oIdx >= poll.options.length - 1) return;
+              [poll.options[oIdx + 1], poll.options[oIdx]] = [poll.options[oIdx], poll.options[oIdx + 1]];
+              renderInfoPage();
+            });
+
             const delO = document.createElement("button");
             delO.type = "button";
             delO.className = "mini-btn del";
-            delO.textContent = "刪除選項";
+            delO.textContent = "刪除";
             delO.addEventListener("click", () => {
               poll.options.splice(oIdx, 1);
               renderInfoPage();
             });
-            row.append(oIn, delO);
+            row.append(oIn, upO, dnO, delO);
             optCard.appendChild(row);
 
             optCard.appendChild(buildPhotoEditorBar(opt, `${poll.title || "投票"}｜${opt.label || "選項"}`, "", () => renderInfoPage()));
@@ -6391,8 +6996,10 @@
 
     function renderNotesPage(container) {
       if (isEditMode) container.appendChild(buildAppearanceBox(() => renderInfoPage()));
+      const scNotes = Object.assign({}, DEFAULT_SITE_CONFIG, state.siteConfig || {});
       const packCard = document.createElement("div"); packCard.className = "info-card";
-      packCard.innerHTML = `<div class="info-time">🎒 行前檢查清單</div><div class="info-title">必帶物品與證件提醒</div>`;
+      packCard.innerHTML = `<div class="info-time">${scNotes.packTag}</div><div class="info-title">${scNotes.packTitle}</div>`;
+      if (!isEditMode && scNotes.showPackSection === false) packCard.style.display = "none";
       const packItems = Array.isArray(state.packingItems) ? state.packingItems : [];
 
       if (!isEditMode) {
@@ -6482,7 +7089,8 @@
       container.appendChild(packCard);
 
       const contactCard = document.createElement("div"); contactCard.className = "info-card";
-      contactCard.innerHTML = `<div class="info-time">📞 重要聯絡窗口</div><div class="info-title">民宿、船班與緊急聯絡資訊</div>`;
+      contactCard.innerHTML = `<div class="info-time">${scNotes.contactTag}</div><div class="info-title">${scNotes.contactTitle}</div>`;
+      if (!isEditMode && scNotes.showContactSection === false) contactCard.style.display = "none";
       const contacts = Array.isArray(state.contacts) ? state.contacts : [];
 
       if (!isEditMode) {
@@ -6549,12 +7157,311 @@
       }
       container.appendChild(contactCard);
 
+      if (!state.waterSafety || typeof state.waterSafety !== "object") {
+        state.waterSafety = JSON.parse(JSON.stringify(DEFAULT_WATER_SAFETY));
+      }
+      const ws = state.waterSafety;
+      if (!Array.isArray(ws.cards)) ws.cards = [];
+
+      const waterSafetyWrap = document.createElement("div");
+      const wsSection = document.createElement("section");
+      wsSection.className = "water-safety-container";
+
+      const escapeHtml = (str) => String(str || "")
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;");
+
+      const formatWsItemHtml = (txt) => {
+        const s = String(txt || "").trim();
+        if (s.startsWith("嚴禁穿著：") || s.startsWith("嚴禁穿著 ")) {
+          const rest = s.replace(/^嚴禁穿著[：:\s]*/, "");
+          return `<span class="water-safety-badge-no">嚴禁穿著</span> ${escapeHtml(rest)}`;
+        }
+        const colonIdx = s.indexOf("：");
+        if (colonIdx > 0 && colonIdx <= 10) {
+          const head = s.slice(0, colonIdx + 1);
+          const body = s.slice(colonIdx + 1);
+          return `<strong>${escapeHtml(head)}</strong>${escapeHtml(body)}`;
+        }
+        return escapeHtml(s);
+      };
+
+      if (!isEditMode) {
+        const hdrDiv = document.createElement("div");
+        hdrDiv.className = "water-safety-header";
+        hdrDiv.innerHTML = `<h2>${escapeHtml(ws.title || "🌊 水上活動安全與行前注意事項")}</h2>${ws.subtitle ? `<p>${escapeHtml(ws.subtitle)}</p>` : ""}`;
+        wsSection.appendChild(hdrDiv);
+
+        const gridDiv = document.createElement("div");
+        gridDiv.className = "water-safety-grid";
+        ws.cards.forEach((c) => {
+          const cDiv = document.createElement("div");
+          cDiv.className = "water-safety-card" + (c.isDanger ? " danger" : "");
+          const itemsHtml = (c.items || []).map(it => `<li>${formatWsItemHtml(it)}</li>`).join("");
+          cDiv.innerHTML = `<h3>${escapeHtml(c.title || "")}</h3><ul class="water-safety-list">${itemsHtml}</ul>`;
+          gridDiv.appendChild(cDiv);
+        });
+        wsSection.appendChild(gridDiv);
+
+        if ((ws.footerContact && ws.footerContact.trim()) || (ws.footerEmergency && ws.footerEmergency.trim())) {
+          const ftrDiv = document.createElement("div");
+          ftrDiv.className = "water-safety-footer";
+          ftrDiv.innerHTML = `
+            ${ws.footerContact ? `<div>${formatWsItemHtml(ws.footerContact)}</div>` : ""}
+            ${ws.footerEmergency ? `<div>${formatWsItemHtml(ws.footerEmergency)}</div>` : ""}
+          `;
+          wsSection.appendChild(ftrDiv);
+        }
+      } else {
+        const editHdr = document.createElement("div");
+        editHdr.className = "water-safety-header";
+        editHdr.style.textAlign = "left";
+        editHdr.innerHTML = `<div style="font-size:13px; font-weight:900; color:#0077b6; margin-bottom:6px;">🌊 編輯「水上活動安全與行前注意事項」</div>`;
+
+        const titleIn = document.createElement("input");
+        titleIn.className = "edit-input";
+        titleIn.style.marginBottom = "6px";
+        titleIn.placeholder = "區塊主標題";
+        titleIn.value = ws.title || "";
+        titleIn.addEventListener("input", () => { ws.title = titleIn.value; });
+
+        const subIn = document.createElement("input");
+        subIn.className = "edit-input";
+        subIn.placeholder = "副標題說明（可留白）";
+        subIn.value = ws.subtitle || "";
+        subIn.addEventListener("input", () => { ws.subtitle = subIn.value; });
+
+        editHdr.append(titleIn, subIn);
+        wsSection.appendChild(editHdr);
+
+        if (ws.cards.length > 1) {
+          const sortHint = document.createElement("div");
+          sortHint.className = "edit-sort-toolbar";
+          sortHint.style.background = "#ffffff";
+          sortHint.style.borderColor = "#0096c7";
+          sortHint.innerHTML = `<span class="edit-sort-hint" style="color:#023e8a;">↕️ 可按住「☰ 拖曳」卡片、按「⬆ / ⬇」或輸入編號調整安全規範卡片順序</span>`;
+          wsSection.appendChild(sortHint);
+        }
+
+        const cardsWrap = document.createElement("div");
+        cardsWrap.style.cssText = "display:flex; flex-direction:column; gap:10px; margin-bottom:12px;";
+
+        ws.cards.forEach((c, cIdx) => {
+          const cCard = document.createElement("div");
+          cCard.className = "water-safety-card" + (c.isDanger ? " danger" : "");
+          cCard.style.border = c.isDanger ? "2px solid #e63946" : "2px solid #0096c7";
+
+          const cHdr = attachCardSortableControls({
+            cardEl: cCard,
+            list: ws.cards,
+            idx: cIdx,
+            badgeText: `規範卡 #${cIdx + 1}`,
+            isCurBadge: Boolean(c.isDanger),
+            titleText: (c.title || "").trim() || "未命名卡片",
+            onReorder: (fromIdx, toIdx) => {
+              const [moved] = ws.cards.splice(fromIdx, 1);
+              ws.cards.splice(toIdx, 0, moved);
+              renderInfoPage();
+              showToast(`✅ 已將安全規範卡移至第 ${toIdx + 1} 位`);
+            }
+          });
+          cHdr.style.borderBottomColor = "#cbd5e1";
+          const subSpan = cHdr.querySelector(".edit-card-sub");
+          if (subSpan) subSpan.style.color = "#334155";
+          cCard.appendChild(cHdr);
+
+          const cTitleRow = document.createElement("div");
+          cTitleRow.style.cssText = "display:flex; gap:6px; align-items:center; margin-top:6px; margin-bottom:8px; flex-wrap:wrap;";
+
+          const cTitleIn = document.createElement("input");
+          cTitleIn.className = "edit-input";
+          cTitleIn.style.flex = "1";
+          cTitleIn.style.minWidth = "160px";
+          cTitleIn.placeholder = "卡片標題（如：🎒 穿著與裝備建議）";
+          cTitleIn.value = c.title || "";
+          cTitleIn.addEventListener("input", () => {
+            c.title = cTitleIn.value;
+            if (subSpan) subSpan.textContent = (c.title || "").trim() || "未命名卡片";
+          });
+
+          const dangerToggleBtn = document.createElement("button");
+          dangerToggleBtn.type = "button";
+          dangerToggleBtn.className = "mini-btn" + (c.isDanger ? " del" : "");
+          dangerToggleBtn.textContent = c.isDanger ? "🚨 紅框警告樣式" : "📘 一般藍框樣式";
+          dangerToggleBtn.title = "切換紅色警告框或一般藍色框樣式";
+          dangerToggleBtn.addEventListener("click", () => {
+            c.isDanger = !c.isDanger;
+            renderInfoPage();
+          });
+
+          const delCardBtn = document.createElement("button");
+          delCardBtn.type = "button";
+          delCardBtn.className = "mini-btn del";
+          delCardBtn.textContent = "🗑️ 刪除此卡";
+          delCardBtn.addEventListener("click", () => {
+            ws.cards.splice(cIdx, 1);
+            renderInfoPage();
+            showToast("🗑️ 已刪除規範卡片");
+          });
+
+          cTitleRow.append(cTitleIn, dangerToggleBtn, delCardBtn);
+          cCard.appendChild(cTitleRow);
+
+          if (!Array.isArray(c.items)) c.items = [];
+          const itemsBox = document.createElement("div");
+          itemsBox.style.cssText = "display:flex; flex-direction:column; gap:6px;";
+
+          c.items.forEach((itTxt, iIdx) => {
+            const itRow = document.createElement("div");
+            itRow.style.cssText = "display:flex; gap:5px; align-items:center;";
+
+            const itIn = document.createElement("input");
+            itIn.className = "edit-input";
+            itIn.style.flex = "1";
+            itIn.style.fontSize = "13.5px";
+            itIn.style.padding = "6px 8px";
+            itIn.placeholder = "條目內容（可使用「標題：說明」格式）";
+            itIn.value = itTxt;
+            itIn.addEventListener("input", () => { c.items[iIdx] = itIn.value; });
+
+            const upItBtn = document.createElement("button");
+            upItBtn.type = "button";
+            upItBtn.className = "mini-btn";
+            upItBtn.textContent = "⬆";
+            upItBtn.disabled = iIdx === 0;
+            upItBtn.addEventListener("click", () => {
+              if (iIdx > 0) {
+                [c.items[iIdx - 1], c.items[iIdx]] = [c.items[iIdx], c.items[iIdx - 1]];
+                renderInfoPage();
+              }
+            });
+
+            const dnItBtn = document.createElement("button");
+            dnItBtn.type = "button";
+            dnItBtn.className = "mini-btn";
+            dnItBtn.textContent = "⬇";
+            dnItBtn.disabled = iIdx >= c.items.length - 1;
+            dnItBtn.addEventListener("click", () => {
+              if (iIdx < c.items.length - 1) {
+                [c.items[iIdx + 1], c.items[iIdx]] = [c.items[iIdx], c.items[iIdx + 1]];
+                renderInfoPage();
+              }
+            });
+
+            const delItBtn = document.createElement("button");
+            delItBtn.type = "button";
+            delItBtn.className = "mini-btn del";
+            delItBtn.textContent = "✕";
+            delItBtn.title = "刪除此條目";
+            delItBtn.addEventListener("click", () => {
+              c.items.splice(iIdx, 1);
+              renderInfoPage();
+            });
+
+            itRow.append(itIn, upItBtn, dnItBtn, delItBtn);
+            itemsBox.appendChild(itRow);
+          });
+
+          const addItemRow = document.createElement("div");
+          addItemRow.style.cssText = "display:flex; gap:6px; margin-top:4px;";
+          const newItIn = document.createElement("input");
+          newItIn.className = "edit-input";
+          newItIn.style.flex = "1";
+          newItIn.style.fontSize = "13.5px";
+          newItIn.style.padding = "6px 8px";
+          newItIn.placeholder = "輸入新增注意事項條目...";
+          const addItBtn = document.createElement("button");
+          addItBtn.type = "button";
+          addItBtn.className = "mini-btn pin";
+          addItBtn.textContent = "＋ 新增條目";
+          const commitNewItem = () => {
+            const val = newItIn.value.trim();
+            if (!val) return;
+            c.items.push(val);
+            renderInfoPage();
+          };
+          addItBtn.addEventListener("click", commitNewItem);
+          newItIn.addEventListener("keydown", (ev) => {
+            if (ev.key === "Enter") { ev.preventDefault(); commitNewItem(); }
+          });
+          addItemRow.append(newItIn, addItBtn);
+          itemsBox.appendChild(addItemRow);
+
+          cCard.appendChild(itemsBox);
+          cardsWrap.appendChild(cCard);
+        });
+
+        wsSection.appendChild(cardsWrap);
+
+        const addWsCardBtn = document.createElement("button");
+        addWsCardBtn.type = "button";
+        addWsCardBtn.className = "mini-btn pin";
+        addWsCardBtn.style.cssText = "width:100%; padding:10px; font-weight:900; font-size:14px; margin-bottom:12px;";
+        addWsCardBtn.textContent = "＋ 新增安全規範卡片";
+        addWsCardBtn.addEventListener("click", () => {
+          ws.cards.push({
+            title: "📌 新注意事項分類",
+            isDanger: false,
+            items: ["重要提醒：請填寫具體規範內容。"]
+          });
+          renderInfoPage();
+          showToast("✅ 已新增安全規範卡片");
+        });
+        wsSection.appendChild(addWsCardBtn);
+
+        const ftrEditBox = document.createElement("div");
+        ftrEditBox.style.cssText = "background:#e0f2fe; border:1px solid #7dd3fc; border-radius:8px; padding:9px; display:flex; flex-direction:column; gap:6px;";
+        ftrEditBox.innerHTML = `<div style="font-size:12px; font-weight:900; color:#0369a1;">📞 底部緊急聯絡資訊列</div>`;
+        const fContactIn = document.createElement("input");
+        fContactIn.className = "edit-input";
+        fContactIn.placeholder = "現場緊急聯絡人（如：📞 現場緊急聯絡人：王教練 0912-345-678）";
+        fContactIn.value = ws.footerContact || "";
+        fContactIn.addEventListener("input", () => { ws.footerContact = fContactIn.value; });
+
+        const fEmergIn = document.createElement("input");
+        fEmergIn.className = "edit-input";
+        fEmergIn.placeholder = "緊急救援專線（如：🚨 緊急救援專線：海巡署 118 ｜ 消防救護 119）";
+        fEmergIn.value = ws.footerEmergency || "";
+        fEmergIn.addEventListener("input", () => { ws.footerEmergency = fEmergIn.value; });
+
+        ftrEditBox.append(fContactIn, fEmergIn);
+        wsSection.appendChild(ftrEditBox);
+      }
+
+      waterSafetyWrap.appendChild(wsSection);
+      container.appendChild(waterSafetyWrap);
+
+      const notesListWrap = document.createElement("div");
+      if (isEditMode && (state.notes || []).length > 1) {
+        const sortBar = document.createElement("div");
+        sortBar.className = "edit-sort-toolbar";
+        sortBar.innerHTML = `<span class="edit-sort-hint">↕️ 可按住「☰ 拖曳」卡片、按「⬆ / ⬇」或輸入編號調整補充卡片順序</span>`;
+        notesListWrap.appendChild(sortBar);
+      }
       (state.notes || []).forEach((item, idx) => {
         const card = document.createElement("div"); card.className = "info-card";
         if (!isEditMode) {
           card.innerHTML = `<div class="info-time">${item.time || "注意"}</div><div class="info-title">${item.title || ""}</div><div class="info-body">${item.body || ""}</div>`;
           applyCardCustomColors(card, item);
         } else {
+          card.classList.add("editing-stop-card");
+          const noteHdr = attachCardSortableControls({
+            cardEl: card,
+            list: state.notes,
+            idx,
+            badgeText: `補充卡片 #${idx + 1}`,
+            isCurBadge: false,
+            titleText: (item.title || "").trim() || "未命名提醒",
+            onReorder: (fromIdx, toIdx) => {
+              const [moved] = state.notes.splice(fromIdx, 1);
+              state.notes.splice(toIdx, 0, moved);
+              renderInfoPage();
+              showToast(`✅ 已將卡片移至第 ${toIdx + 1} 位`);
+            }
+          });
+          card.appendChild(noteHdr);
           const editBox = document.createElement("div"); editBox.className = "edit-row";
           const tmIn = document.createElement("input"); tmIn.className = "edit-input"; tmIn.value = item.time || "";
           const tIn = document.createElement("input"); tIn.className = "edit-input"; tIn.value = item.title || "";
@@ -6567,8 +7474,9 @@
           acts.querySelector(".del").addEventListener("click", () => { state.notes.splice(idx, 1); renderInfoPage(); });
           editBox.appendChild(acts); card.appendChild(editBox);
         }
-        container.appendChild(card);
+        notesListWrap.appendChild(card);
       });
+      container.appendChild(notesListWrap);
       if (isEditMode) {
         const addBtn = document.createElement("button"); addBtn.className = "add-item-btn"; addBtn.textContent = "＋ 新增注意事項卡片";
         addBtn.addEventListener("click", () => { state.notes.push({ time: "新提醒", title: "新注意事項", image: "", body: "", bgColor: "", borderColor: "", textColor: "" }); renderInfoPage(); });
@@ -6582,7 +7490,15 @@
       if (state.activeView === "notes") { renderNotesPage(container); return; }
       const key = state.activeView;
       if (!["stay", "pricing", "departure"].includes(key)) return;
-      if (isEditMode) container.appendChild(buildAppearanceBox(() => renderInfoPage()));
+      if (isEditMode) {
+        container.appendChild(buildAppearanceBox(() => renderInfoPage()));
+        if ((state[key] || []).length > 1) {
+          const sortBar = document.createElement("div");
+          sortBar.className = "edit-sort-toolbar";
+          sortBar.innerHTML = `<span class="edit-sort-hint">↕️ 可按住「☰ 拖曳」卡片、按「⬆ / ⬇」或輸入位置編號調整卡片順序</span>`;
+          container.appendChild(sortBar);
+        }
+      }
       (state[key] || []).forEach((item, idx) => {
         const card = document.createElement("div"); card.className = "info-card";
         if (!isEditMode) {
@@ -6597,6 +7513,22 @@
           metaDiv.innerHTML = `<div class="info-time">${item.time || "資訊"}</div><div class="info-title">${item.title || ""}</div><div class="info-body">${item.body || ""}</div>`;
           card.appendChild(metaDiv); applyCardCustomColors(card, item);
         } else {
+          card.classList.add("editing-stop-card");
+          const infoHdr = attachCardSortableControls({
+            cardEl: card,
+            list: state[key],
+            idx,
+            badgeText: `資訊卡 #${idx + 1}`,
+            isCurBadge: false,
+            titleText: (item.title || "").trim() || "未命名項目",
+            onReorder: (fromIdx, toIdx) => {
+              const [moved] = state[key].splice(fromIdx, 1);
+              state[key].splice(toIdx, 0, moved);
+              renderInfoPage();
+              showToast(`✅ 已將卡片移至第 ${toIdx + 1} 位`);
+            }
+          });
+          card.appendChild(infoHdr);
           const editBox = document.createElement("div"); editBox.className = "edit-row";
           const tmIn = document.createElement("input"); tmIn.className = "edit-input"; tmIn.value = item.time || "";
           const tIn = document.createElement("input"); tIn.className = "edit-input"; tIn.value = item.title || "";
@@ -6675,7 +7607,7 @@
 
     function renderAll() {
       renderNavigationMenus();
-      document.getElementById("currentViewLabel").textContent = VIEW_LABELS[state.activeView] || "";
+      document.getElementById("currentViewLabel").textContent = getMenuDisplayMeta(state.activeView).viewTitle || "";
       document.querySelectorAll(".nav-item[data-view]").forEach(btn => btn.classList.toggle("active", btn.dataset.view === state.activeView));
       document.querySelectorAll(".quick-tab[data-view]").forEach(btn => btn.classList.toggle("active", btn.dataset.view === state.activeView));
       updateEditControlsVisibility();
