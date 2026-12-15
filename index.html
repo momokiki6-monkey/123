@@ -1727,17 +1727,20 @@
     .ir-pin-label-tag {
       position: absolute;
       display: inline-flex;
+      flex-direction: row;
       align-items: center;
-      gap: 3px;
-      padding: 3px 7px;
-      border-radius: 999px;
+      gap: 4px;
+      width: max-content;
+      max-width: 156px;
+      padding: 3px 8px;
+      border-radius: 12px;
       background: #ffffff;
       color: #0f172a;
       border: 2px solid #0284c7;
       box-shadow: 0 3px 9px rgba(0, 0, 0, 0.34);
-      white-space: nowrap;
-      line-height: 1.15;
+      line-height: 1.25;
       pointer-events: auto;
+      box-sizing: border-box;
     }
     .ir-pin-label-tag.pos-top {
       bottom: calc(100% + 5px);
@@ -1760,17 +1763,17 @@
       transform: translateY(-50%);
     }
     .ir-pin-bubble {
-      display: flex;
+      display: inline-flex;
+      flex-direction: row;
       align-items: center;
       gap: 3px;
       padding: 3px 7px;
-      border-radius: 999px;
+      border-radius: 12px;
       background: #ffffff;
       color: #0f172a;
       border: 2px solid #0284c7;
       box-shadow: 0 3px 8px rgba(0, 0, 0, 0.32);
-      white-space: nowrap;
-      line-height: 1.15;
+      line-height: 1.2;
     }
     .ir-pin.active .ir-pin-bubble {
       border-width: 2.5px;
@@ -1788,17 +1791,23 @@
       color: #ffffff;
       font-size: 10.5px;
       font-weight: 900;
+      flex-shrink: 0;
     }
     .ir-pin-icon {
       font-size: 13px;
       line-height: 1;
+      flex-shrink: 0;
     }
     .ir-pin-name {
       font-size: 11px;
       font-weight: 900;
-      max-width: 88px;
+      line-height: 1.25;
+      white-space: normal;
+      word-break: break-word;
+      display: -webkit-box;
+      -webkit-line-clamp: 2;
+      -webkit-box-orient: vertical;
       overflow: hidden;
-      text-overflow: ellipsis;
     }
     .ir-pin.is-current-pin {
       z-index: 10;
@@ -1814,6 +1823,8 @@
       background: #dc2626;
       color: #ffffff;
       line-height: 1.2;
+      flex-shrink: 0;
+      white-space: nowrap;
     }
     .ir-pin-role-tag.next {
       background: #0284c7;
@@ -6079,6 +6090,7 @@
 
     function applyIncomingRemoteState(remoteData) {
       if (!remoteData || typeof remoteData !== "object") return;
+      if (state && state.activeView === "island_route") return;
       const incomingTs = typeof remoteData.updatedAt === "number" ? remoteData.updatedAt : 0;
       if (incomingTs <= lastAppliedRemoteTs) return;
       if (isEditMode) return;
@@ -8365,7 +8377,7 @@
       return result;
     }
 
-    function renderIslandRoutePage(container) {
+    function renderIslandRoutePage(container, savedHScrollLeft = null) {
       if (!state.islandRoutes) state.islandRoutes = normalizeIslandRoutes(null);
       const ir = state.islandRoutes;
       const activeDay = ["day1", "day2", "day3"].includes(ir.activeDay) ? ir.activeDay : "day1";
@@ -8977,6 +8989,26 @@
       }
 
       container.appendChild(page);
+
+      // 還原橫向站別捲軸位置，避免點選後面站別時跳回第一站，並微調地圖標籤不超出邊界
+      requestAnimationFrame(() => {
+        if (typeof savedHScrollLeft === "number") {
+          hScroll.scrollLeft = savedHScrollLeft;
+        }
+        const activeChip = hScroll.querySelector(".ir-stop-chip.active");
+        if (activeChip) {
+          const chipLeft = activeChip.offsetLeft;
+          const chipRight = chipLeft + activeChip.offsetWidth;
+          const viewLeft = hScroll.scrollLeft;
+          const viewRight = viewLeft + hScroll.clientWidth;
+          if (chipLeft < viewLeft) {
+            hScroll.scrollLeft = Math.max(0, chipLeft - 8);
+          } else if (chipRight > viewRight) {
+            hScroll.scrollLeft = chipRight - hScroll.clientWidth + 8;
+          }
+        }
+        adjustIslandPinLabelsWithinMap(mapCanvas);
+      });
     }
 
     function bindMapDraggable(el, canvasEl, onMoveCoord, onDropDone) {
@@ -9030,9 +9062,69 @@
       el.addEventListener("touchcancel", endTouch);
     }
 
-    function renderInfoPage() {
-      const container = document.getElementById("infoPageContainer"); container.innerHTML = "";
-      if (state.activeView === "island_route") { renderIslandRoutePage(container); return; }
+    function adjustIslandPinLabelsWithinMap(mapCanvas) {
+      if (!mapCanvas) return;
+      const mapRect = mapCanvas.getBoundingClientRect();
+      if (!mapRect.width || !mapRect.height) return;
+      const pad = 6;
+      const labels = mapCanvas.querySelectorAll(".ir-pin-label-tag");
+
+      labels.forEach((lbl) => {
+        const pinEl = lbl.closest(".ir-pin");
+        if (!pinEl) return;
+        const pinRect = pinEl.getBoundingClientRect();
+
+        // 依標點位置計算可用最大寬度，超過時自動換成兩行不超出地圖
+        let availW = mapRect.width - pad * 2;
+        if (lbl.classList.contains("pos-left")) {
+          availW = Math.max(76, pinRect.left - mapRect.left - pad - 6);
+        } else if (lbl.classList.contains("pos-right")) {
+          availW = Math.max(76, mapRect.right - pinRect.right - pad - 6);
+        } else {
+          availW = Math.min(168, mapRect.width - pad * 2);
+        }
+        lbl.style.maxWidth = `${Math.floor(availW)}px`;
+
+        // 微調水平/垂直偏移，確保不超出地圖四邊（含底部 Day1~3 切換列）
+        const lblRect = lbl.getBoundingClientRect();
+        if (lbl.classList.contains("pos-top") || lbl.classList.contains("pos-bottom")) {
+          let shiftX = 0;
+          if (lblRect.left < mapRect.left + pad) {
+            shiftX = (mapRect.left + pad) - lblRect.left;
+          } else if (lblRect.right > mapRect.right - pad) {
+            shiftX = (mapRect.right - pad) - lblRect.right;
+          }
+          if (shiftX !== 0) {
+            lbl.style.transform = `translateX(calc(-50% + ${Math.round(shiftX)}px))`;
+          }
+        } else if (lbl.classList.contains("pos-left") || lbl.classList.contains("pos-right")) {
+          const bottomLimit = mapRect.bottom - 46;
+          const topLimit = mapRect.top + 36;
+          let shiftY = 0;
+          if (lblRect.top < topLimit) {
+            shiftY = topLimit - lblRect.top;
+          } else if (lblRect.bottom > bottomLimit) {
+            shiftY = bottomLimit - lblRect.bottom;
+          }
+          if (shiftY !== 0) {
+            lbl.style.transform = `translateY(calc(-50% + ${Math.round(shiftY)}px))`;
+          }
+        }
+      });
+    }
+
+    function renderInfoPage(preserveScroll = true) {
+      const container = document.getElementById("infoPageContainer");
+      const prevHScroll = container.querySelector(".ir-h-scroll");
+      const savedHScrollLeft = (preserveScroll && prevHScroll) ? prevHScroll.scrollLeft : null;
+      const savedPageScrollTop = preserveScroll ? container.scrollTop : 0;
+
+      container.innerHTML = "";
+      if (state.activeView === "island_route") {
+        renderIslandRoutePage(container, savedHScrollLeft);
+        if (preserveScroll) container.scrollTop = savedPageScrollTop;
+        return;
+      }
       if (state.activeView === "poll") { renderPollsPage(container); return; }
       if (state.activeView === "notes") { renderNotesPage(container); return; }
       const key = state.activeView;
